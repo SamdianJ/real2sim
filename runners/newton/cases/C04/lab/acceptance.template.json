@@ -1,0 +1,80 @@
+{
+  "case_id": "MNT-04",
+  "status": "draft",
+  "reviewed_by": null,
+  "source_kind": "physical_measurement",
+  "purpose": null,
+  "protocol": null,
+  "observable_limits": [
+    {
+      "signal": "feed_m",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "left_terminal_x_m",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "load_1_N",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "load_2_N",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "load_3_N",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "out_of_plane_m",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    }
+  ],
+  "fit_conditions": [],
+  "holdout_conditions": [],
+  "condition_fields": [],
+  "fit_fields": [],
+  "candidates": [
+    {
+      "label": "A",
+      "runs": {}
+    }
+  ]
+}

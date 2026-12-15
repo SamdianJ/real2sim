@@ -1,0 +1,3715 @@
+{
+  "id": "MNT-06",
+  "version": "1.0.0",
+  "case_sha256": "474356d00eede8a5f248e9dd81c5eca83eb73d047ae7d9e3f7a751dfb91b7324",
+  "legacy_commit": "09c621d9a5ac47813a9ad2ca3f83d899c3292358",
+  "source_kind": "simulation_only",
+  "evidence_level": "provisional_requirements",
+  "source_video": {
+    "path": "tasks/dual-franka-cloth-drape/media/dual-franka-cloth-drape.mp4",
+    "sha256": "ee7f794e1a26ab7983e951b7f62ca70a6c97f82cba717782528a2220f9a73106",
+    "duration_s": 10.08,
+    "fps": 24.0,
+    "segment_s": [
+      0.0,
+      10.08
+    ],
+    "origin": "archived_simulation_video",
+    "pts_map": "evidence/video/06-clock.csv",
+    "reviewed_frames": [
+      "evidence/video/06-overview.jpg",
+      "evidence/video/06-events.jpg"
+    ],
+    "observations": [
+      "同一时刻左为直接下放，右为中心先落。片时 2.42 s 右侧已触顶，左侧仍悬空。",
+      "片时 3.50–4.33 s 右侧左右依次铺放，5.58–7.83 s 两组松开、退离。8.83 s 仍可见皱褶。"
+    ],
+    "limits": "分屏中的 2 mm 面积条为计算量。透明间隙、背面自接触、经纬剪切和微小滑移不能从该投影直接定量。",
+    "review_samples": [
+      {
+        "video_s": 1.333333,
+        "simulation_s": 0.41666666666666663
+      },
+      {
+        "video_s": 2.0,
+        "simulation_s": 0.75
+      },
+      {
+        "video_s": 2.416667,
+        "simulation_s": 0.9583333333333333
+      },
+      {
+        "video_s": 2.833333,
+        "simulation_s": 1.1666666666666665
+      },
+      {
+        "video_s": 3.5,
+        "simulation_s": 1.5
+      },
+      {
+        "video_s": 4.333333,
+        "simulation_s": 1.9166666666666665
+      },
+      {
+        "video_s": 5.083333,
+        "simulation_s": 2.2916666666666665
+      },
+      {
+        "video_s": 5.583333,
+        "simulation_s": 2.5416666666666665
+      },
+      {
+        "video_s": 6.083333,
+        "simulation_s": 2.7916666666666665
+      },
+      {
+        "video_s": 6.833333,
+        "simulation_s": 3.1666666666666665
+      },
+      {
+        "video_s": 7.833333,
+        "simulation_s": 3.6666666666666665
+      },
+      {
+        "video_s": 8.833333,
+        "simulation_s": 4.166666666666666
+      }
+    ]
+  },
+  "source_archives": [
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/clearance.json",
+      "sha256": "3418c20a0e4af80b8ab890bc0b71c9ed1b338e4506cbc270966bcaaf89356341",
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/comparison.json",
+      "sha256": "2f4bbae45842c006240d554db5efce095cfb480fb1d5f0b8b173aa5b97044c5e",
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/direct.json",
+      "sha256": "a0590f7c67eb7d3e2dc5de015115ee9c39e4584f0fa1403ce84ab23deda0f10b",
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/direct.npz",
+      "sha256": "cdafec0ccba93efcce38c16599f0745aef3bbce078c9b5b121ce5911651e9565",
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/higher-deck.json",
+      "sha256": "bd81c66650bf1fcd7f681c96ec9dc06e3a024e64542ad3dd17cc72e0f6f301cc",
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/progressive.json",
+      "sha256": "d5579f6c23ced0a6e65314ca328d2222a570410cdd48ced987a29182ff539f0c",
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/progressive.npz",
+      "sha256": "f57ba6b4fc854fc2307833365f3517038e36ae6a7c0b1f53e0bf75fd003173e2",
+      "matches_ref": true
+    }
+  ],
+  "reductions": [
+    {
+      "path": "evidence/legacy/recomputed/06-direct.json",
+      "sha256": "04974af24b9216f0799c3b367b0f92a7716481ff504d95f91e7308563736c980",
+      "id": "06",
+      "variant": "-direct",
+      "source_kind": "archived_simulation",
+      "input_path": "tasks/dual-franka-cloth-drape/evidence/direct.npz",
+      "source_sha256": "cdafec0ccba93efcce38c16599f0745aef3bbce078c9b5b121ce5911651e9565",
+      "trace_sha256": "4cf8109263382c11281f65ebad42512621d88d8ee4bc07d594d0d5e5a286b31f",
+      "metrics": {
+        "near_end": 0.6996527863718438,
+        "gap_end_m": 0.0021585185995003217,
+        "penetration_m": 5.54001151344683e-05,
+        "first_20pct_3frames_s": {
+          "middle": 1.3333333333333333,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.5
+        },
+        "publication": {
+          "CONVERGED": 595,
+          "STOPPED_ACCEPTED": 17
+        }
+      }
+    },
+    {
+      "path": "evidence/legacy/recomputed/06-progressive.json",
+      "sha256": "4e7fe67fdbd15e4c97cf707a8d501bf72217472c161fb043568ee8fa5c4572d6",
+      "id": "06",
+      "variant": "-progressive",
+      "source_kind": "archived_simulation",
+      "input_path": "tasks/dual-franka-cloth-drape/evidence/progressive.npz",
+      "source_sha256": "f57ba6b4fc854fc2307833365f3517038e36ae6a7c0b1f53e0bf75fd003173e2",
+      "trace_sha256": "847fc2899e0b87dc20d6badfa70b33edad32b7e2cc8455dbb3e340f246bb9693",
+      "metrics": {
+        "near_end": 0.6903935163577978,
+        "gap_end_m": 0.0022098586864880408,
+        "penetration_m": 5.439290735520497e-05,
+        "first_20pct_3frames_s": {
+          "middle": 0.8333333333333334,
+          "left": 1.4166666666666667,
+          "right": 2.1666666666666665,
+          "all": 1.0
+        },
+        "publication": {
+          "CONVERGED": 594,
+          "STOPPED_ACCEPTED": 18
+        }
+      }
+    }
+  ],
+  "forward_runs": [
+    {
+      "id": "cloth-drive/06j-half",
+      "case": "C06",
+      "batch": "cloth-drive",
+      "probe": "06j",
+      "variant": "half",
+      "protocol": "06j",
+      "folder": "evidence/probes/cloth-drive/06j-half",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 2304,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 9792,
+      "loop_s": 86.67085170000792,
+      "elapsed_s": 91.9461988999974,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -1.5173803230686677e-05,
+          -1.3872691620505676e-06,
+          0.1663579173526267
+        ],
+        "hold_force_error_over_weight": 7.055609782369094e-05,
+        "integrated_force_defect_Ns": [
+          7.724187583245283e-05,
+          -1.1261764141403361e-05,
+          -4.522012262731703e-05
+        ],
+        "peak_contacts": [
+          0,
+          1451
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.0004671635627746581,
+        "min_opposing_jaw_N": 0.8766573667526245,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.0098862424492836,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04681008028984068,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.3333333333333333,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.5
+        },
+        "near_end": 0.6834490642361046,
+        "mean_gap_end_m": 0.0020975260949568754,
+        "tool_overlap_m": 6.0474173487145904e-05,
+        "min_signed_area_ratio": 0.2229851685437157,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.012424424452993913,
+        "peak_pad_N": 2.6126229763031006,
+        "max_axis_error_m": 9.868587350419232e-07,
+        "physical_min_gap_m": 0.0004660468336762681,
+        "grip_median_N": 1.1161367893218994,
+        "max_pad_angle_deg": 0.035771064024456435,
+        "list_overflow": 0,
+        "max_residual_J": 9.109737220569514e-06,
+        "p95_residual_J": 1.7505299987341516e-10,
+        "peak_residual_s": 2.4618055555555554
+      },
+      "run_sha": "894ae0e41f69232956ae0b8e078dedeff9ffa11018f3a06a1c6e7b415fcca6f6",
+      "score_sha": "f28ccc7eab4b17ff8b15ea20e33c525bcf019dbfeef01b6c80571e5a3c4f7f83",
+      "protocol_sha": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2",
+      "trace_sha": "5f0531a864495a89720add6be8f746b488a6fd47f1d4ad2c81b69e6c1df329f5",
+      "raw_sha": "4dc1de8a7478c55cde4b90175a13239cb990fbd45df935b93c9dbf8fb61c92a8",
+      "raw_size": 31914453,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "bench/engine.py",
+        "engine_sha": "2aba796d804b8493cd437b8788bb4dda767ff6ab62312e783432d8433e2ca805",
+        "engine_hash_mismatch": false,
+        "overflow_saved": true,
+        "residual_saved": true
+      },
+      "overflow_max": 0
+    },
+    {
+      "id": "cloth-drive/06j-mesh-fixed",
+      "case": "C06",
+      "batch": "cloth-drive",
+      "probe": "06j",
+      "variant": "mesh-fixed",
+      "protocol": "06j",
+      "folder": "evidence/probes/cloth-drive/06j-mesh-fixed",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 2304,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 9792,
+      "loop_s": 127.35894420003751,
+      "elapsed_s": 127.80836979998276,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          2.167114600515442e-05,
+          -3.0961767904760397e-06,
+          0.1649988798044525
+        ],
+        "hold_force_error_over_weight": 0.008088214156906219,
+        "integrated_force_defect_Ns": [
+          -0.00010813553565694222,
+          2.966402177067225e-05,
+          0.001045681178977809
+        ],
+        "peak_contacts": [
+          0,
+          5008
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00048587942123413073,
+        "min_opposing_jaw_N": 0.24747414886951447,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.00990527868270874,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04672345983982085,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.3333333333333333,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.4583333333333333
+        },
+        "near_end": 0.7413194461858117,
+        "mean_gap_end_m": 0.0017264513007566764,
+        "tool_overlap_m": 3.6737491307558883e-05,
+        "min_signed_area_ratio": 0.10093113167464868,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.006642940423048428,
+        "peak_pad_N": 2.0286996364593506,
+        "max_axis_error_m": 8.941168295560728e-07,
+        "physical_min_gap_m": 0.00047833498297550694,
+        "grip_median_N": 1.1378347873687744,
+        "max_pad_angle_deg": 0.02537878598938024,
+        "list_overflow": 0,
+        "max_residual_J": 8.970603630586993e-06,
+        "p95_residual_J": 9.663120303926576e-10,
+        "peak_residual_s": 2.458767361111111
+      },
+      "run_sha": "09c92691060c49a824c64f61753041ec48c1edb9e12b8be23dced505360f40f0",
+      "score_sha": "21f2138eeeef90fc0fd8d60e5930a346053391aeb05d158202855fbff3637829",
+      "protocol_sha": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2",
+      "trace_sha": "c70dd2ecf2d20bbecd430c61cb8366d481269cc5f826f788c40ad601597746a3",
+      "raw_sha": "a02795b362567792d76bad83f8ae7f524f40a39382d87c893d4f54f399b18447",
+      "raw_size": 128011138,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "bench/engine.py",
+        "engine_sha": "2aba796d804b8493cd437b8788bb4dda767ff6ab62312e783432d8433e2ca805",
+        "engine_hash_mismatch": false,
+        "overflow_saved": true,
+        "residual_saved": true
+      },
+      "overflow_max": 0
+    },
+    {
+      "id": "cloth-drive/06j-mesh-scaled",
+      "case": "C06",
+      "batch": "cloth-drive",
+      "probe": "06j",
+      "variant": "mesh-scaled",
+      "protocol": "06j",
+      "folder": "evidence/probes/cloth-drive/06j-mesh-scaled",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 2304,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 9792,
+      "loop_s": 145.56509160000132,
+      "elapsed_s": 146.36501980002504,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          2.866887897207022e-06,
+          -5.265399123804914e-07,
+          0.16536771869435152
+        ],
+        "hold_force_error_over_weight": 0.00614258982201557,
+        "integrated_force_defect_Ns": [
+          -0.00018476047406286968,
+          -2.0990418031352858e-05,
+          0.0008516579505646196
+        ],
+        "peak_contacts": [
+          0,
+          4783
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.0004859688282012938,
+        "min_opposing_jaw_N": 0.3690052330493927,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009918078780174255,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04692477452754973,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.3333333333333333,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.5
+        },
+        "near_end": 0.6757812547832683,
+        "mean_gap_end_m": 0.0022587369473963375,
+        "tool_overlap_m": 4.3277059268847845e-05,
+        "min_signed_area_ratio": 0.4121176041625604,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.003393385496141361,
+        "peak_pad_N": 2.0942859649658203,
+        "max_axis_error_m": 8.941628330323855e-07,
+        "physical_min_gap_m": 0.00048020958892164897,
+        "grip_median_N": 1.1383452415466309,
+        "max_pad_angle_deg": 0.023558366653380083,
+        "list_overflow": 0,
+        "max_residual_J": 1.420260377926752e-05,
+        "p95_residual_J": 5.577048822758002e-10,
+        "peak_residual_s": 2.458767361111111
+      },
+      "run_sha": "ae2911bb8b5fb7e973c051a06b098ce5ffe97d8c47839cdfb1f949fe47eef473",
+      "score_sha": "6e6363e4514a2601790fb563b633488d07eeb658ff70df0afe2cd59afa17c29e",
+      "protocol_sha": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2",
+      "trace_sha": "fc00e0fe729d8a2e4da60afb121a0491777043c4880603d82f8f698d2e1651a1",
+      "raw_sha": "2cdeaf119bf08a4ef6364a64875606824994e509dee89e1c720ac8f208052f67",
+      "raw_size": 127582755,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "bench/engine.py",
+        "engine_sha": "2aba796d804b8493cd437b8788bb4dda767ff6ab62312e783432d8433e2ca805",
+        "engine_hash_mismatch": false,
+        "overflow_saved": true,
+        "residual_saved": true
+      },
+      "overflow_max": 0
+    },
+    {
+      "id": "cloth-drive/06j-mesh-scaled-prog",
+      "case": "C06",
+      "batch": "cloth-drive",
+      "probe": "06j",
+      "variant": "mesh-scaled-prog",
+      "protocol": "06j",
+      "folder": "evidence/probes/cloth-drive/06j-mesh-scaled-prog",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 2304,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 9792,
+      "loop_s": 211.90803250001045,
+      "elapsed_s": 212.363203099987,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -1.4063673861475865e-05,
+          -1.6167638816703708e-05,
+          0.1654072213492069
+        ],
+        "hold_force_error_over_weight": 0.005758090023740625,
+        "integrated_force_defect_Ns": [
+          -5.2222712076667126e-06,
+          0.00014121408278258945,
+          0.0009003116783253452
+        ],
+        "peak_contacts": [
+          0,
+          4853
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00046999478340148913,
+        "min_opposing_jaw_N": 0.15931427478790283,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.010332658886909485,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.040752817869186386,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.875,
+          "left": 1.375,
+          "right": 2.125,
+          "all": 1.0
+        },
+        "near_end": 0.6793981502078142,
+        "mean_gap_end_m": 0.002240099004191612,
+        "tool_overlap_m": 4.51778831855596e-05,
+        "min_signed_area_ratio": 0.09800467026240044,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.0070490984022081185,
+        "peak_pad_N": 2.427076816558838,
+        "max_axis_error_m": 8.950884347500877e-07,
+        "physical_min_gap_m": 0.00045696654871765253,
+        "grip_median_N": 1.1534793376922607,
+        "max_pad_angle_deg": 0.041046793172572246,
+        "list_overflow": 0,
+        "max_residual_J": 7.604254733450944e-06,
+        "p95_residual_J": 5.304484074208915e-10,
+        "peak_residual_s": 2.4578993055555554
+      },
+      "run_sha": "588419169ec3365da5d2101567b81d3fda03edba21fc47976ebfe840c739661a",
+      "score_sha": "604ef65ecb5c0892f61f3805913c75d7fc3ae92aebc2e5a853b3eefdad9846ee",
+      "protocol_sha": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2",
+      "trace_sha": "a6e41fa7f03ed6e6e7c916b86b8778aaf6b1aa15cc0c41d7c37cf6c8d43b051e",
+      "raw_sha": "3ab578c9613fd8ec1c679a6d33532f82d27b9f531a2d89a338df84ec593e2be1",
+      "raw_size": 129058279,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "bench/engine.py",
+        "engine_sha": "2aba796d804b8493cd437b8788bb4dda767ff6ab62312e783432d8433e2ca805",
+        "engine_hash_mismatch": false,
+        "overflow_saved": true,
+        "residual_saved": true
+      },
+      "overflow_max": 0
+    },
+    {
+      "id": "cloth-drive/06j-mu0",
+      "case": "C06",
+      "batch": "cloth-drive",
+      "probe": "06j",
+      "variant": "mu0",
+      "protocol": "06j",
+      "folder": "evidence/probes/cloth-drive/06j-mu0",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "fail",
+        "behavior": "fail",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_pad_gap_m",
+        "min_opposing_jaw_N",
+        "min_edge_retained",
+        "min_signed_area_ratio",
+        "tool_overlap_m",
+        "physical_min_gap_m"
+      ],
+      "missing": [],
+      "hz": 1152,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 4896,
+      "loop_s": 37.16441120003583,
+      "elapsed_s": 37.447905299952254,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -4.6312068746150204e-05,
+          -1.4108996939561938e-05,
+          0.16557107956513115
+        ],
+        "hold_force_error_over_weight": 0.004623206469500129,
+        "integrated_force_defect_Ns": [
+          0.00043050929234689315,
+          -0.0009314939380123128,
+          -0.0021771266877757766
+        ],
+        "peak_contacts": [
+          0,
+          1264
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": -0.0006561455726623536,
+        "min_opposing_jaw_N": -0.0031767820473760366,
+        "min_edge_retained": 0,
+        "max_underpad_offset_m": 0.1353650949895382,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04710889327526091,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.16666666666666666,
+          "left": 0.20833333333333334,
+          "right": 0.20833333333333334,
+          "all": 0.16666666666666666
+        },
+        "near_end": 0.6886574089461766,
+        "mean_gap_end_m": 0.0021491169694151904,
+        "tool_overlap_m": 0.0009909327056919213,
+        "min_signed_area_ratio": -1.0163793594211263,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.008338599937554939,
+        "peak_pad_N": 1.2887805700302124,
+        "max_axis_error_m": 2.9802322387695312e-08,
+        "physical_min_gap_m": -0.0006561479007365159,
+        "grip_median_N": 0.0,
+        "max_pad_angle_deg": 0.014204382357830772,
+        "list_overflow": 0,
+        "max_residual_J": 0.00027100768056698143,
+        "p95_residual_J": 1.5385356877395395e-10,
+        "peak_residual_s": 0.23350694444444445
+      },
+      "run_sha": "384dc34c198f34b0fdbcb984254772d3c3367bf3590fa9a83ae9318f68994dd3",
+      "score_sha": "6d11ad61574ca815f2676ab50cbfb95e1d7e58e4e79e9c1c6ad1362877ccb376",
+      "protocol_sha": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2",
+      "trace_sha": "b1f5a281205ed3b1ecfe3149ba7efd35e234ade200bd8d9b4e7bd06d676b390a",
+      "raw_sha": "8cd69996ff146da45a4a1a666caad07bd893d5769748586dc8e02c42a45f469f",
+      "raw_size": 15349046,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "bench/engine.py",
+        "engine_sha": "2aba796d804b8493cd437b8788bb4dda767ff6ab62312e783432d8433e2ca805",
+        "engine_hash_mismatch": false,
+        "overflow_saved": true,
+        "residual_saved": true
+      },
+      "overflow_max": 0
+    },
+    {
+      "id": "cloth-drive/06j-nominal",
+      "case": "C06",
+      "batch": "cloth-drive",
+      "probe": "06j",
+      "variant": "nominal",
+      "protocol": "06j",
+      "folder": "evidence/probes/cloth-drive/06j-nominal",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 1152,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 4896,
+      "loop_s": 85.13397949998034,
+      "elapsed_s": 89.76083949999884,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -3.405127520280708e-05,
+          -1.2249252470781727e-05,
+          0.16561030883719954
+        ],
+        "hold_force_error_over_weight": 0.0045507848216552035,
+        "integrated_force_defect_Ns": [
+          -0.00020274254543286142,
+          -2.5939341108992672e-05,
+          0.0005580149740461065
+        ],
+        "peak_contacts": [
+          0,
+          1453
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00046674633026123034,
+        "min_opposing_jaw_N": 0.8746932148933411,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009898096323013306,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.047310491085052475,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.3333333333333333,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.5
+        },
+        "near_end": 0.6811342596537154,
+        "mean_gap_end_m": 0.0021174794012944207,
+        "tool_overlap_m": 6.879013442012672e-05,
+        "min_signed_area_ratio": 0.33300438298231405,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.005901881909719505,
+        "peak_pad_N": 2.6145598888397217,
+        "max_axis_error_m": 9.870745316734158e-07,
+        "physical_min_gap_m": 0.0004657689158924644,
+        "grip_median_N": 1.1214865446090698,
+        "max_pad_angle_deg": 0.035609040915611685,
+        "list_overflow": 0,
+        "max_residual_J": 4.326688213041052e-06,
+        "p95_residual_J": 7.164641102619385e-10,
+        "peak_residual_s": 2.4609375
+      },
+      "run_sha": "2921f833b188ba31680983f01183386f0480bf602f149fd4fc02ac49d6ddaca6",
+      "score_sha": "f9272ca70d439307dd1d3e810871635f5c5f894de3dac3f462e222ab840a4491",
+      "protocol_sha": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2",
+      "trace_sha": "9a2b549986c7b806ca2596fbd222ed2ad02bb1b2f743e34961aaa5b7563ea38a",
+      "raw_sha": "5b25b7dfcd0dfa29ca33acd8ae2a8224118c3f9bbdbf3322ffe96d752b14ce2f",
+      "raw_size": 16213034,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "bench/engine.py",
+        "engine_sha": "2aba796d804b8493cd437b8788bb4dda767ff6ab62312e783432d8433e2ca805",
+        "engine_hash_mismatch": false,
+        "overflow_saved": true,
+        "residual_saved": true
+      },
+      "overflow_max": 0
+    },
+    {
+      "id": "cloth-drive/06j-prog-half",
+      "case": "C06",
+      "batch": "cloth-drive",
+      "probe": "06j",
+      "variant": "prog-half",
+      "protocol": "06j",
+      "folder": "evidence/probes/cloth-drive/06j-prog-half",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 2304,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 9792,
+      "loop_s": 119.90699620003579,
+      "elapsed_s": 120.36174180003582,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          1.1090948464961398e-05,
+          5.719613203463269e-06,
+          0.16632294003594283
+        ],
+        "hold_force_error_over_weight": 0.00017299484626756052,
+        "integrated_force_defect_Ns": [
+          0.0003096003529498303,
+          1.9496172757853773e-05,
+          4.4023113877067825e-05
+        ],
+        "peak_contacts": [
+          0,
+          1303
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00043673539161682116,
+        "min_opposing_jaw_N": 0.35729455947875977,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009887032210826874,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04141392278671263,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.8333333333333334,
+          "left": 1.375,
+          "right": 2.125,
+          "all": 1.0
+        },
+        "near_end": 0.6851851877491496,
+        "mean_gap_end_m": 0.0021526785622250667,
+        "tool_overlap_m": 3.626894623753852e-05,
+        "min_signed_area_ratio": 0.24174533580777563,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.02054602437256104,
+        "peak_pad_N": 2.2822704315185547,
+        "max_axis_error_m": 9.316643160287405e-07,
+        "physical_min_gap_m": 0.000425604323634636,
+        "grip_median_N": 1.1211459636688232,
+        "max_pad_angle_deg": 0.05254709974544769,
+        "list_overflow": 0,
+        "max_residual_J": 1.5962752968334826e-06,
+        "p95_residual_J": 1.6731016572180124e-10,
+        "peak_residual_s": 3.0620659722222223
+      },
+      "run_sha": "a0a761e43beb230a5438aba4f6f6bc00ebf97cf464c17b4e7a2c8a0ea537843d",
+      "score_sha": "84950a180a0f8f690c91eae0eeb0ed0a84908257ceef51b99b182787200178df",
+      "protocol_sha": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2",
+      "trace_sha": "4e86b49adf2fe99ee8dafb15499c8ec9053aba8b27c7e71a1e689c173aa33430",
+      "raw_sha": "8818d049ec1132093d48d41d1e00a0d70d82c4cbb2681fc95d3c59cbe3ded9da",
+      "raw_size": 32360786,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "bench/engine.py",
+        "engine_sha": "2aba796d804b8493cd437b8788bb4dda767ff6ab62312e783432d8433e2ca805",
+        "engine_hash_mismatch": false,
+        "overflow_saved": true,
+        "residual_saved": true
+      },
+      "overflow_max": 0
+    },
+    {
+      "id": "cloth-drive/06j-progressive",
+      "case": "C06",
+      "batch": "cloth-drive",
+      "probe": "06j",
+      "variant": "progressive",
+      "protocol": "06j",
+      "folder": "evidence/probes/cloth-drive/06j-progressive",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 1152,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 4896,
+      "loop_s": 72.30050399998436,
+      "elapsed_s": 72.74196469999151,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          2.736134603659646e-05,
+          -4.1585738722790046e-06,
+          0.16555968345939248
+        ],
+        "hold_force_error_over_weight": 0.004716688431817173,
+        "integrated_force_defect_Ns": [
+          0.0008170130817312163,
+          0.00011373353876269019,
+          0.0010147013115304737
+        ],
+        "peak_contacts": [
+          0,
+          1294
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00044451379776000964,
+        "min_opposing_jaw_N": 0.45147162675857544,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009898118674755096,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.03988591301441191,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.875,
+          "left": 1.4166666666666667,
+          "right": 2.125,
+          "all": 1.0
+        },
+        "near_end": 0.681712958438434,
+        "mean_gap_end_m": 0.002130779565532898,
+        "tool_overlap_m": 0.00010554134613163769,
+        "min_signed_area_ratio": 0.2669022507242715,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.01039738449516899,
+        "peak_pad_N": 2.266130208969116,
+        "max_axis_error_m": 9.394863703530475e-07,
+        "physical_min_gap_m": 0.00043383299648932193,
+        "grip_median_N": 1.1256004571914673,
+        "max_pad_angle_deg": 0.05968213347085746,
+        "list_overflow": 0,
+        "max_residual_J": 4.3532263589440845e-06,
+        "p95_residual_J": 2.6857982504679967e-10,
+        "peak_residual_s": 0.8359375
+      },
+      "run_sha": "0008b00ec571d846ee6b26e8875e4164f9c63798d328f4e37e5d872b97f83bac",
+      "score_sha": "3dc56095dd3c65c20999a9203e4da700ff797ffaed95ebe4bd657856bea9016d",
+      "protocol_sha": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2",
+      "trace_sha": "28156912a063a7e2fb35ee007e31ffb6b8e4eaffece469626ce6446cf23ee2d1",
+      "raw_sha": "d8f1f52fc7e181e86222370915872da0a55fccd514228338598e8383c9930711",
+      "raw_size": 16553734,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "bench/engine.py",
+        "engine_sha": "2aba796d804b8493cd437b8788bb4dda767ff6ab62312e783432d8433e2ca805",
+        "engine_hash_mismatch": false,
+        "overflow_saved": true,
+        "residual_saved": true
+      },
+      "overflow_max": 0
+    },
+    {
+      "id": "cloth-drive/06j-zero-kp",
+      "case": "C06",
+      "batch": "cloth-drive",
+      "probe": "06j",
+      "variant": "zero-kp",
+      "protocol": "06j",
+      "folder": "evidence/probes/cloth-drive/06j-zero-kp",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "fail",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_opposing_jaw_N",
+        "min_edge_retained",
+        "min_signed_area_ratio",
+        "tool_overlap_m"
+      ],
+      "missing": [],
+      "hz": 1152,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 4896,
+      "loop_s": 26.640992900007404,
+      "elapsed_s": 27.08961460000137,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -4.0186733837101096e-05,
+          2.819633585903026e-05,
+          0.16578623432180156
+        ],
+        "hold_force_error_over_weight": 0.0034038317952608606,
+        "integrated_force_defect_Ns": [
+          -0.0009995022783904118,
+          0.0003991110267631273,
+          -0.0010338356049177492
+        ],
+        "peak_contacts": [
+          0,
+          1114
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.0005000057220458983,
+        "min_opposing_jaw_N": -0.0038189832121133804,
+        "min_edge_retained": 0,
+        "max_underpad_offset_m": 0.10001859068870544,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04821701812744139,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.16666666666666666,
+          "left": 0.20833333333333334,
+          "right": 0.20833333333333334,
+          "all": 0.16666666666666666
+        },
+        "near_end": 0.6128472210476413,
+        "mean_gap_end_m": 0.0034109026465717314,
+        "tool_overlap_m": 0.0007205721039796051,
+        "min_signed_area_ratio": -1.01930839208796,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.0019088598463469378,
+        "peak_pad_N": 0.29233479499816895,
+        "max_axis_error_m": 7.465540363736623e-08,
+        "physical_min_gap_m": 0.0005000057220458983,
+        "grip_median_N": 0.0,
+        "max_pad_angle_deg": 0.00506172537413418,
+        "list_overflow": 0,
+        "max_residual_J": 0.0005768802366219461,
+        "p95_residual_J": 1.5094742122911953e-10,
+        "peak_residual_s": 0.2630208333333333
+      },
+      "run_sha": "302b86a6870ecb16655fc157c339eaf91af3cd98c9d08d0c21ebfd964890e416",
+      "score_sha": "885fe42058f42a6dbe8b6d0d340d83a93b0caecc75c24e0a071a944746029267",
+      "protocol_sha": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2",
+      "trace_sha": "07d149b67de1a894aebb3e4e8a6af15a9302d440d218440cf98362a455951914",
+      "raw_sha": "aeaf605aaafb24bb36859897579db621c6fb689161ad4c6776e824fb402030a8",
+      "raw_size": 14801802,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "bench/engine.py",
+        "engine_sha": "2aba796d804b8493cd437b8788bb4dda767ff6ab62312e783432d8433e2ca805",
+        "engine_hash_mismatch": false,
+        "overflow_saved": true,
+        "residual_saved": true
+      },
+      "overflow_max": 0
+    },
+    {
+      "id": "cloth-v1/06-half",
+      "case": "C06",
+      "batch": "cloth-v1",
+      "probe": "06",
+      "variant": "half",
+      "protocol": "06",
+      "folder": "evidence/probes/cloth-v1/06-half",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_signed_area_ratio"
+      ],
+      "missing": [],
+      "hz": 1152,
+      "iterations": 16,
+      "duration_s": 4.25,
+      "steps": 4896,
+      "loop_s": 23.573043299955316,
+      "elapsed_s": 23.720867800002452,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -0.0003383863275579959,
+          0.00010514254934051954,
+          0.16515266795953115
+        ],
+        "hold_force_error_over_weight": 0.007476346511637766,
+        "integrated_force_defect_Ns": [
+          0.0012399661690666217,
+          -0.000154294166650716,
+          -0.012839160977795555
+        ],
+        "peak_contacts": [
+          0,
+          1499
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.4882452487945557,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009988412261009216,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.049329568624496445,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.375,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.5
+        },
+        "near_end": 0.7702546221144596,
+        "mean_gap_end_m": 0.0014488990396225117,
+        "tool_overlap_m": 0.00010733593189865532,
+        "min_signed_area_ratio": -0.12774271348573302,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.017702171667776472,
+        "peak_pad_N": 6.812942981719971,
+        "max_residual_J": 6.730345921823755e-05,
+        "p95_residual_J": 1.3147584354555875e-08,
+        "peak_residual_s": 2.5208333333333335
+      },
+      "run_sha": "e17392d07fdf31b69c0ae8b2ac98d9b43d125b787161da61b484146c2fc39222",
+      "score_sha": "ba2b76d02a6598a47a6038592cb33f1aeb40c46b49cb145bc38487036efbdef7",
+      "protocol_sha": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+      "trace_sha": "d224053eb6bf55da38937f6034a565402bc09f883316ad2a0f8686b7d3c79b87",
+      "raw_sha": "ecf2f3b9bc4c71eef109ae8091ee8f27da5911495c40960f0cc10748938dc53e",
+      "raw_size": 15714148,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": false,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "cloth-v1/06-iter",
+      "case": "C06",
+      "batch": "cloth-v1",
+      "probe": "06",
+      "variant": "iter",
+      "protocol": "06",
+      "folder": "evidence/probes/cloth-v1/06-iter",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 576,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 33.00196930003585,
+      "elapsed_s": 33.199283799971454,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -0.0003097654258073267,
+          8.57052048051501e-06,
+          0.16983270532516545
+        ],
+        "hold_force_error_over_weight": 0.020990038752797414,
+        "integrated_force_defect_Ns": [
+          0.0003125749434404172,
+          -0.0004319114473778321,
+          -0.0786907510250365
+        ],
+        "peak_contacts": [
+          0,
+          1470
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.1284239292144775,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009979233145713806,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.048347075462341293,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.3333333333333333,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.4583333333333333
+        },
+        "near_end": 0.7951388862350977,
+        "mean_gap_end_m": 0.0013253183827564804,
+        "tool_overlap_m": 0.0004400262003798614,
+        "min_signed_area_ratio": 0.03692884889238298,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.017795979588462348,
+        "peak_pad_N": 7.131738662719727,
+        "max_residual_J": 1.1045769497286528e-05,
+        "p95_residual_J": 1.2203450694414641e-08,
+        "peak_residual_s": 2.4722222222222223
+      },
+      "run_sha": "b31601e7433597f8d978ff61e0bf729b7df48cb0b58fd0b849a985587ae380d7",
+      "score_sha": "399294aee4c87351190a8fd8486a6cc9fb50e507e5434f1e0d48fc442e375230",
+      "protocol_sha": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+      "trace_sha": "88144c29022ec483d15e28b2204904df1131a60d48e9e6cb0d62e2e4790a16cc",
+      "raw_sha": "471908088f62f860f158ff465fa64df0576dadd65acafa3eaa00888003f617c4",
+      "raw_size": 8109777,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": false,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "cloth-v1/06-jaw_zero_mu",
+      "case": "C06",
+      "batch": "cloth-v1",
+      "probe": "06",
+      "variant": "jaw_zero_mu",
+      "protocol": "06",
+      "folder": "evidence/probes/cloth-v1/06-jaw_zero_mu",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "fail",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_opposing_jaw_N",
+        "min_edge_retained",
+        "min_signed_area_ratio",
+        "tool_overlap_m"
+      ],
+      "missing": [],
+      "hz": 576,
+      "iterations": 16,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 15.228232100023888,
+      "elapsed_s": 15.45170000003418,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -0.00048226192192550815,
+          -0.000693593182552641,
+          0.20443203516824301
+        ],
+        "hold_force_error_over_weight": 0.22895691737527224,
+        "integrated_force_defect_Ns": [
+          -0.005264329597734484,
+          0.0040110934969084895,
+          -0.19579128091255082
+        ],
+        "peak_contacts": [
+          0,
+          1378
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": -0.0,
+        "min_edge_retained": 0,
+        "max_underpad_offset_m": 0.1354156881570816,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.09665277320146559,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.16666666666666666,
+          "left": 0.3333333333333333,
+          "right": 0.4166666666666667,
+          "all": 0.16666666666666666
+        },
+        "near_end": 0.7170139028051826,
+        "mean_gap_end_m": 0.0022730923871499605,
+        "tool_overlap_m": 0.0019562417927827813,
+        "min_signed_area_ratio": -1.007107009713551,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.035592261628587585,
+        "peak_pad_N": 6.567070484161377,
+        "max_residual_J": 0.0002527613251004368,
+        "p95_residual_J": 4.558435762191948e-08,
+        "peak_residual_s": 0.22569444444444445
+      },
+      "run_sha": "105e07ae0de58265aed9b359b1ad256d9eb4b3f1e9244c5a42b702a4a0ad00f7",
+      "score_sha": "49db1fcc4f4eb2a5ee2618af941b70e1948ee7ac6705a8028e6e96959a3fa751",
+      "protocol_sha": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+      "trace_sha": "26c1951a0b1e414323a085105a6f81068112529be988fbda811c6e9e9e885c76",
+      "raw_sha": "40223c0a547b06fa95ad2c30e6c11f01b1ef9ec04a9696ebbb6126b6a4a92203",
+      "raw_size": 8141576,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": false,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "cloth-v1/06-no_bending",
+      "case": "C06",
+      "batch": "cloth-v1",
+      "probe": "06",
+      "variant": "no_bending",
+      "protocol": "06",
+      "folder": "evidence/probes/cloth-v1/06-no_bending",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_signed_area_ratio"
+      ],
+      "missing": [],
+      "hz": 576,
+      "iterations": 16,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 17.453003600006923,
+      "elapsed_s": 17.57598219998181,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          0.0002614052271510022,
+          -0.0004975573998985224,
+          0.18288903622779734
+        ],
+        "hold_force_error_over_weight": 0.09946962791157368,
+        "integrated_force_defect_Ns": [
+          0.0055139390277609696,
+          0.0009754920695680105,
+          -0.2777164647732873
+        ],
+        "peak_contacts": [
+          0,
+          1605
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.2769720554351807,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009976163506507874,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.05054486262798308,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.3333333333333333,
+          "left": 1.7916666666666667,
+          "right": 1.7916666666666667,
+          "all": 1.4166666666666667
+        },
+        "near_end": 0.8096064842631785,
+        "mean_gap_end_m": 0.0011985232445656882,
+        "tool_overlap_m": 8.49588372062724e-05,
+        "min_signed_area_ratio": -0.9490766052379334,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.01812325822690314,
+        "peak_pad_N": 7.189152240753174,
+        "max_residual_J": 7.032862777123228e-05,
+        "p95_residual_J": 1.4103204648563405e-07,
+        "peak_residual_s": 2.4739583333333335
+      },
+      "run_sha": "2197615841df71d2d7c9d29fc02980641be9e1d6699be8583b29c7996365bb7b",
+      "score_sha": "e8d919390a492b8f5722a94c181e5721a5873d899782c166ce2b8c8e305abab0",
+      "protocol_sha": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+      "trace_sha": "405631333d3671337b05cb9dd08a3668ecb16e3bcbaf179ac64aa57edc67f362",
+      "raw_sha": "0f81fe0a7d61f7c941a01e6ef5f2410402ac4e3e1e84dbe1a1b46ef2331ae836",
+      "raw_size": 8446316,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": false,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "cloth-v1/06-no_pads",
+      "case": "C06",
+      "batch": "cloth-v1",
+      "probe": "06",
+      "variant": "no_pads",
+      "protocol": "06",
+      "folder": "evidence/probes/cloth-v1/06-no_pads",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "fail",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_opposing_jaw_N",
+        "min_edge_retained",
+        "tool_overlap_m"
+      ],
+      "missing": [],
+      "hz": 576,
+      "iterations": 16,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 13.566489699995145,
+      "elapsed_s": 13.801749699981883,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -0.00023204289916890937,
+          -0.00015239462953654448,
+          0.18262880217543867
+        ],
+        "hold_force_error_over_weight": 0.09781811425093997,
+        "integrated_force_defect_Ns": [
+          0.0013564204498183869,
+          0.0008305124528740286,
+          -0.08723168116371659
+        ],
+        "peak_contacts": [
+          0,
+          1551
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": -0.0,
+        "min_edge_retained": 0,
+        "max_underpad_offset_m": 0.02406589686870575,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04948240983486174,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.16666666666666666,
+          "left": 0.16666666666666666,
+          "right": 0.16666666666666666,
+          "all": 0.16666666666666666
+        },
+        "near_end": 0.8165509202893044,
+        "mean_gap_end_m": 0.001161957169053514,
+        "tool_overlap_m": 0.0014483933666704638,
+        "min_signed_area_ratio": 0.2100926127141601,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.022109975772242513,
+        "peak_pad_N": 0.0,
+        "max_residual_J": 0.00010341343295294791,
+        "p95_residual_J": 4.825317034828913e-09,
+        "peak_residual_s": 0.19791666666666666
+      },
+      "run_sha": "467f5640164ba52b70204cd59be965182d1093977c080edb12848908d4de89d3",
+      "score_sha": "92ba666011aa61700eb598fb35d1e27a73dd67d79c76e0b008fcda194d2aee79",
+      "protocol_sha": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+      "trace_sha": "c5ffa9beaaec264fc194e7ab4e9f26ad32a06901ab78e53c1bc5128393c43e4f",
+      "raw_sha": "794a9ce96846a5a9d0b378d09bb12cecba22601c25f71b457456d6a07eb77279",
+      "raw_size": 7483981,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": false,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "cloth-v1/06-nominal",
+      "case": "C06",
+      "batch": "cloth-v1",
+      "probe": "06",
+      "variant": "nominal",
+      "protocol": "06",
+      "folder": "evidence/probes/cloth-v1/06-nominal",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 576,
+      "iterations": 16,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 23.23274379997747,
+      "elapsed_s": 26.911106499959715,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          0.0008812355235297514,
+          0.0006960773370824321,
+          0.1839733276256295
+        ],
+        "hold_force_error_over_weight": 0.1061477437648666,
+        "integrated_force_defect_Ns": [
+          -0.0034417521223214,
+          -0.00027084755607231846,
+          -0.2439206158381027
+        ],
+        "peak_contacts": [
+          0,
+          1547
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.1175496578216553,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009978562593460083,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04918614494800566,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.2916666666666667,
+          "left": 1.8333333333333333,
+          "right": 1.7916666666666667,
+          "all": 1.4166666666666667
+        },
+        "near_end": 0.8252314803586486,
+        "mean_gap_end_m": 0.0011482783780815554,
+        "tool_overlap_m": 0.0001128682168927695,
+        "min_signed_area_ratio": 0.08385115295945357,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.006398453315157998,
+        "peak_pad_N": 7.182474613189697,
+        "max_residual_J": 5.339713425200898e-06,
+        "p95_residual_J": 1.5169467815212556e-07,
+        "peak_residual_s": 2.46875
+      },
+      "run_sha": "6fc020894102bdfe4048ddaa8eb60ba3d1323ef8c6ad08fceb3dd682ccfcf79b",
+      "score_sha": "f60567441b247af724ad00667299ff29739af8ef388df447996f0ad65f312b1e",
+      "protocol_sha": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+      "trace_sha": "43f2f9df104b705b6ba172515e39f042420b7c5195dee9c96166992c8bdc5ee6",
+      "raw_sha": "940e7c05592c814b19232431bbef6617d75ffe6aba4643a4cc58a2ff78380cf3",
+      "raw_size": 8208836,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": false,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "cloth-v1/06-prog_half",
+      "case": "C06",
+      "batch": "cloth-v1",
+      "probe": "06",
+      "variant": "prog_half",
+      "protocol": "06",
+      "folder": "evidence/probes/cloth-v1/06-prog_half",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_signed_area_ratio"
+      ],
+      "missing": [],
+      "hz": 1152,
+      "iterations": 16,
+      "duration_s": 4.25,
+      "steps": 4896,
+      "loop_s": 33.22756639996078,
+      "elapsed_s": 33.47176949999994,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -0.00013481688805030357,
+          -4.920985582535597e-05,
+          0.16641918196194413
+        ],
+        "hold_force_error_over_weight": 0.000994619309363807,
+        "integrated_force_defect_Ns": [
+          0.00523977513904294,
+          0.0012562525322583184,
+          -0.016390283541637147
+        ],
+        "peak_contacts": [
+          0,
+          1466
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.480084180831909,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009988293051719666,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04800926613807677,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.875,
+          "left": 1.4166666666666667,
+          "right": 2.125,
+          "all": 1.0
+        },
+        "near_end": 0.7719907373175648,
+        "mean_gap_end_m": 0.0014754684814544262,
+        "tool_overlap_m": 0.00010756755265753349,
+        "min_signed_area_ratio": -0.03000566570522935,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.017229761948236805,
+        "peak_pad_N": 9.258380889892578,
+        "max_residual_J": 0.00010148254659725353,
+        "p95_residual_J": 5.824890791927828e-08,
+        "peak_residual_s": 2.5052083333333335
+      },
+      "run_sha": "580ebb82a798432987cef212c21e2753d99973f3133de81da7bf0734a7c8c952",
+      "score_sha": "aba028a3c023bd07316e6c45e002840e214ffae5bae9873281a83f69e6e4eb54",
+      "protocol_sha": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+      "trace_sha": "476cf6dccdeb563c6f2ccac7c026c86fc33c2cfa07e3f3f6b14ced4d1a957c68",
+      "raw_sha": "ac3e16aa93e0d287e93e64a394aeb8909b5a712a0ae7fe8a9514c0b65ac514cd",
+      "raw_size": 16156953,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": false,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "cloth-v1/06-progressive",
+      "case": "C06",
+      "batch": "cloth-v1",
+      "probe": "06",
+      "variant": "progressive",
+      "protocol": "06",
+      "folder": "evidence/probes/cloth-v1/06-progressive",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_signed_area_ratio"
+      ],
+      "missing": [],
+      "hz": 576,
+      "iterations": 16,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 18.169151200039778,
+      "elapsed_s": 18.301050700014457,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -0.0013007017581447482,
+          -0.0003085101148763199,
+          0.18157990675332936
+        ],
+        "hold_force_error_over_weight": 0.09187098751245582,
+        "integrated_force_defect_Ns": [
+          0.0055796669439891425,
+          -0.0029157158530796487,
+          -0.23394973508894684
+        ],
+        "peak_contacts": [
+          0,
+          1544
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 1.2377445697784424,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.01050528883934021,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04807009267807005,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.8333333333333334,
+          "left": 1.375,
+          "right": 2.0833333333333335,
+          "all": 0.9583333333333334
+        },
+        "near_end": 0.8217592562149173,
+        "mean_gap_end_m": 0.001171017712059138,
+        "tool_overlap_m": 0.00016187284469210118,
+        "min_signed_area_ratio": -0.2019736116055997,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.007795403062888031,
+        "peak_pad_N": 6.567067623138428,
+        "max_residual_J": 2.4738437787164003e-06,
+        "p95_residual_J": 2.567809076481353e-07,
+        "peak_residual_s": 2.1215277777777777
+      },
+      "run_sha": "429fb7bfa9943470b5f891cd7c715efb47795bf43058e03aa66a0e1d6325ea52",
+      "score_sha": "a4a2460ade5351bd49a57e45889906001ac1841e61b16d1e00648e6a79b9a951",
+      "protocol_sha": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+      "trace_sha": "8ec65adc4f69cf73d8e2d44cd9e037f6caab8ea6aa4198a02c1ebc3bf4dddd03",
+      "raw_sha": "1be6a6e2d9d39a35b6e283ac6ac5c249a89a69aaa389590204961b33c7629810",
+      "raw_size": 8305367,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": false,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "cloth-v1/06-raw_fk",
+      "case": "C06",
+      "batch": "cloth-v1",
+      "probe": "06",
+      "variant": "raw_fk",
+      "protocol": "06",
+      "folder": "evidence/probes/cloth-v1/06-raw_fk",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "fail",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [
+        "min_pad_gap_m"
+      ],
+      "missing": [],
+      "hz": 576,
+      "iterations": 16,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 17.512866799952462,
+      "elapsed_s": 17.79178009997122,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          0.0002703596698010251,
+          0.00039412279101122484,
+          0.18397043957266696
+        ],
+        "hold_force_error_over_weight": 0.10592757788920355,
+        "integrated_force_defect_Ns": [
+          -0.0006820563626636988,
+          0.0013101640570255255,
+          -0.24329138141650528
+        ],
+        "peak_contacts": [
+          0,
+          1571
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": -0.0004999814033508302,
+        "min_opposing_jaw_N": 0.3300565481185913,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009950429201126099,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.0496445344686508,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.2916666666666667,
+          "left": 1.7916666666666667,
+          "right": 1.7916666666666667,
+          "all": 1.4166666666666667
+        },
+        "near_end": 0.8275462976827509,
+        "mean_gap_end_m": 0.0011660653231057398,
+        "tool_overlap_m": 0.00013141872487165674,
+        "min_signed_area_ratio": 0.2736424276239725,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.022180196478231558,
+        "peak_pad_N": 61.026790618896484,
+        "max_residual_J": 8.569964847993106e-06,
+        "p95_residual_J": 1.3096578754812072e-07,
+        "peak_residual_s": 0.005208333333333333
+      },
+      "run_sha": "d2ca007c0b451ac7befcb855cf9e57169a59f8f15a44c054d3c5263e2eabef02",
+      "score_sha": "869c5c2a62cb5608c5cb7256ded5542f51d80dfdf4090f7c18a6622c0056385f",
+      "protocol_sha": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+      "trace_sha": "f4cac07353eb01124b828c761625a3d72864a3d67c421e292d5a0cd55204a0f0",
+      "raw_sha": "dd49c04d1e287c9c0a62576eb21dddf883961617232308543817ff32bc5b2758",
+      "raw_size": 8316472,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": false,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "cloth-v1/06-repeat",
+      "case": "C06",
+      "batch": "cloth-v1",
+      "probe": "06",
+      "variant": "repeat",
+      "protocol": "06",
+      "folder": "evidence/probes/cloth-v1/06-repeat",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_signed_area_ratio"
+      ],
+      "missing": [],
+      "hz": 576,
+      "iterations": 16,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 16.17130750004435,
+      "elapsed_s": 16.406718800019007,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          0.0002636835528032544,
+          -0.00019899349829460714,
+          0.1837418992505517
+        ],
+        "hold_force_error_over_weight": 0.10457643090916237,
+        "integrated_force_defect_Ns": [
+          -0.0005881481277601673,
+          -0.0015024324839304146,
+          -0.24552483613990753
+        ],
+        "peak_contacts": [
+          0,
+          1563
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.1142191886901855,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009977549314498901,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.050197263240814194,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.2916666666666667,
+          "left": 1.8333333333333333,
+          "right": 1.7916666666666667,
+          "all": 1.4166666666666667
+        },
+        "near_end": 0.8339120358497635,
+        "mean_gap_end_m": 0.0011140283483148745,
+        "tool_overlap_m": 0.0001354139159390475,
+        "min_signed_area_ratio": -0.03578647692056757,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.029766830802876697,
+        "peak_pad_N": 7.290389060974121,
+        "max_residual_J": 2.762040458037518e-05,
+        "p95_residual_J": 1.5709416345544014e-07,
+        "peak_residual_s": 2.46875
+      },
+      "run_sha": "3102aee80fb7313f030ef39f61927cb5c7cac02ab55afc57db5577efeb3ba5c2",
+      "score_sha": "100c3b48436a61a9b47ed7c74e732ca9c3fdc8cef51d5413cedd4b9634959d1f",
+      "protocol_sha": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+      "trace_sha": "a025eb390cddba8871ea48ef47bb284f42947e81bf5b2ee61ff0a80d3e260771",
+      "raw_sha": "f604ac48724ffcd5d8ea747994523b288ece462281c7ebf5f718dc107e014627",
+      "raw_size": 8333839,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": false,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "cloth-v1/06-stiff_bend",
+      "case": "C06",
+      "batch": "cloth-v1",
+      "probe": "06",
+      "variant": "stiff_bend",
+      "protocol": "06",
+      "folder": "evidence/probes/cloth-v1/06-stiff_bend",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 576,
+      "iterations": 16,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 18.33752630004892,
+      "elapsed_s": 18.579762399953324,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          0.0006747134240529619,
+          2.5725349746079342e-05,
+          0.19244626874840537
+        ],
+        "hold_force_error_over_weight": 0.15692895549831035,
+        "integrated_force_defect_Ns": [
+          -0.001625293833259106,
+          -0.0016188802012071374,
+          -0.2674439657338336
+        ],
+        "peak_contacts": [
+          0,
+          1465
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.2282981872558594,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009976163506507874,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04721914696693419,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.2916666666666667,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.4166666666666667
+        },
+        "near_end": 0.7795138844893365,
+        "mean_gap_end_m": 0.0014563012667802584,
+        "tool_overlap_m": 9.498735158655603e-05,
+        "min_signed_area_ratio": 0.21923324599170818,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.010358235993944299,
+        "peak_pad_N": 7.110217094421387,
+        "max_residual_J": 8.553626685170457e-06,
+        "p95_residual_J": 1.7675382935067319e-07,
+        "peak_residual_s": 2.5677083333333335
+      },
+      "run_sha": "e20b29646b288a6f808dc79b24e0c517927d18e6216cc0f6713ba7e3f42bcb7e",
+      "score_sha": "4140a7ef8c53968c99c1be61648273768bfe80a90903bddda307655352809b3d",
+      "protocol_sha": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+      "trace_sha": "aaf4c6756aaa7a42c23491ab2af802b9f6b01eca98109c5f0ad154cc8dc436e6",
+      "raw_sha": "878769ab0cc3f2e2b54c038d95a279551223320dce2361ce7bf85b33915ea175",
+      "raw_size": 8277419,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": false,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "cloth-v1/06-vertices",
+      "case": "C06",
+      "batch": "cloth-v1",
+      "probe": "06",
+      "variant": "vertices",
+      "protocol": "06",
+      "folder": "evidence/probes/cloth-v1/06-vertices",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_signed_area_ratio"
+      ],
+      "missing": [],
+      "hz": 576,
+      "iterations": 16,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 16.861402600014117,
+      "elapsed_s": 16.99551939999219,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -0.00020151236375843225,
+          -0.0004039157842229077,
+          0.2147424961765145
+        ],
+        "hold_force_error_over_weight": 0.2908990578330248,
+        "integrated_force_defect_Ns": [
+          0.0002609289969428567,
+          0.0006565618313705482,
+          -0.3803852703636767
+        ],
+        "peak_contacts": [
+          0,
+          238
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 0.7324739694595337,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009738370776176453,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.049349044442176804,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.2916666666666667,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.375
+        },
+        "near_end": 0.8327546311830446,
+        "mean_gap_end_m": 0.0009893456978875346,
+        "tool_overlap_m": 0.00027124539174222507,
+        "min_signed_area_ratio": -0.7822994920229439,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.005159474393338211,
+        "peak_pad_N": 1.5575460195541382,
+        "max_residual_J": 3.4461842801647435e-07,
+        "p95_residual_J": 1.0858057564178125e-08,
+        "peak_residual_s": 2.9756944444444446
+      },
+      "run_sha": "bb87e302e4bc24230c1ca8d981789d00d65bea9fb43bc411edddb7371180f72f",
+      "score_sha": "9645534a2c6e6aff422738aca7f4d98ec292de6109982df09ffc6619247cd3ef",
+      "protocol_sha": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+      "trace_sha": "63c01965493d220b1bb60ffba3e5c9026ddacbb08c64cb3f79d113b7616bcd6d",
+      "raw_sha": "240c9d84e900445762814da61eb54f38b555669d6e59f2a8037d19018743c03d",
+      "raw_size": 7976158,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": false,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-direct-hz1152-k0.00065",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "direct-hz1152-k0.00065",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-direct-hz1152-k0.00065",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_signed_area_ratio"
+      ],
+      "missing": [],
+      "hz": 1152,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 4896,
+      "loop_s": 16.932250000012573,
+      "elapsed_s": 17.094020200020168,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -2.2766990437905432e-05,
+          -3.6699716843756597e-06,
+          0.1655257860387581
+        ],
+        "hold_force_error_over_weight": 0.005061002809275268,
+        "integrated_force_defect_Ns": [
+          -4.94903791519982e-05,
+          2.6076565462092276e-05,
+          -0.00022370717325496476
+        ],
+        "peak_contacts": [
+          0,
+          1495
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.505748748779297,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009988009929656982,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.044398342251777634,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.375,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.5
+        },
+        "near_end": 0.7569444480912102,
+        "mean_gap_end_m": 0.0015538180967999973,
+        "tool_overlap_m": 8.47560872372919e-05,
+        "min_signed_area_ratio": -0.05622419745575099,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.02103887361420878,
+        "peak_pad_N": 6.8172807693481445,
+        "max_residual_J": 7.904111953394022e-06,
+        "p95_residual_J": 3.9704373122617653e-10,
+        "peak_residual_s": 2.501736111111111
+      },
+      "run_sha": "446fe98af8268a724c92b9dcf4cadae6caf9d736262a0792b80a5b38ba7969a2",
+      "score_sha": "93844bd1b42a9298eb9ac08e9e2522a3809a96a5bc1ca3a12e7ed15c750e4ab9",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "36399bd34202856f2bd58dcb33d683e95c34b6aa76cf75139f9816a0e31d37d2",
+      "raw_sha": "dca7722b9e84a3df26a6c5ce7f0d3672d29adb3a787781d673c9c4c6879c1712",
+      "raw_size": 15865838,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-direct-hz1152-k0.0013",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "direct-hz1152-k0.0013",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-direct-hz1152-k0.0013",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 1152,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 4896,
+      "loop_s": 20.243394699995406,
+      "elapsed_s": 20.401219799998216,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          5.961611561650753e-05,
+          -1.1753927682930488e-05,
+          0.1654448132152143
+        ],
+        "hold_force_error_over_weight": 0.005489707146963925,
+        "integrated_force_defect_Ns": [
+          -0.0001288686101701341,
+          -4.3415036502952466e-05,
+          0.0009329195189482858
+        ],
+        "peak_contacts": [
+          0,
+          1489
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.4423108100891113,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009988099336624146,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.048332293510437,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.375,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.5
+        },
+        "near_end": 0.6909722107136727,
+        "mean_gap_end_m": 0.0020829272901357536,
+        "tool_overlap_m": 0.00010440379204407191,
+        "min_signed_area_ratio": 0.2921919958880159,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.006312234448148046,
+        "peak_pad_N": 6.871539115905762,
+        "max_residual_J": 1.394343598803971e-05,
+        "p95_residual_J": 3.3251473796624964e-10,
+        "peak_residual_s": 2.5381944444444446
+      },
+      "run_sha": "5d5e66380d977af7cd59f10a6ed66860d783c53ea37d6531b27b4944b49d9087",
+      "score_sha": "b58727293e391a0d58950b22cc52bd035c31e76740ef5dc3598481fc784e7a83",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "205dd7ea3de64146e5df27b8ef072813777539add9df9502e640a9d2227a7d60",
+      "raw_sha": "3cbfdcb32a364b63e85ce105a851894ec1542e6e0b6b46c96cc7ad589f0a6ccc",
+      "raw_size": 15711622,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-direct-hz1152-k0.0026",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "direct-hz1152-k0.0026",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-direct-hz1152-k0.0026",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 1152,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 4896,
+      "loop_s": 15.466819199966267,
+      "elapsed_s": 15.619817700004205,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          1.9310981770104263e-05,
+          -1.3351789965636799e-06,
+          0.16571470093036045
+        ],
+        "hold_force_error_over_weight": 0.00390368592630215,
+        "integrated_force_defect_Ns": [
+          6.784091707511696e-05,
+          8.27624610061998e-05,
+          -7.383909163384518e-07
+        ],
+        "peak_contacts": [
+          0,
+          1463
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.4952597618103027,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009988978505134583,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.045283515930175766,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.375,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.5833333333333333
+        },
+        "near_end": 0.6012731371570782,
+        "mean_gap_end_m": 0.002881132178522927,
+        "tool_overlap_m": 7.50393753329024e-05,
+        "min_signed_area_ratio": 0.28895525527805144,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.004526391542966515,
+        "peak_pad_N": 6.8556227684021,
+        "max_residual_J": 4.425719453138299e-05,
+        "p95_residual_J": 3.0753211088807575e-10,
+        "peak_residual_s": 2.5590277777777777
+      },
+      "run_sha": "10fc051d367914595add0510832d59c3f2f1fbb948c7c075e5a04d68396c084f",
+      "score_sha": "3f10635a675969c3dbc6494ef9b3a79ae11e9dac39798e3a9665523b97de25c7",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "11dfe58693216570e989b2507301f1bc679a743ed9e07b39a2c75813a449386a",
+      "raw_sha": "38e946fdf2db578877083fccd71c191451bc5e1fcf2aafc30aa4553e11a5daeb",
+      "raw_size": 15869317,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-direct-hz2304-k0.00065",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "direct-hz2304-k0.00065",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-direct-hz2304-k0.00065",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 2304,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 9792,
+      "loop_s": 34.93239780003205,
+      "elapsed_s": 35.11788670002716,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          4.231117596335449e-06,
+          3.0999097121063118e-06,
+          0.166344043034548
+        ],
+        "hold_force_error_over_weight": 8.097096200637691e-05,
+        "integrated_force_defect_Ns": [
+          -0.0002744149543115496,
+          -9.955048798699152e-05,
+          -0.0008659806213702162
+        ],
+        "peak_contacts": [
+          0,
+          1499
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.7215535640716553,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009991064667701721,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.049467210650444016,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.375,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.5
+        },
+        "near_end": 0.7557870306300545,
+        "mean_gap_end_m": 0.0015446882058803792,
+        "tool_overlap_m": 4.8863505710094795e-05,
+        "min_signed_area_ratio": 0.19894984056090556,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.00929550715090182,
+        "peak_pad_N": 7.272399425506592,
+        "max_residual_J": 1.0691929674067069e-05,
+        "p95_residual_J": 5.443058850862492e-11,
+        "peak_residual_s": 2.5894097222222223
+      },
+      "run_sha": "bbb6e7607393e22bcbfd97e7f55dcae90dcadcb61bdc6e40454b5056553f9cb5",
+      "score_sha": "b23ef6da5e2af27ac83e5cfebe329c9d995d0972fcb0b336dd45d834e1841330",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "b3dbed2bb8f2501c6e190644c304c14f5ac0252eafee9e4f8b1e0ced211ddbce",
+      "raw_sha": "deac17e56be65720332e6b37fe13c4ec3c70c7e26a215e0aed5e50ff92046738",
+      "raw_size": 30682899,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-direct-hz2304-k0.0013",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "direct-hz2304-k0.0013",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-direct-hz2304-k0.0013",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 2304,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 9792,
+      "loop_s": 49.593461599957664,
+      "elapsed_s": 49.767158600036055,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          1.274576852507688e-05,
+          1.1258181263278547e-06,
+          0.1663252937077786
+        ],
+        "hold_force_error_over_weight": 0.00014912983297929203,
+        "integrated_force_defect_Ns": [
+          8.801564182124615e-05,
+          5.7261188841502595e-05,
+          -0.00017023764159012977
+        ],
+        "peak_contacts": [
+          0,
+          1496
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.6654820442199707,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009990215301513672,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.048867617726325974,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.375,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.5
+        },
+        "near_end": 0.689236098240516,
+        "mean_gap_end_m": 0.00209486336247173,
+        "tool_overlap_m": 3.367078485802511e-05,
+        "min_signed_area_ratio": 0.2672322161992206,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.006729563873990328,
+        "peak_pad_N": 7.313482284545898,
+        "max_residual_J": 1.0164913874177728e-05,
+        "p95_residual_J": 5.2695296043347994e-11,
+        "peak_residual_s": 2.4735243055555554
+      },
+      "run_sha": "54d115422910993901591d7f3bc54ea48b960cd09ce31e7050a3bd5247379213",
+      "score_sha": "f057e38581b6eb5f2486e070b2d86d414fbe33886fdbf68ecebf0e85f46d11d1",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "edb8561b066133832129be513a3848a8d2f5a2148b3d4ffa0453f7c6d3d13217",
+      "raw_sha": "89e9d93bf237ebdb644a7d519b45139962d9b3fee36a579a00dc2333dd25282d",
+      "raw_size": 30937207,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-direct-hz2304-k0.0026",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "direct-hz2304-k0.0026",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-direct-hz2304-k0.0026",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 2304,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 9792,
+      "loop_s": 56.67073449998861,
+      "elapsed_s": 56.85507970000617,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          1.207282753879996e-05,
+          -2.695379393190744e-07,
+          0.16632665014473988
+        ],
+        "hold_force_error_over_weight": 7.131628429448504e-05,
+        "integrated_force_defect_Ns": [
+          -0.00034849936250424743,
+          4.042013429605095e-06,
+          0.00014097054726011144
+        ],
+        "peak_contacts": [
+          0,
+          1475
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.7301056385040283,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009991496801376343,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04498911368846892,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.3333333333333333,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.5416666666666667
+        },
+        "near_end": 0.5989583228324044,
+        "mean_gap_end_m": 0.002879279447993015,
+        "tool_overlap_m": 5.320597145666551e-05,
+        "min_signed_area_ratio": 0.3183486630342817,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.009188438783238653,
+        "peak_pad_N": 7.274712562561035,
+        "max_residual_J": 1.086821430362761e-05,
+        "p95_residual_J": 5.4139595584423716e-11,
+        "peak_residual_s": 2.4765625
+      },
+      "run_sha": "a8c312951322549cf2b6548f12cec0de2abf93850d448f5c02156f32d25095f1",
+      "score_sha": "1b642ffc26afedc7bd8ce64d6fffb9414e8b349b798bd47c30b5cc6fa5f50705",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "9489ec4f456bfda3159fe07b453670556e338ab0edf3d3844c182bc2a5f80dce",
+      "raw_sha": "9db00f85bd223b241057d42dca8a1a30f03ccb64fbdc2ae472146a31fe9b76f7",
+      "raw_size": 31212802,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-direct-hz576-k0.00065",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "direct-hz576-k0.00065",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-direct-hz576-k0.00065",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_signed_area_ratio"
+      ],
+      "missing": [],
+      "hz": 576,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 11.916246399981901,
+      "elapsed_s": 12.072303700027987,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          0.0006990309723119555,
+          0.00024587418975411415,
+          0.16782316626157873
+        ],
+        "hold_force_error_over_weight": 0.009886795945318785,
+        "integrated_force_defect_Ns": [
+          -0.00048405814184132313,
+          1.141824160333511e-05,
+          -0.07701302734639917
+        ],
+        "peak_contacts": [
+          0,
+          1477
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.140052318572998,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009980782866477966,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.049311448812484726,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.3333333333333333,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.4583333333333333
+        },
+        "near_end": 0.7916666646484962,
+        "mean_gap_end_m": 0.0013021599904543366,
+        "tool_overlap_m": 0.00021673334160976477,
+        "min_signed_area_ratio": -0.0078839808362171,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.005577905667815813,
+        "peak_pad_N": 7.147075176239014,
+        "max_residual_J": 1.4700701285619289e-05,
+        "p95_residual_J": 1.2500990465014183e-08,
+        "peak_residual_s": 2.467013888888889
+      },
+      "run_sha": "5d437f97a55b1535131d72c06a783a86dc69d161b8cbc33492d10b9067aa5803",
+      "score_sha": "7aeb79ebec8583c487ad57068083afcd39e6cf1e80539aa1513422d177aeb9c4",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "f13ebe2c9d2e598467101091bfb72cd4f7ddc55a6b0a17b524a09da332308f64",
+      "raw_sha": "2fb9793904d0b311b88fa7d6fdcd869098998d166c54eef60a847a1c38c9bbbf",
+      "raw_size": 8234572,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-direct-hz576-k0.0013",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "direct-hz576-k0.0013",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-direct-hz576-k0.0013",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 576,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 11.857686300005298,
+      "elapsed_s": 12.015793500002474,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -0.0001341032800398754,
+          0.00024984169412227647,
+          0.1736888736486435
+        ],
+        "hold_force_error_over_weight": 0.04418964221802027,
+        "integrated_force_defect_Ns": [
+          0.001118982737858276,
+          -0.0001151051483319816,
+          -0.08994654569439879
+        ],
+        "peak_contacts": [
+          0,
+          1455
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.123044490814209,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009983062744140625,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.046933864235877976,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.3333333333333333,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.4583333333333333
+        },
+        "near_end": 0.7332175931276467,
+        "mean_gap_end_m": 0.0018344929401696262,
+        "tool_overlap_m": 0.00014318364370241566,
+        "min_signed_area_ratio": 0.11470201237696596,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.002470805988283759,
+        "peak_pad_N": 7.055117607116699,
+        "max_residual_J": 1.949318357219454e-05,
+        "p95_residual_J": 1.1423000323418364e-08,
+        "peak_residual_s": 2.4722222222222223
+      },
+      "run_sha": "0d75f1654ab0d159ebe3228a667a84638c40193bda9011ec57ad710b0b7ae6e3",
+      "score_sha": "f0fecb6631eaf7a07eb0e2daccb94c7b63b475a94f38a718cb3bbac11f1871db",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "d512bf3f6a18b57baf30f2c17d1879cb755ce5c3dd8d92ed79e1cf3edf311629",
+      "raw_sha": "3aa4bef8344383429f1e2709d8d266a8e1b8083e2573dddf60743fda99053d4b",
+      "raw_size": 8237190,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-direct-hz576-k0.0026",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "direct-hz576-k0.0026",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-direct-hz576-k0.0026",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 576,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 12.3010290999664,
+      "elapsed_s": 12.461384799971711,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          0.000444375753008793,
+          0.0004620455245373684,
+          0.18083433174463207
+        ],
+        "hold_force_error_over_weight": 0.08718617739206863,
+        "integrated_force_defect_Ns": [
+          -0.0010620986153560864,
+          -0.0005970104943404036,
+          -0.10229318833290765
+        ],
+        "peak_contacts": [
+          0,
+          1449
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.07265567779541,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009984418749809265,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.0455900626182556,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.3333333333333333,
+          "left": 1.8333333333333333,
+          "right": 1.8333333333333333,
+          "all": 1.4583333333333333
+        },
+        "near_end": 0.6510416591651661,
+        "mean_gap_end_m": 0.0024487665795370856,
+        "tool_overlap_m": 0.00017031765317329617,
+        "min_signed_area_ratio": 0.40186377972375525,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.0024428315752949075,
+        "peak_pad_N": 7.162707805633545,
+        "max_residual_J": 1.3548873539548367e-05,
+        "p95_residual_J": 1.0821127993665414e-08,
+        "peak_residual_s": 2.467013888888889
+      },
+      "run_sha": "2baa5a55d92164163e2907e3998db831c6fab18096a317596ec7a97c322978fe",
+      "score_sha": "d8ce2992cc973384e19b597d9adcf4f6cbc94e3d5e89600a81b7146ec97690c9",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "66315a2f90b2effebb3afdf8d2f930a6e1e8b3844fefb30d1de45d4336ff3bc5",
+      "raw_sha": "351b30039246aee08646e17afbb760728e549a792caa0427c0ac77aabc81e9b8",
+      "raw_size": 8210396,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-nominal",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "nominal",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-nominal",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_signed_area_ratio",
+        "hold_force_error_over_weight"
+      ],
+      "missing": [],
+      "hz": 576,
+      "iterations": 16,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 6.345058400009293,
+      "elapsed_s": 6.473065699974541,
+      "mode": "direct",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          0.00021668595548172287,
+          -0.00025000625874136583,
+          0.18383488370928652
+        ],
+        "hold_force_error_over_weight": 0.10511521497909015,
+        "integrated_force_defect_Ns": [
+          0.001374437014909956,
+          0.0018378721081247491,
+          -0.2450873353480107
+        ],
+        "peak_contacts": [
+          0,
+          1531
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.0548977851867676,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.00997762382030487,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.0474225627183914,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 1.2916666666666667,
+          "left": 1.8333333333333333,
+          "right": 1.7916666666666667,
+          "all": 1.4166666666666667
+        },
+        "near_end": 0.8142361123647789,
+        "mean_gap_end_m": 0.0011768419852532846,
+        "tool_overlap_m": 0.0001259167839828821,
+        "min_signed_area_ratio": -0.05182226480949169,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.0344983405051451,
+        "peak_pad_N": 7.296298503875732,
+        "max_residual_J": 3.572157538656029e-06,
+        "p95_residual_J": 1.4698586880967923e-07,
+        "peak_residual_s": 2.4635416666666665
+      },
+      "run_sha": "562f5c31042f476a6577415e9a7ba14b9ce26be2a06a355d2e6c25a9b6797b47",
+      "score_sha": "a11ddb324308b58948e885a1cef6e7953c0c81f5a95a4069bf3b0bb4b1c748e2",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "c10fe25760d9f94a1c2c95b31d497bee287197bde232d3a2d6f5e40fe69f20c7",
+      "raw_sha": "0a892a1a4826f46a1ae734a2a553f8151dcf75d97cc144e6b487596faa23478f",
+      "raw_size": 8268912,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-progressive-hz1152-k0.00065",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "progressive-hz1152-k0.00065",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-progressive-hz1152-k0.00065",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 1152,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 4896,
+      "loop_s": 17.649779499974102,
+      "elapsed_s": 17.813968000002205,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          2.1184649192392774e-05,
+          -2.0698835544243448e-05,
+          0.16551126872283825
+        ],
+        "hold_force_error_over_weight": 0.0049939990976967,
+        "integrated_force_defect_Ns": [
+          0.00568145827856926,
+          -4.4760751453816075e-05,
+          0.000934770978771544
+        ],
+        "peak_contacts": [
+          0,
+          1455
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.4804320335388184,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.00998803973197937,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04439089167118071,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.875,
+          "left": 1.375,
+          "right": 2.125,
+          "all": 1.0
+        },
+        "near_end": 0.7534722157869249,
+        "mean_gap_end_m": 0.0015712921588897214,
+        "tool_overlap_m": 0.0001266240419673934,
+        "min_signed_area_ratio": 0.2963343362408195,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.01161916520010544,
+        "peak_pad_N": 12.627391815185547,
+        "max_residual_J": 6.724534614477307e-06,
+        "p95_residual_J": 7.449914463109053e-09,
+        "peak_residual_s": 3.0390625
+      },
+      "run_sha": "1e6cdbf05bf41939e1d721fd55083405cc684447a55ba500df32c6a288e948bc",
+      "score_sha": "839cd5e40d410d6d2c7cc06f8cff7a3cf8b740583dc99f293f20fb21048f8fe7",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "05e522a31bdca0db6d806a74c3df7950383f8f6bee2ab0f296dc325a366d378d",
+      "raw_sha": "108fb342797dfba1bb41026d12b300fe82300937b1fc689101d62e5a667597b0",
+      "raw_size": 16087433,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-progressive-hz1152-k0.0013",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "progressive-hz1152-k0.0013",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-progressive-hz1152-k0.0013",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 1152,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 4896,
+      "loop_s": 18.551330099988263,
+      "elapsed_s": 18.71240299998317,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -7.94808899192266e-05,
+          -3.3402324861263103e-05,
+          0.1655660252208295
+        ],
+        "hold_force_error_over_weight": 0.004778170324635887,
+        "integrated_force_defect_Ns": [
+          0.006338675146718843,
+          3.995258918452787e-07,
+          0.00028577661659744645
+        ],
+        "peak_contacts": [
+          0,
+          1452
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.5096216201782227,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009987995028495789,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04123275446891783,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.875,
+          "left": 1.375,
+          "right": 2.125,
+          "all": 1.0
+        },
+        "near_end": 0.6811342576326161,
+        "mean_gap_end_m": 0.002157242279874451,
+        "tool_overlap_m": 7.959590482384238e-05,
+        "min_signed_area_ratio": 0.2749773880030702,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.009591528553155683,
+        "peak_pad_N": 12.74040412902832,
+        "max_residual_J": 1.9111290384898894e-05,
+        "p95_residual_J": 7.4463084587250705e-09,
+        "peak_residual_s": 2.4296875
+      },
+      "run_sha": "bd3d4b69def058e3ffae4106b561a6f4e212aca6bdd8b4a63869684839464492",
+      "score_sha": "6c46aab40f182faa917392cdbde8c2dfd1221227889ad80a1788ca597aca3772",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "33cac6ec83d114f88c9a11073973f0f7ae52c2387f0a0a3b86bbc0d2ad7ce186",
+      "raw_sha": "47f8d1af467b9d2e7eb8c17cfed9e7358ce1d00646131e6ab59d8aa23ad6b63a",
+      "raw_size": 16245355,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-progressive-hz1152-k0.0026",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "progressive-hz1152-k0.0026",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-progressive-hz1152-k0.0026",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 1152,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 4896,
+      "loop_s": 18.347389200003818,
+      "elapsed_s": 18.511589300003834,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -2.8408930660773784e-06,
+          -8.374835090143134e-06,
+          0.16563251394292583
+        ],
+        "hold_force_error_over_weight": 0.00421145859910723,
+        "integrated_force_defect_Ns": [
+          0.006150395957512545,
+          -4.3842818249083756e-05,
+          0.0001253617655411377
+        ],
+        "peak_contacts": [
+          0,
+          1394
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.49609637260437,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009989023208618164,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.042750050306320175,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.875,
+          "left": 1.375,
+          "right": 2.125,
+          "all": 1.0416666666666667
+        },
+        "near_end": 0.5960648042133192,
+        "mean_gap_end_m": 0.002932471763340981,
+        "tool_overlap_m": 0.00010630526960742049,
+        "min_signed_area_ratio": 0.4083792489452884,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.010542693033124969,
+        "peak_pad_N": 12.533613204956055,
+        "max_residual_J": 5.421772584668361e-06,
+        "p95_residual_J": 7.046328853732575e-09,
+        "peak_residual_s": 2.4262152777777777
+      },
+      "run_sha": "05148b681fc2aafd2beb8b7b9b1c8d6abc7bc9c7d35b89e5a540e2b4ff97266e",
+      "score_sha": "82c00992cb9d06c9572cd416008268539b9324de3a00f5beb1e2312749193dda",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "11d73560d8f26dcefcd4909bc0d16cf2bde92a3465a7a0816057f8f726516e03",
+      "raw_sha": "222c4e422cb5d17a9e78e4d21c8cb3c38fe1528c8b0f40cb95010ce39477296e",
+      "raw_size": 16432776,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-progressive-hz2304-k0.00065",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "progressive-hz2304-k0.00065",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-progressive-hz2304-k0.00065",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 2304,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 9792,
+      "loop_s": 67.4794265999808,
+      "elapsed_s": 67.66661979997298,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          6.397873216495175e-06,
+          1.4666368961629268e-05,
+          0.1663425660297253
+        ],
+        "hold_force_error_over_weight": 0.00010405791776968102,
+        "integrated_force_defect_Ns": [
+          -0.00016174461654889426,
+          0.0003734477610967949,
+          -0.0009829013961079
+        ],
+        "peak_contacts": [
+          0,
+          1507
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.679438352584839,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009990602731704712,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04095891582965849,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.875,
+          "left": 1.4166666666666667,
+          "right": 2.1666666666666665,
+          "all": 1.0
+        },
+        "near_end": 0.7523148164072847,
+        "mean_gap_end_m": 0.0016653888468680393,
+        "tool_overlap_m": 5.4890085230435487e-05,
+        "min_signed_area_ratio": 0.042366887541635694,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.01343025121618249,
+        "peak_pad_N": 8.288804054260254,
+        "max_residual_J": 3.593618021113798e-05,
+        "p95_residual_J": 5.669868741176032e-11,
+        "peak_residual_s": 2.478732638888889
+      },
+      "run_sha": "699224b71606ea026167197720b5d3677086284a9322759fd4c8d0311ff2285b",
+      "score_sha": "860ba075132f9b4f56a5eb9e07fb393fe8ed2739c4b9c41928b8100af00d872b",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "699d4dca8558784a7635aa322818903b5c218c07cb8270acf215d161e0324506",
+      "raw_sha": "a386a4fff69a2df2c511005cdf590c51e8626b27d509c6c013239cc1c9b107d9",
+      "raw_size": 32089184,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-progressive-hz2304-k0.0013",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "progressive-hz2304-k0.0013",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-progressive-hz2304-k0.0013",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 2304,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 9792,
+      "loop_s": 110.45539049996296,
+      "elapsed_s": 110.78042250004364,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          1.1558908371798298e-05,
+          -6.617969417731937e-07,
+          0.16635013967968104
+        ],
+        "hold_force_error_over_weight": 2.7608346017313727e-05,
+        "integrated_force_defect_Ns": [
+          0.0007106112813286448,
+          2.0010032524233123e-05,
+          -0.0002559378755230441
+        ],
+        "peak_contacts": [
+          0,
+          1492
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.6657586097717285,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009990647435188293,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.03917649853229521,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.8333333333333334,
+          "left": 1.375,
+          "right": 2.1666666666666665,
+          "all": 1.0
+        },
+        "near_end": 0.6846064780094867,
+        "mean_gap_end_m": 0.002133222426810523,
+        "tool_overlap_m": 7.782014883964106e-05,
+        "min_signed_area_ratio": 0.15516900769985378,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.018483148025382288,
+        "peak_pad_N": 8.349644660949707,
+        "max_residual_J": 2.2469139366876334e-05,
+        "p95_residual_J": 5.427957736059419e-11,
+        "peak_residual_s": 3.1202256944444446
+      },
+      "run_sha": "a89d41ffb8aaac02bc3a9b49f9bc90d28c526af7a065c07aa2d3d11cc33fea46",
+      "score_sha": "946387c6f78f7490d8f6732663e4636a0d781a6eeaa3a7e6dde97de492f273f1",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "891e6149eb2386fd5679b1e14877b7d8845742bb829fc515240815ec627b0b65",
+      "raw_sha": "caca49c11906db56d437a67b67c36803b445ea8649c8f39ec32a197ac3ad2707",
+      "raw_size": 31894239,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-progressive-hz2304-k0.0026",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "progressive-hz2304-k0.0026",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-progressive-hz2304-k0.0026",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 2304,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 9792,
+      "loop_s": 76.32964120001998,
+      "elapsed_s": 76.68133220000891,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -1.508267474536482e-05,
+          1.955012309871617e-05,
+          0.1663720492818076
+        ],
+        "hold_force_error_over_weight": 0.00017765559780597904,
+        "integrated_force_defect_Ns": [
+          0.00021078778363673326,
+          2.3059222924539313e-05,
+          -1.0664545900921867e-05
+        ],
+        "peak_contacts": [
+          0,
+          1473
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 3.7273335456848145,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009991168975830078,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.03852372336387633,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.875,
+          "left": 1.375,
+          "right": 2.1666666666666665,
+          "all": 1.0416666666666667
+        },
+        "near_end": 0.5937499879964276,
+        "mean_gap_end_m": 0.0029486333632247797,
+        "tool_overlap_m": 5.306319510592328e-05,
+        "min_signed_area_ratio": 0.12028112477434603,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.015761412559738362,
+        "peak_pad_N": 8.20284652709961,
+        "max_residual_J": 3.621633004513569e-05,
+        "p95_residual_J": 5.656895785133287e-11,
+        "peak_residual_s": 3.154513888888889
+      },
+      "run_sha": "7e3ba82443906476759cb641d5ca603ac736b3a9253b87952e3dd86ca14fb1f3",
+      "score_sha": "5e54d3442aa69080c7bcc55ccb75f1b302f47d7e1b460c4c0de17159d9f2d31b",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "1c7e447842a9ea59db350ea9d9a0dea00975f13268adbaf88980ad7fb7294811",
+      "raw_sha": "4dd04d7cf3eac40e989a29c442f108835debe004e7e5e05f267f1b3a89c0759b",
+      "raw_size": 32513091,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-progressive-hz576-k0.00065",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "progressive-hz576-k0.00065",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-progressive-hz576-k0.00065",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "fail",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "fail"
+      },
+      "reason": null,
+      "failed": [
+        "min_signed_area_ratio"
+      ],
+      "missing": [],
+      "hz": 576,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 12.607468400034122,
+      "elapsed_s": 12.757532000017818,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          0.00016104161441458123,
+          0.0003253209930113202,
+          0.1675769129638062
+        ],
+        "hold_force_error_over_weight": 0.007682610585998929,
+        "integrated_force_defect_Ns": [
+          0.002590391094511193,
+          -0.001599402062152486,
+          -0.07019642910182955
+        ],
+        "peak_contacts": [
+          0,
+          1476
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 1.2752310037612915,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.013090714812278748,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.047123123884201035,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.8333333333333334,
+          "left": 1.4166666666666667,
+          "right": 2.0833333333333335,
+          "all": 1.0
+        },
+        "near_end": 0.7945601774239683,
+        "mean_gap_end_m": 0.0013116369492881946,
+        "tool_overlap_m": 0.00020141712620697061,
+        "min_signed_area_ratio": -0.7957395206457545,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.0068306540901538265,
+        "peak_pad_N": 6.566636562347412,
+        "max_residual_J": 9.972909538191743e-06,
+        "p95_residual_J": 1.6597146768049242e-08,
+        "peak_residual_s": 1.6857638888888888
+      },
+      "run_sha": "cafea8e1f51a3aa5d07f0d0cfddc22335b1f385611069a3ebeabe43aeccf7b3a",
+      "score_sha": "fa6f43e4c8f4f63c104195518a221d748a7338006e0be57402c2bb738a0709a5",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "69c65a2fe436d702a26fa21a43ce0ad6eda604e85d16959489e54f6eb597911f",
+      "raw_sha": "d8029d70ea0a3c0927bd16e4be5598ea5ee8952538f8a109513bb79fe789e930",
+      "raw_size": 8264539,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-progressive-hz576-k0.0013",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "progressive-hz576-k0.0013",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-progressive-hz576-k0.0013",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 576,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 12.392118900024798,
+      "elapsed_s": 12.544688199996017,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -8.807326815279571e-05,
+          6.790515112169127e-05,
+          0.17366307185486304
+        ],
+        "hold_force_error_over_weight": 0.043963817606461564,
+        "integrated_force_defect_Ns": [
+          0.002722205099330372,
+          -0.0015600052637721913,
+          -0.08235150964917619
+        ],
+        "peak_contacts": [
+          0,
+          1319
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 1.1123864650726318,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.011789321899414062,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.047729526638984665,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.8333333333333334,
+          "left": 1.4166666666666667,
+          "right": 2.0,
+          "all": 1.0
+        },
+        "near_end": 0.7297453745287577,
+        "mean_gap_end_m": 0.001806212941052073,
+        "tool_overlap_m": 0.00012533708211259743,
+        "min_signed_area_ratio": 0.05655717140819672,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.007773512550571579,
+        "peak_pad_N": 6.5653910636901855,
+        "max_residual_J": 1.1931039125556708e-06,
+        "p95_residual_J": 1.426557094674763e-08,
+        "peak_residual_s": 2.095486111111111
+      },
+      "run_sha": "73d473650715ca2799ee0f4454473d2fd74240614530abf7cdb247ae204253e9",
+      "score_sha": "fc8312e87376424dac2703b86792fa11489ca498b77cf30bead44f51ecccd991",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "78d65a7d146fa7de8bec0512e8eeaaca19c3182a3d5243d76e7e3e3589061d66",
+      "raw_sha": "2d784904960d17b0a259b1a5748c3f9577a8d1816871504fc6c18c33fabf67fd",
+      "raw_size": 8189301,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    },
+    {
+      "id": "soft-refine/06-progressive-hz576-k0.0026",
+      "case": "C06",
+      "batch": "soft-refine",
+      "probe": "06",
+      "variant": "progressive-hz576-k0.0026",
+      "protocol": "06-refine",
+      "folder": "evidence/probes/soft-refine/06-progressive-hz576-k0.0026",
+      "engine": "SolverVBD",
+      "version": "1.9.0",
+      "source_kind": "simulation",
+      "status": "completed",
+      "verdict": "pass",
+      "groups": {
+        "protocol": "pass",
+        "behavior": "pass",
+        "numerical_guard": "pass"
+      },
+      "reason": null,
+      "failed": [],
+      "missing": [],
+      "hz": 576,
+      "iterations": 32,
+      "duration_s": 4.25,
+      "steps": 2448,
+      "loop_s": 11.110104999970645,
+      "elapsed_s": 11.265924300008919,
+      "mode": "progressive",
+      "metrics": {
+        "mass_kg": 0.016957440180358885,
+        "weight_N": 0.16635248816932066,
+        "mean_hold_support_N": [
+          -8.774417556408078e-05,
+          -0.00014022759032106776,
+          0.17911716845146444
+        ],
+        "hold_force_error_over_weight": 0.07669663174618012,
+        "integrated_force_defect_Ns": [
+          0.0024135425886938123,
+          0.0015787565116534548,
+          -0.09721380311848954
+        ],
+        "peak_contacts": [
+          0,
+          1170
+        ],
+        "capacity_hit": 0,
+        "min_pad_gap_m": 0.00039995932579040515,
+        "min_opposing_jaw_N": 1.3640921115875244,
+        "min_edge_retained": 1,
+        "max_underpad_offset_m": 0.009983271360397339,
+        "release_force_N": 0.0,
+        "release_clearance_m": 0.04775412845611571,
+        "middle_confirmed": 1,
+        "first_20pct_3frames_s": {
+          "middle": 0.8333333333333334,
+          "left": 1.375,
+          "right": 2.0,
+          "all": 1.0
+        },
+        "near_end": 0.6493055482678814,
+        "mean_gap_end_m": 0.002431769768668139,
+        "tool_overlap_m": 0.00010693968138361632,
+        "min_signed_area_ratio": 0.14598920404371407,
+        "outside_platen": 0,
+        "last_max_speed_m_s": 0.002589383689779484,
+        "peak_pad_N": 6.565323352813721,
+        "max_residual_J": 6.075335022615036e-06,
+        "p95_residual_J": 1.2356074385877491e-08,
+        "peak_residual_s": 0.8229166666666666
+      },
+      "run_sha": "51ceaaa46943dbfc2ca80e06849f0358265c5739f00383838993772c3a9ec7dc",
+      "score_sha": "335f3716cd5356e018129cf12251bd5ed95b79316b9a55502c2506b7ad4358f8",
+      "protocol_sha": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "trace_sha": "390f39e7c764c529a20eb5375c3247a34b1b283cdf1a2386ec08c5cdb3508799",
+      "raw_sha": "b6e9470830b78a833084ee55a7070839f9b5ed094ea75057089e7b1f3b1ad63a",
+      "raw_size": 8267630,
+      "rescored_exact": true,
+      "version_info": {
+        "engine_snapshot": "evidence/code/stage1/engine.py",
+        "engine_sha": "de24bf8d60729eda3c5b43c75ae0a093ae206462369d9ff6e34264dad6657061",
+        "engine_hash_mismatch": true,
+        "overflow_saved": false,
+        "residual_saved": true
+      }
+    }
+  ],
+  "note": "仅代表所列模型、驱动及时间窗。旧档案、同一来源的视频和新仿真均非实物测量。负对照的主任务失败需结合预期解释。",
+  "real_measurements": [],
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0
+  }
+}

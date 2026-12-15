@@ -1,0 +1,357 @@
+{
+  "id": "02",
+  "task": "cola-pour-bimanual",
+  "scope_commit": "09c621d9a5ac47813a9ad2ca3f83d899c3292358",
+  "sources": [
+    {
+      "path": "tasks/cola-pour-bimanual/evidence/checks.json",
+      "sha256": "48f59fe00c8578cde3c0ced72057eb57aa3acfac14d4c45a6e969e2ce0e717b5",
+      "bytes": 3341,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/cola-pour-bimanual/evidence/episode.npz",
+      "sha256": "4c67e321af419ef7d77531eb61d573ed492f69a3b6397351deb84e6515e74fae",
+      "bytes": 54414000,
+      "matches_ref": true,
+      "fields": {
+        "contact_tip_dent": [
+          "float64",
+          [
+            11201,
+            4
+          ]
+        ],
+        "contact_pad_overlap": [
+          "float64",
+          [
+            11201,
+            4
+          ]
+        ],
+        "contact_shell_xyz": [
+          "float32",
+          [
+            11201,
+            336,
+            3
+          ]
+        ],
+        "contact_pad_xyz": [
+          "float32",
+          [
+            11201,
+            4,
+            3
+          ]
+        ],
+        "contact_tip_local": [
+          "float64",
+          [
+            11201,
+            4,
+            3
+          ]
+        ],
+        "contact_time": [
+          "float64",
+          [
+            11201
+          ]
+        ],
+        "contact_engaged": [
+          "bool",
+          [
+            11201
+          ]
+        ],
+        "contact_left_n": [
+          "float64",
+          [
+            11201,
+            4
+          ]
+        ],
+        "contact_right_n": [
+          "float64",
+          [
+            11201,
+            4
+          ]
+        ],
+        "shell_xyz": [
+          "float32",
+          [
+            701,
+            336,
+            3
+          ]
+        ],
+        "shell_fluid_N": [
+          "float32",
+          [
+            701,
+            336,
+            3
+          ]
+        ],
+        "shell_applied_N": [
+          "float32",
+          [
+            701,
+            336,
+            3
+          ]
+        ],
+        "time": [
+          "float64",
+          [
+            701
+          ]
+        ],
+        "phase": [
+          "<U14",
+          [
+            701
+          ]
+        ],
+        "xyz": [
+          "float32",
+          [
+            701,
+            3973,
+            3
+          ]
+        ],
+        "region": [
+          "uint8",
+          [
+            701,
+            3973
+          ]
+        ],
+        "left_wrist": [
+          "float64",
+          [
+            701,
+            4,
+            4
+          ]
+        ],
+        "left_q": [
+          "float64",
+          [
+            701,
+            16
+          ]
+        ],
+        "left_tips": [
+          "float64",
+          [
+            701,
+            4,
+            3
+          ]
+        ],
+        "left_n": [
+          "float64",
+          [
+            701,
+            4
+          ]
+        ],
+        "right_wrist": [
+          "float64",
+          [
+            701,
+            4,
+            4
+          ]
+        ],
+        "right_q": [
+          "float64",
+          [
+            701,
+            16
+          ]
+        ],
+        "right_tips": [
+          "float64",
+          [
+            701,
+            4,
+            3
+          ]
+        ],
+        "right_n": [
+          "float64",
+          [
+            701,
+            4
+          ]
+        ],
+        "bottle": [
+          "float64",
+          [
+            701,
+            4,
+            4
+          ]
+        ],
+        "cap": [
+          "float64",
+          [
+            701,
+            3
+          ]
+        ],
+        "cap_target": [
+          "float64",
+          [
+            701,
+            3
+          ]
+        ],
+        "angle": [
+          "float64",
+          [
+            701
+          ]
+        ],
+        "relative_angle": [
+          "float64",
+          [
+            701
+          ]
+        ],
+        "engaged": [
+          "bool",
+          [
+            701
+          ]
+        ],
+        "grip_command": [
+          "float64",
+          [
+            701
+          ]
+        ],
+        "wrist_yaw": [
+          "float64",
+          [
+            701
+          ]
+        ],
+        "right_torque": [
+          "float64",
+          [
+            701
+          ]
+        ],
+        "thread_torque": [
+          "float64",
+          [
+            701
+          ]
+        ],
+        "left_torque": [
+          "float64",
+          [
+            701,
+            3
+          ]
+        ],
+        "left_force": [
+          "float64",
+          [
+            701,
+            3
+          ]
+        ],
+        "floor_force": [
+          "float64",
+          [
+            701
+          ]
+        ],
+        "pad_contact_stiffness": [
+          "float64",
+          []
+        ],
+        "pad_smoothing": [
+          "float64",
+          []
+        ],
+        "pad_alignment": [
+          "float64",
+          []
+        ],
+        "shell_thickness": [
+          "float64",
+          []
+        ],
+        "fluid_wall_model": [
+          "<U9",
+          []
+        ],
+        "shell_rest": [
+          "float32",
+          [
+            336,
+            3
+          ]
+        ],
+        "shell_faces": [
+          "int32",
+          [
+            624,
+            3
+          ]
+        ],
+        "shell_fixed": [
+          "bool",
+          [
+            336
+          ]
+        ]
+      }
+    },
+    {
+      "path": "tasks/cola-pour-bimanual/evidence/liquid-metrics.json",
+      "sha256": "19a73b5955a8a6acf83d12b6778712e13ba8430f8d829bebda0b8206cf40e1b2",
+      "bytes": 3095,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/cola-pour-bimanual/evidence/run.json",
+      "sha256": "81f898c44f291cef4ba752bb8f51aa45a4e423cd2e8a9f0f250aa78f78aaebb4",
+      "bytes": 1202,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/cola-pour-bimanual/evidence/shell-comparison.json",
+      "sha256": "0168e71a4ac4100e5e0573ff5e5ba70d0f1b61df5b724774d8d45cf3118b5447",
+      "bytes": 2524,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/cola-pour-bimanual/evidence/whole-hand.json",
+      "sha256": "307c354b1843edfb828784b7f518b9df910d6b0a9215e99345067b613796d2b2",
+      "bytes": 202,
+      "matches_ref": true
+    }
+  ],
+  "video": {
+    "path": "demos/pour/cola-pour-glass.mp4",
+    "sha256": "1cc8ccc92725ca464c6bb14b1b36a448f6ea7cf50616a2f85c9ea74d84b898e8",
+    "bytes": 6726854,
+    "matches_ref": true,
+    "frames": 701,
+    "duration_s": 28.04,
+    "fps": 25.0,
+    "size": [
+      1280,
+      720
+    ]
+  }
+}

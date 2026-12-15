@@ -1,0 +1,658 @@
+{
+  "id": "C02",
+  "source_id": "MNT-02",
+  "version": "1.0.0",
+  "language": "zh",
+  "batch": "monolithic-nine",
+  "scenario": "cola-pour-bimanual",
+  "title": "双手开盖倒半瓶与复盖",
+  "task": {
+    "description": "左手抓起薄壁瓶并按压再松劲，右手换握两次把盖旋开并带离。左手根据实际出液决定回正时机，让杯内和瓶内各约一半。右手重新对准并拧紧，放回瓶子、两手释放。要求握住、变形、扭矩、流量和落杯量相互一致。",
+    "initial": "瓶立在台面，等效螺旋副处于啮合。初液量 294.351624 mL，原算例 3973 个等质量粒子，间距 4.2 mm。杯中心 x=211 mm，内半径 55 mm。瓶体基座和瓶颈相对瓶架固定，侧壁可变形。",
+    "boundary": "原任务计时 28 s。夹瓶试验在瓶架坐标内固定 96 个颈底边界点，给四指位置及静水压。倒液试验另从静止的开口瓶开始，0.5 s 后按几何过口比例反馈倾倒，最长允许倒液 12 s。另在同轴台架检验啮合期的开合，独立在 0.4 s、0.8 s 短窗检验流固耦合。各段独立起算，不能拼接成整机结果。"
+  },
+  "entities": [
+    {
+      "id": "ent-01",
+      "class": "articulated",
+      "name": "左右 Allegro 灵巧手与腕座",
+      "state": "关节角、角速度、腕姿、指尖中心、夹距与触点。",
+      "standardization": "手为商品件，左右版本与指垫批次待核。",
+      "geometry_evidence": "原案例带手部运动学资产或末端记录，缺现场指垫顺应性和装配误差。",
+      "material_hypothesis": "连杆可视为刚体，接触层按等效软垫拟合。",
+      "unresolved": "指腹形貌、驱动力矩上限、回差和指尖位置偏置。"
+    },
+    {
+      "id": "ent-02",
+      "class": "rigid",
+      "name": "瓶底、颈环和承力骨架",
+      "state": "六维瓶姿、底面高度、液体质量及合质心随出流变化。",
+      "standardization": "通用饮料瓶外形，未给厂家及料号。",
+      "geometry_evidence": "有半径–高度母线和 172 mm 瓶口高度，缺原厂壁厚分布和惯量测量。",
+      "material_hypothesis": "底与颈在局部加厚区先视作刚体。",
+      "unresolved": "瓶底局部柔性、惯量、瓶轴偏心和底面摩擦。"
+    },
+    {
+      "id": "ent-03",
+      "class": "shell_2d",
+      "name": "侧壁薄壳",
+      "state": "336 点、624 片，颈底随载体，记录四指凹陷、回弹、面积、朝向与流固反力。",
+      "standardization": "曲面为演示生成，无模具图。",
+      "geometry_evidence": "有初始网格及边界掩码，缺实测筋条、残余应力和吹塑厚度图。",
+      "material_hypothesis": "按类似 PET 的参数起步，E=1.4 GPa、ν=0.36、厚 0.7 mm 为演示假设。",
+      "unresolved": "取向、屈曲、黏弹恢复、塑性凹陷与密闭气压。"
+    },
+    {
+      "id": "ent-04",
+      "class": "articulated",
+      "name": "瓶盖及等效螺旋副",
+      "state": "跟踪相对角、轴向升程、啮合、自由盖位姿和螺旋反扭矩。",
+      "standardization": "旋盖为标准件类别，参数未对应到具体牙型。",
+      "geometry_evidence": "原模型为旋转–轴移约束，270° 换 4.5 mm 升程，导程 6 mm/转，无真实螺纹图。",
+      "material_hypothesis": "先作硬盖与等效摩擦副。",
+      "unresolved": "防盗环、密封垫、错牙、牙面弹性和脱扣力。"
+    },
+    {
+      "id": "ent-05",
+      "class": "fluid",
+      "name": "瓶内及流出液体",
+      "state": "总质量、速度、自由液面、过口通量、杯中/瓶内/其他三份库存。",
+      "standardization": "演示为单相液体。",
+      "geometry_evidence": "有等质量粒子初态和容器母线，无真实配方或流变数据。",
+      "material_hypothesis": "原参考密度 1030 kg/m³。液体黏度、润湿及表面张力需实测。",
+      "unresolved": "气液置换、间歇咕噜流、气泡、泡沫和液滴破碎。"
+    },
+    {
+      "id": "ent-06",
+      "class": "rigid",
+      "name": "玻璃杯及工作台",
+      "state": "杯口几何、杯内质量、桌面及杯底反力。",
+      "standardization": "透明杯外观示意。",
+      "geometry_evidence": "有演示内腔和杯高，缺计量检定及内壁厚度图。",
+      "material_hypothesis": "硬质杯与台面。",
+      "unresolved": "润湿挂壁、杯口倒角、秤的动态滤波。"
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-01",
+      "window_s": [
+        0,
+        1.4
+      ],
+      "phase": "左手抓持与抬瓶",
+      "command": "左手四垫接触瓶身下半部并抬离台面。",
+      "interaction_force": "法向夹力、向上摩擦、瓶与液重、台面反力卸载。",
+      "expected_response": "瓶底脱台，无隐藏固定支承。",
+      "readout": "分指记录接触法向力、底面高度、台面载荷和瓶身偏航。"
+    },
+    {
+      "id": "stage-02",
+      "window_s": [
+        1.4,
+        3.68
+      ],
+      "phase": "挤压与回松",
+      "command": "加深压指，随后退回较轻夹持。",
+      "interaction_force": "四指压力与薄壳膜力、弯曲和内部压力平衡。",
+      "expected_response": "各指凹陷增大，再回到轻握附近，无提前漏液。",
+      "readout": "取 1.2–1.4 s、2.1–2.9 s 与 3.66–4.4 s 的四路凹陷及法向力中位数。"
+    },
+    {
+      "id": "stage-03",
+      "window_s": [
+        3.68,
+        8.56
+      ],
+      "phase": "右手换握旋开",
+      "command": "右手夹盖，分段施加相对旋转，换握时卸载。",
+      "interaction_force": "右手扭矩受指垫法向与摩擦预算约束，螺纹对盖和颈施加等反向扭矩，左手抗扭。",
+      "expected_response": "相对转角达到约 270°，升程约 4.5 mm，瓶底仍离桌。",
+      "readout": "查相对转角–升程而非世界角。螺纹反扭矩绝对值 >0.015 N·m 的区间量左手反向比例。"
+    },
+    {
+      "id": "stage-04",
+      "window_s": [
+        8.56,
+        10.76
+      ],
+      "phase": "脱盖并移瓶到杯前",
+      "command": "盖到行程端后向上取走，右手持盖避开瓶口，左手将瓶移向杯。",
+      "interaction_force": "右手指摩擦托住自由盖，螺纹扭矩退出，左手承担瓶液重量。",
+      "expected_response": "盖真正脱离且与瓶颈保持空间间隙。",
+      "readout": "查自由盖三指接触、盖位姿、瓶口与右手的最近距离。"
+    },
+    {
+      "id": "stage-05",
+      "window_s": [
+        10.76,
+        18.36
+      ],
+      "phase": "倾倒和提前回正",
+      "command": "倾角渐增。按累计过口与估计尾流触发回正，不能使用固定的原视频结束时间。",
+      "interaction_force": "液重、壁面冲量、自由面流动、液柱对杯的冲击与腕部反力矩。",
+      "expected_response": "过口量与入杯量具有时延，尾流停止后盘点。",
+      "readout": "逐粒子跟踪移动瓶口穿越与最终几何归属。真实试验用瓶、杯、接液盘三路称重并做延迟校准。"
+    },
+    {
+      "id": "stage-06",
+      "window_s": [
+        18.36,
+        25.4
+      ],
+      "phase": "回位、对准和旋紧",
+      "command": "左手回位，右手在脱离态找正，满足几何条件再反向换握旋合。",
+      "interaction_force": "轴向预压、旋入阻力、止端扭矩与左手反扭矩。",
+      "expected_response": "无自由盖瞬移、隔空吸合或无接触复位。",
+      "readout": "量同轴偏差、倾角、螺旋导程、反向扭矩与盖座高度。故意偏置时必须拒绝重入。"
+    },
+    {
+      "id": "stage-07",
+      "window_s": [
+        25.4,
+        28.0
+      ],
+      "phase": "释放与盘点",
+      "command": "先松盖，再放瓶和撤手。",
+      "interaction_force": "台面重新受载，手指反力趋零，液面衰减。",
+      "expected_response": "盖回座，瓶直立，三份终态液量闭合。",
+      "readout": "单独核算仍在空中的、挂壁的和落在杯外的物质，不能命中触发阈值后删掉余滴。"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-01",
+      "unit": "m, N/m, N·m",
+      "parameter": "壁厚、膜刚度、弯曲和指面法向顺应",
+      "prior_source": "先扫描壁厚，再做空瓶多点压入和卸载。",
+      "response": "四路凹陷、法向力、回复时间和加载回线。",
+      "video_constraint": "轮廓、近景和标点可给形变，E 与接触刚度能产生近似相同凹陷。",
+      "additional_test": "带力计的压头做多位置、多深度、两速度和保压，比较空瓶与已知液位。",
+      "reject_if": "只拟合凹陷就给出唯一模量，或同一形变对应的力与传感器不符。"
+    },
+    {
+      "id": "cal-02",
+      "unit": "m/rev, N·m, 1",
+      "parameter": "导程、静启扭矩、旋转阻力和指面摩擦",
+      "prior_source": "瓶盖相位标记、启闭扭矩台和指垫抽拉。",
+      "response": "相对角与升程、换握暂停、开启峰及回座峰。",
+      "video_constraint": "瓶颈与盖都做标记才可量相对转角，手部遮挡时不能读牙面载荷。",
+      "additional_test": "固定瓶做双向扭矩–角度，再解放瓶体测左右手反扭矩。做浅压、偏心和低夹力失败件。",
+      "reject_if": "左手不抗扭仍自动旋开，或相位/偏心不合仍能重入。"
+    },
+    {
+      "id": "cal-03",
+      "unit": "kg, kg/m³, Pa·s",
+      "parameter": "初始质量、密度、等效流动参数与挂壁损失",
+      "prior_source": "称量空瓶、满瓶和量杯。物性需独立量测。",
+      "response": "不同倾角、液位下的开始出液时刻、流量曲线、入杯量和余滴。",
+      "video_constraint": "有标尺和容器内形才可估液面体积。单一液柱图像不能给出速度分布或质量。",
+      "additional_test": "先静置核查支反力和液面，再做恒角平台与两档倾速。改变接杯偏移，单独测洒出。",
+      "reject_if": "液面大幅塌陷，液体未从瓶口出来就进杯，靠位置回填止漏，或只在一种分辨率下流量合理。"
+    },
+    {
+      "id": "cal-04",
+      "unit": "s, N·s",
+      "parameter": "反馈提前量、液体反力与控制延迟",
+      "prior_source": "同步瓶口、秤和手腕六维力，时间偏置单独校准。",
+      "response": "回正触发、余流、手腕转矩和挤压时的压力变化。",
+      "video_constraint": "视频可估起止相位和倾角。回正时刻相同无法证明控制器使用反馈。",
+      "additional_test": "改变初始液量、瓶口半径和接杯位置做留出测试。切断液体回写，比较壳响应和总动量。",
+      "reject_if": "从已知片长查表停流，把体积恢复时间当物理黏度，或仅有数组回写相等却无动量闭合。"
+    }
+  ],
+  "physics": {
+    "behavior": "手指夹紧产生局部壳屈曲与压痕，内部压力反馈分摊夹力。旋盖时右手扭矩经螺旋副传给悬空瓶，左手以摩擦抗扭。倾倒时重力、惯性、壁面反力与液面共同决定流量和在途液量。回正后仍有余滴。",
+    "proposed_model": "保留三类可单测模块。VBD 薄壳处理局部夹压，等效螺旋副处理双向扭矩、脱离和重入，ImplicitMPM 处理移动容器内的液体。完整集成需让液体冲量回写到相同壁面及自由瓶架，同时避免重复计算液重。原演示是 Monolithic 壳加外部 Warp PBF 和等效抓取/旋盖逻辑。",
+    "omissions": "静水压不是运动流体，刚壁倒液没有指压改变容积或悬空抓持。参考片液面经重建，不能由液柱外观测量质量。首轮不解封盖气压、碳酸泡沫、防盗环断裂、真实错牙和残余凹陷。"
+  },
+  "acceptance": {
+    "task": "完整工序按原 29 项核验。抓持、悬空抗扭、换握、相对升程、脱盖隔离、回正和复盖均须发生。杯内与瓶内各为初量 48%–52%，其余 <1%，不得提前漏液。手与桌杯、异物、双手之间的净距和释放另查。",
+    "physics": {
+      "verification": "分级查空瓶受压、静水柱重量、单相体积与液面、刚瓶倾倒、运动壳双向交换、螺旋功和完整工序。逐步比较出入库存、冲量对、接触投影、有限性、边界误差与网格/粒子同步加密。刚壁台架通过不放行全系统。",
+      "validation": "同一实物做称重、扭矩、四路夹力和液面同步试验。留出初始液位、倾速和握持强度，核对开始过口、秤曲线、余流及复盖。无实拍时只按相位、轮廓和原仿真量比对。",
+      "uncertainty_quantification": "分别建物理不确定度与数值敏感性。前者含初液量、口径、润湿、夹力与传感延迟，后者含粒距、体素、壁厚代理、恢复时间和耦合滞后。对三份质量比联合采样，报告同时达窗概率和超倒尾部风险。",
+      "dynamics": "验证两手相反的扭矩、轴向导程和盖脱离后的零螺纹力。对液体核算外部重力和壁面冲量与动量差，对壳体检查同一冲量反向施加。静水压和动态液体反力不能重复加载，单独列修正与夹持支承。"
+    },
+    "anti_cheat": [
+      {
+        "path": "用原录制触发时刻或目标比例直接分配粒子。",
+        "check": "改变液位与速度，要求触发来自实时过口测量。用世界坐标独立重建三份库存，不读取区域标签给成功分。"
+      },
+      {
+        "path": "删掉洒出粒子、直接拉回瓶内、用液面网格挡住穿壁。",
+        "check": "查逐粒子身份、移动瓶口交点、位置修正量、终态质量和冲量闭合。偏杯对照即使出了半瓶也必须失败。"
+      },
+      {
+        "path": "盖固定在手里，靠隐藏支架抗扭或按时间吸回螺纹。",
+        "check": "自由盖持有要有真实力。查瓶底净距及台面反力、右手卸载换握、相对角、螺旋反扭矩，偏心重入应失败。"
+      }
+    ],
+    "calibration": "包装工程师可用匹配的盖扭矩试验核对启闭曲线，计量人员可用称重法核查液量。原始演示 49.53% 和峰值扭矩只作实现对照，无法代替特定瓶盖与饮料的实测。",
+    "mechanisms": {
+      "success": "夹持足以承重抗扭，螺旋副按相对角释放。液量反馈提前回正，让在途液体进入杯中。重入对准后才可复盖。",
+      "failure": "夹力不足时瓶随盖转，过紧会使壁屈曲。液面塌陷、回正过晚、接杯偏置或错牙分别导致欠倒、洒出或复盖失败。",
+      "counterfactual": "去掉额外挤压、移开接杯、禁止倾倒、去除液体反馈或减少左手抗扭，针对各子机理做负对照。"
+    },
+    "rl": {
+      "observation": "两手触觉、瓶盖相对姿态、液面/杯秤和可用腕力，不给将来余滴或粒子真值。",
+      "action": "双手夹持、换握、倾角速度、提前回正与重入动作。",
+      "reward_constraints": "奖励有效开盖、净入杯量与复盖。过挤、早漏、手部互穿和杯外损失独立惩罚。不得把到达固定时间当成功。",
+      "evaluation": "对比固定倾倒时长、流量反馈控制器和分阶段策略。留出瓶口、液量、湿滑和延迟。先过守恒与留出流量，再检验低成本模型训练策略在双向模型和实机的迁移。",
+      "status": "未训练或验证策略"
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "适配层",
+      "target": "瓶架、手指和等效螺旋副",
+      "change": "设置啮合、脱离、重入三个物理状态。啮合时 z=z₀+Lθ/(2π)，把轴向载荷经 L/(2π) 换成广义力矩，计算相对惯量、摩擦与端止挡。盖/瓶受力成对输出，脱离时保留速度连续。",
+      "regression": "空载导程、反向启闭、限力打滑、悬空抗扭、偏心拒入和释放重力均要测。无需首先建全牙接触。"
+    },
+    {
+      "layer": "配置",
+      "target": "SolverImplicitMPM 与 VBD 独立试片",
+      "change": "先验静置液面、重量和自由出流。固定内腔，分别改外壁数值厚度、粒距、体素、迭代与恢复参数。控制器只读当下过口率并单独追踪落杯量。",
+      "regression": "无倾倒、偏杯、底部开孔都应被正确判别。同步细化粒子和网格，比较流量时序与最终库存。"
+    },
+    {
+      "layer": "适配层",
+      "target": "实验性 SolverCoupledProxy 与界面审计",
+      "change": "先复用官方 VBD–MPM 代理耦合。由一致的壁面位置和速度送入流体，接触冲量按实际权重回写壳体和固定颈底支承。记录同一时间步的角动量及一拍滞后，必要时子循环。",
+      "regression": "静止封液、运动壁和挤压放松分别验证。禁用回写时运动差异可见，开启后净冲量误差和穿壁都须收敛。"
+    },
+    {
+      "layer": "有条件改内核",
+      "target": "双面薄壁表示和耦合时间积分",
+      "change": "若现有代理在薄壁与窄颈漏液，补有向双面三角形边界、孔口守恒通量和壁面冲量映射。先复用原生同窗迭代和松弛，若实测仍有界面滞后或能量增益，再补完整状态回滚、界面功与迭代拒绝。",
+      "regression": "网格与时间细化时质量、流量、压力反馈和界面功稳定，落杯结果不能依赖投影回填。"
+    }
+  ],
+  "channels": [
+    {
+      "key": "dent_m",
+      "label": "指垫局部凹陷",
+      "unit": "m",
+      "instrument": "四路同步位移或多视角",
+      "proposed_min_hz": 400,
+      "definition": "相对于未加载瓶架坐标测径向压痕。四指独立保存，接口样表可按指复制。"
+    },
+    {
+      "key": "pad_N",
+      "label": "指垫法向力",
+      "unit": "N",
+      "instrument": "四路指尖测力",
+      "proposed_min_hz": 1000,
+      "definition": "压缩为正，逐指报告，与同指凹陷配对。"
+    },
+    {
+      "key": "pad_radial_N",
+      "label": "指垫径向载荷",
+      "unit": "N",
+      "instrument": "四路指面矢量力计与瓶架标记",
+      "proposed_min_hz": 1000,
+      "definition": "指垫所受合力投影到从瓶轴指向球心的水平径向，向外为正。与合力模、各接触点局部法向力之和分开。"
+    },
+    {
+      "key": "wall_max_m",
+      "label": "壳体最大位移",
+      "unit": "m",
+      "instrument": "同步多视角散斑跟踪",
+      "proposed_min_hz": 400,
+      "definition": "同一瓶架系，排除固定边界，取相对未变形状态的三维位移最大值。固定位置的单探头不足以替代。"
+    },
+    {
+      "key": "liquid_support_N",
+      "label": "液体所受竖直壁力",
+      "unit": "N",
+      "instrument": "容器六维力台与空瓶配对试验",
+      "proposed_min_hz": 1000,
+      "definition": "壁面对液体施力，向上为正。扣空瓶惯性与夹具竖向分力，动壁需做修正。台架采用流体侧冲量除步长。"
+    },
+    {
+      "key": "cap_deg",
+      "label": "瓶盖相对转角",
+      "unit": "deg",
+      "instrument": "盖、颈相位标记或编码器",
+      "proposed_min_hz": 240,
+      "definition": "盖绕瓶轴相对瓶颈的累计角，开启为正。"
+    },
+    {
+      "key": "cap_lift_m",
+      "label": "瓶盖升程",
+      "unit": "m",
+      "instrument": "轴向编码器或双视角",
+      "proposed_min_hz": 240,
+      "definition": "啮合态下相对瓶颈沿瓶轴测量。"
+    },
+    {
+      "key": "thread_Nm",
+      "label": "螺旋反扭矩",
+      "unit": "N·m",
+      "instrument": "盖扭矩计与瓶架反力计",
+      "proposed_min_hz": 2000,
+      "definition": "沿瓶轴，约定开盖时盖作用于瓶为正。"
+    },
+    {
+      "key": "tilt_deg",
+      "label": "瓶体倾角",
+      "unit": "deg",
+      "instrument": "姿态标记或 IMU",
+      "proposed_min_hz": 240,
+      "definition": "瓶轴与铅垂正向夹角。"
+    },
+    {
+      "key": "cup_fraction",
+      "label": "杯内累计质量比",
+      "unit": "1",
+      "instrument": "经动态校验的杯秤",
+      "proposed_min_hz": 100,
+      "definition": "杯内净质量除初始液体质量，冲击时另存原始载荷。"
+    },
+    {
+      "key": "retained_fraction",
+      "label": "瓶内剩余质量比",
+      "unit": "1",
+      "instrument": "瓶秤及回正停稳复称",
+      "proposed_min_hz": 100,
+      "definition": "静态复称优先。运动段由传感器融合估计时标出质量不确定度。"
+    },
+    {
+      "key": "spill_fraction",
+      "label": "杯外损失质量比",
+      "unit": "1",
+      "instrument": "接液盘与终态复称",
+      "proposed_min_hz": 100,
+      "definition": "可区分飞行、挂壁和落盘时分别记录，终态再做总量核对。"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "02",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/02.json",
+      "sha256": "4c0696a9b4ea713b2f027ebe02dc2ec6db09762c500404c7e2ee49fb0bedbe72"
+    },
+    {
+      "id": "02c",
+      "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+      "href": "evidence/protocols/02c.json",
+      "sha256": "ef752aeb0dfca1884a6d362a252318739bb874bac0886b38adf6ecd31d867e77"
+    },
+    {
+      "id": "02d",
+      "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+      "href": "evidence/protocols/02d.json",
+      "sha256": "c7b69fb1e5f9af384d71870300b45898fb909db63d5befc6c11232896df95751"
+    },
+    {
+      "id": "02e",
+      "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+      "href": "evidence/protocols/02e.json",
+      "sha256": "aed4d473f63c144fc5adb4bcceec9999e5ddf563c3d6a09b154e88ee5e9580ad"
+    },
+    {
+      "id": "02r",
+      "solver": "SolverImplicitMPM",
+      "href": "evidence/protocols/02r.json",
+      "sha256": "41797e419006626dfe683cc4a6a55aee7eea2d807d1f733dabf97c5e6a28fa3f"
+    },
+    {
+      "id": "02s",
+      "solver": "SolverMuJoCo CPU",
+      "href": "evidence/protocols/02s.json",
+      "sha256": "3b7ab05a87860eb2ec9b192598fdb029c6bd2aa019bb0450b7c16cf1a963189b"
+    },
+    {
+      "id": "02w",
+      "solver": "SolverImplicitMPM",
+      "href": "evidence/protocols/02w.json",
+      "sha256": "0dbc965e3598c892d9ced83850073a0e8e31f3398889017fac86c40db2f929ea"
+    },
+    {
+      "id": "02d-mass",
+      "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+      "href": "evidence/protocols/02d-mass.json",
+      "sha256": "a37c632deb55f63284a38af599805afcf8d7e91c828120dfa1d77a31d377e234"
+    },
+    {
+      "id": "02s-grid",
+      "solver": "SolverMuJoCo CPU",
+      "href": "evidence/protocols/02s-grid.json",
+      "sha256": "12fb84b88b4b1c96ca14d2b90f6b07e2fd37593dbeac713636a49bddef8f6d07"
+    },
+    {
+      "id": "02s-stop",
+      "solver": "SolverMuJoCo CPU",
+      "href": "evidence/protocols/02s-stop.json",
+      "sha256": "cfdd8fd9d2fe013718d26d3eac2e301fd396a9c59cc9ecb47cee70993f31ef31"
+    },
+    {
+      "id": "02w-pack",
+      "solver": "SolverImplicitMPM",
+      "href": "evidence/protocols/02w-pack.json",
+      "sha256": "393f975520b9c26ba7214982005e586c55fdb1f0fc278ea0296d079c4eee28e0"
+    },
+    {
+      "id": "02w-pour",
+      "solver": "SolverImplicitMPM",
+      "href": "evidence/protocols/02w-pour.json",
+      "sha256": "02e10c8cfdec796ff5bc655e077f8ba08eac00435e4d3ba6e05a535e171f8669"
+    }
+  ],
+  "decision": {
+    "priority": "split_and_integrate",
+    "native": "VBD 可压壳，MuJoCo 可验证啮合，MPM 在规定刚瓶轨迹下能倒约一半。",
+    "blocker": "盖脱离重入、换握和可变形带液倾倒尚未联调。",
+    "witness": "静置与两侧各压 1 N，半步后分别有 15 和 18 粒径向越界。",
+    "first_test": "空瓶与定量加液的同步压入"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 201
+  },
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C02.mp4",
+    "sha256": "1cc8ccc92725ca464c6bb14b1b36a448f6ea7cf50616a2f85c9ea74d84b898e8",
+    "duration_s": 28.04,
+    "fps": 25.0,
+    "release_item": 2,
+    "clock": "evidence/video/C02-clock.csv",
+    "thumbnail": "evidence/video/C02.jpg",
+    "clock_scope": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+    "projection_scope": "原片 1.32 至 3.68 s 挤压近景中的活动瓶壁节点。两组共用原瓶体变换，只检验局部变形。"
+  },
+  "evidence": [
+    {
+      "id": "mono-inputs",
+      "kind": "simulation_source",
+      "href": "evidence/monolithic/C02.json",
+      "label": "原案例资产清单",
+      "note": "原始仿真文件名与 SHA-256。"
+    },
+    {
+      "id": "mono-task",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/cola-pour-bimanual",
+      "label": "原任务与轨迹",
+      "note": "需要原仓库读取权限。"
+    },
+    {
+      "id": "newton-runs",
+      "kind": "simulation_result",
+      "href": "evidence/newton/C02.json",
+      "label": "Newton 逐次试验",
+      "note": "包括反例和重复，按各自局部协议判分。"
+    },
+    {
+      "id": "newton-source",
+      "kind": "code",
+      "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+      "label": "Newton 正式版源代码",
+      "note": "冻结的上游基线。"
+    },
+    {
+      "id": "projection",
+      "kind": "simulation_result",
+      "href": "evidence/projection/C02.json",
+      "label": "逐帧投影数据",
+      "note": "原片 1.32 至 3.68 s 挤压近景中的活动瓶壁节点。两组共用原瓶体变换，只检验局部变形。"
+    },
+    {
+      "id": "method-1",
+      "kind": "method_reference",
+      "href": "https://store.astm.org/d2063_d2063m-24.html",
+      "label": "ASTM D2063/D2063M-24",
+      "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+    },
+    {
+      "id": "method-2",
+      "kind": "method_reference",
+      "href": "https://doi.org/10.6028/NIST.IR.7383-2019",
+      "label": "NISTIR 7383，2019 年版",
+      "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+    },
+    {
+      "id": "coupling",
+      "kind": "simulation_result",
+      "href": "evidence/newton/coupling-diagnostics.csv",
+      "label": "额外 52 次耦合诊断",
+      "note": "独立于 597 次正式版统计。"
+    },
+    {
+      "id": "hydrostatic",
+      "kind": "simulation_result",
+      "href": "evidence/newton/hydrostatic.csv",
+      "label": "静水载荷复核",
+      "note": "解析对照，无实物数据。"
+    },
+    {
+      "id": "mj-runs",
+      "kind": "simulation_result",
+      "href": "evidence/mujoco/C02.json",
+      "label": "独立 MuJoCo 运行与对照",
+      "note": "4.0.1 的既有存档，参考 9589fcc。与 Newton 运行分列。"
+    },
+    {
+      "id": "mono-film",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/demos/pour/cola-pour-glass.mp4",
+      "label": "成片上游位置",
+      "note": "原仓库需权限。本站提供逐字节相同的成片。"
+    }
+  ],
+  "engines": [
+    {
+      "id": "monolithic",
+      "engine": "Newton Monolithic",
+      "version": "026f3881",
+      "revision": "026f388102eba1cf5712d1b68f148724f94a9391",
+      "status": "source_task",
+      "components": [
+        "Monolithic",
+        "Warp PBF"
+      ],
+      "evidence_ids": [
+        "mono-task",
+        "mono-inputs",
+        "mono-film"
+      ],
+      "scope": "原发布工序及其自身的验收口径。",
+      "result": "3,973 粒中 1,968 粒入杯，2,005 粒留瓶，入杯 145.81 mL（49.53%），无外溢。",
+      "local_changes": "Newton 的 Monolithic 专用分支。 另接 Warp PBF。"
+    },
+    {
+      "id": "vbd",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverVBD"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "四指压入薄壁瓶，336 点、624 面，带静水压对照。",
+      "result": "压入深度可比，四路反力偏高。",
+      "local_changes": "四路凹陷与径向载荷分开采集。接触刚度加倍与模量减半两组压痕差仅 0.00143 mm，力却相差近两倍。"
+    },
+    {
+      "id": "screw",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverMuJoCo CPU",
+        "mujoco-core 4.1.0"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "89 次啮合期同轴旋盖试验，未覆盖自由脱盖和重入。",
+      "result": "相对开启 270.06°、升程约 4.490 mm。去掉左手抗扭后相对角近零。",
+      "local_changes": "三自由度、标量关节等式及有限止挡。"
+    },
+    {
+      "id": "mpm",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverImplicitMPM"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "47 次静液和刚壁倒液试验。",
+      "result": "14 s 窗中体积恢复时间为 0.025 s 和关闭恢复时入杯 50.14% 和 50.06%，触发回正却差约 3 s。",
+      "local_changes": "按过口通量反馈，另行按空间归属盘点。"
+    },
+    {
+      "id": "coupled",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "diagnostic",
+      "components": [
+        "SolverCoupledProxy",
+        "SolverVBD",
+        "SolverImplicitMPM"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source",
+        "coupling",
+        "hydrostatic"
+      ],
+      "scope": "54 次实验性动壁耦合试验。",
+      "result": "0.8 s 窗和 1.25 ms 步长，静置和双侧各压 1 N 出现 15 和 18 粒径向越界。",
+      "local_changes": "另做定位与体素筛选诊断。0.625 ms 只筛定位时无越界，静水分区力仍差 23.50%。"
+    },
+    {
+      "id": "mujoco",
+      "engine": "MuJoCo",
+      "version": "4.0.1",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "MuJoCo CPU",
+        "Warp PBF"
+      ],
+      "evidence_ids": [
+        "mj-runs"
+      ],
+      "scope": "等效抓持与旋盖，Warp 独立计算液体。",
+      "result": "1,977 / 3,973 粒入杯（146.47 mL），称重增量仅 0.668 N，理论 2.974 N。",
+      "local_changes": "手部理想约束和外部粒子回写。关闭指垫仍可抬瓶开盖。"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+﻿probe,signal,unit,simulation_column,scope_zh
+03,carriage_x_m,m,carriage_x_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+03,lowest_m,m,lowest_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+03,clearance_m,m,clearance_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+03,joint_pair_z_N,N,,该协议不能给出相同口径的信号。
+03,anchor_x_N,N,,自由段合动量只能给两端合力，无法替代移动端力。
+03b,carriage_x_m,m,carriage_x_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+03b,lowest_m,m,lowest_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+03b,clearance_m,m,clearance_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+03b,joint_pair_z_N,N,inferred_total_z_N,仅自由段竖向合反力，按离散动量估算。复核末段均值和量化误差。
+03b,anchor_x_N,N,,自由段合动量只能给两端合力，无法替代移动端力。

@@ -1,0 +1,264 @@
+{
+  "case": "C01",
+  "id": "01-grid",
+  "source_sha256": "d3193f391c53abaa9ebf099eed17793bb993736ed652c12561d1776453206894",
+  "solver": "SolverVBD",
+  "representation": "27 dynamic teeth with raised welt on two elastic stitched rails, five-part dynamic slider with 6-DOF compliant drive. Applied transverse loads and spring forces, gravity off as in source. No lock constraints.",
+  "nominal": {
+    "steps_per_s": 1000,
+    "duration_s": 2.6,
+    "iterations": 32,
+    "mu": 0.08,
+    "gap_m": 0.00012,
+    "margin_m": 1.5e-05,
+    "ke_N_m": 10000,
+    "kd_Ns_m": 0.08,
+    "proof_N": 0.06,
+    "tape_ky_scale": 1.0,
+    "pull_limit_N": 7.0,
+    "sdf_res": 64,
+    "reduce": true,
+    "plain": false,
+    "tooth_contact": true,
+    "capacity": 4096,
+    "per_body": 512
+  },
+  "variants": [
+    "nominal",
+    "ke300-m0",
+    "ke300-m15",
+    "ke700-m0",
+    "ke700-m15",
+    "ke1500-m0",
+    "ke1500-m15",
+    "ke3000-m0",
+    "ke3000-m15",
+    "ke6000-m0",
+    "ke6000-m15",
+    "ke10000-m0",
+    "ke10000-m15",
+    "ke1000-m0-fine",
+    "ke1500-bvh",
+    "no-friction",
+    "zero-gap",
+    "no-reduce"
+  ],
+  "windows_s": {
+    "forward": [
+      0.06,
+      1.06
+    ],
+    "proof": [
+      1.22,
+      1.36
+    ],
+    "reverse": [
+      1.43,
+      2.43
+    ],
+    "free": [
+      2.52,
+      2.6
+    ]
+  },
+  "rules": [
+    {
+      "id": "01-grid-R01",
+      "group": "protocol",
+      "metric": "initial_engaged",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01-grid-R02",
+      "group": "protocol",
+      "metric": "proof_ok",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "01-grid-R03",
+      "group": "behavior",
+      "metric": "drop_m",
+      "original_op": ">",
+      "original_threshold": 0.04,
+      "op": ">=",
+      "threshold": 0.04000000000000001
+    },
+    {
+      "id": "01-grid-R04",
+      "group": "behavior",
+      "metric": "heading_deg",
+      "original_op": ">",
+      "original_threshold": 85,
+      "op": ">=",
+      "threshold": 85.00000000000001
+    },
+    {
+      "id": "01-grid-R05",
+      "group": "behavior",
+      "metric": "heading_deg",
+      "original_op": "<",
+      "original_threshold": 95,
+      "op": "<=",
+      "threshold": 94.99999999999999
+    },
+    {
+      "id": "01-grid-R06",
+      "group": "behavior",
+      "metric": "roll_deg",
+      "original_op": ">",
+      "original_threshold": 15,
+      "op": ">=",
+      "threshold": 15.000000000000002
+    },
+    {
+      "id": "01-grid-R07",
+      "group": "behavior",
+      "metric": "roll_deg",
+      "original_op": "<",
+      "original_threshold": 25,
+      "op": "<=",
+      "threshold": 24.999999999999996
+    },
+    {
+      "id": "01-grid-R08",
+      "group": "behavior",
+      "metric": "max_track_error_m",
+      "original_op": "<",
+      "original_threshold": 0.0015,
+      "op": "<=",
+      "threshold": 0.0014999999999999998
+    },
+    {
+      "id": "01-grid-R09",
+      "group": "behavior",
+      "metric": "min_exit_m",
+      "original_op": ">",
+      "original_threshold": 0.014,
+      "op": ">=",
+      "threshold": 0.014000000000000002
+    },
+    {
+      "id": "01-grid-R10",
+      "group": "behavior",
+      "metric": "slider_hold_peak_N",
+      "original_op": "<",
+      "original_threshold": 0.002,
+      "op": "<=",
+      "threshold": 0.0019999999999999996
+    },
+    {
+      "id": "01-grid-R11",
+      "group": "behavior",
+      "metric": "min_peak_insertion_m",
+      "original_op": ">",
+      "original_threshold": 0.00015,
+      "op": ">=",
+      "threshold": 0.00015000000000000001
+    },
+    {
+      "id": "01-grid-R12",
+      "group": "behavior",
+      "metric": "min_hold",
+      "original_op": "==",
+      "original_threshold": 13,
+      "op": "==",
+      "threshold": 13
+    },
+    {
+      "id": "01-grid-R13",
+      "group": "behavior",
+      "metric": "weakest_mean_N",
+      "original_op": ">",
+      "original_threshold": 0.009,
+      "op": ">=",
+      "threshold": 0.009000000000000001
+    },
+    {
+      "id": "01-grid-R14",
+      "group": "behavior",
+      "metric": "close_order",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "01-grid-R15",
+      "group": "behavior",
+      "metric": "open_order",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "01-grid-R16",
+      "group": "behavior",
+      "metric": "max_late",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01-grid-R17",
+      "group": "behavior",
+      "metric": "late_cross_m",
+      "original_op": "<",
+      "original_threshold": -0.0002,
+      "op": "<=",
+      "threshold": -0.00020000000000000004
+    },
+    {
+      "id": "01-grid-R18",
+      "group": "behavior",
+      "metric": "return_error_m",
+      "original_op": "<",
+      "original_threshold": 0.001,
+      "op": "<=",
+      "threshold": 0.0009999999999999998
+    },
+    {
+      "id": "01-grid-R19",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01-grid-R20",
+      "group": "numerical_guard",
+      "metric": "list_overflow",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01-grid-R21",
+      "group": "numerical_guard",
+      "metric": "hold_defect_over_proof",
+      "original_op": "<",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.09999999999999999
+    },
+    {
+      "id": "01-grid-R22",
+      "group": "numerical_guard",
+      "metric": "max_tooth_step_m",
+      "original_op": "<",
+      "original_threshold": 0.001,
+      "op": "<=",
+      "threshold": 0.0009999999999999998
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "case": "C07",
+  "id": "07-refine",
+  "source_sha256": "ddf45343630f4de4bf3b33f7e7c5225b219404dbe30a225ab935ea783933c667",
+  "solver": "SolverVBD",
+  "representation": "Prescribed sleeve position and orientation from archived FR3 FK (360 Hz). 528 free particles, 1440 tets. Gravity and contact only. No shaft-sleeve collision pair, check bore clearance independently. No transfer of deformable history.",
+  "nominal": {
+    "steps_per_s": 720,
+    "duration_s": 3,
+    "iterations": 20,
+    "E_Pa": 220000,
+    "nu": 0.4,
+    "rho_kg_m3": 1100,
+    "mu": 0.16,
+    "eps_m_s": 0.0008,
+    "radius_m": 0.0001,
+    "gap_m": 0.0009,
+    "contact_ke_N_m": 2500,
+    "contact_kd_Ns_m": 0.05,
+    "tet_damping": 0,
+    "mesh_sectors": 96,
+    "full_surface": true,
+    "press": true,
+    "capacity": 16384
+  },
+  "variants": [
+    "nominal",
+    "hz1440-i40",
+    "hz2880-i20",
+    "hz2880-i40",
+    "hz5760-i20",
+    "hz5760-i40",
+    "hz2880-vtx",
+    "hz2880-p50",
+    "hz2880-nopress"
+  ],
+  "windows_s": {
+    "approach": [
+      0,
+      0.25
+    ],
+    "down": [
+      0.25,
+      1.35
+    ],
+    "retract": [
+      1.48,
+      2.12
+    ],
+    "hold": [
+      2.12,
+      3
+    ]
+  },
+  "rules": [
+    {
+      "id": "07-refine-R01",
+      "group": "protocol",
+      "metric": "bore_clearance_m",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "07-refine-R02",
+      "group": "behavior",
+      "metric": "stretch_peak",
+      "original_op": ">",
+      "original_threshold": 0.05,
+      "op": ">=",
+      "threshold": 0.05000000000000001
+    },
+    {
+      "id": "07-refine-R03",
+      "group": "behavior",
+      "metric": "recovery",
+      "original_op": ">",
+      "original_threshold": 0.03,
+      "op": ">=",
+      "threshold": 0.030000000000000002
+    },
+    {
+      "id": "07-refine-R04",
+      "group": "behavior",
+      "metric": "captured_min",
+      "original_op": "==",
+      "original_threshold": 48,
+      "op": "==",
+      "threshold": 48
+    },
+    {
+      "id": "07-refine-R05",
+      "group": "behavior",
+      "metric": "peak_push_N",
+      "original_op": ">",
+      "original_threshold": 0.05,
+      "op": ">=",
+      "threshold": 0.05000000000000001
+    },
+    {
+      "id": "07-refine-R06",
+      "group": "behavior",
+      "metric": "free_gap_m",
+      "original_op": ">",
+      "original_threshold": 0.01,
+      "op": ">=",
+      "threshold": 0.010000000000000002
+    },
+    {
+      "id": "07-refine-R07",
+      "group": "behavior",
+      "metric": "released_peak_N",
+      "original_op": "<",
+      "original_threshold": 0.01,
+      "op": "<=",
+      "threshold": 0.009999999999999998
+    },
+    {
+      "id": "07-refine-R08",
+      "group": "behavior",
+      "metric": "drift_m",
+      "original_op": "<",
+      "original_threshold": 0.0005,
+      "op": "<=",
+      "threshold": 0.0004999999999999999
+    },
+    {
+      "id": "07-refine-R09",
+      "group": "numerical_guard",
+      "metric": "overlap_m",
+      "original_op": "<",
+      "original_threshold": 0.00055,
+      "op": "<=",
+      "threshold": 0.0005499999999999999
+    },
+    {
+      "id": "07-refine-R10",
+      "group": "numerical_guard",
+      "metric": "J_min",
+      "original_op": ">",
+      "original_threshold": 0.2,
+      "op": ">=",
+      "threshold": 0.20000000000000004
+    },
+    {
+      "id": "07-refine-R11",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "07-refine-R12",
+      "group": "numerical_guard",
+      "metric": "hold_force_error_over_weight",
+      "original_op": "<=",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.1
+    }
+  ]
+}

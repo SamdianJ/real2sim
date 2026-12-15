@@ -1,0 +1,286 @@
+{
+  "id": "08",
+  "task": "dual-franka-coolant-hose",
+  "scope_commit": "09c621d9a5ac47813a9ad2ca3f83d899c3292358",
+  "sources": [
+    {
+      "path": "tasks/dual-franka-coolant-hose/evidence/assembly.json",
+      "sha256": "7f3dbdd1ab3681dafa6348c0a2a0d4f314dd61d470d257dd5728df574da69974",
+      "bytes": 2081,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-coolant-hose/evidence/clearance.json",
+      "sha256": "8121d47abf82ca93025d92343b726b071405b2107a8767710f966d5d2d635076",
+      "bytes": 712,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-coolant-hose/evidence/far.json",
+      "sha256": "5e49002ce91aa3890abc73d7b52b2a997e5be11dd38eb530b1bcb5d1d4191fcb",
+      "bytes": 970,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-coolant-hose/evidence/far.npz",
+      "sha256": "e70d0a9090c4604f88d6f7490b6c8b91468a2625b1392c752048b0916c180660",
+      "bytes": 13303611,
+      "matches_ref": true,
+      "fields": {
+        "t": [
+          "float64",
+          [
+            661
+          ]
+        ],
+        "x": [
+          "float32",
+          [
+            661,
+            1800,
+            3
+          ]
+        ],
+        "q": [
+          "float32",
+          [
+            661,
+            18
+          ]
+        ],
+        "target_q": [
+          "float64",
+          [
+            661,
+            18
+          ]
+        ],
+        "target_qd": [
+          "float64",
+          [
+            661,
+            18
+          ]
+        ],
+        "poses": [
+          "float64",
+          [
+            661,
+            2,
+            11,
+            7
+          ]
+        ],
+        "load": [
+          "float64",
+          [
+            661,
+            4,
+            3
+          ]
+        ],
+        "publication": [
+          "<U16",
+          [
+            661
+          ]
+        ],
+        "rest": [
+          "float64",
+          [
+            1800,
+            3
+          ]
+        ],
+        "tets": [
+          "int32",
+          [
+            5280,
+            4
+          ]
+        ],
+        "faces": [
+          "int32",
+          [
+            3600,
+            3
+          ]
+        ],
+        "spacing": [
+          "float64",
+          [
+            45
+          ]
+        ],
+        "pad_local": [
+          "float64",
+          [
+            8,
+            7
+          ]
+        ],
+        "link_names": [
+          "<U15",
+          [
+            11
+          ]
+        ],
+        "grip_offset": [
+          "float64",
+          []
+        ],
+        "profile": [
+          "float64",
+          [
+            19,
+            2
+          ]
+        ],
+        "sectors": [
+          "int64",
+          []
+        ]
+      }
+    },
+    {
+      "path": "tasks/dual-franka-coolant-hose/evidence/near.json",
+      "sha256": "c020a3c482f0dbed6b3bb219081ed466024816daf70de0609c7f0a26f30ad205",
+      "bytes": 814,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-coolant-hose/evidence/near.npz",
+      "sha256": "7e2bb996c2a14d6b38eeb9536a43b801313980e6b1057b2e2fbdbbaeb4f0e292",
+      "bytes": 13395810,
+      "matches_ref": true,
+      "fields": {
+        "t": [
+          "float64",
+          [
+            661
+          ]
+        ],
+        "x": [
+          "float32",
+          [
+            661,
+            1800,
+            3
+          ]
+        ],
+        "q": [
+          "float32",
+          [
+            661,
+            18
+          ]
+        ],
+        "target_q": [
+          "float64",
+          [
+            661,
+            18
+          ]
+        ],
+        "target_qd": [
+          "float64",
+          [
+            661,
+            18
+          ]
+        ],
+        "poses": [
+          "float64",
+          [
+            661,
+            2,
+            11,
+            7
+          ]
+        ],
+        "load": [
+          "float64",
+          [
+            661,
+            4,
+            3
+          ]
+        ],
+        "publication": [
+          "<U16",
+          [
+            661
+          ]
+        ],
+        "rest": [
+          "float64",
+          [
+            1800,
+            3
+          ]
+        ],
+        "tets": [
+          "int32",
+          [
+            5280,
+            4
+          ]
+        ],
+        "faces": [
+          "int32",
+          [
+            3600,
+            3
+          ]
+        ],
+        "spacing": [
+          "float64",
+          [
+            45
+          ]
+        ],
+        "pad_local": [
+          "float64",
+          [
+            8,
+            7
+          ]
+        ],
+        "link_names": [
+          "<U15",
+          [
+            11
+          ]
+        ],
+        "grip_offset": [
+          "float64",
+          []
+        ],
+        "profile": [
+          "float64",
+          [
+            19,
+            2
+          ]
+        ],
+        "sectors": [
+          "int64",
+          []
+        ]
+      }
+    }
+  ],
+  "video": {
+    "path": "tasks/dual-franka-coolant-hose/media/dual-franka-coolant-hose.mp4",
+    "sha256": "639b6537b1795b1941c906e4060504a64420991007bbdeb7dc4745076a5f22c9",
+    "bytes": 853418,
+    "matches_ref": true,
+    "frames": 168,
+    "duration_s": 7.0,
+    "fps": 24.0,
+    "size": [
+      1320,
+      850
+    ]
+  }
+}

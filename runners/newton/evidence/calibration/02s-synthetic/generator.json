@@ -1,0 +1,31 @@
+{
+  "sources": {
+    "fit": {
+      "input": "evidence/probes/screw-stop/02s-nominal/trace.csv",
+      "trace_sha": "ccfb431f21518d53bb21d976ce8d8ce5683a03711535f0d75f5f32f6fe076441",
+      "sigma": {
+        "cap_deg": 0.2,
+        "cap_lift_m": 1.5e-05,
+        "thread_Nm": 0.0008
+      },
+      "seed": 364523
+    },
+    "holdout": {
+      "input": "evidence/probes/screw-stop/02s-up/trace.csv",
+      "trace_sha": "bb2899ba7858b1eb4baf3c99b093fee7ca8ca3a594d987cb2bd8e9593ae04067",
+      "sigma": {
+        "cap_deg": 0.2,
+        "cap_lift_m": 1.5e-05,
+        "thread_Nm": 0.0008
+      },
+      "seed": 364524
+    }
+  },
+  "expected_label": "L1C1D1",
+  "known_parameters": {
+    "lead_m": 0.006,
+    "running_Nm": 0.019,
+    "viscous_Nms": 0.005
+  },
+  "caveat": "嵌入候选族的同源仿真。只检验算法与数据流，不证明真实参数可辨识或实物确认。"
+}

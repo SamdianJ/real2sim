@@ -1,0 +1,244 @@
+{
+  "case": "C02",
+  "id": "02s-stop",
+  "source_sha256": "cfdd8fd9d2fe013718d26d3eac2e301fd396a9c59cc9ecb47cee70993f31ef31",
+  "solver": "SolverMuJoCo CPU",
+  "representation": "Engaged cap fixture, 3 unconstrained generalized coordinates before equality. Coaxial yaw, relative cap angle and axial slide. Joint equality by Newton SolverMuJoCo on CPU. Free rotation under opposing finite torques. No angle resets, motion replay or prescribed body states.",
+  "nominal": {
+    "steps_per_s": 2000,
+    "duration_s": 9.4,
+    "iterations": 32,
+    "lead_m": 0.006,
+    "screw": true,
+    "solref_s": 0.002,
+    "impedance": 0.9999,
+    "limit_ke": 50.0,
+    "limit_kd": 0.5477225575051661,
+    "bottle_I_kgm2": 0.0002,
+    "cap_I_kgm2": 0.00012,
+    "axial_mass_kg": 0.005,
+    "left_k_Nm": 1.6,
+    "left_d_Nms": 0.023,
+    "left_cap_Nm": 0.075,
+    "right_cap_Nm": 0.055,
+    "break_Nm": 0.034,
+    "static_Nm": 0.024,
+    "running_Nm": 0.019,
+    "viscous_Nms": 0.005,
+    "axial_N": -2.0
+  },
+  "variants": [
+    "nominal",
+    "k10-1000Hz",
+    "k10-2000Hz",
+    "k10-4000Hz",
+    "k10-8000Hz",
+    "k50-1000Hz",
+    "k50-4000Hz",
+    "k50-8000Hz",
+    "k200-1000Hz",
+    "k200-2000Hz",
+    "k200-4000Hz",
+    "k200-8000Hz",
+    "k500-1000Hz",
+    "k500-2000Hz",
+    "k500-4000Hz",
+    "k500-8000Hz",
+    "heavy",
+    "light",
+    "up",
+    "weak",
+    "no-left",
+    "no-screw"
+  ],
+  "windows_s": {
+    "opening": [
+      0.25,
+      4.21
+    ],
+    "off1": [
+      1.98,
+      2.49
+    ],
+    "open_wait": [
+      4.5,
+      4.6
+    ],
+    "closing": [
+      4.85,
+      8.81
+    ],
+    "off2": [
+      6.58,
+      7.09
+    ],
+    "release": [
+      9.2,
+      9.4
+    ]
+  },
+  "rules": [
+    {
+      "id": "02s-stop-R01",
+      "group": "protocol",
+      "metric": "correct_drive",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "02s-stop-R02",
+      "group": "protocol",
+      "metric": "regrip_max_Nm",
+      "original_op": "<",
+      "original_threshold": 1e-05,
+      "op": "<=",
+      "threshold": 9.999999999999999e-06
+    },
+    {
+      "id": "02s-stop-R03",
+      "group": "behavior",
+      "metric": "open_min_deg",
+      "original_op": ">",
+      "original_threshold": 268.0,
+      "op": ">=",
+      "threshold": 268.00000000000006
+    },
+    {
+      "id": "02s-stop-R04",
+      "group": "behavior",
+      "metric": "open_max_deg",
+      "original_op": "<",
+      "original_threshold": 272.0,
+      "op": "<=",
+      "threshold": 271.99999999999994
+    },
+    {
+      "id": "02s-stop-R05",
+      "group": "behavior",
+      "metric": "open_lift_error_m",
+      "original_op": "<",
+      "original_threshold": 5e-05,
+      "op": "<=",
+      "threshold": 4.9999999999999996e-05
+    },
+    {
+      "id": "02s-stop-R06",
+      "group": "behavior",
+      "metric": "close_max_deg",
+      "original_op": "<",
+      "original_threshold": 2.0,
+      "op": "<=",
+      "threshold": 1.9999999999999998
+    },
+    {
+      "id": "02s-stop-R07",
+      "group": "behavior",
+      "metric": "lead_residual_m",
+      "original_op": "<",
+      "original_threshold": 5e-05,
+      "op": "<=",
+      "threshold": 4.9999999999999996e-05
+    },
+    {
+      "id": "02s-stop-R08",
+      "group": "behavior",
+      "metric": "brace_max_deg",
+      "original_op": "<",
+      "original_threshold": 5.0,
+      "op": "<=",
+      "threshold": 4.999999999999999
+    },
+    {
+      "id": "02s-stop-R09",
+      "group": "behavior",
+      "metric": "left_opposes_fraction",
+      "original_op": ">",
+      "original_threshold": 0.95,
+      "op": ">=",
+      "threshold": 0.9500000000000001
+    },
+    {
+      "id": "02s-stop-R10",
+      "group": "behavior",
+      "metric": "stroke_count",
+      "original_op": "==",
+      "original_threshold": 4,
+      "op": "==",
+      "threshold": 4
+    },
+    {
+      "id": "02s-stop-R11",
+      "group": "behavior",
+      "metric": "regrip_slip_deg",
+      "original_op": "<",
+      "original_threshold": 1.0,
+      "op": "<=",
+      "threshold": 0.9999999999999999
+    },
+    {
+      "id": "02s-stop-R12",
+      "group": "numerical_guard",
+      "metric": "algorithm_lead_error_m",
+      "original_op": "<",
+      "original_threshold": 5e-05,
+      "op": "<=",
+      "threshold": 4.9999999999999996e-05
+    },
+    {
+      "id": "02s-stop-R13",
+      "group": "numerical_guard",
+      "metric": "axial_impulse_rel",
+      "original_op": "<",
+      "original_threshold": 0.001,
+      "op": "<=",
+      "threshold": 0.0009999999999999998
+    },
+    {
+      "id": "02s-stop-R14",
+      "group": "numerical_guard",
+      "metric": "angular_impulse_rel",
+      "original_op": "<",
+      "original_threshold": 0.001,
+      "op": "<=",
+      "threshold": 0.0009999999999999998
+    },
+    {
+      "id": "02s-stop-R15",
+      "group": "numerical_guard",
+      "metric": "transfer_imbalance_Nm",
+      "original_op": "<",
+      "original_threshold": 1e-05,
+      "op": "<=",
+      "threshold": 9.999999999999999e-06
+    },
+    {
+      "id": "02s-stop-R16",
+      "group": "numerical_guard",
+      "metric": "peak_overtravel_deg",
+      "original_op": "<",
+      "original_threshold": 0.5,
+      "op": "<=",
+      "threshold": 0.49999999999999994
+    },
+    {
+      "id": "02s-stop-R17",
+      "group": "numerical_guard",
+      "metric": "state_projection_error",
+      "original_op": "<",
+      "original_threshold": 1e-05,
+      "op": "<=",
+      "threshold": 9.999999999999999e-06
+    },
+    {
+      "id": "02s-stop-R18",
+      "group": "numerical_guard",
+      "metric": "warnings",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    }
+  ]
+}

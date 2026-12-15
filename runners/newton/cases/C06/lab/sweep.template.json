@@ -1,0 +1,47 @@
+{
+  "case_id": "MNT-06",
+  "protocol": "06j",
+  "base_variant": "nominal",
+  "purpose": "按网格冻结单边系数，再改变落料路径。",
+  "candidates": [
+    {
+      "label": "P1",
+      "parameters": {
+        "edge_ke_N": 0.00065
+      }
+    },
+    {
+      "label": "P2",
+      "parameters": {
+        "edge_ke_N": 0.0013
+      }
+    },
+    {
+      "label": "P3",
+      "parameters": {
+        "edge_ke_N": 0.0026
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "label": "direct",
+      "split": "fit",
+      "inputs": {
+        "mode": "direct"
+      }
+    },
+    {
+      "label": "progressive",
+      "split": "holdout",
+      "inputs": {
+        "mode": "progressive"
+      }
+    }
+  ],
+  "signals": [
+    "all",
+    "opposing_min_N",
+    "gap_m"
+  ]
+}

@@ -1,0 +1,13 @@
+﻿key,label,unit,instrument,proposed_min_hz,definition
+dent_m,Local indentation,m,Four synchronized displacement probes or multiple views,400,Radial dent in the unloaded carrier frame. Keep a separate record per finger.
+pad_N,Pad normal,N,Four fingertip sensors,1000,Positive in compression. Pair with the same finger’s indentation.
+pad_radial_N,Pad radial load,N,Four vector sensors and carrier marks,1000,Project the resultant on the horizontal radius from bottle axis to pad center. Outward is positive. Keep magnitude and summed contact normals separate.
+wall_max_m,Maximum shell displacement,m,Synchronized multiview speckle tracking,400,"In the carrier frame find the maximum three-dimensional displacement from rest, excluding fixed boundaries. A fixed probe cannot measure this field."
+liquid_support_N,Vertical wall force on liquid,N,Container wrench plate and paired empty run,1000,"Up is positive. Correct empty-bottle inertia, fixture force and moving walls. The rig divides fluid-side impulse by step."
+cap_deg,Relative cap angle,deg,Phase marks or encoders on cap and neck,240,Accumulated rotation relative to neck around the bottle axis. Positive for opening.
+cap_lift_m,Cap lift,m,Axial encoder or stereo,240,Measure relative to neck along the bottle axis during engagement.
+thread_Nm,Thread reaction torque,N·m,Cap torque and carrier force sensors,2000,About the axis. Cap torque on the bottle during opening is positive.
+tilt_deg,Bottle tilt,deg,Pose markers or IMU,240,Angle between bottle axis and upward vertical.
+cup_fraction,Captured mass fraction,1,Dynamically calibrated cup scale,100,Net captured mass over initial liquid mass. Store impact loads separately.
+retained_fraction,Remaining mass fraction,1,Bottle scale and settled reweigh,100,Prefer static reweighing. State uncertainty when fusing dynamic sensors.
+spill_fraction,Lost mass fraction,1,Catch tray and final reweigh,100,"Separate airborne droplets, film and tray where possible. Reconcile final inventory."

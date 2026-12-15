@@ -1,0 +1,291 @@
+{
+  "case": "C04",
+  "version": "4.0.1",
+  "reference_commit": "9589fcc10e9b6746814bb89e703dfd560623fcbd",
+  "sources": [
+    {
+      "source": "outputs/dual-franka-wire-routing/summary.json",
+      "sha256": "19625a1d3cb3b0f8ed6053d3a9ed0a3e850cbfdb8b216615d3b7ec19b4e103ec",
+      "record": {
+        "task": "dual-franka-wire-routing",
+        "variant": null,
+        "engine": "4.0.1",
+        "dt_s": 0.002,
+        "steps": 3500,
+        "duration_s": 6.999999999999451,
+        "metrics": {
+          "first_load_s": [
+            1.5840000000000012,
+            3.1339999999998764,
+            4.483999999999728
+          ],
+          "minimum_hold_load_N": [
+            0.7631234750639129,
+            1.0061435093365831,
+            1.3956034894270053
+          ],
+          "final_side_offset_m": [
+            0.042852835832277614,
+            -0.042358802208164126,
+            0.04230281339256858
+          ]
+        },
+        "checks": {
+          "ordered_contact": true,
+          "sustained_load": true,
+          "s_route": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "source": "validation/routing.json",
+      "sha256": "b12d68eec360526e2e57334b16b7b7f8e077c7e05838b4712fc8cf4f3f4cf507",
+      "record": {
+        "engine": "4.0.1",
+        "experiment": "routing",
+        "result": {
+          "nominal": {
+            "dt_s": 0.002,
+            "task_metrics": {
+              "first_load_s": [
+                1.5840000000000012,
+                3.1339999999998764,
+                4.483999999999728
+              ],
+              "minimum_hold_load_N": [
+                0.7631234750639129,
+                1.0061435093365831,
+                1.3956034894270053
+              ],
+              "final_side_offset_m": [
+                0.042852835832277614,
+                -0.042358802208164126,
+                0.04230281339256858
+              ]
+            },
+            "task_gates": {
+              "ordered_contact": true,
+              "sustained_load": true,
+              "s_route": true
+            },
+            "fr3": {
+              "joints": [
+                "arm0_fr3_joint1",
+                "arm0_fr3_joint2",
+                "arm0_fr3_joint3",
+                "arm0_fr3_joint4",
+                "arm0_fr3_joint5",
+                "arm0_fr3_joint6",
+                "arm0_fr3_joint7",
+                "arm1_fr3_joint1",
+                "arm1_fr3_joint2",
+                "arm1_fr3_joint3",
+                "arm1_fr3_joint4",
+                "arm1_fr3_joint5",
+                "arm1_fr3_joint6",
+                "arm1_fr3_joint7"
+              ],
+              "peak_speed_rad_s": [
+                1.7017007901816252,
+                0.7258268709365083,
+                1.330587838750282,
+                0.4514368167019678,
+                0.6101600568622774,
+                0.7839651803854922,
+                0.7253876850137428,
+                0.8454743184492062,
+                1.471274290633324,
+                0.7094064887258915,
+                0.28566468239341136,
+                0.6412677439352544,
+                0.633714130099786,
+                1.9486892958392843
+              ],
+              "peak_accel_rad_s2": [
+                6.896384555198365,
+                8.113225251150443,
+                7.034914348228671,
+                2.0572120305437784,
+                5.230184519458222,
+                9.611040593740638,
+                7.488508864764848,
+                81.80587453448072,
+                13.814749099678156,
+                96.02427829678574,
+                10.41304250450417,
+                115.68555202483127,
+                17.79246730480106,
+                138.8129647422255
+              ],
+              "peak_effort_including_gravcomp_Nm": [
+                23.654511320750316,
+                26.19811588784601,
+                24.403659803720817,
+                21.342733333260966,
+                8.571158104924931,
+                8.80378887512323,
+                9.64231055205159,
+                20.949458271720687,
+                31.01809217229786,
+                30.835406452267218,
+                20.656810232627215,
+                34.352422915428775,
+                8.824910798535702,
+                32.98525678288518
+              ],
+              "seconds_over_speed_accel_effort": [
+                0.0,
+                0.134,
+                0.314
+              ],
+              "seconds_over_directional_speed": 0.0,
+              "seconds_outside_position_range": 0.0
+            },
+            "peak_abs_segment_strain_pct": 4.05823738081279,
+            "peak_whole_length_change_pct": 3.425793502792107,
+            "peak_guide_penetration_mm": [
+              0.5612184586725257,
+              0.5455050322448751,
+              0.5674822770667665
+            ],
+            "maximum_plane_offset_mm": 15.360801236044926,
+            "hold_min_net_normal_N": [
+              0.6866686334099418,
+              0.9219365729803989,
+              1.278695098499872
+            ],
+            "substep_peak_guide_penetration_mm": [
+              0.7276513510945313,
+              0.7211587320848645,
+              0.5674822770667665
+            ],
+            "substep_maximum_plane_offset_mm": 15.371050041960945,
+            "substep_hold_min_net_normal_N": [
+              0.6824583087638098,
+              0.9219365729803989,
+              1.279247956237354
+            ],
+            "substep_first_net_normal_s": [
+              1.5840000000000012,
+              3.109999999999879,
+              4.4539999999997315
+            ],
+            "arm_mesh_min_board_and_guide_gap_mm": [
+              115.38712837085349,
+              8.495407546691633
+            ]
+          },
+          "half": {
+            "dt_s": 0.001,
+            "task_metrics": {
+              "first_load_s": [
+                1.6669999999999272,
+                3.1169999999997677,
+                4.449999999999821
+              ],
+              "minimum_hold_load_N": [
+                0.7675240337737688,
+                1.0196587318384347,
+                1.3627585030926959
+              ],
+              "final_side_offset_m": [
+                0.042846026261966985,
+                -0.04235006542785291,
+                0.042331222807037716
+              ]
+            },
+            "task_gates": {
+              "ordered_contact": true,
+              "sustained_load": true,
+              "s_route": true
+            },
+            "peak_abs_segment_strain_pct": 3.892077086424295,
+            "peak_whole_length_change_pct": 3.4199044104993526,
+            "peak_guide_penetration_mm": [
+              0.319422454388478,
+              0.29118909502171,
+              0.22565994470138268
+            ],
+            "maximum_plane_offset_mm": 13.326092041895443,
+            "hold_min_net_normal_N": [
+              0.6905668867731307,
+              0.929495398410908,
+              1.248595460480865
+            ],
+            "substep_peak_guide_penetration_mm": [
+              0.36485904919327655,
+              0.48846129261722465,
+              0.2843326680989078
+            ],
+            "substep_maximum_plane_offset_mm": 13.328062339172442,
+            "substep_hold_min_net_normal_N": [
+              0.6905668867731307,
+              0.9257300695177615,
+              1.2488682838835454
+            ],
+            "substep_first_net_normal_s": [
+              1.5799999999999368,
+              3.1089999999997686,
+              4.449999999999821
+            ]
+          },
+          "control": {
+            "dt_s": 0.002,
+            "task_metrics": {
+              "first_load_s": [
+                -1,
+                -1,
+                -1
+              ],
+              "minimum_hold_load_N": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "final_side_offset_m": [
+                -0.2032354502195095,
+                -0.18876841885157442,
+                -0.1824789727880975
+              ]
+            },
+            "task_gates": {
+              "ordered_contact": false,
+              "sustained_load": false,
+              "s_route": false
+            },
+            "peak_abs_segment_strain_pct": 3.4979101159504866,
+            "peak_whole_length_change_pct": 3.425793502792107,
+            "peak_guide_penetration_mm": [
+              27.075740814173454,
+              0.0,
+              27.095400284294566
+            ],
+            "maximum_plane_offset_mm": 0.6253462951596456,
+            "hold_min_net_normal_N": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "substep_peak_guide_penetration_mm": [
+              27.112182073829693,
+              0.0,
+              27.15208012777465
+            ],
+            "substep_maximum_plane_offset_mm": 0.6262741247795578,
+            "substep_hold_min_net_normal_N": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "substep_first_net_normal_s": [
+              -1.0,
+              -1.0,
+              -1.0
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

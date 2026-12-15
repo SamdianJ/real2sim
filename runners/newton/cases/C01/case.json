@@ -1,0 +1,3966 @@
+{
+  "id": "MNT-01",
+  "version": "1.0.0",
+  "kind": "derived_probe",
+  "title": "旅行包开合与放瓶",
+  "scenario": "bag-bottle",
+  "source": {
+    "path": "demos/zipper/bag-bottle.mp4",
+    "sha256": "b5cc2bcd967bc48bcca9649dad0d2aeaed1add854ae2ff203dca3f9182099a94",
+    "duration_s": 20.2,
+    "fps": 24.0,
+    "segment_s": [
+      0.0,
+      20.2
+    ],
+    "origin": "archived_simulation_video",
+    "pts_map": "evidence/video/01-clock.csv",
+    "reviewed_frames": [
+      "evidence/video/01-overview.jpg",
+      "evidence/video/01-events.jpg"
+    ],
+    "observations": [
+      "片时 3.33–4.25 s 拉头从顶边接近弧肩，露出开口。7.50 s 左右夹具移到包口提耳。",
+      "片时 10.38–11.29 s 瓶从开口下送，随后切剖视，瓶在包内。16.00–16.92 s 拉头逆向通过顶边。"
+    ],
+    "limits": "切镜、局部遮挡、蒙皮和剖视会改变可见轮廓。齿肩三维搭接、内衬接触力与夹紧力需从独立状态量或实测取得。",
+    "review_samples": [
+      {
+        "video_s": 3.333333,
+        "simulation_s": 2.268
+      },
+      {
+        "video_s": 3.708333,
+        "simulation_s": 2.612
+      },
+      {
+        "video_s": 4.25,
+        "simulation_s": 3.112
+      },
+      {
+        "video_s": 7.5,
+        "simulation_s": 6.112
+      },
+      {
+        "video_s": 8.416667,
+        "simulation_s": 6.956
+      },
+      {
+        "video_s": 8.875,
+        "simulation_s": 7.38
+      },
+      {
+        "video_s": 10.375,
+        "simulation_s": 8.764
+      },
+      {
+        "video_s": 10.791667,
+        "simulation_s": 9.148
+      },
+      {
+        "video_s": 11.291667,
+        "simulation_s": 9.608
+      },
+      {
+        "video_s": 16.0,
+        "simulation_s": 13.952
+      },
+      {
+        "video_s": 16.458333,
+        "simulation_s": 14.376
+      },
+      {
+        "video_s": 16.916667,
+        "simulation_s": 14.796
+      }
+    ]
+  },
+  "task": "FR3 先捏住旅行包竖式拉片，沿双圆肩把全部齿位解开，再换抓包口提耳。打开后从架上提起样品瓶，让它完整穿过包口，松爪落稳。最后合上包边、反向拉链并释放，撤手后齿肩持续承载，瓶留在包内。",
+  "initial": "包底固定在台面，包边关闭，样品瓶立于架上。正式场景有 103 颗齿和 51 个交错啮合位，行程 224.67 mm。发布案例与独立 13 位机构台架各有独立时钟和尺寸。",
+  "boundary": "正式基准采用双 R25 mm 圆肩和 0.82 倍五金，袋口一侧可绕轴展开。单 R25 弯、扭转 20° 的台架有 13+14 齿。双肩台架保留 51+52 齿，分别从公开初态和无硬齿相交的替代装配出发，固定包边，用限力驱动和被动端点止挡。两种台架均不加重力，软支承代替整包。静态重启只用一个已扣合初态，不能证明进齿。",
+  "entities": [
+    {
+      "name": "一台 FR3 与夹持工具",
+      "classification": "刚体铰链",
+      "state": "关节角、速度、末端位姿及夹具开度，若带测力再记驱动与外力。",
+      "standardization": "量产机械臂，末端工装以现场装配为准。",
+      "geometry_evidence": "原案例使用 FR3 资产或运动学，缺本工位的校准外参和装配公差。",
+      "material_hypothesis": "连杆按刚体，指垫材质与涂层待核。",
+      "unresolved": "腕部柔顺、载荷、伺服带宽、指面摩擦。"
+    },
+    {
+      "name": "拉头、竖式拉片与止口",
+      "classification": "纯刚体",
+      "state": "沿缝弧长、空间姿态、拉片受力、止口误差及 Y 槽内各齿接触。",
+      "standardization": "有独立设计，未给商品型号。",
+      "geometry_evidence": "有五件式拉头几何、轨道解析标架与展示资产。缺实物配合公差。",
+      "material_hypothesis": "金属或工程塑料均可能，先作刚体。",
+      "unresolved": "拉片活动间隙、内壁粗糙、铸造倒角和磨损。"
+    },
+    {
+      "name": "两列错位链齿",
+      "classification": "纯刚体",
+      "state": "独立刚体位姿与相邻倒扣搭接、接触反力和打开顺序。",
+      "standardization": "非公开料号的自定义齿模。",
+      "geometry_evidence": "有 STL 与闭合三角面。局部台架齿距 4.6 mm，旅行包按 41/50 缩放为约 3.772 mm。",
+      "material_hypothesis": "可假设注塑或金属硬齿，需实物确认。",
+      "unresolved": "小齿弹性、倒扣公差、局部破坏和永久变形。"
+    },
+    {
+      "name": "两侧织带、缝线与根部",
+      "classification": "1D deformable",
+      "state": "沿弧长跟踪齿根偏移、根部转角、张力和端部约束。",
+      "standardization": "缝制结构。",
+      "geometry_evidence": "台架有离散弹性支承和相邻齿根关系，缺真实织带截面。",
+      "material_hypothesis": "纺织带等效为沿缝顺应支承。",
+      "unresolved": "缝合松弛、伸缩各向异性、扭转和摩擦。"
+    },
+    {
+      "name": "包口活动边与提耳",
+      "classification": "刚体铰链",
+      "state": "开口角、角速度、提耳夹力与开合力矩。",
+      "standardization": "工位等效机构。",
+      "geometry_evidence": "有转轴和约 19° 开度目标。真实包不一定存在离散铰链。",
+      "material_hypothesis": "原方案为带扭矩和止挡的等效硬边。",
+      "unresolved": "包边屈曲、拉链对开口的抵抗力与回位迟滞。"
+    },
+    {
+      "name": "包身和内衬",
+      "classification": "2D deformable(shell)",
+      "state": "随缝口运动的曲面、口沿间距、瓶与内衬间隙及接触。",
+      "standardization": "定制软包。",
+      "geometry_evidence": "有蒙皮、几何检查面及简化内衬，未提供裁片、层合与车缝图。",
+      "material_hypothesis": "可按织物壳扩展。原视觉蒙皮不等于已求解完整布料。",
+      "unresolved": "厚衬局部压缩、褶皱、自接触、袋底摩擦。"
+    },
+    {
+      "name": "样品瓶、搁架和包底",
+      "classification": "纯刚体",
+      "state": "瓶高 26 mm，最大外径 10.8 mm，质量 4 g。记录质心、倾角、双指夹力和架/底两路支反力。",
+      "standardization": "示例瓶与工装，非已核实标准件。",
+      "geometry_evidence": "fixture.py 有回转轮廓、架位和放置目标。无真实物料图。",
+      "material_hypothesis": "按封闭刚体，玻璃或塑料无法由渲染确定。",
+      "unresolved": "摩擦、质量分布、瓶内晃动和落底缓冲。"
+    }
+  ],
+  "physics": {
+    "behavior": "夹持摩擦与顺应牵引驱动拉头穿过弯肩。Y 槽必须让两排齿依次分流或汇合，倒扣承担离开拉头后的横向载荷。换抓时包边受到带根反力。瓶在重力下由指腹摩擦提起，经口沿后转由包底支撑。",
+    "proposed_model": "保留三维倒扣、弹性齿根和自由拉头，按几何与载荷识别每个齿位。原演示用对向压缩量和限幅力矩近似抓取，包边为等效转动副，内衬采用简化接触。新台架先把进齿、静态保持和反向解齿分开，整包再接可测量夹具与瓶。",
+    "omissions": "已测试双肩全长开合。核心试验省略完整 FR3、织带连续面、开口与内衬动力学和全程换抓。齿肩细部弹塑性、车缝与纱线损伤需要额外试片。若采用离散啮合状态机，不能据它证明真实倒扣力。"
+  },
+  "stages": [
+    {
+      "phase": "抓片并开链",
+      "window_s": [
+        0,
+        4.32
+      ],
+      "command": "双面夹拉片，沿弧线带载移动到对端。",
+      "interaction_force": "夹爪法向压紧，切向拉力受摩擦限幅，导槽分离两列齿，带根提供回复。",
+      "expected_response": "逐位 51→0，开口大幅展开前必须解完。",
+      "readout": "分开记录两垫较小压紧力与沿轨牵引力。量每齿解锁时刻、累计带载行程和相对滑移。"
+    },
+    {
+      "phase": "换抓并展开包边",
+      "window_s": [
+        4.32,
+        6.98
+      ],
+      "command": "松拉片、越肩、夹提耳，6.172–6.648 s 展开。",
+      "interaction_force": "提耳切向力经力臂形成开口力矩，与角阻尼、缝带拉力及止挡平衡。",
+      "expected_response": "包边开到约 19° 后撤爪，齿尖全长分开。",
+      "readout": "量提耳两侧压力、开度和最小内齿间隙，查手掌与包面的净空。"
+    },
+    {
+      "phase": "抓瓶、抬升、转移",
+      "window_s": [
+        6.98,
+        8.632
+      ],
+      "command": "靠近架上瓶，7.684 s 起夹瓶，提起并移到开口上方。",
+      "interaction_force": "重力约 0.03924 N，指面压紧和摩擦抗滑，瓶架反力消失。",
+      "expected_response": "脱架、抬升并保持相对指位。",
+      "readout": "分离夹持法向力、竖向传力和架支承，不把命令当实际力。"
+    },
+    {
+      "phase": "穿口、释放与落底",
+      "window_s": [
+        8.632,
+        9.744
+      ],
+      "command": "下送、开爪、退出。",
+      "interaction_force": "瓶可能碰到内衬或口沿。卸载后包底承担重量。",
+      "expected_response": "瓶的顶底全部穿越开口，齿仍解开，最终直立且自由。",
+      "readout": "每个穿口样本查最小表面间距，记录开爪力归零、底反力与沉降。"
+    },
+    {
+      "phase": "合拢包边并回抓",
+      "window_s": [
+        9.744,
+        12.616
+      ],
+      "command": "再次夹提耳，反向合边，换抓拉片。",
+      "interaction_force": "提耳夹力和闭合力矩克服带根反力及内衬阻力。",
+      "expected_response": "两齿列重新对准，瓶没有被提离或夹在齿间。",
+      "readout": "检查夹持窗口、包边角、手与袋面、瓶与袋面净空。"
+    },
+    {
+      "phase": "带载复链与撤手",
+      "window_s": [
+        12.616,
+        17.257
+      ],
+      "command": "拉头反向经过两肩，16.768 s 后松片并撤离。",
+      "interaction_force": "切向牵引克服导槽摩擦和齿形干涉。拉头离开后横拉由齿肩承担。",
+      "expected_response": "逐位 0→51，夹力归零后全部保持，瓶仍由包底支撑。",
+      "readout": "正式场景末 0.1 s 查 51 位。局部试片另在每齿 0.06 N 见证外载下查 13 位，时钟不能混用。"
+    }
+  ],
+  "calibration": [
+    {
+      "parameter": "齿距、齿肩倒扣和槽间隙",
+      "unit": "m，rad",
+      "prior_source": "显微轮廓、装配间隙及现有 STL。",
+      "response": "首个卡滞齿、进齿先后、过肩姿态与松手保持。",
+      "video_constraint": "常规视频可跟踪拉头位置和开口长度，无法稳定判断亚毫米倒扣。",
+      "additional_test": "直段和 R25 弯段分别做单齿、三齿、13 位试片，保留实齿与削平肩对照。",
+      "reject_if": "网格或边距稍变就改变齿序，依靠重叠或透穿完成进齿，或削平后依旧能承载。"
+    },
+    {
+      "parameter": "带根横向/转动刚度与耗散",
+      "unit": "N/m，N·m/rad，N·s/m",
+      "prior_source": "拆下拉头后，对齿根施加已知横载和扭矩。",
+      "response": "带根位移、自由回复和局部法向错位。",
+      "video_constraint": "通过齿根标点可估变化，但外载未知时不能区分软支承和低拉力。",
+      "additional_test": "独立拉伸织带、扭弯带根。沿不同弧长位置重复，再装回拉头。",
+      "reject_if": "用刚度把齿直接拽进锁位，或更换拉速后同一支承失效。"
+    },
+    {
+      "parameter": "导槽摩擦、牵引顺应和手指摩擦",
+      "unit": "1，N/m",
+      "prior_source": "夹片抽拉、空拉头往复与加载拉合曲线。",
+      "response": "沿轨拉力、速度跌落、指片相对滑移、每个齿距作功。",
+      "video_constraint": "标尺可给位移和停滞时刻。可见的闭链长度不能替代力。",
+      "additional_test": "改变法向夹力、方向、速度和横向预张力，用拉力计、姿态和逐齿近摄同步记录。",
+      "reject_if": "只匹配平均行程，峰力或卡齿位置不符，或指片夹力为零仍有持续牵引。"
+    },
+    {
+      "parameter": "包边力矩、瓶夹持摩擦和内衬刚度",
+      "unit": "N·m，1，N/m",
+      "prior_source": "空包开合、已知质量悬吊与底部压陷试验。",
+      "response": "开度、掉瓶边界、穿口间隙、底部支承和残余速度。",
+      "video_constraint": "开口轮廓和外露瓶身可见，底部受力与遮挡后的穿透未知。",
+      "additional_test": "分开做开合边、不同瓶重抓放、不同偏置过口和秤盘落底试验。",
+      "reject_if": "瓶未穿口即跳进包内，释放后仍跟手，或支反力无法解释瓶重。"
+    }
+  ],
+  "channels": [
+    {
+      "key": "slider_m",
+      "label": "拉头弧长",
+      "unit": "m",
+      "instrument": "沿缝标定双目或编码器",
+      "proposed_min_hz": 500,
+      "definition": "按轨道中心线投影并保留方向，正式包与试片各自标定零位。"
+    },
+    {
+      "key": "pull_N",
+      "label": "切向牵引",
+      "unit": "N",
+      "instrument": "带姿态的六维拉力计",
+      "proposed_min_hz": 2000,
+      "definition": "拉片受力投影至局部切线，弧长增大为正，去除被动端部止挡。台架取拉头等效外驱力，与实测比较时须校正拉片本身的惯性。另存总力模与指面法向力。"
+    },
+    {
+      "key": "sites",
+      "label": "实际啮合位数",
+      "unit": "count",
+      "instrument": "齿肩近摄或断层复核",
+      "proposed_min_hz": 500,
+      "definition": "逐齿验证两邻齿肩的搭接，正式包 51 位，局部试片 13 位。不可见部分留缺测。"
+    },
+    {
+      "key": "opening_deg",
+      "label": "包口转角",
+      "unit": "deg",
+      "instrument": "提耳标记与测角",
+      "proposed_min_hz": 240,
+      "definition": "开口边相对包底的等效角度。"
+    },
+    {
+      "key": "vial_bottom_z_m",
+      "label": "瓶底高度",
+      "unit": "m",
+      "instrument": "多视角标志",
+      "proposed_min_hz": 240,
+      "definition": "按瓶姿态恢复瓶底中心，不能只看瓶盖。"
+    },
+    {
+      "key": "floor_N",
+      "label": "包底支承",
+      "unit": "N",
+      "instrument": "独立薄型力台",
+      "proposed_min_hz": 1000,
+      "definition": "扣空包重量，向上为正，与搁架信号分离。"
+    }
+  ],
+  "acceptance": {
+    "task": "整包按原 18 项验收。两方向带载行程各 >98%，止口误差 ≤1 mm，51→0→51 顺序正确，提耳夹力 >0.08 N，提瓶 >90 mm 且搬运时弱侧 >0.1 N，穿口余量 >0.4 mm。末段瓶底支承在 0.85–1.15 倍自重之间，瓶位、速度、撤手与机器人净空也要通过。",
+    "physics": {
+      "verification": "先验倒扣截面和单齿法向，再做直段、过弯、带载反向与整包。静态重启只验证保持。对每步查深穿透、齿根跳变、接触容量、两侧反力与动量。步长、接触点密度和距离场精度分开变化。",
+      "validation": "同批实齿与削平齿肩的拉合、横向破开及往复力–位移独立确认，再验证放瓶。用同步夹力、角度、齿位、瓶位与秤盘数据。缺实测时只能以原渲染作时序和遮挡外的外观参考。",
+      "uncertainty_quantification": "联合采样齿距误差累积、肩高、槽宽、局部摩擦和带根刚度。按整条拉链统计首次卡滞位置、全行程完成率与最弱齿承载分布，齿位共享制造批次，不能把 51 齿当 51 次独立试验。",
+      "dynamics": "每个齿距对切向拉力积分，核对拉头输入功、齿根储能和摩擦。拉头退出后单独量齿肩抗横拉，不能把尚在压齿的拉头支承算进去。放瓶另查竖直冲量和最终底力。"
+    },
+    "anti_cheat": [
+      {
+        "path": "按拉头弧长直接切换锁定布尔值、焊齿或把视觉齿吸到轨道。",
+        "check": "按实际齿姿重新测搭接。拉头离开后施加同一横载，削平齿肩或取消齿间接触应失去保持。"
+      },
+      {
+        "path": "只用已锁住姿态起算，宣称完成开合。",
+        "check": "初始、进齿、退出、加载、反向和释放分别判分。静态重启严禁计入连续进齿。"
+      },
+      {
+        "path": "夹具离开后瓶仍绑定，或隐藏蒙皮穿插。",
+        "check": "看实际弱侧夹力、瓶的连续穿口路径、落底力和最后运动。独立检查手掌、连杆、手指、瓶与包面。"
+      }
+    ],
+    "calibration": "拉链工程师可检查齿肩几何、横向强度与往复阻力，箱包师可复核支承和工艺。厂家测试方法仅用于设计独立试验。0.06 N 是小试片载荷，不是产品合格拉力。",
+    "mechanisms": {
+      "success": "拉头有序分流或汇合，倒扣独立承载，包边打开后提供真实瓶体通道。",
+      "failure": "槽口卡住、相邻跳齿、织带过紧、削平肩卸载即散、掉瓶或内衬夹瓶都会破坏任务。",
+      "counterfactual": "同一加载姿态撤去齿肩或齿间接触，比较横拉保持。另从全开状态试进齿，不得用第一项的成功抵消第二项失败。"
+    },
+    "rl": {
+      "observation": "腕力、滑块视觉位姿、可见链缝、夹距和瓶位，隐藏啮合真值只供裁判。",
+      "action": "控制沿缝速度、姿态和夹力，检测卡滞时允许小幅回退再对齐。",
+      "reward_constraints": "全过程按开链、夹瓶、放稳和复链分段奖励。跳齿、过力、穿口失败和依赖隐藏锁扣不计成功。",
+      "evaluation": "先和带力阈值退让的轨迹控制器比较。留出肩半径、齿距和横载，报告卡齿恢复率、落瓶失败率和整包成功率。快速近似策略必须回到显式齿模型和实物复核。",
+      "status": "未训练或验证策略"
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "配置",
+      "target": "倒扣齿网格与 VBD 接触",
+      "change": "先校验装配时全部硬件的正净距及接触双边距。保留非凸肩和真实 Y 槽，分别控制距离场精度、接触减缩和根部顺应。先用单齿、纯滑道、静态重启辨别卡滞和保持缺口。",
+      "regression": "初始无锁时能连续入齿，退出后齿独立承载，反向能完全打开，削平肩对照不保持。"
+    },
+    {
+      "layer": "适配层",
+      "target": "分接触对测力与局部子步",
+      "change": "建立拉头–齿、齿–齿和带根三路力记录。以接近速度和有效间隙触发局部细分，分开统计导槽做功和齿肩承载。缩小问题至首先卡住的几对。",
+      "regression": "在直段及弯肩改变拉速和起始相位，首卡位置、合力与积分功不随无关采样翻转。"
+    },
+    {
+      "layer": "有条件改内核",
+      "target": "非凸刚体窄相与接触求解",
+      "change": "若证实由接触点丢失、法向突变或重复计力引起，按真实表面面积积分带符号间隙，维护稳定的局部接触特征和摩擦历史。对高速越肩加入连续扫掠及拒绝步重试。",
+      "regression": "单齿离散加密时合力收敛、两侧冲量相反，穿过倒扣必须受阻。13 位曲线台架通过后再扩到双肩 51 位与整包。"
+    },
+    {
+      "layer": "适配层",
+      "target": "完整工序与训练近似",
+      "change": "显式验证通过后，用试片标定的力–位移滞回及失效界构建快速模型。内衬、包边、反复换抓与瓶单独校验，保持可随时替换为显式齿。",
+      "regression": "快速模型和显式模型在留出横载、斜拉和卡齿样本中比较失败边界。近似模型不能自证齿形正确。"
+    }
+  ],
+  "probes": [
+    {
+      "key": "01",
+      "engine": "SolverVBD",
+      "study": "",
+      "config_path": "bench/protocols/01.json",
+      "sha256": "b2232bc6637ceb92f370488342192d95b55cccf5019f69ecd6a7e81e0befe681",
+      "source": "09c621d:tasks/{bag-bottle/README.md,zip_v2/spatial/{solids.py,bench.py,verify.py}}. Independent R25 coupon referenced from the travel bag task.",
+      "representation": "27 dynamic teeth with raised welt on two elastic stitched rails, five-part dynamic slider with 6-DOF compliant drive. Applied transverse loads and spring forces, gravity off as in source. No lock constraints.",
+      "nominal": {
+        "steps_per_s": 1000,
+        "duration_s": 2.6,
+        "iterations": 32,
+        "mu": 0.08,
+        "gap_m": 0.00012,
+        "margin_m": 1.5e-05,
+        "ke_N_m": 10000,
+        "kd_Ns_m": 0.08,
+        "proof_N": 0.06,
+        "tape_ky_scale": 1.0,
+        "pull_limit_N": 7.0,
+        "sdf_res": 64,
+        "reduce": true,
+        "plain": false,
+        "tooth_contact": true,
+        "capacity": 4096,
+        "per_body": 512
+      },
+      "variants": [
+        "nominal",
+        "plain",
+        "half",
+        "iter",
+        "no_teeth",
+        "no_pull",
+        "fine",
+        "low_mu",
+        "repeat"
+      ],
+      "windows_s": {
+        "forward": [
+          0.06,
+          1.06
+        ],
+        "proof": [
+          1.22,
+          1.36
+        ],
+        "reverse": [
+          1.43,
+          2.43
+        ],
+        "free": [
+          2.52,
+          2.6
+        ]
+      },
+      "hypothesis": [
+        "Full 13+14 R25 legacy coupon. Cubic position and spherical rotation interpolation from 1501 centerline samples. Hardware forces use original elastic constants.",
+        "Newton VBD mesh-mesh point contact with explicit new per-contact stiffness, gap and damping priors. The previous 6e8 coefficient is not converted directly."
+      ],
+      "not_tested": [
+        "bag's full 103 teeth here",
+        "two R25 shoulders",
+        "robot gripper compliance",
+        "mouth opening",
+        "bottle pick-release",
+        "long-cycle wear"
+      ],
+      "negative": "Plain control must feed, then max hold count=0 and both shoulders separated by >0.2 mm on all sites. No tooth-to-tooth response is a second negative.",
+      "sensitivity": "Provisional: same count, same order, weakest mean reaction within 15% under half step, separate timing scatter.",
+      "metrics_code": "bench/metrics_scene01.py",
+      "criteria": [
+        {
+          "id": "01-R01",
+          "group": "protocol",
+          "metric": "initial_engaged",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/0",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R02",
+          "group": "protocol",
+          "metric": "proof_ok",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/1",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R03",
+          "group": "behavior",
+          "metric": "drop_m",
+          "op": ">=",
+          "threshold": 0.04000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.04,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/2",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R04",
+          "group": "behavior",
+          "metric": "heading_deg",
+          "op": ">=",
+          "threshold": 85.00000000000001,
+          "original_op": ">",
+          "original_threshold": 85,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/3",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R05",
+          "group": "behavior",
+          "metric": "heading_deg",
+          "op": "<=",
+          "threshold": 94.99999999999999,
+          "original_op": "<",
+          "original_threshold": 95,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/4",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R06",
+          "group": "behavior",
+          "metric": "roll_deg",
+          "op": ">=",
+          "threshold": 15.000000000000002,
+          "original_op": ">",
+          "original_threshold": 15,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/5",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R07",
+          "group": "behavior",
+          "metric": "roll_deg",
+          "op": "<=",
+          "threshold": 24.999999999999996,
+          "original_op": "<",
+          "original_threshold": 25,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/6",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R08",
+          "group": "behavior",
+          "metric": "max_track_error_m",
+          "op": "<=",
+          "threshold": 0.0014999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.0015,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/7",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R09",
+          "group": "behavior",
+          "metric": "min_exit_m",
+          "op": ">=",
+          "threshold": 0.014000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.014,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/8",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R10",
+          "group": "behavior",
+          "metric": "slider_hold_peak_N",
+          "op": "<=",
+          "threshold": 0.0019999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/9",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R11",
+          "group": "behavior",
+          "metric": "min_peak_insertion_m",
+          "op": ">=",
+          "threshold": 0.00015000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.00015,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/10",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R12",
+          "group": "behavior",
+          "metric": "min_hold",
+          "op": "==",
+          "threshold": 13,
+          "original_op": "==",
+          "original_threshold": 13,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/11",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R13",
+          "group": "behavior",
+          "metric": "weakest_mean_N",
+          "op": ">=",
+          "threshold": 0.009000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.009,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/12",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R14",
+          "group": "behavior",
+          "metric": "close_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/13",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R15",
+          "group": "behavior",
+          "metric": "open_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/14",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R16",
+          "group": "behavior",
+          "metric": "max_late",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/15",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R17",
+          "group": "behavior",
+          "metric": "late_cross_m",
+          "op": "<=",
+          "threshold": -0.00020000000000000004,
+          "original_op": "<",
+          "original_threshold": -0.0002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/16",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R18",
+          "group": "behavior",
+          "metric": "return_error_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/17",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R19",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/18",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R20",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/19",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R21",
+          "group": "numerical_guard",
+          "metric": "hold_defect_over_proof",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/20",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-R22",
+          "group": "numerical_guard",
+          "metric": "max_tooth_step_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01.json#/rules/21",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "01a",
+      "engine": "SolverVBD + local area adapter",
+      "study": "",
+      "config_path": "bench/protocols/01a.json",
+      "sha256": "1f376ed572c2ad0cda4e0665cba6f46e43382a6b668fdce0d5b99730940bd920",
+      "source": "Same free bodies as 01. Contact area and margins informed by public fork 026f3881 (contact_sampling.py, contact.py).",
+      "representation": "27 dynamic teeth with raised welt on two elastic stitched rails, five-part dynamic slider with 6-DOF compliant drive. Applied transverse loads and spring forces, gravity off as in source. No lock constraints. Independent directional P1Q3 per triangle, paired half area, closest point on closed opposing mesh, first-order contact planes held over one VBD step. VBD cached contact stiffness overridden per row. No change to saved trajectories.",
+      "nominal": {
+        "steps_per_s": 1000,
+        "duration_s": 2.6,
+        "iterations": 32,
+        "mu": 0.08,
+        "gap_m": 0.0002,
+        "margin_m": 1.5e-05,
+        "kd_Ns_m": 0.0,
+        "proof_N": 0.06,
+        "tape_ky_scale": 1.0,
+        "pull_limit_N": 7.0,
+        "plain": false,
+        "tooth_contact": true,
+        "capacity": 8192,
+        "per_body": 2048,
+        "area_k_N_m3": 600000000.0,
+        "gate": 0.08,
+        "tooth_subdiv": 0,
+        "tool_subdiv": 0
+      },
+      "variants": [
+        "nominal",
+        "half",
+        "quarter",
+        "iter",
+        "plain",
+        "no_teeth",
+        "no_pull",
+        "mu0",
+        "no-margin",
+        "low",
+        "high",
+        "repeat",
+        "tooth-fine",
+        "tooth-tool-fine",
+        "fine-half"
+      ],
+      "windows_s": {
+        "forward": [
+          0.06,
+          1.06
+        ],
+        "proof": [
+          1.22,
+          1.36
+        ],
+        "reverse": [
+          1.43,
+          2.43
+        ],
+        "free": [
+          2.52,
+          2.6
+        ]
+      },
+      "hypothesis": [
+        "6e8 N/m^3 times half face sample area times frozen orientation weight yields row stiffness N/m. Both directions are queried. Signed distance via closest point. Contact shells 15 micrometres per side.",
+        "Uses the same drives, original released VBD integrator and CONTACT_F, no custom postintegration forces. No smoothing of target surface or smooth penetration law.",
+        "Extra rules: force pair cancellation within 0.1 mN and observed row stiffness matches. Inspect overlaps, displacement and impulse separately."
+      ],
+      "not_tested": [
+        "bag's full 103 teeth here",
+        "two R25 shoulders",
+        "robot gripper compliance",
+        "mouth opening",
+        "bottle pick-release",
+        "long-cycle wear"
+      ],
+      "negative": "Plain control must feed, then max hold count=0 and both shoulders separated by >0.2 mm on all sites. No tooth-to-tooth response is a second negative.",
+      "sensitivity": "Provisional: same count, same order, weakest mean reaction within 15% under half step, separate timing scatter.",
+      "metrics_code": "bench/metrics_scene01a.py",
+      "criteria": [
+        {
+          "id": "01a-R01",
+          "group": "protocol",
+          "metric": "initial_engaged",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/0",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R02",
+          "group": "protocol",
+          "metric": "proof_ok",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/1",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R03",
+          "group": "behavior",
+          "metric": "drop_m",
+          "op": ">=",
+          "threshold": 0.04000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.04,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/2",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R04",
+          "group": "behavior",
+          "metric": "heading_deg",
+          "op": ">=",
+          "threshold": 85.00000000000001,
+          "original_op": ">",
+          "original_threshold": 85,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/3",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R05",
+          "group": "behavior",
+          "metric": "heading_deg",
+          "op": "<=",
+          "threshold": 94.99999999999999,
+          "original_op": "<",
+          "original_threshold": 95,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/4",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R06",
+          "group": "behavior",
+          "metric": "roll_deg",
+          "op": ">=",
+          "threshold": 15.000000000000002,
+          "original_op": ">",
+          "original_threshold": 15,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/5",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R07",
+          "group": "behavior",
+          "metric": "roll_deg",
+          "op": "<=",
+          "threshold": 24.999999999999996,
+          "original_op": "<",
+          "original_threshold": 25,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/6",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R08",
+          "group": "behavior",
+          "metric": "max_track_error_m",
+          "op": "<=",
+          "threshold": 0.0014999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.0015,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/7",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R09",
+          "group": "behavior",
+          "metric": "min_exit_m",
+          "op": ">=",
+          "threshold": 0.014000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.014,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/8",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R10",
+          "group": "behavior",
+          "metric": "slider_hold_peak_N",
+          "op": "<=",
+          "threshold": 0.0019999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/9",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R11",
+          "group": "behavior",
+          "metric": "min_peak_insertion_m",
+          "op": ">=",
+          "threshold": 0.00015000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.00015,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/10",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R12",
+          "group": "behavior",
+          "metric": "min_hold",
+          "op": "==",
+          "threshold": 13,
+          "original_op": "==",
+          "original_threshold": 13,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/11",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R13",
+          "group": "behavior",
+          "metric": "weakest_mean_N",
+          "op": ">=",
+          "threshold": 0.009000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.009,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/12",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R14",
+          "group": "behavior",
+          "metric": "close_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/13",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R15",
+          "group": "behavior",
+          "metric": "open_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/14",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R16",
+          "group": "behavior",
+          "metric": "max_late",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/15",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R17",
+          "group": "behavior",
+          "metric": "late_cross_m",
+          "op": "<=",
+          "threshold": -0.00020000000000000004,
+          "original_op": "<",
+          "original_threshold": -0.0002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/16",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R18",
+          "group": "behavior",
+          "metric": "return_error_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/17",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R19",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/18",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R20",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/19",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R21",
+          "group": "numerical_guard",
+          "metric": "hold_defect_over_proof",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/20",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R22",
+          "group": "numerical_guard",
+          "metric": "max_tooth_step_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/21",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R23",
+          "group": "numerical_guard",
+          "metric": "force_pair_error_N",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/22",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-R24",
+          "group": "numerical_guard",
+          "metric": "area_override_failures",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a.json#/rules/23",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "01b",
+      "engine": "SolverVBD",
+      "study": "",
+      "config_path": "bench/protocols/01b.json",
+      "sha256": "b9fed76133860b8d3cc18053a8560c52df5410f2ebf64fd08e7cca7b341714d1",
+      "source": "09c621d:tasks/bag-bottle/{arm,track,dynamics}.py. Initial poses only from evidence/compact-shoulder-fp32/episode.npz. Compact 0.82x hardware and mass/inertia scaling.",
+      "representation": "Same two R25 shoulders, 103 free teeth, a free slider. Both banks anchored at fixed closed-flap geometry. One loaded initial state. Two smooth 4.15 s strokes with a grip-limited equivalent actuator and passive end detents, compressed transfer after unzip. Release and witness transverse load. No prescribed body states.",
+      "nominal": {
+        "steps_per_s": 1000,
+        "duration_s": 9.25,
+        "iterations": 32,
+        "mu": 0.08,
+        "gap_m": 0.00012,
+        "margin_m": 1.5e-05,
+        "kd_Ns_m": 0.08,
+        "proof_N": 0.03308207999999999,
+        "tape_ky_scale": 1.0,
+        "pull_limit_N": 7.0,
+        "plain": false,
+        "tooth_contact": true,
+        "capacity": 16384,
+        "per_body": 2048,
+        "area_k_N_m3": 600000000.0,
+        "gate": 0.08,
+        "tooth_subdiv": 0,
+        "tool_subdiv": 0,
+        "local_area": false,
+        "pull": true,
+        "ke_N_m": 10000.0,
+        "sdf_res": 64
+      },
+      "variants": [
+        "nominal",
+        "half",
+        "iter",
+        "no_pull",
+        "plain",
+        "no_teeth",
+        "stiffer",
+        "softer",
+        "repeat"
+      ],
+      "windows_s": {
+        "initial": [
+          0.0,
+          0.17
+        ],
+        "opening": [
+          0.17,
+          4.32
+        ],
+        "ungripped_open": [
+          4.44,
+          4.52
+        ],
+        "closing": [
+          4.65,
+          8.8
+        ],
+        "proof": [
+          9.05,
+          9.25
+        ]
+      },
+      "hypothesis": [
+        "This test starts seated, with the published initial overlap. No credit for mere holding. Require complete release before any reclosing and proof load after the pulling force stops.",
+        "Fixed-flap simplification excludes hand pick-up and vial. The equivalent actuator assumes a firm grasp, not measured hand squeeze. A 0.06 N x scale^3 outward release load per tooth is a test design.",
+        "Stock mesh SDF contacts with per-point stiffness and no per-row override."
+      ],
+      "not_tested": [
+        "articulated hand",
+        "grip friction",
+        "hinged opening transfer and vial",
+        "continuous collision detection",
+        "physical calibration"
+      ],
+      "negative": "No drive must never complete opening and reclosing. Removing teeth or flattening undercuts should prevent transverse proof after release. Replacing the tooth with the flat control also changes initial contact.",
+      "sensitivity": "Verify task order, crossing geometry, held state and force at half dt. A single full trajectory is an existence test only.",
+      "metrics_code": "bench/metrics_scene01b.py",
+      "criteria": [
+        {
+          "id": "01b-R01",
+          "group": "protocol",
+          "metric": "initial_locked",
+          "op": "==",
+          "threshold": 51,
+          "original_op": "==",
+          "original_threshold": 51,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/0",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R02",
+          "group": "protocol",
+          "metric": "proof_ok",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/1",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R03",
+          "group": "behavior",
+          "metric": "unzipped_max",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/2",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R04",
+          "group": "behavior",
+          "metric": "opened_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/3",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R05",
+          "group": "behavior",
+          "metric": "closed_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/4",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R06",
+          "group": "behavior",
+          "metric": "opening_reach_m",
+          "op": ">=",
+          "threshold": 0.22000000000000003,
+          "original_op": ">",
+          "original_threshold": 0.22,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/5",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R07",
+          "group": "behavior",
+          "metric": "closing_reach_m",
+          "op": ">=",
+          "threshold": 0.22000000000000003,
+          "original_op": ">",
+          "original_threshold": 0.22,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/6",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R08",
+          "group": "behavior",
+          "metric": "end_error_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/7",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R09",
+          "group": "behavior",
+          "metric": "relocked_min",
+          "op": "==",
+          "threshold": 51,
+          "original_op": "==",
+          "original_threshold": 51,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/8",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R10",
+          "group": "behavior",
+          "metric": "proof_weakest_N",
+          "op": ">=",
+          "threshold": 0.005000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.005,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/9",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R11",
+          "group": "behavior",
+          "metric": "pull_under_proof_N",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/10",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R12",
+          "group": "behavior",
+          "metric": "slider_l1_under_proof_N",
+          "op": "<=",
+          "threshold": 0.0019999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/11",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R13",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/12",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R14",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/13",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R15",
+          "group": "numerical_guard",
+          "metric": "max_tooth_step_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/14",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R16",
+          "group": "numerical_guard",
+          "metric": "pair_sum_force_error_N",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/15",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R17",
+          "group": "numerical_guard",
+          "metric": "normalized_impulse_error",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/16",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-R18",
+          "group": "numerical_guard",
+          "metric": "hold_defect_over_proof",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b.json#/rules/17",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "01c",
+      "engine": "SolverVBD",
+      "study": "",
+      "config_path": "bench/protocols/01c.json",
+      "sha256": "3f9b1799d8d7110db5c08610c04185875116a5f7605fbc2e48516f1c9cbe96a9",
+      "source": "Same 103 compact teeth and fixed seam as 01b. Independently installed with profile and discrete seating optimization, scripts/fit_seam.py. Prior poses of teeth are not used as control.",
+      "representation": "Same two R25 shoulders, 103 free teeth, a free slider. Both banks anchored at fixed closed-flap geometry. Alternative assembly with positive geometric clearance for all hard pairs. Two smooth 4.15 s strokes with a grip-limited equivalent actuator and passive end detents, compressed transfer after unzip. Release and witness transverse load. No prescribed body states.",
+      "nominal": {
+        "steps_per_s": 1000,
+        "duration_s": 9.25,
+        "iterations": 32,
+        "mu": 0.08,
+        "gap_m": 0.00012,
+        "margin_m": 1.5e-05,
+        "kd_Ns_m": 0.08,
+        "proof_N": 0.03308207999999999,
+        "tape_ky_scale": 1.0,
+        "pull_limit_N": 7.0,
+        "plain": false,
+        "tooth_contact": true,
+        "capacity": 16384,
+        "per_body": 2048,
+        "area_k_N_m3": 600000000.0,
+        "gate": 0.08,
+        "tooth_subdiv": 0,
+        "tool_subdiv": 0,
+        "local_area": false,
+        "pull": true,
+        "ke_N_m": 10000.0,
+        "sdf_res": 64
+      },
+      "variants": [
+        "nominal",
+        "half",
+        "iter",
+        "no_pull",
+        "plain",
+        "no_teeth",
+        "stiffer",
+        "softer",
+        "repeat"
+      ],
+      "windows_s": {
+        "initial": [
+          0.0,
+          0.17
+        ],
+        "opening": [
+          0.17,
+          4.32
+        ],
+        "ungripped_open": [
+          4.44,
+          4.52
+        ],
+        "closing": [
+          4.65,
+          8.8
+        ],
+        "proof": [
+          9.05,
+          9.25
+        ]
+      },
+      "hypothesis": [
+        "Opposite mounting offsets of 1.23 mm in original material frames. Constrained tangential redistribution within 80 micrometres. Target static hard gap 35 micrometres (15 micrometres margin on each face plus 5 micrometres). No edit after t=0.",
+        "Fixed-flap simplification excludes hand pick-up and vial. The equivalent actuator assumes a firm grasp, not measured hand squeeze. A 0.06 N x scale^3 outward release load per tooth is a test design.",
+        "Stock mesh SDF contacts with per-point stiffness and no per-row override."
+      ],
+      "not_tested": [
+        "articulated hand",
+        "grip friction",
+        "hinged opening transfer and vial",
+        "continuous collision detection",
+        "physical calibration"
+      ],
+      "negative": "No drive must never complete opening and reclosing. Removing teeth or flattening undercuts should prevent transverse proof after release. Replacing the tooth with the flat control also changes initial contact.",
+      "sensitivity": "Verify task order, crossing geometry, held state and force at half dt. A single full trajectory is an existence test only.",
+      "metrics_code": "bench/metrics_scene01c.py",
+      "criteria": [
+        {
+          "id": "01c-R01",
+          "group": "protocol",
+          "metric": "initial_locked",
+          "op": "==",
+          "threshold": 51,
+          "original_op": "==",
+          "original_threshold": 51,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/0",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R02",
+          "group": "protocol",
+          "metric": "proof_ok",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/1",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R03",
+          "group": "behavior",
+          "metric": "unzipped_max",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/2",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R04",
+          "group": "behavior",
+          "metric": "opened_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/3",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R05",
+          "group": "behavior",
+          "metric": "closed_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/4",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R06",
+          "group": "behavior",
+          "metric": "opening_reach_m",
+          "op": ">=",
+          "threshold": 0.22000000000000003,
+          "original_op": ">",
+          "original_threshold": 0.22,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/5",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R07",
+          "group": "behavior",
+          "metric": "closing_reach_m",
+          "op": ">=",
+          "threshold": 0.22000000000000003,
+          "original_op": ">",
+          "original_threshold": 0.22,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/6",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R08",
+          "group": "behavior",
+          "metric": "end_error_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/7",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R09",
+          "group": "behavior",
+          "metric": "relocked_min",
+          "op": "==",
+          "threshold": 51,
+          "original_op": "==",
+          "original_threshold": 51,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/8",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R10",
+          "group": "behavior",
+          "metric": "proof_weakest_N",
+          "op": ">=",
+          "threshold": 0.005000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.005,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/9",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R11",
+          "group": "behavior",
+          "metric": "pull_under_proof_N",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/10",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R12",
+          "group": "behavior",
+          "metric": "slider_l1_under_proof_N",
+          "op": "<=",
+          "threshold": 0.0019999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/11",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R13",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/12",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R14",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/13",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R15",
+          "group": "numerical_guard",
+          "metric": "max_tooth_step_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/14",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R16",
+          "group": "numerical_guard",
+          "metric": "pair_sum_force_error_N",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/15",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R17",
+          "group": "numerical_guard",
+          "metric": "normalized_impulse_error",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/16",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R18",
+          "group": "numerical_guard",
+          "metric": "hold_defect_over_proof",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/17",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R19",
+          "group": "protocol",
+          "metric": "initial_hard_intersections",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/18",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-R20",
+          "group": "numerical_guard",
+          "metric": "initial_free_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0.0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c.json#/rules/19",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "01",
+      "engine": "SolverVBD",
+      "study": "-grid",
+      "config_path": "bench/protocols/01-grid.json",
+      "sha256": "d3193f391c53abaa9ebf099eed17793bb993736ed652c12561d1776453206894",
+      "source": "09c621d:tasks/{bag-bottle/README.md,zip_v2/spatial/{solids.py,bench.py,verify.py}}. Independent R25 coupon referenced from the travel bag task.",
+      "representation": "27 dynamic teeth with raised welt on two elastic stitched rails, five-part dynamic slider with 6-DOF compliant drive. Applied transverse loads and spring forces, gravity off as in source. No lock constraints.",
+      "nominal": {
+        "steps_per_s": 1000,
+        "duration_s": 2.6,
+        "iterations": 32,
+        "mu": 0.08,
+        "gap_m": 0.00012,
+        "margin_m": 1.5e-05,
+        "ke_N_m": 10000,
+        "kd_Ns_m": 0.08,
+        "proof_N": 0.06,
+        "tape_ky_scale": 1.0,
+        "pull_limit_N": 7.0,
+        "sdf_res": 64,
+        "reduce": true,
+        "plain": false,
+        "tooth_contact": true,
+        "capacity": 4096,
+        "per_body": 512
+      },
+      "variants": [
+        "nominal",
+        "ke300-m0",
+        "ke300-m15",
+        "ke700-m0",
+        "ke700-m15",
+        "ke1500-m0",
+        "ke1500-m15",
+        "ke3000-m0",
+        "ke3000-m15",
+        "ke6000-m0",
+        "ke6000-m15",
+        "ke10000-m0",
+        "ke10000-m15",
+        "ke1000-m0-fine",
+        "ke1500-bvh",
+        "no-friction",
+        "zero-gap",
+        "no-reduce"
+      ],
+      "windows_s": {
+        "forward": [
+          0.06,
+          1.06
+        ],
+        "proof": [
+          1.22,
+          1.36
+        ],
+        "reverse": [
+          1.43,
+          2.43
+        ],
+        "free": [
+          2.52,
+          2.6
+        ]
+      },
+      "hypothesis": [
+        "Full 13+14 R25 legacy coupon. Cubic position and spherical rotation interpolation from 1501 centerline samples. Hardware forces use original elastic constants.",
+        "Newton VBD mesh-mesh point contact with explicit new per-contact stiffness, gap and damping priors. The previous 6e8 coefficient is not converted directly."
+      ],
+      "not_tested": [
+        "bag's full 103 teeth here",
+        "two R25 shoulders",
+        "robot gripper compliance",
+        "mouth opening",
+        "bottle pick-release",
+        "long-cycle wear"
+      ],
+      "negative": "Plain control must feed, then max hold count=0 and both shoulders separated by >0.2 mm on all sites. No tooth-to-tooth response is a second negative.",
+      "sensitivity": "Provisional: same count, same order, weakest mean reaction within 15% under half step, separate timing scatter.",
+      "metrics_code": "bench/metrics_scene01.py",
+      "criteria": [
+        {
+          "id": "01-grid-R01",
+          "group": "protocol",
+          "metric": "initial_engaged",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/0",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R02",
+          "group": "protocol",
+          "metric": "proof_ok",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/1",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R03",
+          "group": "behavior",
+          "metric": "drop_m",
+          "op": ">=",
+          "threshold": 0.04000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.04,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/2",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R04",
+          "group": "behavior",
+          "metric": "heading_deg",
+          "op": ">=",
+          "threshold": 85.00000000000001,
+          "original_op": ">",
+          "original_threshold": 85,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/3",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R05",
+          "group": "behavior",
+          "metric": "heading_deg",
+          "op": "<=",
+          "threshold": 94.99999999999999,
+          "original_op": "<",
+          "original_threshold": 95,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/4",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R06",
+          "group": "behavior",
+          "metric": "roll_deg",
+          "op": ">=",
+          "threshold": 15.000000000000002,
+          "original_op": ">",
+          "original_threshold": 15,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/5",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R07",
+          "group": "behavior",
+          "metric": "roll_deg",
+          "op": "<=",
+          "threshold": 24.999999999999996,
+          "original_op": "<",
+          "original_threshold": 25,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/6",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R08",
+          "group": "behavior",
+          "metric": "max_track_error_m",
+          "op": "<=",
+          "threshold": 0.0014999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.0015,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/7",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R09",
+          "group": "behavior",
+          "metric": "min_exit_m",
+          "op": ">=",
+          "threshold": 0.014000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.014,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/8",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R10",
+          "group": "behavior",
+          "metric": "slider_hold_peak_N",
+          "op": "<=",
+          "threshold": 0.0019999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/9",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R11",
+          "group": "behavior",
+          "metric": "min_peak_insertion_m",
+          "op": ">=",
+          "threshold": 0.00015000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.00015,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/10",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R12",
+          "group": "behavior",
+          "metric": "min_hold",
+          "op": "==",
+          "threshold": 13,
+          "original_op": "==",
+          "original_threshold": 13,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/11",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R13",
+          "group": "behavior",
+          "metric": "weakest_mean_N",
+          "op": ">=",
+          "threshold": 0.009000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.009,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/12",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R14",
+          "group": "behavior",
+          "metric": "close_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/13",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R15",
+          "group": "behavior",
+          "metric": "open_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/14",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R16",
+          "group": "behavior",
+          "metric": "max_late",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/15",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R17",
+          "group": "behavior",
+          "metric": "late_cross_m",
+          "op": "<=",
+          "threshold": -0.00020000000000000004,
+          "original_op": "<",
+          "original_threshold": -0.0002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/16",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R18",
+          "group": "behavior",
+          "metric": "return_error_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/17",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R19",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/18",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R20",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/19",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R21",
+          "group": "numerical_guard",
+          "metric": "hold_defect_over_proof",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/20",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        },
+        {
+          "id": "01-grid-R22",
+          "group": "numerical_guard",
+          "metric": "max_tooth_step_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-grid.json#/rules/21",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "01",
+      "engine": "SolverVBD",
+      "study": "-hold",
+      "config_path": "bench/protocols/01-hold.json",
+      "sha256": "498e61a2b23b425ab62962fbae8ea9aa0771cc4a948c31192d3c108e677ee4a2",
+      "source": "09c621d:tasks/{bag-bottle/README.md,zip_v2/spatial/{solids.py,bench.py,verify.py}}. Independent R25 coupon referenced from the travel bag task.",
+      "representation": "Only 1.290 s reference poses to initialize a static loaded R25 restart. 27 teeth and slider always free, all initial velocities zero. No feed credit. Hold the same proof force for 0.2 s.",
+      "nominal": {
+        "steps_per_s": 2000,
+        "duration_s": 0.2,
+        "iterations": 32,
+        "mu": 0.08,
+        "gap_m": 0.00012,
+        "margin_m": 1.5e-05,
+        "ke_N_m": 10000,
+        "kd_Ns_m": 0.08,
+        "proof_N": 0.06,
+        "tape_ky_scale": 1.0,
+        "pull_limit_N": 7.0,
+        "sdf_res": 64,
+        "reduce": true,
+        "plain": false,
+        "tooth_contact": true,
+        "capacity": 4096,
+        "per_body": 512,
+        "loaded_restart": true
+      },
+      "variants": [
+        "nominal",
+        "plain",
+        "no_teeth",
+        "no_friction",
+        "half",
+        "soft",
+        "medium",
+        "stiff",
+        "fine",
+        "iter",
+        "no_margin",
+        "repeat"
+      ],
+      "windows_s": {
+        "source_equivalent": [
+          0.0,
+          0.05
+        ],
+        "hold": [
+          0.1,
+          0.2
+        ]
+      },
+      "hypothesis": [
+        "Full 13+14 R25 legacy coupon. Cubic position and spherical rotation interpolation from 1501 centerline samples. Hardware forces use original elastic constants.",
+        "Newton VBD mesh-mesh point contact with explicit new per-contact stiffness, gap and damping priors. The previous 6e8 coefficient is not converted directly."
+      ],
+      "not_tested": [
+        "bag's full 103 teeth here",
+        "two R25 shoulders",
+        "robot gripper compliance",
+        "mouth opening",
+        "bottle pick-release",
+        "long-cycle wear"
+      ],
+      "negative": "Flat or collision-off from exactly the same overlapping initial positions must separate. No engagement inference.",
+      "sensitivity": "Provisional: same count, same order, weakest mean reaction within 15% under half step, separate timing scatter.",
+      "metrics_code": "bench/metrics_scene01.py",
+      "criteria": [
+        {
+          "id": "01-hold-R01",
+          "group": "protocol",
+          "metric": "initial_engaged",
+          "op": "==",
+          "threshold": 13,
+          "original_op": "==",
+          "original_threshold": 13,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-hold.json#/rules/0",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。"
+          }
+        },
+        {
+          "id": "01-hold-R02",
+          "group": "protocol",
+          "metric": "proof_ok",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-hold.json#/rules/1",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。"
+          }
+        },
+        {
+          "id": "01-hold-R03",
+          "group": "behavior",
+          "metric": "first50_min",
+          "op": "==",
+          "threshold": 13,
+          "original_op": "==",
+          "original_threshold": 13,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-hold.json#/rules/2",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。"
+          }
+        },
+        {
+          "id": "01-hold-R04",
+          "group": "behavior",
+          "metric": "min_hold",
+          "op": "==",
+          "threshold": 13,
+          "original_op": "==",
+          "original_threshold": 13,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-hold.json#/rules/3",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。"
+          }
+        },
+        {
+          "id": "01-hold-R05",
+          "group": "behavior",
+          "metric": "weakest_mean_N",
+          "op": ">=",
+          "threshold": 0.009000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.009,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-hold.json#/rules/4",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。"
+          }
+        },
+        {
+          "id": "01-hold-R06",
+          "group": "behavior",
+          "metric": "slider_hold_peak_N",
+          "op": "<=",
+          "threshold": 0.0019999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-hold.json#/rules/5",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。"
+          }
+        },
+        {
+          "id": "01-hold-R07",
+          "group": "behavior",
+          "metric": "min_exit_m",
+          "op": ">=",
+          "threshold": 0.014000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.014,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-hold.json#/rules/6",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。"
+          }
+        },
+        {
+          "id": "01-hold-R08",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-hold.json#/rules/7",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。"
+          }
+        },
+        {
+          "id": "01-hold-R09",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-hold.json#/rules/8",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。"
+          }
+        },
+        {
+          "id": "01-hold-R10",
+          "group": "numerical_guard",
+          "metric": "hold_defect_over_proof",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-hold.json#/rules/9",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。"
+          }
+        },
+        {
+          "id": "01-hold-R11",
+          "group": "numerical_guard",
+          "metric": "max_tooth_step_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01-hold.json#/rules/10",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "01a",
+      "engine": "SolverVBD + local area adapter",
+      "study": "-capacity",
+      "config_path": "bench/protocols/01a-capacity.json",
+      "sha256": "507cd2853327cab6e7898f213a2a1b84b7feb1b1e367859e0056e4046409771d",
+      "source": "Same free bodies as 01. Contact area and margins informed by public fork 026f3881 (contact_sampling.py, contact.py).",
+      "representation": "27 dynamic teeth with raised welt on two elastic stitched rails, five-part dynamic slider with 6-DOF compliant drive. Applied transverse loads and spring forces, gravity off as in source. No lock constraints. Independent directional P1Q3 per triangle, paired half area, closest point on closed opposing mesh, first-order contact planes held over one VBD step. VBD cached contact stiffness overridden per row. No change to saved trajectories.",
+      "nominal": {
+        "steps_per_s": 1000,
+        "duration_s": 2.6,
+        "iterations": 32,
+        "mu": 0.08,
+        "gap_m": 0.0002,
+        "margin_m": 1.5e-05,
+        "kd_Ns_m": 0.0,
+        "proof_N": 0.06,
+        "tape_ky_scale": 1.0,
+        "pull_limit_N": 7.0,
+        "plain": false,
+        "tooth_contact": true,
+        "capacity": 24576,
+        "per_body": 8192,
+        "area_k_N_m3": 600000000.0,
+        "gate": 0.08,
+        "tooth_subdiv": 0,
+        "tool_subdiv": 0
+      },
+      "variants": [
+        "nominal",
+        "tooth-fine",
+        "tooth-tool-fine",
+        "fine-half"
+      ],
+      "windows_s": {
+        "forward": [
+          0.06,
+          1.06
+        ],
+        "proof": [
+          1.22,
+          1.36
+        ],
+        "reverse": [
+          1.43,
+          2.43
+        ],
+        "free": [
+          2.52,
+          2.6
+        ]
+      },
+      "hypothesis": [
+        "6e8 N/m^3 times half face sample area times frozen orientation weight yields row stiffness N/m. Both directions are queried. Signed distance via closest point. Contact shells 15 micrometres per side.",
+        "Uses the same drives, original released VBD integrator and CONTACT_F, no custom postintegration forces. No smoothing of target surface or smooth penetration law.",
+        "Extra rules: force pair cancellation within 0.1 mN and observed row stiffness matches. Inspect overlaps, displacement and impulse separately."
+      ],
+      "not_tested": [
+        "bag's full 103 teeth here",
+        "two R25 shoulders",
+        "robot gripper compliance",
+        "mouth opening",
+        "bottle pick-release",
+        "long-cycle wear"
+      ],
+      "negative": "Plain control must feed, then max hold count=0 and both shoulders separated by >0.2 mm on all sites. No tooth-to-tooth response is a second negative.",
+      "sensitivity": "Provisional: same count, same order, weakest mean reaction within 15% under half step, separate timing scatter.",
+      "metrics_code": "bench/metrics_scene01a.py",
+      "criteria": [
+        {
+          "id": "01a-capacity-R01",
+          "group": "protocol",
+          "metric": "initial_engaged",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/0",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R02",
+          "group": "protocol",
+          "metric": "proof_ok",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/1",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R03",
+          "group": "behavior",
+          "metric": "drop_m",
+          "op": ">=",
+          "threshold": 0.04000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.04,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/2",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R04",
+          "group": "behavior",
+          "metric": "heading_deg",
+          "op": ">=",
+          "threshold": 85.00000000000001,
+          "original_op": ">",
+          "original_threshold": 85,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/3",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R05",
+          "group": "behavior",
+          "metric": "heading_deg",
+          "op": "<=",
+          "threshold": 94.99999999999999,
+          "original_op": "<",
+          "original_threshold": 95,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/4",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R06",
+          "group": "behavior",
+          "metric": "roll_deg",
+          "op": ">=",
+          "threshold": 15.000000000000002,
+          "original_op": ">",
+          "original_threshold": 15,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/5",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R07",
+          "group": "behavior",
+          "metric": "roll_deg",
+          "op": "<=",
+          "threshold": 24.999999999999996,
+          "original_op": "<",
+          "original_threshold": 25,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/6",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R08",
+          "group": "behavior",
+          "metric": "max_track_error_m",
+          "op": "<=",
+          "threshold": 0.0014999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.0015,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/7",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R09",
+          "group": "behavior",
+          "metric": "min_exit_m",
+          "op": ">=",
+          "threshold": 0.014000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.014,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/8",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R10",
+          "group": "behavior",
+          "metric": "slider_hold_peak_N",
+          "op": "<=",
+          "threshold": 0.0019999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/9",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R11",
+          "group": "behavior",
+          "metric": "min_peak_insertion_m",
+          "op": ">=",
+          "threshold": 0.00015000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.00015,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/10",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R12",
+          "group": "behavior",
+          "metric": "min_hold",
+          "op": "==",
+          "threshold": 13,
+          "original_op": "==",
+          "original_threshold": 13,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/11",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R13",
+          "group": "behavior",
+          "metric": "weakest_mean_N",
+          "op": ">=",
+          "threshold": 0.009000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.009,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/12",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R14",
+          "group": "behavior",
+          "metric": "close_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/13",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R15",
+          "group": "behavior",
+          "metric": "open_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/14",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R16",
+          "group": "behavior",
+          "metric": "max_late",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/15",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R17",
+          "group": "behavior",
+          "metric": "late_cross_m",
+          "op": "<=",
+          "threshold": -0.00020000000000000004,
+          "original_op": "<",
+          "original_threshold": -0.0002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/16",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R18",
+          "group": "behavior",
+          "metric": "return_error_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/17",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R19",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/18",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R20",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/19",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R21",
+          "group": "numerical_guard",
+          "metric": "hold_defect_over_proof",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/20",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R22",
+          "group": "numerical_guard",
+          "metric": "max_tooth_step_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/21",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R23",
+          "group": "numerical_guard",
+          "metric": "force_pair_error_N",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/22",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-capacity-R24",
+          "group": "numerical_guard",
+          "metric": "area_override_failures",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-capacity.json#/rules/23",
+            "scope": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "01a",
+      "engine": "SolverVBD + local area adapter",
+      "study": "-hold",
+      "config_path": "bench/protocols/01a-hold.json",
+      "sha256": "d61f241b49fa233c64a4dc0dcc45a68bac9ca087ad93b82028f9c175525c15f6",
+      "source": "Same free bodies as 01. Contact area and margins informed by public fork 026f3881 (contact_sampling.py, contact.py).",
+      "representation": "Only 1.290 s reference poses to initialize a static loaded R25 restart. 27 teeth and slider always free, all initial velocities zero. No feed credit. Hold the same proof force for 0.2 s. Independent directional P1Q3 per triangle, paired half area, closest point on closed opposing mesh, first-order contact planes held over one VBD step. VBD cached contact stiffness overridden per row. No change to saved trajectories.",
+      "nominal": {
+        "steps_per_s": 1000,
+        "duration_s": 0.2,
+        "iterations": 32,
+        "mu": 0.08,
+        "gap_m": 0.0002,
+        "margin_m": 1.5e-05,
+        "kd_Ns_m": 0.0,
+        "proof_N": 0.06,
+        "tape_ky_scale": 1.0,
+        "pull_limit_N": 7.0,
+        "plain": false,
+        "tooth_contact": true,
+        "capacity": 8192,
+        "per_body": 2048,
+        "area_k_N_m3": 600000000.0,
+        "gate": 0.08,
+        "tooth_subdiv": 0,
+        "tool_subdiv": 0,
+        "loaded_restart": true
+      },
+      "variants": [
+        "nominal",
+        "half",
+        "quarter",
+        "iter",
+        "plain",
+        "no_teeth",
+        "no_pull",
+        "mu0",
+        "no-margin",
+        "low",
+        "high",
+        "repeat",
+        "tooth-fine",
+        "tooth-tool-fine",
+        "fine-half"
+      ],
+      "windows_s": {
+        "source_equivalent": [
+          0.0,
+          0.05
+        ],
+        "hold": [
+          0.1,
+          0.2
+        ]
+      },
+      "hypothesis": [
+        "6e8 N/m^3 times half face sample area times frozen orientation weight yields row stiffness N/m. Both directions are queried. Signed distance via closest point. Contact shells 15 micrometres per side.",
+        "Uses the same drives, original released VBD integrator and CONTACT_F, no custom postintegration forces. No smoothing of target surface or smooth penetration law.",
+        "Extra rules: force pair cancellation within 0.1 mN and observed row stiffness matches. Inspect overlaps, displacement and impulse separately."
+      ],
+      "not_tested": [
+        "bag's full 103 teeth here",
+        "two R25 shoulders",
+        "robot gripper compliance",
+        "mouth opening",
+        "bottle pick-release",
+        "long-cycle wear"
+      ],
+      "negative": "Flat or collision-off from exactly the same overlapping initial positions must separate. No engagement inference.",
+      "sensitivity": "Provisional: same count, same order, weakest mean reaction within 15% under half step, separate timing scatter.",
+      "metrics_code": "bench/metrics_scene01a.py",
+      "criteria": [
+        {
+          "id": "01a-hold-R01",
+          "group": "protocol",
+          "metric": "initial_engaged",
+          "op": "==",
+          "threshold": 13,
+          "original_op": "==",
+          "original_threshold": 13,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-hold.json#/rules/0",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-hold-R02",
+          "group": "protocol",
+          "metric": "proof_ok",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-hold.json#/rules/1",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-hold-R03",
+          "group": "behavior",
+          "metric": "first50_min",
+          "op": "==",
+          "threshold": 13,
+          "original_op": "==",
+          "original_threshold": 13,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-hold.json#/rules/2",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-hold-R04",
+          "group": "behavior",
+          "metric": "min_hold",
+          "op": "==",
+          "threshold": 13,
+          "original_op": "==",
+          "original_threshold": 13,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-hold.json#/rules/3",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-hold-R05",
+          "group": "behavior",
+          "metric": "weakest_mean_N",
+          "op": ">=",
+          "threshold": 0.009000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.009,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-hold.json#/rules/4",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-hold-R06",
+          "group": "behavior",
+          "metric": "slider_hold_peak_N",
+          "op": "<=",
+          "threshold": 0.0019999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-hold.json#/rules/5",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-hold-R07",
+          "group": "behavior",
+          "metric": "min_exit_m",
+          "op": ">=",
+          "threshold": 0.014000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.014,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-hold.json#/rules/6",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-hold-R08",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-hold.json#/rules/7",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-hold-R09",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-hold.json#/rules/8",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-hold-R10",
+          "group": "numerical_guard",
+          "metric": "hold_defect_over_proof",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-hold.json#/rules/9",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-hold-R11",
+          "group": "numerical_guard",
+          "metric": "max_tooth_step_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-hold.json#/rules/10",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-hold-R12",
+          "group": "numerical_guard",
+          "metric": "force_pair_error_N",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-hold.json#/rules/11",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        },
+        {
+          "id": "01a-hold-R13",
+          "group": "numerical_guard",
+          "metric": "area_override_failures",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01a-hold.json#/rules/12",
+            "scope": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "01b",
+      "engine": "SolverVBD + local area adapter",
+      "study": "-area",
+      "config_path": "bench/protocols/01b-area.json",
+      "sha256": "068466fe6f755dc4201f5841d3a03bac4121e5d6b3b2c8e6e0c87fce1ed028f2",
+      "source": "09c621d:tasks/bag-bottle/{arm,track,dynamics}.py. Initial poses only from evidence/compact-shoulder-fp32/episode.npz. Compact 0.82x hardware and mass/inertia scaling.",
+      "representation": "Same two R25 shoulders, 103 free teeth, a free slider. Both banks anchored at fixed closed-flap geometry. One loaded initial state. Two smooth 4.15 s strokes with a grip-limited equivalent actuator and passive end detents, compressed transfer after unzip. Release and witness transverse load. No prescribed body states.",
+      "nominal": {
+        "steps_per_s": 1000,
+        "duration_s": 9.25,
+        "iterations": 32,
+        "mu": 0.08,
+        "gap_m": 0.0002,
+        "margin_m": 1.5e-05,
+        "kd_Ns_m": 0.0,
+        "proof_N": 0.03308207999999999,
+        "tape_ky_scale": 1.0,
+        "pull_limit_N": 7.0,
+        "plain": false,
+        "tooth_contact": true,
+        "capacity": 16384,
+        "per_body": 2048,
+        "area_k_N_m3": 600000000.0,
+        "gate": 0.08,
+        "tooth_subdiv": 0,
+        "tool_subdiv": 0,
+        "local_area": true,
+        "pull": true,
+        "ke_N_m": 10000.0,
+        "sdf_res": 0
+      },
+      "variants": [
+        "nominal",
+        "half",
+        "iter",
+        "no_pull",
+        "plain",
+        "no_teeth",
+        "stiffer",
+        "softer",
+        "repeat"
+      ],
+      "windows_s": {
+        "initial": [
+          0.0,
+          0.17
+        ],
+        "opening": [
+          0.17,
+          4.32
+        ],
+        "ungripped_open": [
+          4.44,
+          4.52
+        ],
+        "closing": [
+          4.65,
+          8.8
+        ],
+        "proof": [
+          9.05,
+          9.25
+        ]
+      },
+      "hypothesis": [
+        "This test starts seated, with the published initial overlap. No credit for mere holding. Require complete release before any reclosing and proof load after the pulling force stops.",
+        "Fixed-flap simplification excludes hand pick-up and vial. The equivalent actuator assumes a firm grasp, not measured hand squeeze. A 0.06 N x scale^3 outward release load per tooth is a test design.",
+        "6e8 N/m^3 times half face sample area times frozen orientation weight yields row stiffness N/m. Both directions are queried. Signed distance via closest point. Contact shells 15 micrometres per side.",
+        "Uses the same drives, original released VBD integrator and CONTACT_F, no custom postintegration forces. No smoothing of target surface or smooth penetration law."
+      ],
+      "not_tested": [
+        "articulated hand",
+        "grip friction",
+        "hinged opening transfer and vial",
+        "continuous collision detection",
+        "physical calibration"
+      ],
+      "negative": "No drive must never complete opening and reclosing. Removing teeth or flattening undercuts should prevent transverse proof after release. Replacing the tooth with the flat control also changes initial contact.",
+      "sensitivity": "Verify task order, crossing geometry, held state and force at half dt. A single full trajectory is an existence test only.",
+      "metrics_code": "bench/metrics_scene01b.py",
+      "criteria": [
+        {
+          "id": "01b-area-R01",
+          "group": "protocol",
+          "metric": "initial_locked",
+          "op": "==",
+          "threshold": 51,
+          "original_op": "==",
+          "original_threshold": 51,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/0",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R02",
+          "group": "protocol",
+          "metric": "proof_ok",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/1",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R03",
+          "group": "behavior",
+          "metric": "unzipped_max",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/2",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R04",
+          "group": "behavior",
+          "metric": "opened_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/3",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R05",
+          "group": "behavior",
+          "metric": "closed_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/4",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R06",
+          "group": "behavior",
+          "metric": "opening_reach_m",
+          "op": ">=",
+          "threshold": 0.22000000000000003,
+          "original_op": ">",
+          "original_threshold": 0.22,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/5",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R07",
+          "group": "behavior",
+          "metric": "closing_reach_m",
+          "op": ">=",
+          "threshold": 0.22000000000000003,
+          "original_op": ">",
+          "original_threshold": 0.22,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/6",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R08",
+          "group": "behavior",
+          "metric": "end_error_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/7",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R09",
+          "group": "behavior",
+          "metric": "relocked_min",
+          "op": "==",
+          "threshold": 51,
+          "original_op": "==",
+          "original_threshold": 51,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/8",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R10",
+          "group": "behavior",
+          "metric": "proof_weakest_N",
+          "op": ">=",
+          "threshold": 0.005000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.005,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/9",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R11",
+          "group": "behavior",
+          "metric": "pull_under_proof_N",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/10",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R12",
+          "group": "behavior",
+          "metric": "slider_l1_under_proof_N",
+          "op": "<=",
+          "threshold": 0.0019999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/11",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R13",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/12",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R14",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/13",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R15",
+          "group": "numerical_guard",
+          "metric": "max_tooth_step_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/14",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R16",
+          "group": "numerical_guard",
+          "metric": "pair_sum_force_error_N",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/15",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R17",
+          "group": "numerical_guard",
+          "metric": "normalized_impulse_error",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/16",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R18",
+          "group": "numerical_guard",
+          "metric": "hold_defect_over_proof",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/17",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        },
+        {
+          "id": "01b-area-R19",
+          "group": "numerical_guard",
+          "metric": "area_override_failures",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01b-area.json#/rules/18",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "01c",
+      "engine": "SolverVBD + local area adapter",
+      "study": "-area",
+      "config_path": "bench/protocols/01c-area.json",
+      "sha256": "de660bd8cc181ec6948f6aeaf625a75a888d2add3947b6cc88c8cf6e02db6789",
+      "source": "Same 103 compact teeth and fixed seam as 01b. Independently installed with profile and discrete seating optimization, scripts/fit_seam.py. Prior poses of teeth are not used as control.",
+      "representation": "Same two R25 shoulders, 103 free teeth, a free slider. Both banks anchored at fixed closed-flap geometry. Alternative assembly with positive geometric clearance for all hard pairs. Two smooth 4.15 s strokes with a grip-limited equivalent actuator and passive end detents, compressed transfer after unzip. Release and witness transverse load. No prescribed body states.",
+      "nominal": {
+        "steps_per_s": 1000,
+        "duration_s": 9.25,
+        "iterations": 32,
+        "mu": 0.08,
+        "gap_m": 0.0002,
+        "margin_m": 1.5e-05,
+        "kd_Ns_m": 0.0,
+        "proof_N": 0.03308207999999999,
+        "tape_ky_scale": 1.0,
+        "pull_limit_N": 7.0,
+        "plain": false,
+        "tooth_contact": true,
+        "capacity": 16384,
+        "per_body": 2048,
+        "area_k_N_m3": 600000000.0,
+        "gate": 0.08,
+        "tooth_subdiv": 0,
+        "tool_subdiv": 0,
+        "local_area": true,
+        "pull": true,
+        "ke_N_m": 10000.0,
+        "sdf_res": 0
+      },
+      "variants": [
+        "nominal",
+        "half",
+        "iter",
+        "no_pull",
+        "plain",
+        "no_teeth",
+        "stiffer",
+        "softer",
+        "repeat",
+        "high4",
+        "high8",
+        "high4_half"
+      ],
+      "windows_s": {
+        "initial": [
+          0.0,
+          0.17
+        ],
+        "opening": [
+          0.17,
+          4.32
+        ],
+        "ungripped_open": [
+          4.44,
+          4.52
+        ],
+        "closing": [
+          4.65,
+          8.8
+        ],
+        "proof": [
+          9.05,
+          9.25
+        ]
+      },
+      "hypothesis": [
+        "Opposite mounting offsets of 1.23 mm in original material frames. Constrained tangential redistribution within 80 micrometres. Target static hard gap 35 micrometres (15 micrometres margin on each face plus 5 micrometres). No edit after t=0.",
+        "Fixed-flap simplification excludes hand pick-up and vial. The equivalent actuator assumes a firm grasp, not measured hand squeeze. A 0.06 N x scale^3 outward release load per tooth is a test design.",
+        "6e8 N/m^3 times half face sample area times frozen orientation weight yields row stiffness N/m. Both directions are queried. Signed distance via closest point. Contact shells 15 micrometres per side.",
+        "Uses the same drives, original released VBD integrator and CONTACT_F, no custom postintegration forces. No smoothing of target surface or smooth penetration law."
+      ],
+      "not_tested": [
+        "articulated hand",
+        "grip friction",
+        "hinged opening transfer and vial",
+        "continuous collision detection",
+        "physical calibration"
+      ],
+      "negative": "No drive must never complete opening and reclosing. Removing teeth or flattening undercuts should prevent transverse proof after release. Replacing the tooth with the flat control also changes initial contact.",
+      "sensitivity": "Verify task order, crossing geometry, held state and force at half dt. A single full trajectory is an existence test only.",
+      "metrics_code": "bench/metrics_scene01c.py",
+      "criteria": [
+        {
+          "id": "01c-area-R01",
+          "group": "protocol",
+          "metric": "initial_locked",
+          "op": "==",
+          "threshold": 51,
+          "original_op": "==",
+          "original_threshold": 51,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/0",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R02",
+          "group": "protocol",
+          "metric": "proof_ok",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/1",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R03",
+          "group": "behavior",
+          "metric": "unzipped_max",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/2",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R04",
+          "group": "behavior",
+          "metric": "opened_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/3",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R05",
+          "group": "behavior",
+          "metric": "closed_order",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/4",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R06",
+          "group": "behavior",
+          "metric": "opening_reach_m",
+          "op": ">=",
+          "threshold": 0.22000000000000003,
+          "original_op": ">",
+          "original_threshold": 0.22,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/5",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R07",
+          "group": "behavior",
+          "metric": "closing_reach_m",
+          "op": ">=",
+          "threshold": 0.22000000000000003,
+          "original_op": ">",
+          "original_threshold": 0.22,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/6",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R08",
+          "group": "behavior",
+          "metric": "end_error_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/7",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R09",
+          "group": "behavior",
+          "metric": "relocked_min",
+          "op": "==",
+          "threshold": 51,
+          "original_op": "==",
+          "original_threshold": 51,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/8",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R10",
+          "group": "behavior",
+          "metric": "proof_weakest_N",
+          "op": ">=",
+          "threshold": 0.005000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.005,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/9",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R11",
+          "group": "behavior",
+          "metric": "pull_under_proof_N",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/10",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R12",
+          "group": "behavior",
+          "metric": "slider_l1_under_proof_N",
+          "op": "<=",
+          "threshold": 0.0019999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/11",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R13",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/12",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R14",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/13",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R15",
+          "group": "numerical_guard",
+          "metric": "max_tooth_step_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/14",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R16",
+          "group": "numerical_guard",
+          "metric": "pair_sum_force_error_N",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/15",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R17",
+          "group": "numerical_guard",
+          "metric": "normalized_impulse_error",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/16",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R18",
+          "group": "numerical_guard",
+          "metric": "hold_defect_over_proof",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/17",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R19",
+          "group": "numerical_guard",
+          "metric": "area_override_failures",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/18",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R20",
+          "group": "protocol",
+          "metric": "initial_hard_intersections",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/19",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        },
+        {
+          "id": "01c-area-R21",
+          "group": "numerical_guard",
+          "metric": "initial_free_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0.0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/01c-area.json#/rules/20",
+            "scope": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。"
+          }
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "time_base": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+    "coordinates": "局部工装基准和正方向见阶段、读数与对应实现。长度、质量、力和时间默认 m、kg、N、s，带 deg 或 mm 时按显式单位。刚体四元数 xyzw。",
+    "force_convention": "每路力先明确施加方和受力方。接触对按同一观测边合成。位置命令、关节目标、接触反力与推断量分列，零时刻没有接触积分。",
+    "rule_scope": "每份台架只按自身 criteria 判分。original_op 保留严格开区间，op 对浮点数使用相邻可表示边界，未知阈值一律待定。负对照按主任务判失败可能是正确结果。完整任务以 acceptance 另验。",
+    "parameter_policy": "来源程序和初态是演示先验，碰撞皮层、间距、罚刚度、迭代和扫参网格均为试验设计。未经实物测量不得改写为实测参数。模型缺陷与传感器误差不得由调参相互抵消。",
+    "calibration_policy": "先几何与单位、质量和工具，再静态、本构与接触，最后速率和耦合。只在拟合集上选参数，按整件与工况分组留出，冻结参数后再确认。缺实物证据时只能给出计算检验或同源参照误差。",
+    "measurement_policy": "channels 是建议采购或采集的信号和起步采样率。接触峰值先做带宽试验，记录实际采样、校准和同步误差。缺测填空并标记，绝不补零。单一接触统计量不可替代完整任务。"
+  },
+  "references": [
+    {
+      "title": "YKK 产品测试方法",
+      "url": "https://ykkamericas.com/sustainability/governance/product-testing-methods/",
+      "scope": "提供啮合链横向强度、拉头及止口的分项试验思路。未指定本任务的齿形或允许力。"
+    },
+    {
+      "title": "Franka Research 3 操作手册，关节扭矩传感器",
+      "url": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+      "scope": "说明关节扭矩传感和标定背景。不能从关节读数直接获得多接触点独立反力。"
+    },
+    {
+      "title": "原案例说明与实现",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/bag-bottle",
+      "scope": "该版本正好九项。这里的数字和模型属于原仿真。"
+    },
+    {
+      "title": "fixture.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/bag-bottle/fixture.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "track.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/bag-bottle/track.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "dynamics.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/bag-bottle/dynamics.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "liner.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/bag-bottle/liner.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "verify.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/bag-bottle/verify.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "README.md",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/bag-bottle/README.md",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "evidence/compact-shoulder-fp32/acceptance.json",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/bag-bottle/evidence/compact-shoulder-fp32/acceptance.json",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "独立拉链台架",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/zip_v2/spatial",
+      "scope": "局部试片与完整旅行包不等价。"
+    },
+    {
+      "title": "Newton v1.9.0 正式版",
+      "url": "https://github.com/newton-physics/newton/releases/tag/v1.9.0",
+      "scope": "代码、安装版本和设备运行采用同一正式标签。"
+    },
+    {
+      "title": "VBD 求解器说明",
+      "url": "https://github.com/newton-physics/newton/blob/56dd2bfd51de05685693de631222687bfb5676ea/docs/solvers/vbd.rst",
+      "scope": "刚体、杆、三角壳、四面体和接触的能力及边界。"
+    },
+    {
+      "title": "求解器观测接口",
+      "url": "https://github.com/newton-physics/newton/blob/56dd2bfd51de05685693de631222687bfb5676ea/docs/concepts/solver_observables.rst",
+      "scope": "接触力方向、行号布局和残差量纲。"
+    }
+  ],
+  "evidence_path": "cases/C01/evidence.json",
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0
+  }
+}

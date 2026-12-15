@@ -1,0 +1,189 @@
+{
+  "case": "C02",
+  "id": "02d-mass",
+  "source_sha256": "a37c632deb55f63284a38af599805afcf8d7e91c828120dfa1d77a31d377e234",
+  "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+  "representation": "Fixed neck and base with moving shell and liquid. Lagged and staggered transfer with a longer hold. Staggered one-way controls disable transfer after measuring it, without using the lagged velocity rewind. No recentering or position edits.",
+  "nominal": {
+    "E_Pa": 1400000000,
+    "nu": 0.36,
+    "thick_m": 0.0007,
+    "rho_kg_m3": 1380,
+    "gamma_s": 3200,
+    "bend_scale": 1.0,
+    "steps_per_s": 400,
+    "duration_s": 0.8,
+    "iterations": 32,
+    "mpm_iterations": 50,
+    "tolerance": 0.001,
+    "proxy_iterations": 1,
+    "spacing_m": 0.0042,
+    "density_kg_m3": 1030.0,
+    "voxel_m": 0.0126,
+    "viscosity": 0.0,
+    "recovery_s": 0.025,
+    "skin_m": 0.00035,
+    "wall_mu": 0.0,
+    "mass_scale": 1.0,
+    "press_N": 0.0,
+    "base_cap": true,
+    "reverse": false,
+    "feedback": true,
+    "mode": "lagged"
+  },
+  "variants": [
+    "nominal",
+    "m18-half",
+    "m18-press-half",
+    "m055",
+    "m055-press",
+    "m18",
+    "m18-press",
+    "m18-quarter",
+    "m3-quarter",
+    "unscaled-quarter",
+    "unscaled-press-quarter"
+  ],
+  "windows_s": {
+    "static": [
+      0.0,
+      0.1
+    ],
+    "press": [
+      0.1,
+      0.32
+    ],
+    "late": [
+      0.6,
+      0.8
+    ]
+  },
+  "rules": [
+    {
+      "id": "02d-mass-R01",
+      "group": "protocol",
+      "metric": "n_water",
+      "original_op": "==",
+      "original_threshold": 3973,
+      "op": "==",
+      "threshold": 3973
+    },
+    {
+      "id": "02d-mass-R02",
+      "group": "protocol",
+      "metric": "fixed_error_m",
+      "original_op": "<",
+      "original_threshold": 1e-07,
+      "op": "<=",
+      "threshold": 9.999999999999998e-08
+    },
+    {
+      "id": "02d-mass-R03",
+      "group": "behavior",
+      "metric": "max_leak_count",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "02d-mass-R04",
+      "group": "behavior",
+      "metric": "support_relative_error",
+      "original_op": "<=",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.1
+    },
+    {
+      "id": "02d-mass-R05",
+      "group": "behavior",
+      "metric": "mean_applied_over_water_weight",
+      "original_op": ">",
+      "original_threshold": 0.8,
+      "op": ">=",
+      "threshold": 0.8000000000000002
+    },
+    {
+      "id": "02d-mass-R06",
+      "group": "behavior",
+      "metric": "mobile_vertex_transfer_N",
+      "original_op": ">",
+      "original_threshold": 0.001,
+      "op": ">=",
+      "threshold": 0.0010000000000000002
+    },
+    {
+      "id": "02d-mass-R07",
+      "group": "numerical_guard",
+      "metric": "liquid_impulse_defect",
+      "original_op": "<",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.09999999999999999
+    },
+    {
+      "id": "02d-mass-R08",
+      "group": "numerical_guard",
+      "metric": "harvest_defect",
+      "original_op": "<",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.09999999999999999
+    },
+    {
+      "id": "02d-mass-R09",
+      "group": "numerical_guard",
+      "metric": "lagged_transfer_defect",
+      "original_op": "<",
+      "original_threshold": 0.01,
+      "op": "<=",
+      "threshold": 0.009999999999999998
+    },
+    {
+      "id": "02d-mass-R10",
+      "group": "numerical_guard",
+      "metric": "late_level_change_m",
+      "original_op": "<",
+      "original_threshold": 0.0084,
+      "op": "<=",
+      "threshold": 0.008399999999999998
+    },
+    {
+      "id": "02d-mass-R11",
+      "group": "numerical_guard",
+      "metric": "area_ratio_min",
+      "original_op": ">",
+      "original_threshold": 0.2,
+      "op": ">=",
+      "threshold": 0.20000000000000004
+    },
+    {
+      "id": "02d-mass-R12",
+      "group": "numerical_guard",
+      "metric": "orientation_min",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "02d-mass-R13",
+      "group": "numerical_guard",
+      "metric": "max_particle_one_step_m",
+      "original_op": "<",
+      "original_threshold": 0.0042,
+      "op": "<=",
+      "threshold": 0.004199999999999999
+    },
+    {
+      "id": "02d-mass-R14",
+      "group": "numerical_guard",
+      "metric": "moment_defect_over_weight_radius",
+      "original_op": "<=",
+      "original_threshold": 0.01,
+      "op": "<=",
+      "threshold": 0.01
+    }
+  ]
+}

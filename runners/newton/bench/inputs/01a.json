@@ -1,0 +1,8 @@
+{
+  "inputs/01.npz": "f998c29eaab76fe39659e38b8565cff523f965aa423d65b532ea63157eaa5639",
+  "inputs/01-hold.npz": "b1617b4754e88b0df22e8a6da2655a5b06b84535eced1f1412fc59483c09d8de",
+  "scene01.py": "9d80b5e33fcba675ba9b5c0c941f84d3372cdfd2cd0d7ff366b91b73968ffcb1",
+  "area_contact.py": "5d3e00391ecd5ad57d74732e165e5efb51305a216dacf3ac2a6a0a2408d7f786",
+  "metrics_scene01.py": "49227e605276b7a6acd0d4504859a50054f0fb7cd7376aed4c38026fec4c19da",
+  "metrics_scene01a.py": "b584be7f5fbbecad567783c34a44706796ccc471a2afae5366cf20469d23db26"
+}

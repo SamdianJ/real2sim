@@ -1,0 +1,1461 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:real2sim:case:C06:1.0.0:en",
+  "title": "C06 · Draping carbon fabric over a curved tool · Schema",
+  "description": "English edition of a structured real2sim case record.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9-]*[0-9]$",
+      "const": "C06"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "const": "MNT-06"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$",
+      "const": "1.0.0"
+    },
+    "language": {
+      "const": "en"
+    },
+    "batch": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "const": "monolithic-nine"
+    },
+    "scenario": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "const": "dual-franka-cloth-drape"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "task": {
+      "$ref": "#/$defs/task"
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "ent-01"
+            },
+            "class": {
+              "const": "articulated"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "ent-02"
+            },
+            "class": {
+              "const": "rigid"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "ent-03"
+            },
+            "class": {
+              "const": "shell_2d"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "ent-04"
+            },
+            "class": {
+              "const": "rigid"
+            }
+          }
+        }
+      ]
+    },
+    "physics": {
+      "$ref": "#/$defs/physics"
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "stage-01"
+            },
+            "window_s": {
+              "const": [
+                0,
+                0.35
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "stage-02"
+            },
+            "window_s": {
+              "const": [
+                0.35,
+                1.18
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "stage-03"
+            },
+            "window_s": {
+              "const": [
+                1.18,
+                2.35
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "stage-04"
+            },
+            "window_s": {
+              "const": [
+                2.4,
+                3.28
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "stage-05"
+            },
+            "window_s": {
+              "const": [
+                3.28,
+                4.25
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "calibration": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "cal-01"
+            },
+            "unit": {
+              "const": "kg/m², m, deg"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "cal-02"
+            },
+            "unit": {
+              "const": "N/m, N/m–rad"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "cal-03"
+            },
+            "unit": {
+              "const": "N·m, N"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "cal-04"
+            },
+            "unit": {
+              "const": "1, N/m"
+            }
+          }
+        }
+      ]
+    },
+    "acceptance": {
+      "$ref": "#/$defs/acceptance"
+    },
+    "channels": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "middle"
+            },
+            "unit": {
+              "const": "1"
+            },
+            "proposed_min_hz": {
+              "const": 60
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "left"
+            },
+            "unit": {
+              "const": "1"
+            },
+            "proposed_min_hz": {
+              "const": 60
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "right"
+            },
+            "unit": {
+              "const": "1"
+            },
+            "proposed_min_hz": {
+              "const": 60
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "all"
+            },
+            "unit": {
+              "const": "1"
+            },
+            "proposed_min_hz": {
+              "const": 60
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "gap_m"
+            },
+            "unit": {
+              "const": "m"
+            },
+            "proposed_min_hz": {
+              "const": 60
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "opposing_min_N"
+            },
+            "unit": {
+              "const": "N"
+            },
+            "proposed_min_hz": {
+              "const": 1000
+            }
+          }
+        }
+      ]
+    },
+    "protocols": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "06"
+            },
+            "solver": {
+              "const": "SolverVBD"
+            },
+            "href": {
+              "const": "evidence/protocols/06.json"
+            },
+            "sha256": {
+              "const": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "06j"
+            },
+            "solver": {
+              "const": "SolverVBD"
+            },
+            "href": {
+              "const": "evidence/protocols/06j.json"
+            },
+            "sha256": {
+              "const": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "06-refine"
+            },
+            "solver": {
+              "const": "SolverVBD"
+            },
+            "href": {
+              "const": "evidence/protocols/06-refine.json"
+            },
+            "sha256": {
+              "const": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e"
+            }
+          }
+        }
+      ]
+    },
+    "solver_plan": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/solver_change"
+      }
+    },
+    "engines": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "monolithic"
+            },
+            "engine": {
+              "const": "Newton Monolithic"
+            },
+            "version": {
+              "const": "d50ead9b"
+            },
+            "revision": {
+              "const": "d50ead9b627ca511da98370a1771c26f3aa0edb6"
+            },
+            "status": {
+              "const": "source_task"
+            },
+            "components": {
+              "const": [
+                "Monolithic"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "mono-task",
+                "mono-inputs",
+                "mono-film"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "vbd"
+            },
+            "engine": {
+              "const": "Newton"
+            },
+            "version": {
+              "const": "1.9.0"
+            },
+            "revision": {
+              "const": "56dd2bfd51de05685693de631222687bfb5676ea"
+            },
+            "status": {
+              "const": "tested_subtask"
+            },
+            "components": {
+              "const": [
+                "SolverVBD"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "newton-runs",
+                "newton-source"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "mujoco"
+            },
+            "engine": {
+              "const": "MuJoCo"
+            },
+            "version": {
+              "const": "4.0.1"
+            },
+            "revision": {
+              "const": null
+            },
+            "status": {
+              "const": "tested_task"
+            },
+            "components": {
+              "const": [
+                "MuJoCo flex 2D"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "mj-runs"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "mono-inputs"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "evidence/monolithic/C06.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "mono-task"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "newton-runs"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/newton/C06.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "newton-source"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "projection"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/projection/C06.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "method-1"
+            },
+            "kind": {
+              "const": "method_reference"
+            },
+            "href": {
+              "const": "https://doi.org/10.1016/j.compositesa.2003.09.001"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "method-2"
+            },
+            "kind": {
+              "const": "method_reference"
+            },
+            "href": {
+              "const": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "mj-runs"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/mujoco/C06.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "mono-film"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape/media/dual-franka-cloth-drape.mp4"
+            }
+          }
+        }
+      ]
+    },
+    "video": {
+      "$ref": "#/$defs/video",
+      "properties": {
+        "kind": {
+          "const": "archived_simulation"
+        },
+        "source": {
+          "const": "evidence/video/C06.mp4"
+        },
+        "sha256": {
+          "const": "ee7f794e1a26ab7983e951b7f62ca70a6c97f82cba717782528a2220f9a73106"
+        },
+        "duration_s": {
+          "const": 10.08
+        },
+        "fps": {
+          "const": 24.0
+        },
+        "release_item": {
+          "const": 7
+        },
+        "clock": {
+          "const": "evidence/video/C06-clock.csv"
+        },
+        "thumbnail": {
+          "const": "evidence/video/C06.jpg"
+        }
+      }
+    },
+    "status": {
+      "$ref": "#/$defs/status",
+      "const": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 40
+      }
+    },
+    "decision": {
+      "$ref": "#/$defs/decision",
+      "properties": {
+        "priority": {
+          "const": "early_migration"
+        }
+      }
+    }
+  },
+  "required": [
+    "id",
+    "source_id",
+    "version",
+    "language",
+    "batch",
+    "scenario",
+    "title",
+    "task",
+    "entities",
+    "physics",
+    "stages",
+    "calibration",
+    "acceptance",
+    "channels",
+    "protocols",
+    "solver_plan",
+    "engines",
+    "evidence",
+    "video",
+    "status",
+    "decision"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "channel": {
+      "description": "Signal key, units, sensor, proposed sampling rate and signed definition.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "instrument": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "proposed_min_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "unit",
+        "instrument",
+        "definition",
+        "proposed_min_hz"
+      ],
+      "additionalProperties": false
+    },
+    "protocol": {
+      "description": "Protocol, solver and original configuration hash.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "solver": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "href": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "solver",
+        "href",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "task": {
+      "description": "Task goal, initial state, actuation, and constraints.",
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "initial": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "boundary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "description",
+        "initial",
+        "boundary"
+      ],
+      "additionalProperties": false
+    },
+    "entity": {
+      "description": "Entity and state, model class, and modeling and physical information.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "class": {
+          "enum": [
+            "rigid",
+            "articulated",
+            "deformable_1d",
+            "shell_2d",
+            "tet_3d",
+            "fluid"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "standardization": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geometry_evidence": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "material_hypothesis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "unresolved": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "class",
+        "name",
+        "state",
+        "standardization",
+        "geometry_evidence",
+        "material_hypothesis",
+        "unresolved"
+      ],
+      "additionalProperties": false
+    },
+    "physics": {
+      "description": "Actions, forces, response, modeling method, and omissions.",
+      "type": "object",
+      "properties": {
+        "behavior": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "proposed_model": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "omissions": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "behavior",
+        "proposed_model",
+        "omissions"
+      ],
+      "additionalProperties": false
+    },
+    "stage": {
+      "description": "Stage, source clock window, action, interaction force, and readout.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "window_s": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "phase": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "interaction_force": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "expected_response": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "readout": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "window_s",
+        "phase",
+        "command",
+        "interaction_force",
+        "expected_response",
+        "readout"
+      ],
+      "additionalProperties": false
+    },
+    "calibration": {
+      "description": "Parameter, unit, prior, response, video constraints, additional excitation, and rejection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "parameter": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "prior_source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "video_constraint": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "additional_test": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reject_if": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "parameter",
+        "unit",
+        "prior_source",
+        "response",
+        "video_constraint",
+        "additional_test",
+        "reject_if"
+      ],
+      "additionalProperties": false
+    },
+    "physical_assessment": {
+      "description": "Verification, validation, uncertainty quantification, and separate dynamics checks.",
+      "type": "object",
+      "properties": {
+        "verification": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "validation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "uncertainty_quantification": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "dynamics": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "verification",
+        "validation",
+        "uncertainty_quantification",
+        "dynamics"
+      ],
+      "additionalProperties": false
+    },
+    "anti_cheat": {
+      "description": "Potential shortcut and its independent check.",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "path",
+        "check"
+      ],
+      "additionalProperties": false
+    },
+    "mechanisms": {
+      "description": "Success, failure, and counterfactual controls.",
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "failure": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "counterfactual": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "success",
+        "failure",
+        "counterfactual"
+      ],
+      "additionalProperties": false
+    },
+    "rl": {
+      "description": "Reinforcement learning design and evidence status.",
+      "type": "object",
+      "properties": {
+        "observation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reward_constraints": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evaluation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "observation",
+        "action",
+        "reward_constraints",
+        "evaluation",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "acceptance": {
+      "description": "Task, physics, anti-cheating, calibration basis, mechanisms, and RL.",
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "physics": {
+          "$ref": "#/$defs/physical_assessment"
+        },
+        "anti_cheat": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/anti_cheat"
+          }
+        },
+        "calibration": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "mechanisms": {
+          "$ref": "#/$defs/mechanisms"
+        },
+        "rl": {
+          "$ref": "#/$defs/rl"
+        }
+      },
+      "required": [
+        "task",
+        "physics",
+        "anti_cheat",
+        "calibration",
+        "mechanisms",
+        "rl"
+      ],
+      "additionalProperties": false
+    },
+    "solver_change": {
+      "description": "Configuration, adapter, or kernel change and its regression check.",
+      "type": "object",
+      "properties": {
+        "layer": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "change": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "regression": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "layer",
+        "target",
+        "change",
+        "regression"
+      ],
+      "additionalProperties": false
+    },
+    "engine": {
+      "description": "Engine version, components, evidence level, coverage, and local changes.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "engine": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "status": {
+          "enum": [
+            "source_task",
+            "tested_task",
+            "tested_subtask",
+            "diagnostic",
+            "planned"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "result": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "local_changes": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "engine",
+        "version",
+        "revision",
+        "status",
+        "components",
+        "evidence_ids",
+        "scope",
+        "result",
+        "local_changes"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "description": "Evidence link and classification.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "kind": {
+          "enum": [
+            "simulation_source",
+            "simulation_result",
+            "method_reference",
+            "code",
+            "physical_measurement",
+            "expert_review",
+            "rl_result"
+          ]
+        },
+        "href": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "href",
+        "label",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "video": {
+      "description": "Source video, clock, and keyframes.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "archived_simulation",
+            "physical_recording"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "release_item": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "clock": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "thumbnail": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "clock_scope": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "projection_scope": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "kind",
+        "source",
+        "sha256",
+        "duration_s",
+        "fps",
+        "release_item",
+        "clock",
+        "thumbnail",
+        "clock_scope",
+        "projection_scope"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "description": "Physical validation, policy evaluation, and simulation counts.",
+      "type": "object",
+      "properties": {
+        "physical_validation": {
+          "enum": [
+            "inconclusive",
+            "confirmed",
+            "rejected"
+          ]
+        },
+        "rl": {
+          "enum": [
+            "not_tested",
+            "tested"
+          ]
+        },
+        "real_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "simulation_trials": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "physical_validation",
+        "rl",
+        "real_samples",
+        "simulation_trials"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "description": "Migration recommendation, simulation witness, and first additional measurement.",
+      "type": "object",
+      "properties": {
+        "priority": {
+          "enum": [
+            "early_migration",
+            "targeted_validation",
+            "split_and_integrate"
+          ]
+        },
+        "native": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "blocker": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "witness": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "first_test": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "priority",
+        "native",
+        "blocker",
+        "witness",
+        "first_test"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id":"04","rev":1,"kind":"derived_probe",
+  "source":"09c621d:tasks/dual-franka-wire-routing/{run.py,route.py,audit.py,evidence/cable.npz::controls}. Roles of pre-gripped endpoints preserved.",
+  "motion":"Interpolate the two FK end positions, ball-joint anchors, no orientation control of the wire and no projection of the interior onto the board. Six fixed sphere cheeks. Zero friction. Rod self collisions disabled and spacing checked independently.",
+  "nominal":{"steps_per_s":576,"duration_s":7,"iterations":20,"segments":36,"gravity_m_s2":9.81,"rhoL_kg_m":0.085,"radius_m":0.006,"EA_N":350,"kGA_N":350,"EI_Nm2":0.00065,"GJ_Nm2":0.0005,"peg_radius_m":0.039,"waist_m":0.018,"contact_ke_N_m":100000,"joint_ke_N_m":1000000,"mu":0.0,"guides":true},
+  "design_assumptions":["Use kGA=EA as prior, 1 MN/m for endpoint ball joints. Contact stiffness belongs to the VBD law and is not the fork's penalty coefficient.", "Forces are the norm of the vector sum on both cheeks of a pin, never a product of grip force and friction."],
+  "variations":{"half":{"steps_per_s":1152},"no_pegs":{"guides":false},"soft":{"EI_Nm2":0.000325},"stiff":{"EI_Nm2":0.00130},"fine":{"segments":72},"repeat":{},"iter":{"iterations":40},"friction":{"mu":0.20}},
+  "windows_s":{"hold":[6.5,7.0]},
+  "rules":[["protocol","anchor_error_m","<",0.0001],["behavior","min_hold_N",">",0.05],["behavior","ordered","==",1],["behavior","side_margin_m",">",0],["numerical_guard","peg_penetration_m","<",0.003],["numerical_guard","out_of_plane_m","<",0.002],["numerical_guard","max_edge_strain","<",0.05],["numerical_guard","max_joint_jump_ratio","<",0.05],["numerical_guard","nonadjacent_gap_m",">",0],["numerical_guard","capacity_hit","==",0]],
+  "rule_source":"原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。",
+  "sensitivity_screen":"Provisional: half dt leaves ordered loading unchanged, first-hit times within 50 ms, all three mean hold loads within 10% or 0.1 N and no guard changes.",
+  "negative":"no_pegs must remove all pin loads and fail ordered loading",
+  "not_tested":["free release stability","finite jaw friction","closed loop robot dynamics","real grip load","physical calibration"]
+}

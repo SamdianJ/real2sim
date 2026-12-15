@@ -1,0 +1,249 @@
+{
+  "id": "02r",
+  "rev": 4,
+  "kind": "mechanism_coupon",
+  "solver": "SolverImplicitMPM",
+  "source": "09c621d:tasks/cola-pour/fluid.py profile, original 3973 equal-mass initial particles, Newton examples/mpm/example_mpm_water_dam_break.py water settings.",
+  "motion": "0.5 s static, then original double-smooth tilt command with its clock shifted to t=0.5. Tilt back over 0.72 s if a measured cumulative neck crossing plus 0.185 s times smoothed rate exceeds 0.5. No scripted stop time, region label or projection. Rigid bottle body prescribed. No liquid mass reset.",
+  "nominal": {
+    "steps_per_s": 400,
+    "duration_s": 14.0,
+    "iterations": 50,
+    "tolerance": 0.001,
+    "spacing_m": 0.0042,
+    "density_kg_m3": 1030,
+    "viscosity": 0.0,
+    "wall_mu": 0.0,
+    "wall_m": 0.008,
+    "drain": false,
+    "voxel_m": 0.0126,
+    "sectors": 64,
+    "recovery_s": 0.025,
+    "project": false,
+    "projection_threshold_m": 0.0,
+    "tilt": true,
+    "feedback": true,
+    "cup_x_m": 0.211,
+    "fill": "orig"
+  },
+  "variations": {
+    "no-recovery": {
+      "recovery_s": null
+    },
+    "thin": {
+      "wall_m": 0.0007
+    },
+    "half": {
+      "steps_per_s": 800
+    },
+    "offset": {
+      "cup_x_m": 0.33
+    },
+    "thin-half": {
+      "wall_m": 0.0007,
+      "steps_per_s": 800
+    },
+    "fine": {
+      "fill": "fine",
+      "voxel_m": 0.010500175379445021,
+      "spacing_m": 0.0035000584598150067
+    },
+    "finer": {
+      "fill": "finer",
+      "voxel_m": 0.00944982657004574,
+      "spacing_m": 0.0031499421900152464
+    },
+    "no-recovery-half": {
+      "recovery_s": null,
+      "steps_per_s": 800
+    },
+    "fine-half": {
+      "fill": "fine",
+      "voxel_m": 0.010500175379445021,
+      "spacing_m": 0.0035000584598150067,
+      "steps_per_s": 800
+    },
+    "finer-half": {
+      "fill": "finer",
+      "voxel_m": 0.00944982657004574,
+      "spacing_m": 0.0031499421900152464,
+      "steps_per_s": 800
+    },
+    "no-tilt": {
+      "tilt": false,
+      "feedback": false
+    },
+    "repeat": {}
+  },
+  "windows_s": {
+    "static": [
+      0.25,
+      0.5
+    ],
+    "tilt_start_s": 0.5,
+    "stop_deadline_s": 12.5,
+    "end_s": 14.0
+  },
+  "design_assumptions": [
+    "Original fill and profile. Thick outside band 8 mm as numerical collider, separately test the 0.7 mm skin. No projection or scene clamp in nominal.",
+    "MPM yield/viscosity settings follow official water example. No claim of calibrated beverage behavior."
+  ],
+  "rules": [
+    [
+      "protocol",
+      "initial_liquid_ml",
+      ">=",
+      294.3515
+    ],
+    [
+      "protocol",
+      "initial_liquid_ml",
+      "<=",
+      294.3518
+    ],
+    [
+      "protocol",
+      "initial_outside",
+      "==",
+      0
+    ],
+    [
+      "behavior",
+      "static_loss_count",
+      "==",
+      0
+    ],
+    [
+      "behavior",
+      "vertical_support_error",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "momentum_defect_over_weight",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "peak_position_edit_m",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "rest_level_change_m",
+      "<",
+      0.0084
+    ],
+    [
+      "behavior",
+      "max_tilt_deg",
+      ">",
+      80.0
+    ],
+    [
+      "behavior",
+      "stop_s",
+      ">",
+      0.5
+    ],
+    [
+      "behavior",
+      "end_tilt_deg",
+      "<",
+      0.5
+    ],
+    [
+      "behavior",
+      "end_cup_fraction",
+      ">=",
+      0.48
+    ],
+    [
+      "behavior",
+      "end_cup_fraction",
+      "<=",
+      0.52
+    ],
+    [
+      "behavior",
+      "end_retained_fraction",
+      ">=",
+      0.48
+    ],
+    [
+      "behavior",
+      "end_retained_fraction",
+      "<=",
+      0.52
+    ],
+    [
+      "behavior",
+      "end_other_fraction",
+      "<",
+      0.01
+    ],
+    [
+      "numerical_guard",
+      "episode_defect_over_weight",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "duplicate_max",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "inv_sum_error",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "max_unexplained_outside",
+      "<",
+      0.01
+    ],
+    [
+      "numerical_guard",
+      "cup_without_crossing",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "untracked_spill_fraction",
+      "<",
+      0.001
+    ],
+    [
+      "numerical_guard",
+      "rest_level_cells",
+      "<=",
+      2.0
+    ],
+    [
+      "numerical_guard",
+      "total_abs_residual_normalized",
+      "<",
+      0.1
+    ]
+  ],
+  "rule_source": "原 check.py 依据最终几何位置重算 48%–52% 入杯与保留、其他 <1%、倾角与回正。新增静置液面、力、收支、口外粒子路径检查。液体落在杯外时仍保留并积分。 追加液体质量一致性和逐粒子穿口审计。穿口取从瓶内跨 z=0.172 m 平面时 r≤12.5 mm+0.2 mm，另统计只在一粒距宽松带内的数量。未穿口的杯内粒子计数须为零，外漏无路径部分小于千分之一。新增限制为研究筛查。",
+  "negative": "Move receiving cup laterally or do not tilt. A fall outside the cup must not be counted as received.",
+  "sensitivity_screen": "Hold particle quadrature fixed for half-step and wall-thickness tests. Moving the receiver should change caught fraction, not the volume at rest.",
+  "not_tested": [
+    "gas",
+    "free bottle and gripper trajectories",
+    "thread",
+    "cap",
+    "deformable walls",
+    "wetting and fluid surface tension"
+  ],
+  "followup": "The earlier 10.5 s fixed window truncated the opportunity to stop. Strict measured outflow feedback for 12 s from pour start as permitted by scene.py. No lift, regrasp or shell. The two finer lattices use the same initial volume, a level top layer that can be partially filled, and 3 particles per cell axis. Require an actual tracked outward crossing of the bottle neck for liquid in the receiving cup."
+}

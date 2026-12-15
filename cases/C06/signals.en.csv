@@ -1,0 +1,7 @@
+﻿key,label,unit,instrument,proposed_min_hz,definition
+middle,Center proximity,1,Stereo or structured light,60,Reconstruct rest area using calibrated material points in the region |X|<45 mm and |Y|<46 mm.
+left,Left proximity,1,Stereo or structured light,60,Rest X from −140 to −76 mm and |Y|<46 mm.
+right,Right proximity,1,Stereo or structured light,60,Rest X from 76 to 140 mm and |Y|<46 mm.
+all,Whole-sheet proximity,1,Surveyed tool and fabric point cloud,60,Use the whole undeformed area as denominator. Include occluded zones and avoid stretched projected areas.
+gap_m,Mean positive gap,m,Two-sided scan or stereo,60,"Positive part of tool distance after subtracting half thickness, weighted by rest area. Record penetration separately."
+opposing_min_N,Weakest jaw reaction,N,Four thin load cells,1000,Minimum of the four outward normals. The combined force can hide a weak face.

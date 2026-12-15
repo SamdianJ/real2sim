@@ -1,0 +1,255 @@
+{
+  "case": "C05",
+  "id": "05p-band",
+  "source_sha256": "15081fb607d5f061191fd580c5df3fbad75680514c7b5e02c4ee2ecb563cac81",
+  "solver": "SolverVBD",
+  "representation": "70-node single chain represented by 69 capsules with ROD joints. First/last segment clamped. Commanded fork from path_height(t). Both gate flaps dynamic, gravity compensated; cable retains gravity. No filtering between wire and the gate. Only fixture-fixture pairs and rod self-pairs filtered. Place nodes 52..66 under the remote guide before t=0. The reformed cable uses this path to define material bend/twist rest rotations at every joint. The start is unchanged across the series.",
+  "nominal": {
+    "steps_per_s": 19200,
+    "duration_s": 2.85,
+    "iterations": 32,
+    "radius_m": 0.003535,
+    "EA_N": 100,
+    "kGA_N": 100,
+    "EI_Nm2": 0.0013,
+    "GJ_Nm2": 0.0013,
+    "rhoL_kg_m": 0.05,
+    "mu": 0,
+    "ke_N_m": 50000,
+    "gap_m": 0.0004,
+    "joint_ke_N_m": 1000000,
+    "joint_ka_Nm": 50,
+    "press": true,
+    "spring": 1,
+    "contact": true,
+    "limit_ke_Nm": 0.05,
+    "capacity": 2048,
+    "place": true,
+    "reform": true
+  },
+  "variants": [
+    "nominal",
+    "half",
+    "it",
+    "low-contact",
+    "high-contact"
+  ],
+  "windows_s": {
+    "press": [
+      0,
+      0.46
+    ],
+    "hold": [
+      0.46,
+      1.5
+    ],
+    "withdraw": [
+      1.5,
+      2.22
+    ],
+    "settled": [
+      2.6,
+      2.85
+    ]
+  },
+  "rules": [
+    {
+      "id": "05p-band-R01",
+      "group": "protocol",
+      "metric": "clamp_error_m",
+      "original_op": "<",
+      "original_threshold": 1e-05,
+      "op": "<=",
+      "threshold": 9.999999999999999e-06
+    },
+    {
+      "id": "05p-band-R02",
+      "group": "protocol",
+      "metric": "length_m",
+      "original_op": ">",
+      "original_threshold": 0.75,
+      "op": ">=",
+      "threshold": 0.7500000000000001
+    },
+    {
+      "id": "05p-band-R03",
+      "group": "behavior",
+      "metric": "former_support_free_m",
+      "original_op": ">",
+      "original_threshold": 0.0005,
+      "op": ">=",
+      "threshold": 0.0005000000000000001
+    },
+    {
+      "id": "05p-band-R04",
+      "group": "behavior",
+      "metric": "sequence",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "05p-band-R05",
+      "group": "behavior",
+      "metric": "passes_throat",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "05p-band-R06",
+      "group": "behavior",
+      "metric": "held_below",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "05p-band-R07",
+      "group": "behavior",
+      "metric": "closed_025",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "05p-band-R08",
+      "group": "behavior",
+      "metric": "after_release_s",
+      "original_op": ">",
+      "original_threshold": 0.5,
+      "op": ">=",
+      "threshold": 0.5000000000000001
+    },
+    {
+      "id": "05p-band-R09",
+      "group": "behavior",
+      "metric": "retract_m",
+      "original_op": ">",
+      "original_threshold": 0.08,
+      "op": ">=",
+      "threshold": 0.08000000000000002
+    },
+    {
+      "id": "05p-band-R10",
+      "group": "numerical_guard",
+      "metric": "final_base_gap_m",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "05p-band-R11",
+      "group": "numerical_guard",
+      "metric": "min_base_gap_m",
+      "original_op": ">",
+      "original_threshold": -0.0003535,
+      "op": ">=",
+      "threshold": -0.0003534999999999999
+    },
+    {
+      "id": "05p-band-R12",
+      "group": "numerical_guard",
+      "metric": "peak_flap_deg",
+      "original_op": "<=",
+      "original_threshold": 92,
+      "op": "<=",
+      "threshold": 92
+    },
+    {
+      "id": "05p-band-R13",
+      "group": "numerical_guard",
+      "metric": "hinge_pivot_error_m",
+      "original_op": "<",
+      "original_threshold": 0.0001,
+      "op": "<=",
+      "threshold": 9.999999999999999e-05
+    },
+    {
+      "id": "05p-band-R14",
+      "group": "numerical_guard",
+      "metric": "peak_jump",
+      "original_op": "<",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.09999999999999999
+    },
+    {
+      "id": "05p-band-R15",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "05p-band-R16",
+      "group": "protocol",
+      "metric": "requested_length_error_m",
+      "original_op": "<",
+      "original_threshold": 1e-08,
+      "op": "<=",
+      "threshold": 9.999999999999999e-09
+    },
+    {
+      "id": "05p-band-R17",
+      "group": "protocol",
+      "metric": "placement_error_m",
+      "original_op": "<",
+      "original_threshold": 1e-06,
+      "op": "<=",
+      "threshold": 9.999999999999997e-07
+    },
+    {
+      "id": "05p-band-R18",
+      "group": "protocol",
+      "metric": "initial_gate_error_m",
+      "original_op": "<",
+      "original_threshold": 1e-06,
+      "op": "<=",
+      "threshold": 9.999999999999997e-07
+    },
+    {
+      "id": "05p-band-R19",
+      "group": "protocol",
+      "metric": "clamp_initial_error_m",
+      "original_op": "<",
+      "original_threshold": 1e-06,
+      "op": "<=",
+      "threshold": 9.999999999999997e-07
+    },
+    {
+      "id": "05p-band-R20",
+      "group": "numerical_guard",
+      "metric": "all_initial_gap_m",
+      "original_op": ">",
+      "original_threshold": 0.0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "05p-band-R21",
+      "group": "numerical_guard",
+      "metric": "initial_overlaps",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "05p-band-R22",
+      "group": "numerical_guard",
+      "metric": "list_overflow",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    }
+  ]
+}

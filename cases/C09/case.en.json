@@ -1,0 +1,446 @@
+{
+  "id": "C09",
+  "source_id": "MNT-09",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "monolithic-nine",
+  "scenario": "dual-allegro-ffc-insertion",
+  "title": "Inserting a flexible flat cable and closing the latch",
+  "task": {
+    "description": "The left hand pinches the reinforced span and feeds the flat cable horizontally into the socket. The right index finger presses the latch and leaves. The left hand performs a light pull, releases and withdraws. Score full insertion, mechanical retention and electrical continuity independently.",
+    "initial": "A 73 × 28 × 0.30 mm cable rests on a support with a thumb window. The front edge starts 5.50 mm from the entrance. The latch opens to about 55°. Both grip fingertips and the right index use the same station datum.",
+    "boundary": "Drive three fingertip centers. Leave the entire leading edge free. The hinged latch has mass and receives bistable torque from actual angle only. Use identical left-hand trajectories for latched and open controls. The full reference couples 14 dynamic degrees of freedom to the sheet. The first rig omits the complete hands."
+  },
+  "entities": [
+    {
+      "id": "ent-01",
+      "class": "articulated",
+      "name": "Allegro hands and wrist mounts",
+      "state": "Joint angles and rates, wrist poses, fingertip centers, opening and contacts.",
+      "standardization": "Commercial hands. Verify left and right versions and pad lots.",
+      "geometry_evidence": "Hand kinematics or endpoint data exist. Measured pad compliance and fit errors are missing.",
+      "material_hypothesis": "Rigid links with effective soft pads.",
+      "unresolved": "Profiles, torque limits, backlash and fingertip bias."
+    },
+    {
+      "id": "ent-02",
+      "class": "shell_2d",
+      "name": "Flat cable and stiffener",
+      "state": "Track 275 free nodes, 480 triangles and 11 leading-edge points for local depth, skew, curvature and slip.",
+      "standardization": "Appearance based on a 28-way FFC at 1 mm pitch. Specification unconfirmed.",
+      "geometry_evidence": "Flat mesh and stiffener map exist. The first 42.5 mm has increased membrane stiffness while the blue film covers 13 mm. No laminate drawing.",
+      "material_hypothesis": "Possible dielectric, copper foil, adhesive and stiffener. The demo scales membrane stiffness by 1.65.",
+      "unresolved": "Neutral axis, permanent folds, delamination and trace anisotropy."
+    },
+    {
+      "id": "ent-03",
+      "class": "articulated",
+      "name": "Detented latch",
+      "state": "Angle, rate, bistable torque and separate finger–latch and latch–cable forces.",
+      "standardization": "Equivalent mechanism based on FH12 horizontal operation.",
+      "geometry_evidence": "Axis, boxes, inertia and detent law exist. No torque curve for a matched part.",
+      "material_hypothesis": "Treat the polymer or composite bar as rigid.",
+      "unresolved": "Detent elasticity, hysteresis, bearing friction and terminal coupling."
+    },
+    {
+      "id": "ent-04",
+      "class": "rigid",
+      "name": "Support, connector, guides and stop",
+      "state": "Entrance at x=−2.5 mm and effective stop depth 8.60 mm. Track lateral position and base height.",
+      "standardization": "Demonstration PCB and fixtures.",
+      "geometry_evidence": "Eight collision boxes, opening and seating position. Assembly tolerances missing.",
+      "material_hypothesis": "Rigid support. Visible contacts and solder feet are excluded from collision.",
+      "unresolved": "Lead-in, bottom friction, spring force and PCB deflection."
+    },
+    {
+      "id": "ent-05",
+      "class": "deformable_1d",
+      "name": "Metal terminal springs for electrical extension",
+      "state": "Record deflection, normal load and travel per terminal. Inactive on the baseline rig.",
+      "standardization": "Actual connector terminal data required.",
+      "geometry_evidence": "Conductors and terminals are visual only. Spring section and coating unknown.",
+      "material_hypothesis": "Start with a beam fitted to measured force versus travel.",
+      "unresolved": "Resistance, contamination, plating wear and yielding."
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-01",
+      "window_s": [
+        0,
+        0.34
+      ],
+      "phase": "Pinch",
+      "command": "Raise the thumb through the window against the left index.",
+      "interaction_force": "Opposed compression, support and static friction.",
+      "expected_response": "Preserve a plausible gap with no fixed cable nodes.",
+      "readout": "Check weakest opposing normal and pad clearance independently of wrist position."
+    },
+    {
+      "id": "stage-02",
+      "window_s": [
+        0.34,
+        1.08
+      ],
+      "phase": "Feed horizontally",
+      "command": "Advance along +X while holding.",
+      "interaction_force": "Pad traction, support friction and lateral guide forces.",
+      "expected_response": "The full edge crosses the entrance. Record minimum depth before closure.",
+      "readout": "At 1.08 s compute minᵢ(xᵢ+2.5 mm) over 11 front points. Track slip and bow."
+    },
+    {
+      "id": "stage-03",
+      "window_s": [
+        1.09,
+        1.75
+      ],
+      "phase": "Press and remove the right hand",
+      "command": "Press with the right index while maintaining left grip.",
+      "interaction_force": "Finger normal produces closing torque. The detent switches direction over center and the bar compresses the cable.",
+      "expected_response": "Press before closure and retain compression after right withdrawal.",
+      "readout": "Separate angle, index force and sheet-on-bar reaction. Measure maximum full-width skew."
+    },
+    {
+      "id": "stage-04",
+      "window_s": [
+        1.86,
+        2.08
+      ],
+      "phase": "Light left pull",
+      "command": "Give both cases the same pull command. Save actual wrist and fingertip travel.",
+      "interaction_force": "Tangential pull opposes retention friction at the bar.",
+      "expected_response": "Retraction should be substantially smaller with the latch closed.",
+      "readout": "Measure mean depth change across 11 front points. Compare executed travel to avoid attributing different inputs to holding strength."
+    },
+    {
+      "id": "stage-05",
+      "window_s": [
+        2.08,
+        2.95
+      ],
+      "phase": "Hold after release",
+      "command": "Open the left grip and withdraw. Begin free hold at 2.56 s.",
+      "interaction_force": "Tool load vanishes. Detent and socket maintain static compression.",
+      "expected_response": "The closed case stays seated across the width. Open control stays open without bar pressure.",
+      "readout": "Record minimum depth, maximum absolute angle, minimum bar reaction, residual fingertip force and axial drift per point."
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-01",
+      "unit": "m",
+      "parameter": "Entrance, rear stop, pad offset and cable thickness",
+      "prior_source": "Microscope, gauge blocks, assembly datums and hand–eye calibration.",
+      "response": "Preload, entrance timing, minimum depth and skew.",
+      "video_constraint": "Scaled close-ups give side edges. Top view misses internal height and hidden center points.",
+      "additional_test": "Zero the empty slot and grip several gauge thicknesses. Measure opening and force.",
+      "reject_if": "Initial pad overlap or offsets comparable to cable thickness are misattributed to high friction."
+    },
+    {
+      "id": "cal-02",
+      "unit": "N/m, N·m, 1/m",
+      "parameter": "Membrane, stiffener bending and yield",
+      "prior_source": "Directional tension and short cantilevers from the same sheet.",
+      "response": "Feed bow, end rotation and residual creases on reinsertion.",
+      "video_constraint": "Multiview curvature history constrains bending. Printed and mechanical reinforcement may differ.",
+      "additional_test": "Test thin and reinforced regions in pure bending, unloading and feed buckling.",
+      "reject_if": "Stiffener length must change across poses or permanent creases appear in an elastic-only fit."
+    },
+    {
+      "id": "cal-03",
+      "unit": "N·m, N·m·s/rad",
+      "parameter": "Detent torque, damping and bearing friction",
+      "prior_source": "Sweep the empty latch slowly both ways and release freely.",
+      "response": "Stable angles, over-center angle, peak press load and released angle.",
+      "video_constraint": "Side view gives angle and timing. Torque requires a known contact location.",
+      "additional_test": "Use a calibrated lever with and without cable. Vary touch location and speed.",
+      "reject_if": "The latch closes before pressure or is time triggered, or reversal hysteresis is missing."
+    },
+    {
+      "id": "cal-04",
+      "unit": "1, N/m",
+      "parameter": "Finger–cable, cable–seat and cable–latch friction and compliance",
+      "prior_source": "Independent grip slip and open and closed extraction.",
+      "response": "Retraction difference at matched actual pull, grip and pull-out curves.",
+      "video_constraint": "Video gives displacement differences. Force and electrical contact quality remain unknown.",
+      "additional_test": "Match measured stroke across shallow and full insertion, open and closed latch and varied grip. Measure axial force.",
+      "reject_if": "Angle alone is checked, the open control has bar pressure or momentum residuals fail despite matching geometry."
+    }
+  ],
+  "physics": {
+    "behavior": "Pad compression and static friction drive feed against guides, floor and rear stop. The pressing finger moves the latch past its detent. Bar reaction resists light withdrawal. A shallow or skewed cable may still let the latch close.",
+    "proposed_model": "Use a nonuniform shell, spherical pads, explicit slot geometry and a passive hinge. Approximate bistability with torque from measured angle. Separate rigid finger–latch from soft latch–sheet contacts to detect continued finger pressure masquerading as retention.",
+    "omissions": "Terminal springs, circuit resistance, cycle life and extraction beyond a light pull are excluded. Effective fingertip spheres have radius 12 mm. Full pad compression and 28 copper paths are unresolved."
+  },
+  "acceptance": {
+    "task": "Before closure require minimum depth >7 mm, maximum press skew <0.40 mm and weakest feed grip >0.02 N. After withdrawal require minimum full-width depth >6.8 mm, absolute latch angle <4°, retention reaction >0.01 N and fingertip residual <0.004 N. Open control >45°. Compare retreat and force at matched actual pull.",
+    "physics": {
+      "verification": "Verify detent torque and PD indexing with a free hinge and known angles. Track wall, bar and pad overlap, area ratio, pivot drift and finger penetration. Separate rigid and soft contacts. Refine for depth, skew, reactions and sheet momentum together.",
+      "validation": "Use an actual part, microscope scale and synchronized light pull. Pair shallow, skewed, open and nominal cases. Test continuity or resistance independently per circuit. Video can confirm visible retreat and order only.",
+      "uncertainty_quantification": "Propagate board height, effective thickness, clearance, pad calibration, detent position and three frictions. Report probabilities and bounds for shallow closure, loss of hold, reopening and false open classification. Compare camera resolution to the 0.4 mm skew limit.",
+      "dynamics": "Reconcile latch angular momentum with fingertip, detent, damping, gravity and cable moments. For the gram-scale cable report residual in N and relative to weight. Measure retention and slip independently of commands and wrist travel."
+    },
+    "anti_cheat": [
+      {
+        "path": "Close the latch by time or index the wrong target to zero.",
+        "check": "Require the no-right-finger control to stay open. Check coordinate and velocity offsets and free motion before pressing."
+      },
+      {
+        "path": "Seat one corner, weld the sheet or retain hidden fingertip load after release.",
+        "check": "Check full-width minimum, skew, all fingertip loads, open control and light pull together."
+      },
+      {
+        "path": "Pass through the seat or bar and claim connection from a conductor image.",
+        "check": "Audit the entire surface and entrance path. Confirm each circuit using electrical instrumentation."
+      }
+    ],
+    "calibration": "Use manufacturer guidance to review horizontal insertion and latch sequence. Match pitch, contacts, depth marks and thickness before applying limits. Electrical acceptance requires measurements on actual hardware.",
+    "mechanisms": {
+      "success": "Full-width feeding precedes detent crossing. After fingertip removal passive closure sustains force and reduces retreat relative to open.",
+      "failure": "Shallow closure, a warped stiffener, offset pressure, inadequate grip or incomplete detent crossing can allow withdrawal.",
+      "counterfactual": "Without pressing, insertion can still occur but bar load should vanish. Remove feed or friction to prevent full insertion. Compare both paths at matched displacement."
+    },
+    "rl": {
+      "observation": "Relative entrance pose, visible depth at both sides, fingertip force and latch angle.",
+      "action": "Command feed, alignment, grip, press and pull timing.",
+      "reward_constraints": "Score correct order, retention after withdrawal and the paired pull. Reject overload, severe bending, skew and false closure.",
+      "evaluation": "Compare fixed stroke and visual alignment. Hold out socket offset, thickness, stiffener length and detent torque. Report false locks, retries, mechanical retention and hardware electrical pass rates separately.",
+      "status": "No policy trained or evaluated."
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "Adapter",
+      "target": "VBD joint commands and observable reactions",
+      "change": "Address position targets with joint_target_q_start and velocities by their own layout. Evaluate detent torque at the current angle with damping. Separate finger–bar and bar–sheet forces.",
+      "regression": "Release near both stable angles and remove press and feed independently. Check position and velocity slot offsets first."
+    },
+    {
+      "layer": "Configuration",
+      "target": "Sheet, sliding fingers and narrow slots",
+      "change": "Measure force versus aperture and retreat. Add pad compliance or free finger joints. Refine the mouth and stiffener edge and track per-step crossings and bar load.",
+      "regression": "Use shared parameters to predict open and closed force–displacement curves. Require skew, free hold and force balance together."
+    },
+    {
+      "layer": "Conditional kernel work",
+      "target": "Shell–slot contact and local projection",
+      "change": "If residual bias persists after refinement, output endpoint impulses and audit duplicate sampling and static friction. Consider block contact solves or continuous lip collision. Electrical work requires separate terminal springs and a measured circuit model.",
+      "regression": "Check static grip, calibrated extraction, terminal force–travel and shallow false locks. Prohibit direct angle or depth resets."
+    }
+  ],
+  "channels": [
+    {
+      "key": "min_depth_m",
+      "label": "Minimum insertion depth",
+      "unit": "m",
+      "instrument": "Calibrated close-up or multiview transparent fixture",
+      "proposed_min_hz": 240,
+      "definition": "Minimum entrance-relative depth across 11 front points. Negative before entry."
+    },
+    {
+      "key": "skew_m",
+      "label": "Leading-edge skew",
+      "unit": "m",
+      "instrument": "Bilateral close-ups",
+      "proposed_min_hz": 240,
+      "definition": "Maximum minus minimum depth at the same instant."
+    },
+    {
+      "key": "lid_angle_deg",
+      "label": "Latch angle",
+      "unit": "deg",
+      "instrument": "Angular markers or encoder",
+      "proposed_min_hz": 500,
+      "definition": "Closed zero. Positive toward open."
+    },
+    {
+      "key": "tip_grip_N",
+      "label": "Weaker left pinch",
+      "unit": "N",
+      "instrument": "Two fingertip force sensors",
+      "proposed_min_hz": 1000,
+      "definition": "Smaller Z compressive reaction on the two left-hand pads."
+    },
+    {
+      "key": "index_lid_N",
+      "label": "Right index press",
+      "unit": "N",
+      "instrument": "Fingertip and latch-base sensors",
+      "proposed_min_hz": 2000,
+      "definition": "Norm of finger–latch resultant only. Exclude cable and table contacts."
+    },
+    {
+      "key": "lid_sheet_z_N",
+      "label": "Bar holding reaction",
+      "unit": "N",
+      "instrument": "Bar load sensor or calibrated base reaction",
+      "proposed_min_hz": 2000,
+      "definition": "Cable-on-latch reaction along +Z. Exclude right-hand and hinge forces."
+    },
+    {
+      "key": "left_x_m",
+      "label": "Actual left pad coordinate",
+      "unit": "m",
+      "instrument": "Fingertip kinematics and markers",
+      "proposed_min_hz": 500,
+      "definition": "Mean X of both pad centers. Save wrist X separately."
+    },
+    {
+      "key": "left_pair_x_N",
+      "label": "Combined axial reaction on left pads",
+      "unit": "N",
+      "instrument": "Two force sensors resolved along the fixture axis",
+      "proposed_min_hz": 2000,
+      "definition": "Signed resultant along +X on both pads across all contacts. Audit pad–socket and pad–latch components separately."
+    },
+    {
+      "key": "mean_depth_m",
+      "label": "Mean leading-edge depth",
+      "unit": "m",
+      "instrument": "Calibrated multiview fixture or displacement probe",
+      "proposed_min_hz": 240,
+      "definition": "Average depth of 11 points. Difference from pull onset at matched actual pad travel. Minimum depth is a separate gate."
+    }
+  ],
+  "protocols": [
+    {
+      "id": "09",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/09.json",
+      "sha256": "53fda50d87414ccdbb94c50f61b9952f413c68dafc90b003e865a175e178ab8f"
+    },
+    {
+      "id": "09-fine",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/09-fine.json",
+      "sha256": "a98bc928eec74f347a8efb703465c111d2fd367e5370fd46fb9797e5e073031a"
+    },
+    {
+      "id": "09-stage3",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/09-stage3.json",
+      "sha256": "ce3bed9f5c67a09b2b392fced7e669ce9b52b859979bbaca354971fbe014a318"
+    }
+  ],
+  "decision": {
+    "priority": "targeted_validation",
+    "native": "A VBD shell and passive latch permit insertion and closure. Open and closed cases require matched loading.",
+    "blocker": "Retraction differs from the archive and electrical continuity is unverified.",
+    "witness": "At the same 0.400 mm pull the open–closed retreat difference is about 0.064 mm versus 0.272 mm in the archive.",
+    "first_test": "Measure the detent torque loop and matched-load extraction"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 31
+  },
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C09.mp4",
+    "sha256": "0e19ff8a685c55974ac312cb4ca2706b6f31f510c2cccf3730710a00161590a9",
+    "duration_s": 7.25,
+    "fps": 24.0,
+    "release_item": 10,
+    "clock": "evidence/video/C09-clock.csv",
+    "thumbnail": "evidence/video/C09.jpg",
+    "clock_scope": "Windows use source simulation seconds. Gaps and overlaps are intentional. Each rig starts a separate clock. Use the frame map for slow motion and edits.",
+    "projection_scope": "Upper-right view with changing orthographic width and center. Compare open and no-feed controls against the published closed-latch movie."
+  },
+  "evidence": [
+    {
+      "id": "mono-inputs",
+      "kind": "simulation_source",
+      "href": "evidence/monolithic/C09.json",
+      "label": "Source artifact manifest",
+      "note": "Original simulation file names and SHA-256 hashes."
+    },
+    {
+      "id": "mono-task",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-allegro-ffc-insertion",
+      "label": "Source task and trajectories",
+      "note": "Access to the source repository is required."
+    },
+    {
+      "id": "newton-runs",
+      "kind": "simulation_result",
+      "href": "evidence/newton/C09.json",
+      "label": "Newton trial records",
+      "note": "Includes controls and repeats scored under local rules."
+    },
+    {
+      "id": "newton-source",
+      "kind": "code",
+      "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+      "label": "Newton release source",
+      "note": "Pinned upstream baseline."
+    },
+    {
+      "id": "projection",
+      "kind": "simulation_result",
+      "href": "evidence/projection/C09.json",
+      "label": "Frame-by-frame projection",
+      "note": "Upper-right view with changing orthographic width and center. Compare open and no-feed controls against the published closed-latch movie."
+    },
+    {
+      "id": "method-1",
+      "kind": "method_reference",
+      "href": "https://www.hirose.com/en/product/series/FH12",
+      "label": "Hirose FH12 series",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "paired",
+      "kind": "simulation_result",
+      "href": "evidence/newton/09-paired.json",
+      "label": "Matched-displacement pull",
+      "note": "Open versus closed latch."
+    },
+    {
+      "id": "mono-film",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-allegro-ffc-insertion/media/dual-allegro-ffc-insertion.mp4",
+      "label": "Original video location",
+      "note": "Source access is restricted. A byte-identical video is included here."
+    }
+  ],
+  "engines": [
+    {
+      "id": "monolithic",
+      "engine": "Newton Monolithic",
+      "version": "d50ead9b",
+      "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+      "status": "source_task",
+      "components": [
+        "Monolithic"
+      ],
+      "evidence_ids": [
+        "mono-task",
+        "mono-inputs",
+        "mono-film"
+      ],
+      "scope": "Published reference process and its original scoring conventions.",
+      "result": "After release, closed and open minimum depths are 7.678 and 6.953 mm, angles 0.635° and 55.013° and minimum holding reactions 0.183 and 0 N.",
+      "local_changes": "Dedicated Monolithic fork of Newton."
+    },
+    {
+      "id": "vbd",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverVBD"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source",
+        "paired"
+      ],
+      "scope": "275 free vertices and 480 triangles. Three driven tips and a passive bistable latch.",
+      "result": "A VBD shell and passive latch permit insertion and closure. Open and closed cases require matched loading.",
+      "local_changes": "Use joint_target_q_start for position targets. Separate finger–bar and bar–sheet loads. Pair by actual pad travel."
+    }
+  ]
+}

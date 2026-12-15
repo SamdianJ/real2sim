@@ -1,0 +1,7 @@
+﻿key,label,unit,instrument,proposed_min_hz,definition
+feed_m,Left feed,m,Endpoint encoder and material markers,240,Reference the physical adapter. Feeding toward the part is positive.
+left_terminal_x_m,Left horizontal coordinate,m,Stereo and center marker,240,World X of the left adapter ball center. Right is positive. This checks boundary motion. X alone does not measure feed.
+load_1_N,Post 1 resultant,N,Base load cell,1000,Norm of the vector sum on both shoulders of post 1 after static tare.
+load_2_N,Post 2 resultant,N,Base load cell,1000,Norm of the vector sum on both shoulders of post 2 after static tare.
+load_3_N,Post 3 resultant,N,Base load cell,1000,Norm of the vector sum on both shoulders of post 3 after static tare.
+out_of_plane_m,Maximum plane error,m,Synchronized stereo,240,Maximum absolute centerline distance from y=−66 mm.

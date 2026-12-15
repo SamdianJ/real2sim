@@ -1,0 +1,282 @@
+{
+  "id": "01",
+  "rev": 3,
+  "kind": "mechanism_coupon",
+  "source": "09c621d:tasks/{bag-bottle/README.md,zip_v2/spatial/{solids.py,bench.py,verify.py}}. Independent R25 coupon referenced from the travel bag task.",
+  "motion": "27 dynamic teeth with raised welt on two elastic stitched rails, five-part dynamic slider with 6-DOF compliant drive. Applied transverse loads and spring forces, gravity off as in source. No lock constraints.",
+  "nominal": {
+    "steps_per_s": 1000,
+    "duration_s": 2.6,
+    "iterations": 32,
+    "mu": 0.08,
+    "gap_m": 0.00012,
+    "margin_m": 1.5e-05,
+    "ke_N_m": 10000,
+    "kd_Ns_m": 0.08,
+    "proof_N": 0.06,
+    "tape_ky_scale": 1.0,
+    "pull_limit_N": 7.0,
+    "sdf_res": 64,
+    "reduce": true,
+    "plain": false,
+    "tooth_contact": true,
+    "capacity": 4096,
+    "per_body": 512
+  },
+  "variations": {
+    "ke300-m0": {
+      "ke_N_m": 300,
+      "margin_m": 0.0,
+      "kd_Ns_m": 0.0
+    },
+    "ke300-m15": {
+      "ke_N_m": 300,
+      "margin_m": 1.4999999999999999e-05,
+      "kd_Ns_m": 0.0
+    },
+    "ke700-m0": {
+      "ke_N_m": 700,
+      "margin_m": 0.0,
+      "kd_Ns_m": 0.0
+    },
+    "ke700-m15": {
+      "ke_N_m": 700,
+      "margin_m": 1.4999999999999999e-05,
+      "kd_Ns_m": 0.0
+    },
+    "ke1500-m0": {
+      "ke_N_m": 1500,
+      "margin_m": 0.0,
+      "kd_Ns_m": 0.0
+    },
+    "ke1500-m15": {
+      "ke_N_m": 1500,
+      "margin_m": 1.4999999999999999e-05,
+      "kd_Ns_m": 0.0
+    },
+    "ke3000-m0": {
+      "ke_N_m": 3000,
+      "margin_m": 0.0,
+      "kd_Ns_m": 0.0
+    },
+    "ke3000-m15": {
+      "ke_N_m": 3000,
+      "margin_m": 1.4999999999999999e-05,
+      "kd_Ns_m": 0.0
+    },
+    "ke6000-m0": {
+      "ke_N_m": 6000,
+      "margin_m": 0.0,
+      "kd_Ns_m": 0.0
+    },
+    "ke6000-m15": {
+      "ke_N_m": 6000,
+      "margin_m": 1.4999999999999999e-05,
+      "kd_Ns_m": 0.0
+    },
+    "ke10000-m0": {
+      "ke_N_m": 10000,
+      "margin_m": 0.0,
+      "kd_Ns_m": 0.0
+    },
+    "ke10000-m15": {
+      "ke_N_m": 10000,
+      "margin_m": 1.4999999999999999e-05,
+      "kd_Ns_m": 0.0
+    },
+    "ke1000-m0-fine": {
+      "ke_N_m": 1000,
+      "margin_m": 0.0,
+      "steps_per_s": 2000,
+      "sdf_res": 96
+    },
+    "ke1500-bvh": {
+      "ke_N_m": 1500,
+      "margin_m": 0.0,
+      "sdf_res": 0
+    },
+    "no-friction": {
+      "mu": 0.0,
+      "margin_m": 0.0
+    },
+    "zero-gap": {
+      "gap_m": 0.0,
+      "margin_m": 0.0
+    },
+    "no-reduce": {
+      "reduce": false,
+      "capacity": 16384,
+      "per_body": 2048,
+      "ke_N_m": 1000,
+      "margin_m": 0.0
+    }
+  },
+  "design_assumptions": [
+    "Full 13+14 R25 legacy coupon. Cubic position and spherical rotation interpolation from 1501 centerline samples. Hardware forces use original elastic constants.",
+    "Newton VBD mesh-mesh point contact with explicit new per-contact stiffness, gap and damping priors. The previous 6e8 coefficient is not converted directly."
+  ],
+  "windows_s": {
+    "forward": [
+      0.06,
+      1.06
+    ],
+    "proof": [
+      1.22,
+      1.36
+    ],
+    "reverse": [
+      1.43,
+      2.43
+    ],
+    "free": [
+      2.52,
+      2.6
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "initial_engaged",
+      "==",
+      0
+    ],
+    [
+      "protocol",
+      "proof_ok",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "drop_m",
+      ">",
+      0.04
+    ],
+    [
+      "behavior",
+      "heading_deg",
+      ">",
+      85
+    ],
+    [
+      "behavior",
+      "heading_deg",
+      "<",
+      95
+    ],
+    [
+      "behavior",
+      "roll_deg",
+      ">",
+      15
+    ],
+    [
+      "behavior",
+      "roll_deg",
+      "<",
+      25
+    ],
+    [
+      "behavior",
+      "max_track_error_m",
+      "<",
+      0.0015
+    ],
+    [
+      "behavior",
+      "min_exit_m",
+      ">",
+      0.014
+    ],
+    [
+      "behavior",
+      "slider_hold_peak_N",
+      "<",
+      0.002
+    ],
+    [
+      "behavior",
+      "min_peak_insertion_m",
+      ">",
+      0.00015
+    ],
+    [
+      "behavior",
+      "min_hold",
+      "==",
+      13
+    ],
+    [
+      "behavior",
+      "weakest_mean_N",
+      ">",
+      0.009
+    ],
+    [
+      "behavior",
+      "close_order",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "open_order",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "max_late",
+      "==",
+      0
+    ],
+    [
+      "behavior",
+      "late_cross_m",
+      "<",
+      -0.0002
+    ],
+    [
+      "behavior",
+      "return_error_m",
+      "<",
+      0.001
+    ],
+    [
+      "numerical_guard",
+      "capacity_hit",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "list_overflow",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "hold_defect_over_proof",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "max_tooth_step_m",
+      "<",
+      0.001
+    ]
+  ],
+  "rule_source": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。",
+  "sensitivity_screen": "Provisional: same count, same order, weakest mean reaction within 15% under half step, separate timing scatter.",
+  "negative": "Plain control must feed, then max hold count=0 and both shoulders separated by >0.2 mm on all sites. No tooth-to-tooth response is a second negative.",
+  "not_tested": [
+    "bag's full 103 teeth here",
+    "two R25 shoulders",
+    "robot gripper compliance",
+    "mouth opening",
+    "bottle pick-release",
+    "long-cycle wear"
+  ],
+  "followup": "Stage 2 after jamming: point stiffness, damping, numerical margin and mesh sampling. Keep pull, textile, tooth geometry and acceptance unchanged. Do not report the best setting as calibration."
+}

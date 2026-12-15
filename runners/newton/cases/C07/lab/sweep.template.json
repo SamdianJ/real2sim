@@ -1,0 +1,47 @@
+{
+  "case_id": "MNT-07",
+  "protocol": "07m",
+  "base_variant": "nominal",
+  "purpose": "撤去推套动作只做排伪。需另做推速和公差留出，不能据此推断密封性。",
+  "candidates": [
+    {
+      "label": "P1",
+      "parameters": {
+        "E_Pa": 180000.0
+      }
+    },
+    {
+      "label": "P2",
+      "parameters": {
+        "E_Pa": 220000.0
+      }
+    },
+    {
+      "label": "P3",
+      "parameters": {
+        "E_Pa": 260000.0
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "label": "press",
+      "split": "fit",
+      "inputs": {
+        "press": true
+      }
+    },
+    {
+      "label": "idle",
+      "split": "holdout",
+      "inputs": {
+        "press": false
+      }
+    }
+  ],
+  "signals": [
+    "sections",
+    "push_N",
+    "stretch"
+  ]
+}

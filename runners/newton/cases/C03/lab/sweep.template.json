@@ -1,0 +1,46 @@
+{
+  "case_id": "MNT-03",
+  "protocol": "03b",
+  "base_variant": "nominal",
+  "purpose": "先称重。反力为两端合力的动量估算，不能与单端称重比较。",
+  "candidates": [
+    {
+      "label": "P1",
+      "parameters": {
+        "EI_Nm2": 0.0045
+      }
+    },
+    {
+      "label": "P2",
+      "parameters": {
+        "EI_Nm2": 0.006
+      }
+    },
+    {
+      "label": "P3",
+      "parameters": {
+        "EI_Nm2": 0.0075
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "label": "slow",
+      "split": "fit",
+      "inputs": {
+        "travel_s": 2.05
+      }
+    },
+    {
+      "label": "fast",
+      "split": "holdout",
+      "inputs": {
+        "travel_s": 1.6
+      }
+    }
+  ],
+  "signals": [
+    "lowest_m",
+    "joint_pair_z_N"
+  ]
+}

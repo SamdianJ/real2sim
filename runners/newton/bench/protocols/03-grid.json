@@ -1,0 +1,189 @@
+{
+  "id": "03",
+  "rev": 2,
+  "kind": "derived_probe",
+  "source": "09c621d:tasks/gantry-service-loop/run.py, benchmark/reproduction of the prescribed end conditions",
+  "motion": "Only the first/last segment pose is prescribed. Travel x(t) from the same C2 ramp. No guidance of internal nodes.",
+  "nominal": {
+    "steps_per_s": 576,
+    "duration_s": 6,
+    "iterations": 20,
+    "segments": 36,
+    "stroke_m": 0.58,
+    "gravity_m_s2": 9.81,
+    "rhoL_kg_m": 0.16,
+    "radius_m": 0.009,
+    "EA_N": 1200,
+    "kGA_N": 1200,
+    "EI_Nm2": 0.006,
+    "GJ_Nm2": 0.003,
+    "deck_z_m": 0.045
+  },
+  "design_assumptions": [
+    "kGA=EA is a numerical hypothesis for transverse compliance. No physical target force given.",
+    "Rod segmentation differs from the nodal fork. Check axial joint jumps and reconstructed edge strains separately."
+  ],
+  "variations": {
+    "n36-hz576-i80": {
+      "segments": 36,
+      "steps_per_s": 576,
+      "iterations": 80
+    },
+    "n36-hz1152-i40": {
+      "segments": 36,
+      "steps_per_s": 1152,
+      "iterations": 40
+    },
+    "n36-hz1152-i80": {
+      "segments": 36,
+      "steps_per_s": 1152,
+      "iterations": 80
+    },
+    "n36-hz2304-i40": {
+      "segments": 36,
+      "steps_per_s": 2304,
+      "iterations": 40
+    },
+    "n36-hz2304-i80": {
+      "segments": 36,
+      "steps_per_s": 2304,
+      "iterations": 80
+    },
+    "n36-hz4608-i40": {
+      "segments": 36,
+      "steps_per_s": 4608,
+      "iterations": 40
+    },
+    "n54-hz576-i80": {
+      "segments": 54,
+      "steps_per_s": 576,
+      "iterations": 80
+    },
+    "n54-hz1152-i40": {
+      "segments": 54,
+      "steps_per_s": 1152,
+      "iterations": 40
+    },
+    "n54-hz1152-i80": {
+      "segments": 54,
+      "steps_per_s": 1152,
+      "iterations": 80
+    },
+    "n54-hz2304-i40": {
+      "segments": 54,
+      "steps_per_s": 2304,
+      "iterations": 40
+    },
+    "n54-hz2304-i80": {
+      "segments": 54,
+      "steps_per_s": 2304,
+      "iterations": 80
+    },
+    "n54-hz4608-i40": {
+      "segments": 54,
+      "steps_per_s": 4608,
+      "iterations": 40
+    },
+    "n72-hz576-i80": {
+      "segments": 72,
+      "steps_per_s": 576,
+      "iterations": 80
+    },
+    "n72-hz1152-i40": {
+      "segments": 72,
+      "steps_per_s": 1152,
+      "iterations": 40
+    },
+    "n72-hz1152-i80": {
+      "segments": 72,
+      "steps_per_s": 1152,
+      "iterations": 80
+    },
+    "n72-hz2304-i40": {
+      "segments": 72,
+      "steps_per_s": 2304,
+      "iterations": 40
+    },
+    "n72-hz2304-i80": {
+      "segments": 72,
+      "steps_per_s": 2304,
+      "iterations": 80
+    },
+    "n72-hz4608-i40": {
+      "segments": 72,
+      "steps_per_s": 4608,
+      "iterations": 40
+    }
+  },
+  "windows_s": {
+    "start_settle": [
+      0,
+      0.6
+    ],
+    "out": [
+      0.6,
+      2.65
+    ],
+    "turn": [
+      2.65,
+      3.25
+    ],
+    "back": [
+      3.25,
+      5.3
+    ],
+    "tail": [
+      5.3,
+      6
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "anchor_error_m",
+      "<=",
+      1e-05
+    ],
+    [
+      "behavior",
+      "stroke_error_m",
+      "<=",
+      1e-05
+    ],
+    [
+      "behavior",
+      "bottom_excursion_m",
+      ">",
+      0.08
+    ],
+    [
+      "numerical_guard",
+      "min_clearance_m",
+      ">",
+      0
+    ],
+    [
+      "numerical_guard",
+      "max_edge_strain",
+      "<",
+      0.02
+    ],
+    [
+      "numerical_guard",
+      "max_joint_jump_ratio",
+      "<",
+      0.02
+    ]
+  ],
+  "rule_source": "原 run.py 的行程、端点、最低点起伏、台面净空和轴向应变界。另以 2% 限制杆接缝总跳量/对偶长度作为保守设计筛查。行程误差始终针对 580 mm，含停机对照。",
+  "sensitivity_screen": "Provisional: change under half dt <=5 mm in bottom excursion, <=5 mm in minimum clearance, and unchanged task and guard signs.",
+  "negative": "hold should fail the nominal stroke and excursion checks",
+  "not_tested": [
+    "real hysteresis",
+    "fatigue",
+    "gripper slip",
+    "table contact",
+    "physical calibration"
+  ],
+  "followup": "Establish fixed-discretization convergence; test two additional meshes. No change to physical constants. Retain original gate even where the topological skip must depend on arc length. The extra 04-rest-gap excludes pairs whose minimum rest arclength gap is less than 1 diameter."
+}

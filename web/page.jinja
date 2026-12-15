@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="{{ t('zh-Hans','en') }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>real2sim · {{ t('操作任务案例库','Manipulation case library') }}</title>
+<meta name="description" content="{{ t('用双语技术报告、JSON Schema、试验判据和标定方案比较机器人操作任务的仿真模型。','Compare robotic manipulation models through bilingual technical reports, JSON Schemas, trial rules and calibration plans.') }}">
+<link rel="icon" type="image/svg+xml" href="web/favicon.svg">
+<link rel="alternate" hreflang="zh-Hans" href="index.html"><link rel="alternate" hreflang="en" href="en.html">
+<link rel="stylesheet" href="web/panel.css">
+<link rel="stylesheet" href="web/views.css">
+<link rel="stylesheet" href="web/catalog.css">
+<script defer src="web/data/trials.js"></script>
+<script defer src="web/panel.js"></script>
+<script defer src="web/views.js"></script>
+<script defer src="web/film.js"></script>
+</head>
+<body>
+{% set overview=t('案例总览','Case catalog') %}
+{% set ledger=t('试验索引','Trial explorer') %}
+{% set standards=t('案例提交规范','Case standard') %}
+{% set status=t('仿真证据','Simulation evidence') %}
+{% macro navlink(id, serial, name) -%}
+<a href="#{{id}}"><span class="serial">{{serial}}</span><span>{{name}}</span></a>
+{%- endmacro %}
+{% macro doclinks(x) -%}
+<a href="cases/{{x.id}}/REPORT.{{lang}}.md" download>{{t('技术报告','Report')}} · MD</a>
+<a href="cases/{{x.id}}/case.{{lang}}.schema.json" download>JSON Schema</a>
+<a href="cases/{{x.id}}/case.{{lang}}.json" download>{{t('实例','Record')}} · JSON</a>
+{%- endmacro %}
+{% macro jump(items, title) -%}
+<nav class="jumpbar" aria-label="{{title}}">
+{% for s in items if s.key is not defined or s.key != 'summary' %}
+<a href="#{{s.target}}">{{s.label|default(s.title)}}</a>
+{% endfor %}
+</nav>
+{%- endmacro %}
+{% macro profile(fig) -%}
+<figure class="profile">
+<div class="prof-top"><strong>{{fig.title}}</strong><span>{{t('点击工况查看原始读数','Select a condition for the raw metrics')}}</span></div>
+{% for r in fig.rows %}
+<a href="#ledger?run={{r.trial|urlencode}}" class="barrow" data-trial="{{r.trial}}" title="{{r.trial}}">
+<span>{{r.name}} <small>{{r.hz}} Hz</small></span>
+<span aria-hidden="true" class="chart-track"><i style="left:{{fig.zero}}%"></i><b style="left:{{r.left}}%;width:{{r.width}}%" class="{{'negative' if r.value < 0 else 'positive'}}"></b></span>
+<strong>{{r.display}}</strong></a>
+{% endfor %}
+<figcaption>{{fig.note}}</figcaption>
+</figure>
+{%- endmacro %}
+{% macro film(x) -%}
+{% set film_title=t('原仿真成片','Source simulation video') if x.c.video.kind=='archived_simulation' else t('实物录像','Physical recording') %}
+<section class="film" id="{{x.id}}-video" data-fps="{{x.film.fps}}" aria-label="{{film_title}}">
+<div class="film-title"><h2>{{film_title}}</h2>
+<a href="{{x.c.video.source}}" download>{{t('下载','Download')}} MP4 · {{x.c.video.duration_s}} s</a></div>
+<div class="film-layout">
+<div class="playback"><video controls playsinline preload="none" aria-label="{{x.c.title}}" src="{{x.c.video.source}}">
+<track label="中文" kind="subtitles" srclang="zh" data-src="evidence/video/{{x.id}}.zh.vtt">
+<track label="English" kind="subtitles" srclang="en" data-src="evidence/video/{{x.id}}.en.vtt">
+<a href="{{x.c.video.source}}">MP4</a></video>
+<p class="movie-clock"><span>{{t('播放','Playback')}} <b class="pt">0.000</b> s</span>
+<span>{{t('仿真','Simulation') if x.c.video.kind=='archived_simulation' else t('采集','Capture')}} <b class="st">0.000</b> s</span>
+<span>{{t('帧号','Frame')}} <b class="frame">0</b></span></p>
+<p class="active-phases"></p></div>
+<div class="segments">{% if x.film.phases %}<strong>{{t('按阶段跳转','Jump to a stage')}}</strong>{% endif %}
+{% for s in x.film.phases %}
+<button data-frame="{{s.frame}}" data-a="{{s.start}}" data-b="{{s.stop}}" data-end="{{'1' if s.at_end else '0'}}">
+<span>{{'%.2f'|format(s.time)}} s</span><span>{{s.label}}</span></button>
+{% endfor %}
+</div></div>
+<small>{% if x.archived %}{{t('视频来自 Monolithic 原仿真，保留原片内的中文标注。阶段按仿真时钟映射到成片，允许重叠和空档。','Monolithic simulation footage retains the original Chinese overlays. Stage times follow the simulation clock, including overlaps and gaps.')}}{% else %}{{x.c.video.clock_scope}}{% endif %}</small>
+<script type="application/json" class="source-clock">{{x.film.source|tojson}}</script>
+</section>
+{%- endmacro %}
+{% macro trajectory(x) -%}
+<details class="trajectory" data-key="{{x.id}}">
+<summary>{{t('逐帧查看原仿真与试算的轨迹投影','Explore projected trajectories frame by frame')}}</summary>
+<div class="trailtop">
+<select aria-label="{{t('选择对照工况','Choose comparison')}}"></select>
+<button class="peak">{{t('最大偏差','Peak error')}}</button>
+<a class="trcsv" download>{{t('逐帧数据','Frame data')}} · CSV</a>
+</div>
+<div class="traillegend"><span>● {{t('原仿真','Reference')}}</span><b>○ {{t('试算','Trial')}}</b>{{t('灰线连接对应点','Grey lines link corresponding points')}}</div>
+<div class="trajbox">
+<canvas role="img" aria-label="{{x.c.title}} · {{t('二维对应点','2D point correspondence')}}"></canvas>
+<div class="stats"><div class="trtime"></div><div class="trerror"></div></div>
+</div>
+<div class="scrub">
+<button class="first">{{t('首帧','First')}}</button><button class="back" aria-label="{{t('上一帧','Previous frame')}}">−1</button>
+<input aria-label="{{t('帧位置','Frame position')}}" type="range" min="0" max="1" value="0">
+<button class="next" aria-label="{{t('下一帧','Next frame')}}">+1</button><button class="last">{{t('末帧','Last')}}</button>
+</div>
+<div class="trailnote">{{t('图中绘制的是模型点，密集网格按固定间隔显示。误差使用全部有效对应点。原仿真与试算可使用不同的时钟。','Model points are subsampled for dense meshes. Error uses all valid correspondences. Reference and trial clocks may differ.')}}</div>
+<p role="status" class="plot-status"></p>
+</details>
+{%- endmacro %}
+<a class="skip" href="#main">{{t('跳到正文','Skip to content')}}</a>
+<aside id="rail">
+<a class="brand" href="#overview"><img src="web/favicon.svg" alt="" width="39" height="39"><div><strong>real2sim</strong><small>{{t('操作任务案例库','MANIPULATION CASES')}}</small></div></a>
+<nav aria-label="{{t('主目录','Main navigation')}}">
+{{navlink('overview','01',overview)}}
+{{navlink('ledger','02',ledger)}}
+<div class="eyebrow">{{t('参考案例','REFERENCE CASES')}}</div>
+{% for x in entries %}{{navlink(x.id,x.id,x.short)}}
+{% endfor %}
+<div class="eyebrow">{{t('方法与规范','METHODS & STANDARD')}}</div>
+{% for g in guides %}{{navlink(g.key,'%02d'|format(loop.index),g.title)}}
+{% endfor %}
+</nav>
+<div class="base">Newton 1.9.0 · {{batch.date}}<br><a href="schema/catalog.json">{{t('案例目录','Catalog')}}</a>　<a href="schema/case.{{lang}}.schema.json">Schema</a></div>
+</aside>
+<main id="main" tabindex="-1"><div class="wrap">
+<header id="bar">
+<div class="crumb"><a href="#overview">real2sim</a><span>/</span><b id="crumb">{{overview}}</b></div>
+<select id="jump" aria-label="{{t('跳转到','Jump to')}}">
+<option value="overview">{{overview}}</option>
+<option value="ledger">{{ledger}}</option>
+{% for x in entries %}<option value="{{x.id}}">{{x.id}} · {{x.short}}</option>{% endfor %}
+{% for g in guides %}<option value="{{g.key}}">{{g.title}}</option>{% endfor %}
+</select>
+<div class="actions"><a id="lang" lang="{{t('en','zh-Hans')}}" href="{{other}}">{{t('English','简体中文')}}</a>
+<a href="{{repo}}" aria-label="GitHub · SamdianJ/real2sim">GitHub ↗</a>
+<button id="print">{{t('打印 / PDF','Print / PDF')}}</button></div>
+</header>
+<noscript><div class="alert">{{t('交互视图需要 JavaScript。也可直接在仓库查看双语报告。','The viewer requires JavaScript. Both editions are also available in the repository.')}} <a href="{{repo}}/tree/main/cases">GitHub</a></div></noscript>
+<section class="panel" id="overview" data-title="{{overview}}">
+<div class="deck">
+<div><div class="eyebrow">REAL2SIM　/　{{t('机器人操作','ROBOT MANIPULATION')}}</div>
+<h1>{{t('操作任务仿真与标定','Simulation and calibration')}}</h1>
+<p class="lead">{{t('从任务动作和交互力出发，比较不同引擎能复现的行为，查明哪些参数还需实测。每个案例都提供双语技术报告、Schema 与试验依据。','Compare what each engine reproduces, which forces matter and what still needs measurement. Each case includes a bilingual report, schema and supporting evidence.')}}</p>
+<div class="linkline"><a href="#solver">{{t('引擎适配矩阵','Engine coverage')}}</a><a href="#lab">{{t('按案例查标定量','Calibration signals')}}</a><a href="#standard">{{standards}}</a></div>
+</div>
+<div class="signal-box">
+<div><strong>{{entries|length}}</strong><b>{{t('个案例','cases')}}</b></div>
+<div><a href="#ledger"><b>{{batch.counts.trials}}</b> {{t('次 Newton 试验','Newton trials')}}</a>
+<small>{{batch.counts.protocols}} {{t('份协议','protocols')}} · {{'{:,}'.format(18941)}} {{t('项读数','metrics')}}</small></div>
+<small>{{t('首批只有仿真证据，尚无实物确认或 RL 评估。','The first batch uses simulation evidence. Physical validation and RL evaluation are pending.')}}</small>
+</div>
+</div>
+<div class="sectionhead"><h2>{{t('参考案例','Reference cases')}}</h2>
+<div class="filter" role="group" aria-label="{{t('迁移顺序','Migration priority')}}">
+<button data-rank="all" aria-pressed="true">{{t('全部','All')}}</button>
+{% for key,name in filters.items() %}<button data-rank="{{key}}" aria-pressed="false">{{name}}</button>{% endfor %}
+</div></div>
+<div class="topline">
+<input type="search" id="query" aria-label="{{t('检索案例','Search cases')}}" placeholder="{{t('搜索任务、物体或组件，如拉链、tet、SolverVBD','Search tasks, objects or components, e.g. zipper, tet, SolverVBD')}}">
+<select id="engine" aria-label="{{t('按引擎筛选','Filter by engine')}}">
+<option value="">{{t('所有引擎与组件','All engines and components')}}</option>
+{% for k,n in engines.items() %}<option value="{{k}}">{{k}} ({{n}})</option>{% endfor %}
+</select>
+<span class="cnt" id="visible-cases" aria-live="polite"></span>
+<button id="reset">{{t('重置','Reset')}}</button>
+</div>
+<div class="cases">
+<div class="row-head"><div>{{t('场景与模型','Case and model')}}</div><div>{{t('已测范围','Tested scope')}}</div><div>{{t('关键证据与限制','Evidence and limits')}}</div><div>{{t('下一项实测','First measurement')}}</div></div>
+{% for x in entries %}
+{% set c=x.c %}
+<article class="case-row" data-rank="{{x.rank}}" data-engines="{{x.engines|join('|')}}" data-tags="{{x.tags}}">
+<div>
+<span class="mono">{{x.id}}</span> <span class="mark {{x.badge}}">{{x.group}}</span>
+<a class="case-title" href="#{{x.id}}">{{c.title}}</a>
+{% if c.video %}
+<a class="tile tile-{{x.id}}{{' playable' if x.film else ''}}" href="#{{x.id}}{{'-video' if x.film else ''}}" aria-label="{{t('查看视频','Watch video') if x.film else t('查看案例','Open case')}} · {{c.title}}"><img src="{{c.video.thumbnail}}" alt="" loading="lazy"></a>
+{% endif %}
+</div>
+<div>{{c.decision.native}}
+<a class="grouptext" href="#{{x.id}}-engines">{{x.labels|join(' · ')}}</a>
+</div>
+<div>{{c.decision.witness}}<span class="lim">{{c.decision.blocker}}</span></div>
+<div class="follow"><b>{{t('优先补测','Measure first')}}</b>{{c.decision.first_test}}
+<a class="cta" href="#{{x.id}}">{{t('查看案例','Open case')}} →</a>
+{% if x.archived %}<a class="trial-link" href="#ledger?case={{x.id}}">{{c.status.simulation_trials}} {{t('次试验','trials')}}</a>{% endif %}
+</div>
+</article>
+{% endfor %}
+<p id="zero" hidden>{{t('没有匹配案例，请清除筛选。','No cases match. Clear the filters to start again.')}}</p>
+</div>
+<div class="scope">
+<p><b>{{t('首批范围','First batch')}}</b>　{{t('取自 Monolithic 发布页十项中的九项。排除第 3 项“透明滑扣袋装六角螺母”。其余九项对应新增该项之前的同一份快照。','Nine of ten Monolithic release items. Item 3, packing hex nuts into a transparent slider bag, is excluded. The other nine share the source revision immediately before that addition.')}}</p>
+<p>{{t('专用 Monolithic 分支与 Newton 1.9.0 都覆盖九案。独立 MuJoCo 4.0.1 仅有 C01–C06 的任务归档。C02 的 Warp PBF 是外部组件。','The dedicated Monolithic fork and Newton 1.9.0 cover nine cases at different levels. Standalone MuJoCo 4.0.1 archives cover C01–C06. Warp PBF is an external component in C02.')}}</p>
+<p>{{t('源任务','Source tasks')}}　<a href="{{batch.source.repo}}/tree/{{batch.source.scope}}">{{batch.source.scope[:8]}}</a>　{{t('发布页','Release')}}　<a href="{{batch.source.repo}}/tree/{{batch.source.publication}}">{{batch.source.publication[:8]}}</a>　{{t('原仓库需单独权限','Source access required')}}</p>
+</div>
+<div class="linkline"><a href="schema/catalog.json" download>{{t('目录与哈希','Catalog and hashes')}}</a><a href="schema/records.{{lang}}.json" download>{{t('全部案例实例','All records')}} · JSON</a><a href="schema/case.{{lang}}.schema.json" download>{{t('通用 Schema','General schema')}}</a><a href="{{repo}}/archive/refs/heads/main.zip">{{t('下载仓库','Download repository')}} · ZIP</a></div>
+</section>
+{% for x in entries %}
+{% set c=x.c %}
+<section id="{{x.id}}" class="panel case-panel" data-title="{{x.short}}" hidden>
+<div class="casehead">
+<div><span class="serial">{{x.id}}</span>　<span class="mark {{x.badge}}">{{x.group}}</span>
+{% if c.video and c.video.release_item %}<small>{{t('原发布页第 ','Source item ')}}{{c.video.release_item}}{{t(' 项','')}}</small>{% endif %}</div>
+{% if x.archived %}<a href="#ledger?case={{x.id}}">{{c.status.simulation_trials}} {{t('次试验','trials')}} ↗</a>{% endif %}
+</div>
+<h1>{{c.title}}</h1>
+<div class="linkline">{{doclinks(x)}}<a href="cases/{{x.id}}/signals.{{lang}}.csv" download>{{t('信号表','Signals')}} · CSV</a><a href="cases/{{x.id}}/observations.csv" download>{{t('空白观测表','Observation sheet')}} · CSV</a></div>
+<nav class="jumpbar" aria-label="{{c.title}}">
+{% if x.film %}<a href="#{{x.id}}-video">{{t('成片','Video')}}</a>{% endif %}
+{% for s in x.sections if s.key != 'summary' %}<a href="#{{s.target}}">{{s.label}}</a>{% endfor %}
+</nav>
+<div class="doc">
+{% for s in x.sections %}
+{% if s.key == 'summary' %}<div class="summary" id="{{s.target}}">{{s.content}}</div>
+{% if x.film %}{{film(x)}}{% endif %}
+{% else %}
+<h2 id="{{s.target}}">{{s.title}}</h2>
+{% if s.key=='results' and x.chart %}{{profile(x.chart)}}{% endif %}
+{% if s.key=='projection' %}{{trajectory(x)}}{% endif %}
+{{s.content}}
+{% endif %}
+{% endfor %}
+</div>
+<div class="foot">
+<a href="{{'#'+loop.previtem.id if not loop.first else '#overview'}}">← {{loop.previtem.short if not loop.first else overview}}</a>
+<a href="#overview">{{overview}}</a>
+<a href="{{'#'+loop.nextitem.id if not loop.last else '#solver'}}">{{loop.nextitem.short if not loop.last else guides[0].title}} →</a>
+</div>
+</section>
+{% endfor %}
+{% for g in guides %}
+<section class="panel method" id="{{g.key}}" data-title="{{g.title}}" hidden>
+<div class="eyebrow">{{t('方法与规范','METHODS & STANDARD')}}　/　{{'%02d'|format(loop.index)}}</div>
+<h1>{{g.title}}</h1>
+{{jump(g.sections,g.title)}}
+<div class="doc">
+<div class="summary">{{g.intro}}</div>
+{% for s in g.sections %}
+<h2 id="{{s.target}}">{{s.title}}</h2>
+{{s.content}}
+{% endfor %}
+</div><div class="foot"><a href="#overview">← {{overview}}</a><a href="#{{g.key}}">{{t('回到顶部','Back to top')}} ↑</a></div></section>
+{% endfor %}
+<section class="panel method" id="ledger" data-title="{{ledger}}" hidden>
+<div class="eyebrow">NEWTON　/　1.9.0</div><h1>{{t('逐次试验与判据','Trial explorer')}}</h1>
+<p>{{t('点击试验 ID 查看判据、读数和文件哈希。局部通过 264 次，未过 333 次。含重复试验和预期未过的控制组。','Select a trial ID to inspect its gates, metrics and file hashes. 264 trials passed local checks and 333 failed, including repeats and controls expected to fail.')}}</p>
+<div class="linkline"><a href="evidence/newton/trials.csv" download>{{t('试验清单','Trials')}} · CSV</a><a href="evidence/newton/metrics.csv" download>{{t('全部读数','All metrics')}} · CSV</a><a href="evidence/newton/comparisons.json" download>{{t('对照表','Comparisons')}} · JSON</a><a href="#repro-7">{{t('开发快照','Development snapshots')}}</a><a href="#repro-5">{{t('复跑','Reruns')}}</a></div>
+<details class="scope"><summary>{{t('证据限制与计数口径','Evidence limitations and counting')}}</summary>
+<p>{{t('61 条早期记录的运行头哈希与推定加载版本存在差异。135 条 VBD 记录未保留通用逐体溢出日志。复判一致表示归档读数可按原判据重判，不保证新运行逐位一致。','61 early headers differ from the presumed loaded engine hash. 135 VBD records lack generic per-body overflow logs. Archived decisions can be recomputed from stored readings. A fresh run may differ numerically.')}}</p></details>
+<div class="row" id="ledger-top">
+<select id="scene" aria-label="{{t('选择案例','Select case')}}"><option value="">{{t('全部案例','All cases')}}</option>{% for x in entries if x.archived %}<option value="{{x.id}}">{{x.id}} · {{x.short}}</option>{% endfor %}</select>
+<select id="solver-filter" aria-label="{{t('选择求解器','Select solver')}}"><option value="">{{t('全部求解器','All solvers')}}</option>{% for s in trial_solvers %}<option value="{{s}}">{{s}}</option>{% endfor %}</select>
+<select id="verdict" aria-label="{{t('局部判定','Local verdict')}}"><option value="">{{t('全部判定','All verdicts')}}</option>{% for key,v in verdicts.items() %}<option value="{{key}}">{{v}}</option>{% endfor %}</select>
+</div>
+<div class="row"><input type="search" id="finder" aria-label="{{t('检索试验','Find trials')}}" placeholder="{{t('试验 ID、协议或指标，例如 peak_tool_N','Trial ID, protocol or metric such as peak_tool_N')}}"><span class="cnt" id="hit-count" aria-live="polite"></span><button id="clear">{{t('清除','Clear')}}</button></div>
+<div class="tbl" role="region" tabindex="0" aria-label="{{ledger}}"><table>
+<thead><tr><th>{{t('案例','Case')}}</th><th>{{t('试验 ID','Trial ID')}}</th><th>{{t('Hz / 迭代','Hz / iter.')}}</th><th>{{t('判定','Verdict')}}</th><th>{{t('未过项','Failed rules')}}</th><th>{{t('复判','Rescore')}}</th></tr></thead>
+<tbody id="results"></tbody>
+</table></div>
+<div class="pages"><button id="prev">{{t('上一页','Previous')}}</button><span id="page-count"></span><button id="next">{{t('下一页','Next')}}</button></div>
+</section>
+</div></main>
+<dialog id="detail" aria-labelledby="d-title"><div class="dbar row"><h2 id="d-title"></h2><button id="close">{{t('关闭','Close')}} ×</button></div><div id="d-body"></div></dialog>
+</body></html>

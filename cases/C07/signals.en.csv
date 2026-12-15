@@ -1,0 +1,6 @@
+﻿key,label,unit,instrument,proposed_min_hz,definition
+sleeve_height_m,Sleeve height,m,Calibrated tool center and encoder,500,Lower sleeve z in the shaft frame. Record tilt as well.
+push_N,Axial reaction,N,Six-axis load plate,2000,Ring-on-sleeve reaction along +Z after tare and tool weight and inertia correction.
+stretch,Circumferential strain,1,Stereo or multiview markers,240,Connect material section centers. Divide current circumference by initial circumference and subtract one.
+sections,Seated sections,count,Full view or indexed scan,240,Combine minimum and maximum heights and minimum bore radius per section. Unseen sections remain unknown.
+lower_margin_m,Minimum lower margin,m,Circumferential gauge or 3D scan,240,Minimum signed height of each section’s lowest point above the lower groove edge.

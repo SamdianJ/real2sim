@@ -1,0 +1,14 @@
+{
+ "id":"02w","rev":1,"kind":"mechanism_coupon","solver":"SolverImplicitMPM",
+ "source":"09c621d:tasks/cola-pour/fluid.py profile, original 3973 equal-mass initial particles, Newton examples/mpm/example_mpm_water_dam_break.py water settings.",
+ "motion":"Rigid open-neck carrier at rest above ground. Static receiver. No recapture or post-projection unless explicitly indicated. Tests containment and weight transmission without a deformable bottle.",
+ "nominal":{"steps_per_s":400,"duration_s":0.50,"iterations":50,"tolerance":0.001,"spacing_m":0.0042,"density_kg_m3":1030,"viscosity":0.0,"wall_mu":0.0,"wall_m":0.008,"drain":false,"voxel_m":0.0084,"sectors":64,"recovery_s":null,"project":false,"projection_threshold_m":0.0,"tilt":false,"feedback":false,"cup_x_m":0.211},
+ "variations":{"half":{"steps_per_s":800},"high_resolution":{"voxel_m":0.0063},"coarse":{"voxel_m":0.0126},"thin_wall":{"wall_m":0.0007},"hole":{"drain":true},"project":{"project":true},"recovery":{"recovery_s":0.1},"repeat":{}},
+ "windows_s":{"settle":[0.0,0.25],"static":[0.25,0.5]},
+ "design_assumptions":["Original fill and profile. Thick outside band 8 mm as numerical collider, separately test the 0.7 mm skin. No projection or scene clamp in nominal.","MPM yield/viscosity settings follow official water example. No claim of calibrated beverage behavior."],
+ "rules":[["protocol","particle_count","==",3973],["protocol","initial_inside","==",3973],["behavior","min_inside_static","==",3973],["behavior","vertical_support_error","<",0.1],["numerical_guard","momentum_defect_over_weight","<",0.1],["numerical_guard","peak_position_edit_m","==",0],["numerical_guard","peak_step_m","<",0.0042],["numerical_guard","rest_level_change_m","<",0.0084]],
+ "rule_source":"新增静置台架。绝不漏粒、动量与反力误差 10%、液面在两倍粒距内为工程筛查条件。正交对照单独记录物理求解器提供的投影与其冲量。",
+ "negative":"A floor-less carrier must fail containment. The projection variant is diagnostic only.",
+ "sensitivity_screen":"Compare defect, escaped fraction, q99 height and support under grid, dt, recovery and wall thickness changes. No conversion to sub-particle load measurements.",
+ "not_tested":["contact angle and surface tension","carbonation","squeeze","screw and cap","pour during the static study"]
+}

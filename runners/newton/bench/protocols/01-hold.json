@@ -1,0 +1,153 @@
+{
+  "id": "01",
+  "rev": 2,
+  "kind": "mechanism_coupon",
+  "source": "09c621d:tasks/{bag-bottle/README.md,zip_v2/spatial/{solids.py,bench.py,verify.py}}. Independent R25 coupon referenced from the travel bag task.",
+  "motion": "Only 1.290 s reference poses to initialize a static loaded R25 restart. 27 teeth and slider always free, all initial velocities zero. No feed credit. Hold the same proof force for 0.2 s.",
+  "nominal": {
+    "steps_per_s": 2000,
+    "duration_s": 0.2,
+    "iterations": 32,
+    "mu": 0.08,
+    "gap_m": 0.00012,
+    "margin_m": 1.5e-05,
+    "ke_N_m": 10000,
+    "kd_Ns_m": 0.08,
+    "proof_N": 0.06,
+    "tape_ky_scale": 1.0,
+    "pull_limit_N": 7.0,
+    "sdf_res": 64,
+    "reduce": true,
+    "plain": false,
+    "tooth_contact": true,
+    "capacity": 4096,
+    "per_body": 512,
+    "loaded_restart": true
+  },
+  "variations": {
+    "plain": {
+      "plain": true
+    },
+    "no_teeth": {
+      "tooth_contact": false
+    },
+    "no_friction": {
+      "mu": 0.0
+    },
+    "half": {
+      "steps_per_s": 4000
+    },
+    "soft": {
+      "ke_N_m": 1000
+    },
+    "medium": {
+      "ke_N_m": 3000
+    },
+    "stiff": {
+      "ke_N_m": 30000
+    },
+    "fine": {
+      "sdf_res": 96
+    },
+    "iter": {
+      "iterations": 64
+    },
+    "no_margin": {
+      "margin_m": 0.0
+    },
+    "repeat": {}
+  },
+  "design_assumptions": [
+    "Full 13+14 R25 legacy coupon. Cubic position and spherical rotation interpolation from 1501 centerline samples. Hardware forces use original elastic constants.",
+    "Newton VBD mesh-mesh point contact with explicit new per-contact stiffness, gap and damping priors. The previous 6e8 coefficient is not converted directly."
+  ],
+  "windows_s": {
+    "source_equivalent": [
+      0.0,
+      0.05
+    ],
+    "hold": [
+      0.1,
+      0.2
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "initial_engaged",
+      "==",
+      13
+    ],
+    [
+      "protocol",
+      "proof_ok",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "first50_min",
+      "==",
+      13
+    ],
+    [
+      "behavior",
+      "min_hold",
+      "==",
+      13
+    ],
+    [
+      "behavior",
+      "weakest_mean_N",
+      ">",
+      0.009
+    ],
+    [
+      "behavior",
+      "slider_hold_peak_N",
+      "<",
+      0.002
+    ],
+    [
+      "behavior",
+      "min_exit_m",
+      ">",
+      0.014
+    ],
+    [
+      "numerical_guard",
+      "capacity_hit",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "list_overflow",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "hold_defect_over_proof",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "max_tooth_step_m",
+      "<",
+      0.001
+    ]
+  ],
+  "rule_source": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。",
+  "sensitivity_screen": "Provisional: same count, same order, weakest mean reaction within 15% under half step, separate timing scatter.",
+  "negative": "Flat or collision-off from exactly the same overlapping initial positions must separate. No engagement inference.",
+  "not_tested": [
+    "bag's full 103 teeth here",
+    "two R25 shoulders",
+    "robot gripper compliance",
+    "mouth opening",
+    "bottle pick-release",
+    "long-cycle wear"
+  ]
+}

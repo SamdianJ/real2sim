@@ -1,0 +1,6 @@
+﻿trial_id,specimen_id,condition,split,source_kind,signal,unit,time_s,value,sigma,valid,instrument_id,calibration_ref,sync_uncertainty_s
+,,,,,sleeve_height_m,m,,,,,,,
+,,,,,push_N,N,,,,,,,
+,,,,,stretch,1,,,,,,,
+,,,,,sections,count,,,,,,,
+,,,,,lower_margin_m,m,,,,,,,

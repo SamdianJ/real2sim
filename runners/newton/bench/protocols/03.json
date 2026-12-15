@@ -1,0 +1,14 @@
+{
+  "id": "03", "rev": 1, "kind": "derived_probe",
+  "source": "09c621d:tasks/gantry-service-loop/run.py, benchmark/reproduction of the prescribed end conditions",
+  "motion": "Only the first/last segment pose is prescribed. Travel x(t) from the same C2 ramp. No guidance of internal nodes.",
+  "nominal": {"steps_per_s":576,"duration_s":6,"iterations":20,"segments":36,"stroke_m":0.58,"gravity_m_s2":9.81,"rhoL_kg_m":0.16,"radius_m":0.009,"EA_N":1200,"kGA_N":1200,"EI_Nm2":0.006,"GJ_Nm2":0.003,"deck_z_m":0.045},
+  "design_assumptions": ["kGA=EA is a numerical hypothesis for transverse compliance. No physical target force given.", "Rod segmentation differs from the nodal fork. Check axial joint jumps and reconstructed edge strains separately."],
+  "variations": {"half":{"steps_per_s":1152},"hold":{"stroke_m":0.0},"soft":{"EI_Nm2":0.003},"stiff":{"EI_Nm2":0.012},"fine":{"segments":72},"repeat":{},"iter":{"iterations":40}},
+  "windows_s":{"start_settle":[0,0.6],"out":[0.6,2.65],"turn":[2.65,3.25],"back":[3.25,5.30],"tail":[5.30,6]},
+  "rules":[["protocol","anchor_error_m","<=",0.00001],["behavior","stroke_error_m","<=",0.00001],["behavior","bottom_excursion_m",">",0.08],["numerical_guard","min_clearance_m",">",0],["numerical_guard","max_edge_strain","<",0.02],["numerical_guard","max_joint_jump_ratio","<",0.02]],
+  "rule_source":"原 run.py 的行程、端点、最低点起伏、台面净空和轴向应变界。另以 2% 限制杆接缝总跳量/对偶长度作为保守设计筛查。行程误差始终针对 580 mm，含停机对照。",
+  "sensitivity_screen":"Provisional: change under half dt <=5 mm in bottom excursion, <=5 mm in minimum clearance, and unchanged task and guard signs.",
+  "negative":"hold should fail the nominal stroke and excursion checks",
+  "not_tested":["real hysteresis","fatigue","gripper slip","table contact","physical calibration"]
+}

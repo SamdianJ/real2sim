@@ -1,0 +1,1613 @@
+{
+  "id": "MNT-09",
+  "version": "1.0.0",
+  "kind": "derived_probe",
+  "title": "柔性排线插装与合盖",
+  "scenario": "dual-allegro-ffc-insertion",
+  "source": {
+    "path": "tasks/dual-allegro-ffc-insertion/media/dual-allegro-ffc-insertion.mp4",
+    "sha256": "0e19ff8a685c55974ac312cb4ca2706b6f31f510c2cccf3730710a00161590a9",
+    "duration_s": 7.25,
+    "fps": 24.0,
+    "segment_s": [
+      0.0,
+      7.25
+    ],
+    "origin": "archived_simulation_video",
+    "pts_map": "evidence/video/09-clock.csv",
+    "reviewed_frames": [
+      "evidence/video/09-overview.jpg",
+      "evidence/video/09-events.jpg"
+    ],
+    "observations": [
+      "片时 1.00–2.58 s 送料，3.08–3.33 s 翻盖过中点至接近水平。",
+      "片时 4.17–4.58 s 轻拉，5.00–6.25 s 撤手保持。右上插口近景为看清插深隐藏手部。"
+    ],
+    "limits": "右下是中排剖视，不能证明全宽插入、端子正压力或电连续性。开盖对照需另读状态档。",
+    "review_samples": [
+      {
+        "video_s": 1.0,
+        "simulation_s": 0.2916666666666667
+      },
+      {
+        "video_s": 1.416667,
+        "simulation_s": 0.5
+      },
+      {
+        "video_s": 2.083333,
+        "simulation_s": 0.8333333333333334
+      },
+      {
+        "video_s": 2.583333,
+        "simulation_s": 1.0833333333333333
+      },
+      {
+        "video_s": 3.083333,
+        "simulation_s": 1.3333333333333333
+      },
+      {
+        "video_s": 3.333333,
+        "simulation_s": 1.4583333333333333
+      },
+      {
+        "video_s": 3.833333,
+        "simulation_s": 1.7083333333333333
+      },
+      {
+        "video_s": 4.166667,
+        "simulation_s": 1.875
+      },
+      {
+        "video_s": 4.583333,
+        "simulation_s": 2.0833333333333335
+      },
+      {
+        "video_s": 5.0,
+        "simulation_s": 2.2916666666666665
+      },
+      {
+        "video_s": 5.583333,
+        "simulation_s": 2.5833333333333335
+      },
+      {
+        "video_s": 6.25,
+        "simulation_s": 2.9166666666666665
+      }
+    ]
+  },
+  "task": "左手捏住软排线补强段并水平送入插座，右手食指压下翻盖并离开。左手轻回拉检验保持，再松开撤手。必须区分插得深、翻盖真的锁住和触点电气导通三个不同问题。",
+  "initial": "73 × 28 × 0.30 mm 排线平放在有拇指窗口的托台上，前缘距入口 5.50 mm。翻盖接近 55° 打开。上、下夹持指和右食指按同一工位基准对准。",
+  "boundary": "基准台架给三个指尖中心轨迹，前缘全部自由。翻盖有质量和铰链，只按实际角度计算双稳转矩。压盖与开盖对照共用左手轨迹。原完整工序由 14 个动态自由度和排线耦合，首轮未重建全部手指。",
+  "entities": [
+    {
+      "name": "左右 Allegro 灵巧手与腕座",
+      "classification": "刚体铰链",
+      "state": "关节角、角速度、腕姿、指尖中心、夹距与触点。",
+      "standardization": "手为商品件，左右版本与指垫批次待核。",
+      "geometry_evidence": "原案例带手部运动学资产或末端记录，缺现场指垫顺应性和装配误差。",
+      "material_hypothesis": "连杆可视为刚体，接触层按等效软垫拟合。",
+      "unresolved": "指腹形貌、驱动力矩上限、回差和指尖位置偏置。"
+    },
+    {
+      "name": "排线与补强区",
+      "classification": "2D deformable(shell)",
+      "state": "275 个自由节点、480 个三角形，前缘横向 11 点。记录每点插深、歪斜、弯折及材料滑移。",
+      "standardization": "外观参考 28 路、1 mm 节距 FFC，未确认规格。",
+      "geometry_evidence": "有初始平片和补强分区。前端 42.5 mm 加强膜刚度，蓝色外观膜只占 13 mm。缺叠层制造图。",
+      "material_hypothesis": "可能是绝缘薄膜、铜箔、胶层与补强片。演示只把补强区膜刚度乘 1.65。",
+      "unresolved": "真实弯曲中性轴、永久折痕、分层和铜迹方向性。"
+    },
+    {
+      "name": "带定位机构的翻盖",
+      "classification": "刚体铰链",
+      "state": "铰链角、角速率、双稳力矩、指–盖和盖–排线的独立反力。",
+      "standardization": "参考 FH12 水平插入工序的等效结构。",
+      "geometry_evidence": "有轴位、盒体、惯量和定位函数。没有匹配料号的实测扭矩–角度图。",
+      "material_hypothesis": "塑料或复合压条可先作刚体。",
+      "unresolved": "卡点弹性、迟滞、轴承摩擦和端子耦合。"
+    },
+    {
+      "name": "托台、连接器座、导壁及后挡",
+      "classification": "纯刚体",
+      "state": "入口位于 x=−2.5 mm，后挡有效深度 8.60 mm。记录侧向偏移和底面高度。",
+      "standardization": "PCB 与夹具为演示工装。",
+      "geometry_evidence": "有八件碰撞盒、开口和座体位置，缺实物装配公差。",
+      "material_hypothesis": "刚性支承，端子和焊脚外观未参与接触。",
+      "unresolved": "导角、底面摩擦、触点弹簧力和 PCB 挠曲。"
+    },
+    {
+      "name": "金属端子簧片，电接触扩展",
+      "classification": "1D deformable",
+      "state": "各端子挠度、法向力与接触行程。基础台架未激活。",
+      "standardization": "需真实连接器的端子结构和规格。",
+      "geometry_evidence": "演示仅画出导体和端子外观，无弹簧截面或镀层参数。",
+      "material_hypothesis": "可先按测得的等效力–行程曲线作梁。",
+      "unresolved": "电阻、污染、镀层磨耗和单端子屈服。"
+    }
+  ],
+  "physics": {
+    "behavior": "送进依赖指尖压紧和静摩擦，受导壁、底板及后挡限制。压指施力使翻盖越过定位点，压条保持反力抑制轻拉退回。翻盖闭合也可能压在浅插或歪斜的排线上。",
+    "proposed_model": "采用非均匀薄壳、球形指垫、真实插槽几何和被动转动副。基准用实际角度反馈的扭矩曲线近似双稳机构。单独采集压指–翻盖的刚体接触和翻盖–排线的软接触，排除手仍在压造成的假锁。",
+    "omissions": "首轮没有端子簧片、回路电阻、插拔寿命或轻拉以外的抗拔试验。夹持指面为半径 12 mm 的等效球体，未解完整指腹压缩和 28 路铜迹。"
+  },
+  "stages": [
+    {
+      "phase": "夹紧",
+      "window_s": [
+        0,
+        0.34
+      ],
+      "command": "左手拇指从窗口托起，食指对压。",
+      "interaction_force": "上下对向压缩力和托台支承，静摩擦防滑。",
+      "expected_response": "两指分离距离合理，排线没有固定节点。",
+      "readout": "最弱对向法向反力与实际指垫净距，不能只读腕座位置。"
+    },
+    {
+      "phase": "水平送料",
+      "window_s": [
+        0.34,
+        1.08
+      ],
+      "command": "左手沿 +X 前进并维持抓取。",
+      "interaction_force": "指垫切向牵引、支承面摩擦、入口导壁侧力。",
+      "expected_response": "前缘全部越过入口，合盖前量全宽最浅插深。",
+      "readout": "1.08 s 取 minᵢ(xᵢ+2.5 mm)，i 为前缘 11 点。记录打滑和弓起。"
+    },
+    {
+      "phase": "压盖并先撤右手",
+      "window_s": [
+        1.09,
+        1.75
+      ],
+      "command": "右手食指压条，左手继续持线。",
+      "interaction_force": "指–盖法向力形成闭合矩，定位回复矩过中点换向，盖对排线产生夹压力。",
+      "expected_response": "先压后合，撤右手仍能维持夹紧。",
+      "readout": "用铰角、压指接触力与压条所受排线反力分通道核查，量全宽最大歪斜。"
+    },
+    {
+      "phase": "左手轻回拉",
+      "window_s": [
+        1.86,
+        2.08
+      ],
+      "command": "两组施加相同回拉命令，另存实际腕位移和指尖位移。",
+      "interaction_force": "左手回拉切向力与压条保持摩擦相抗。",
+      "expected_response": "合盖组回退量应显著小于开盖组。",
+      "readout": "取 11 点前缘平均深度变化。比较执行位移差，不能把不同输入行程误作保持力。"
+    },
+    {
+      "phase": "松手后保持",
+      "window_s": [
+        2.08,
+        2.95
+      ],
+      "command": "左手开指退开，2.56 s 起计自由保持。",
+      "interaction_force": "工具力降为零，双稳机构与座体承担静态夹力。",
+      "expected_response": "翻盖保持闭合、前缘全宽在位，开盖对照应保持张开且无压条夹力。",
+      "readout": "记录最小插深、最大绝对角、最小盖–排线反力、指尖残力和每点轴向漂移。"
+    }
+  ],
+  "calibration": [
+    {
+      "parameter": "入口、后挡、指垫偏置与排线厚度",
+      "unit": "m",
+      "prior_source": "显微镜、量块、装配基准与手眼标定。",
+      "response": "夹持预压、入口接触时刻、最浅插深和偏斜。",
+      "video_constraint": "带标尺的近景可估左右边，俯视看不见内部高度和隐藏中点。",
+      "additional_test": "空槽校零，夹一组不同厚度的量片，分别测开度和夹力。",
+      "reject_if": "初始指垫交叠或指面偏置与排线厚度同量级，却把额外夹持力归给高摩擦。"
+    },
+    {
+      "parameter": "膜/补强区弯曲与屈服",
+      "unit": "N/m，N·m，1/m",
+      "prior_source": "同片不同方向的拉伸和短悬臂。",
+      "response": "进给时弓形、端部转角与二次插装残余折痕。",
+      "video_constraint": "多视角曲率历史可约束有效弯曲，不能把印刷区等同于力学补强区。",
+      "additional_test": "分别测薄区与补强区纯弯、加载卸载及送进屈曲。",
+      "reject_if": "需改变补强长度才能通过不同姿态，或有不可恢复折痕却继续用纯弹性。"
+    },
+    {
+      "parameter": "定位力矩、阻尼与轴摩擦",
+      "unit": "N·m，N·m·s/rad",
+      "prior_source": "无排线空盖正反慢扫和自由回弹。",
+      "response": "开闭稳定角、过中点角、压盖峰力和松开后角度。",
+      "video_constraint": "侧视可读角度和时刻，压指接触位置不清时无法还原扭矩。",
+      "additional_test": "标定已知力臂，在有线与无线状态重复。改变压指触点和速度。",
+      "reject_if": "无压指仍提前闭合，或靠时间触发翻盖状态。正反扫迟滞必须能复现。"
+    },
+    {
+      "parameter": "指–线、线–座、线–盖摩擦及接触顺应",
+      "unit": "1，N/m",
+      "prior_source": "独立夹片滑移、开盖与合盖拉拔。",
+      "response": "同一实际回拉的退量差、夹力和抽拔曲线。",
+      "video_constraint": "视频给位移差，不能直接给出法向力或电连接质量。",
+      "additional_test": "固定实测回拉位移，交叉做浅插/足插、开盖/合盖与不同夹力，测轴向力。",
+      "reject_if": "只核对合盖角度，或开盖对照也有压条反力。几何吻合而动量残差未通过时拒收。"
+    }
+  ],
+  "channels": [
+    {
+      "key": "min_depth_m",
+      "label": "最浅插深",
+      "unit": "m",
+      "instrument": "标定近摄或透明座多视角",
+      "proposed_min_hz": 240,
+      "definition": "全宽 11 点沿送料轴距入口的最小值，未到入口为负。"
+    },
+    {
+      "key": "skew_m",
+      "label": "前缘歪斜",
+      "unit": "m",
+      "instrument": "双侧近摄",
+      "proposed_min_hz": 240,
+      "definition": "同一时刻最大插深减最小插深。"
+    },
+    {
+      "key": "lid_angle_deg",
+      "label": "翻盖转角",
+      "unit": "deg",
+      "instrument": "角度标志或编码器",
+      "proposed_min_hz": 500,
+      "definition": "以合盖为零位，开盖方向为正。"
+    },
+    {
+      "key": "tip_grip_N",
+      "label": "左手较弱夹力",
+      "unit": "N",
+      "instrument": "两路指尖力",
+      "proposed_min_hz": 1000,
+      "definition": "左指上下垫 Z 向压缩反力较小值。"
+    },
+    {
+      "key": "index_lid_N",
+      "label": "右指压盖力",
+      "unit": "N",
+      "instrument": "指尖力与盖基座传感器",
+      "proposed_min_hz": 2000,
+      "definition": "仅指–盖对的合力模，不含手指碰到排线或台面的分量。"
+    },
+    {
+      "key": "lid_sheet_z_N",
+      "label": "压条保持反力",
+      "unit": "N",
+      "instrument": "压条测力或经校验的基座力",
+      "proposed_min_hz": 2000,
+      "definition": "排线对翻盖的 +Z 反力，不含右手按压和铰链反力。"
+    },
+    {
+      "key": "left_x_m",
+      "label": "左侧指垫实际送料坐标",
+      "unit": "m",
+      "instrument": "指尖 FK 与标志点",
+      "proposed_min_hz": 500,
+      "definition": "两枚夹持指垫中心的平均 X，另存腕座 X，不合并为一个测量。"
+    },
+    {
+      "key": "left_pair_x_N",
+      "label": "轻拉时两指轴向总反力",
+      "unit": "N",
+      "instrument": "两枚指面测力，分别换到工装轴后求和",
+      "proposed_min_hz": 2000,
+      "definition": "沿送料轴 +X 的有符号合力，记录在左侧两个指垫上，含两指和所有物体的接触。另核指–座、指–盖分量。"
+    },
+    {
+      "key": "mean_depth_m",
+      "label": "前缘平均插深",
+      "unit": "m",
+      "instrument": "透明工装的标定多视角或独立位移计",
+      "proposed_min_hz": 240,
+      "definition": "前缘 11 点沿送料轴的平均插深，在相同指垫实际回拉量处与轻拉起点作差。不能代替最浅插深。"
+    }
+  ],
+  "acceptance": {
+    "task": "合盖前最浅插深 >7 mm，压盖时最大偏斜 <0.40 mm，送料最弱夹力 >0.02 N。撤手后全宽最浅插深 >6.8 mm、绝对盖角 <4°、盖对线保持反力 >0.01 N、指尖残力 <0.004 N。对照开盖 >45°。相同实际轻拉下比较退量和力。",
+    "physics": {
+      "verification": "用自由铰链和已知角度验证双稳力矩及 PD 索引。逐步查侧壁、盖和指垫重叠、面积比、枢轴漂移和手指互穿。独立分解刚–刚与刚–软接触。细化后要同时稳定插深、偏斜、反力和薄片动量。",
+      "validation": "采用实际料号、显微标尺和同步轻拉测力，做浅插、歪插、无压盖与正常插装配对。电气指标必须加入逐路独立通断或接触电阻试验。视频可确认压盖顺序和外显退量，不能确认导通。",
+      "uncertainty_quantification": "传播板件高度、有效厚度、填隙、指垫标定、翻盖关节定位角和三对摩擦。计算闭盖却未插足、合盖无保持、撤手弹开和开盖误判的概率与上界。将相机分辨率与 0.4 mm 斜差界比较。",
+      "dynamics": "指压矩、定位矩、铰链阻尼、重力和排线反力矩应解释翻盖角动量变化。排线仅约克级，残差同时按 N 与自重归一。不能用夹爪驱动目标充当保持力或把腕行程直接当排线滑移。"
+    },
+    "anti_cheat": [
+      {
+        "path": "到点自动关盖，或误索引把盖驱动到零。",
+        "check": "无右指对照必须保持开启。核对关节坐标起始表与速度起始表，用自由运动测试压盖前角度。"
+      },
+      {
+        "path": "只插一角、把排线焊在座内，或撤手后仍保留隐藏夹力。",
+        "check": "全宽最浅深度、压盖歪斜、所有指尖零力、开启对照和轻拉同时查。"
+      },
+      {
+        "path": "穿过承面或压条后以电气图案宣称接通。",
+        "check": "独立抽查完整面和入口路径，通断只能由外部电测确认。"
+      }
+    ],
+    "calibration": "参考连接器制造商的水平插入与翻盖操作说明复核工序。需匹配具体间距、端子、插深标记与排线厚度后才可取厂规，演示图片不能作为电连接专家签字。",
+    "mechanisms": {
+      "success": "先全宽送足，右指驱动盖越过定位点，撤指后被动闭合产生持续夹力，轻拉退量小于开启对照。",
+      "failure": "浅插却合盖、补强端翘曲、压指偏心、欠夹或过中点不足都可能引起回退。",
+      "counterfactual": "不压盖时仍能插入，但应无保持反力。去掉送料或指面摩擦后不应仍然满插。不同实际回拉量需在同一位移刻度上比较。"
+    },
+    "rl": {
+      "observation": "入口相对位姿、两侧可见插深、指尖力与盖角。",
+      "action": "送料、姿态微调、夹力、压盖与轻拉时机。",
+      "reward_constraints": "只对顺序正确、撤手保持且通过回拉对照的任务计分。过力、过度弯折、偏插或假闭合判失败。",
+      "evaluation": "与定行程和视觉对中基线比较。留出插口偏位、片厚、补强长度和定位力矩，统计误锁、重插、保持及实机电测分开通过率。",
+      "status": "未训练或验证策略"
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "适配层",
+      "target": "VBD 关节指令和可测反力",
+      "change": "用 joint_target_q_start 定位位置目标，速度索引按速度布局取值。按当前角度查表计算双稳力矩并保留阻尼。压指–盖和盖–线接触分组。",
+      "regression": "让盖在两稳定角附近自由释放，逐个撤去指压和送料。预先检查位置目标槽位是否与速度槽位错开。"
+    },
+    {
+      "layer": "配置",
+      "target": "薄片、滑指和细槽接触",
+      "change": "先测夹力–指距与退量曲线，增加真实指垫顺应或自由指关节。口缘、补强边缘局部加密，跟踪单步穿越与压条反力。",
+      "regression": "同一组参数预测开盖和合盖两条力–位移曲线。偏斜、自由保持和力收支须同时通过。"
+    },
+    {
+      "layer": "有条件改内核",
+      "target": "壳–窄槽接触和局部投影",
+      "change": "若残差随步长和迭代仍有偏置，输出每个接触的端点冲量，排查面采样重复计力和静摩擦误差。必要时做多接触块联合求解或口缘连续碰撞。若目标升级到电接触，加独立的端子簧片与实测电学模型。",
+      "regression": "薄片夹持静力、已知负载拉拔、端子力–行程和浅插假锁样本均进入回归。不得用直接设角或设插深修复。"
+    }
+  ],
+  "probes": [
+    {
+      "key": "09",
+      "engine": "SolverVBD",
+      "study": "",
+      "config_path": "bench/protocols/09.json",
+      "sha256": "53fda50d87414ccdbb94c50f61b9952f413c68dafc90b003e865a175e178ab8f",
+      "source": "09c621d:tasks/dual-allegro-ffc-insertion/{run.py,hands.py,measure.py,evidence/episode.npz,evidence/open-control/episode.npz}. FFC initial shape, connectivity, 8 fixed boxes, fingertip centres only.",
+      "representation": "Robot finger sphere paths prescribed, with an optional lower bound on pad separation. Left trajectory identical in pressed and open trials. Free, inhomogeneous membrane. Dynamic lever with angle-dependent detent, PD damping and angular stops.",
+      "nominal": {
+        "steps_per_s": 960,
+        "duration_s": 2.95,
+        "iterations": 32,
+        "press": true,
+        "feed": true,
+        "min_tip_gap_m": 0.0001,
+        "right_z_offset_m": 0.0,
+        "density_kg_m2": 0.58,
+        "thick_m": 0.0003,
+        "tri_ke_N_m": 1600,
+        "tri_ka_N_m": 2300,
+        "edge_ke_N": 0.006,
+        "tri_kd": 0.0,
+        "edge_kd": 0.0,
+        "reinforce": 1.65,
+        "mu": 0.48,
+        "grip_mu": 0.48,
+        "eps_m_s": 0.0006,
+        "gap_m": 0.00022,
+        "contact_ke_N_m": 1800,
+        "contact_kd_Ns_m": 0.01,
+        "joint_ke_N_m": 1000000,
+        "joint_ka_Nm": 15,
+        "full_surface": true,
+        "capacity": 8192,
+        "detent": 1.0
+      },
+      "variants": [
+        "nominal",
+        "open",
+        "raw_fk",
+        "no_feed",
+        "no_grip_mu",
+        "no_detent",
+        "vertices",
+        "half",
+        "iter",
+        "repeat"
+      ],
+      "windows_s": {
+        "grip": [
+          0.34,
+          1.01
+        ],
+        "before": 1.08,
+        "press": [
+          1.09,
+          1.75
+        ],
+        "pull": [
+          1.86,
+          2.08
+        ],
+        "hold": [
+          2.56,
+          2.95
+        ]
+      },
+      "hypothesis": [
+        "The archived two 12 mm spherical pads overlap each other by 0.0268 mm briefly. Nominal path increases gap symmetrically to at least 0.10 mm, raw path separately checked.",
+        "Edge stiffness uses order D/h with effective h ~ 3 mm. Contact stiffness per point is a design prior, not a conversion of the old barrier / area law.",
+        "Shape mu=mu_desired²/0.48 and soft_mu=0.48 to preserve particle/rigid mu. Finger/lid rigid contact uses actual shape values subject to VBD mixing. Record separately."
+      ],
+      "not_tested": [
+        "dynamic URDF hand or servo",
+        "electric continuity",
+        "contact springs",
+        "copper traces",
+        "specific connector part or rated pull-out force"
+      ],
+      "negative": "Remove press; remove feed; do not allow high final insertion without passively staying shut and full release.",
+      "sensitivity": "Provisional: same class under half step, depth ±0.20 mm, lid angle ±1°, press and hold reaction ±15%, pullback reduced relative to open. Treat both runs as a pair.",
+      "metrics_code": "bench/metrics_scene09.py",
+      "criteria": [
+        {
+          "id": "09-R01",
+          "group": "protocol",
+          "metric": "min_pad_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/0",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R02",
+          "group": "protocol",
+          "metric": "pad_fixture_overlap_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/1",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R03",
+          "group": "behavior",
+          "metric": "depth_before_m",
+          "op": ">=",
+          "threshold": 0.007000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.007,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/2",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R04",
+          "group": "behavior",
+          "metric": "skew_press_m",
+          "op": "<=",
+          "threshold": 0.00039999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.0004,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/3",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R05",
+          "group": "behavior",
+          "metric": "grip_min_N",
+          "op": ">=",
+          "threshold": 0.020000000000000004,
+          "original_op": ">",
+          "original_threshold": 0.02,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/4",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R06",
+          "group": "behavior",
+          "metric": "free_tip_peak_N",
+          "op": "<=",
+          "threshold": 0.003999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.004,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/5",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R07",
+          "group": "behavior",
+          "metric": "free_depth_m",
+          "op": ">=",
+          "threshold": 0.0068000000000000005,
+          "original_op": ">",
+          "original_threshold": 0.0068,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/6",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R08",
+          "group": "behavior",
+          "metric": "free_angle_deg",
+          "op": "<=",
+          "threshold": 3.9999999999999996,
+          "original_op": "<",
+          "original_threshold": 4,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/7",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R09",
+          "group": "behavior",
+          "metric": "lid_min_reaction_N",
+          "op": ">=",
+          "threshold": 0.010000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.01,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/8",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R10",
+          "group": "behavior",
+          "metric": "index_peak_N",
+          "op": ">=",
+          "threshold": 0.010000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.01,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/9",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R11",
+          "group": "behavior",
+          "metric": "pre_angle_deg",
+          "op": ">=",
+          "threshold": 45.00000000000001,
+          "original_op": ">",
+          "original_threshold": 45,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/10",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R12",
+          "group": "numerical_guard",
+          "metric": "min_area_ratio",
+          "op": ">=",
+          "threshold": 0.8500000000000001,
+          "original_op": ">",
+          "original_threshold": 0.85,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/11",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R13",
+          "group": "numerical_guard",
+          "metric": "fixture_overlap_m",
+          "op": "<=",
+          "threshold": 0.00015999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.00016,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/12",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R14",
+          "group": "numerical_guard",
+          "metric": "lid_overlap_m",
+          "op": "<=",
+          "threshold": 0.00017999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.00018,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/13",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R15",
+          "group": "numerical_guard",
+          "metric": "pad_overlap_m",
+          "op": "<=",
+          "threshold": 0.0004999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.0005,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/14",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R16",
+          "group": "numerical_guard",
+          "metric": "lateral_m",
+          "op": "<=",
+          "threshold": 0.014499999999999999,
+          "original_op": "<",
+          "original_threshold": 0.0145,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/15",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R17",
+          "group": "numerical_guard",
+          "metric": "hold_zlow_m",
+          "op": ">=",
+          "threshold": -0.00015999999999999999,
+          "original_op": ">",
+          "original_threshold": -0.00016,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/16",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R18",
+          "group": "numerical_guard",
+          "metric": "hold_zhigh_m",
+          "op": "<=",
+          "threshold": 0.0002799999999999999,
+          "original_op": "<",
+          "original_threshold": 0.00028,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/17",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R19",
+          "group": "numerical_guard",
+          "metric": "pivot_error_m",
+          "op": "<=",
+          "threshold": 4.9999999999999996e-05,
+          "original_op": "<",
+          "original_threshold": 5e-05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/18",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R20",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/19",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R21",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/20",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-R22",
+          "group": "numerical_guard",
+          "metric": "hold_force_error_over_weight",
+          "op": "<=",
+          "threshold": 0.1,
+          "original_op": "<=",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09.json#/rules/21",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "09",
+      "engine": "SolverVBD",
+      "study": "-fine",
+      "config_path": "bench/protocols/09-fine.json",
+      "sha256": "a98bc928eec74f347a8efb703465c111d2fd367e5370fd46fb9797e5e073031a",
+      "source": "09c621d:tasks/dual-allegro-ffc-insertion/{run.py,hands.py,measure.py,evidence/episode.npz,evidence/open-control/episode.npz}. FFC initial shape, connectivity, 8 fixed boxes, fingertip centres only.",
+      "representation": "Robot finger sphere paths prescribed, with an optional lower bound on pad separation. Left trajectory identical in pressed and open trials. Free, inhomogeneous membrane. Dynamic lever with angle-dependent detent, PD damping and angular stops.",
+      "nominal": {
+        "steps_per_s": 7680,
+        "duration_s": 2.95,
+        "iterations": 64,
+        "press": true,
+        "feed": true,
+        "min_tip_gap_m": 0.0001,
+        "right_z_offset_m": 0.0,
+        "density_kg_m2": 0.58,
+        "thick_m": 0.0003,
+        "tri_ke_N_m": 1600,
+        "tri_ka_N_m": 2300,
+        "edge_ke_N": 0.006,
+        "tri_kd": 0.0,
+        "edge_kd": 0.0,
+        "reinforce": 1.65,
+        "mu": 0.48,
+        "grip_mu": 0.48,
+        "eps_m_s": 0.0006,
+        "gap_m": 0.00022,
+        "contact_ke_N_m": 1800,
+        "contact_kd_Ns_m": 0.01,
+        "joint_ke_N_m": 1000000,
+        "joint_ka_Nm": 15,
+        "full_surface": true,
+        "capacity": 8192,
+        "detent": 1.0
+      },
+      "variants": [
+        "nominal",
+        "open",
+        "nofeed",
+        "half",
+        "more",
+        "half-open",
+        "no-detent",
+        "no-grip"
+      ],
+      "windows_s": {
+        "grip": [
+          0.34,
+          1.01
+        ],
+        "before": 1.08,
+        "press": [
+          1.09,
+          1.75
+        ],
+        "pull": [
+          1.86,
+          2.08
+        ],
+        "hold": [
+          2.56,
+          2.95
+        ]
+      },
+      "hypothesis": [
+        "The archived two 12 mm spherical pads overlap each other by 0.0268 mm briefly. Nominal path increases gap symmetrically to at least 0.10 mm, raw path separately checked.",
+        "Edge stiffness uses order D/h with effective h ~ 3 mm. Contact stiffness per point is a design prior, not a conversion of the old barrier / area law.",
+        "Shape mu=mu_desired²/0.48 and soft_mu=0.48 to preserve particle/rigid mu. Finger/lid rigid contact uses actual shape values subject to VBD mixing. Record separately."
+      ],
+      "not_tested": [
+        "dynamic URDF hand or servo",
+        "electric continuity",
+        "contact springs",
+        "copper traces",
+        "specific connector part or rated pull-out force"
+      ],
+      "negative": "Remove press; remove feed; do not allow high final insertion without passively staying shut and full release.",
+      "sensitivity": "Provisional: same class under half step, depth ±0.20 mm, lid angle ±1°, press and hold reaction ±15%, pullback reduced relative to open. Treat both runs as a pair.",
+      "metrics_code": "bench/metrics_scene09.py",
+      "criteria": [
+        {
+          "id": "09-fine-R01",
+          "group": "protocol",
+          "metric": "min_pad_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/0",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R02",
+          "group": "protocol",
+          "metric": "pad_fixture_overlap_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/1",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R03",
+          "group": "behavior",
+          "metric": "depth_before_m",
+          "op": ">=",
+          "threshold": 0.007000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.007,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/2",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R04",
+          "group": "behavior",
+          "metric": "skew_press_m",
+          "op": "<=",
+          "threshold": 0.00039999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.0004,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/3",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R05",
+          "group": "behavior",
+          "metric": "grip_min_N",
+          "op": ">=",
+          "threshold": 0.020000000000000004,
+          "original_op": ">",
+          "original_threshold": 0.02,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/4",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R06",
+          "group": "behavior",
+          "metric": "free_tip_peak_N",
+          "op": "<=",
+          "threshold": 0.003999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.004,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/5",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R07",
+          "group": "behavior",
+          "metric": "free_depth_m",
+          "op": ">=",
+          "threshold": 0.0068000000000000005,
+          "original_op": ">",
+          "original_threshold": 0.0068,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/6",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R08",
+          "group": "behavior",
+          "metric": "free_angle_deg",
+          "op": "<=",
+          "threshold": 3.9999999999999996,
+          "original_op": "<",
+          "original_threshold": 4,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/7",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R09",
+          "group": "behavior",
+          "metric": "lid_min_reaction_N",
+          "op": ">=",
+          "threshold": 0.010000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.01,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/8",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R10",
+          "group": "behavior",
+          "metric": "index_peak_N",
+          "op": ">=",
+          "threshold": 0.010000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.01,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/9",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R11",
+          "group": "behavior",
+          "metric": "pre_angle_deg",
+          "op": ">=",
+          "threshold": 45.00000000000001,
+          "original_op": ">",
+          "original_threshold": 45,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/10",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R12",
+          "group": "numerical_guard",
+          "metric": "min_area_ratio",
+          "op": ">=",
+          "threshold": 0.8500000000000001,
+          "original_op": ">",
+          "original_threshold": 0.85,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/11",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R13",
+          "group": "numerical_guard",
+          "metric": "fixture_overlap_m",
+          "op": "<=",
+          "threshold": 0.00015999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.00016,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/12",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R14",
+          "group": "numerical_guard",
+          "metric": "lid_overlap_m",
+          "op": "<=",
+          "threshold": 0.00017999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.00018,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/13",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R15",
+          "group": "numerical_guard",
+          "metric": "pad_overlap_m",
+          "op": "<=",
+          "threshold": 0.0004999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.0005,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/14",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R16",
+          "group": "numerical_guard",
+          "metric": "lateral_m",
+          "op": "<=",
+          "threshold": 0.014499999999999999,
+          "original_op": "<",
+          "original_threshold": 0.0145,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/15",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R17",
+          "group": "numerical_guard",
+          "metric": "hold_zlow_m",
+          "op": ">=",
+          "threshold": -0.00015999999999999999,
+          "original_op": ">",
+          "original_threshold": -0.00016,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/16",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R18",
+          "group": "numerical_guard",
+          "metric": "hold_zhigh_m",
+          "op": "<=",
+          "threshold": 0.0002799999999999999,
+          "original_op": "<",
+          "original_threshold": 0.00028,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/17",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R19",
+          "group": "numerical_guard",
+          "metric": "pivot_error_m",
+          "op": "<=",
+          "threshold": 4.9999999999999996e-05,
+          "original_op": "<",
+          "original_threshold": 5e-05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/18",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R20",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/19",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R21",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/20",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-fine-R22",
+          "group": "numerical_guard",
+          "metric": "hold_force_error_over_weight",
+          "op": "<=",
+          "threshold": 0.1,
+          "original_op": "<=",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-fine.json#/rules/21",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "09",
+      "engine": "SolverVBD",
+      "study": "-stage3",
+      "config_path": "bench/protocols/09-stage3.json",
+      "sha256": "ce3bed9f5c67a09b2b392fced7e669ce9b52b859979bbaca354971fbe014a318",
+      "source": "09c621d:tasks/dual-allegro-ffc-insertion/{run.py,hands.py,measure.py,evidence/episode.npz,evidence/open-control/episode.npz}. FFC initial shape, connectivity, 8 fixed boxes, fingertip centres only.",
+      "representation": "Robot finger sphere paths prescribed, with an optional lower bound on pad separation. Left trajectory identical in pressed and open trials. Free, inhomogeneous membrane. Dynamic lever with angle-dependent detent, PD damping and angular stops.",
+      "nominal": {
+        "steps_per_s": 960,
+        "duration_s": 2.95,
+        "iterations": 32,
+        "press": true,
+        "feed": true,
+        "min_tip_gap_m": 0.0001,
+        "right_z_offset_m": 0.0,
+        "density_kg_m2": 0.58,
+        "thick_m": 0.0003,
+        "tri_ke_N_m": 1600,
+        "tri_ka_N_m": 2300,
+        "edge_ke_N": 0.006,
+        "tri_kd": 0.0,
+        "edge_kd": 0.0,
+        "reinforce": 1.65,
+        "mu": 0.48,
+        "grip_mu": 0.48,
+        "eps_m_s": 0.0006,
+        "gap_m": 0.00022,
+        "contact_ke_N_m": 1800,
+        "contact_kd_Ns_m": 0.01,
+        "joint_ke_N_m": 1000000,
+        "joint_ka_Nm": 15,
+        "full_surface": true,
+        "capacity": 8192,
+        "detent": 1.0
+      },
+      "variants": [
+        "nominal",
+        "hz1920-i64",
+        "hz3840-i32",
+        "hz3840-i64",
+        "hz1920-i128",
+        "hz3840-i128",
+        "hz7680-i32",
+        "hz7680-i64",
+        "hz3840-open",
+        "hz3840-nofeed",
+        "hz3840-k450",
+        "hz3840-k900",
+        "hz3840-k3600",
+        "hz3840-rpt"
+      ],
+      "windows_s": {
+        "grip": [
+          0.34,
+          1.01
+        ],
+        "before": 1.08,
+        "press": [
+          1.09,
+          1.75
+        ],
+        "pull": [
+          1.86,
+          2.08
+        ],
+        "hold": [
+          2.56,
+          2.95
+        ]
+      },
+      "hypothesis": [
+        "The archived two 12 mm spherical pads overlap each other by 0.0268 mm briefly. Nominal path increases gap symmetrically to at least 0.10 mm, raw path separately checked.",
+        "Edge stiffness uses order D/h with effective h ~ 3 mm. Contact stiffness per point is a design prior, not a conversion of the old barrier / area law.",
+        "Shape mu=mu_desired²/0.48 and soft_mu=0.48 to preserve particle/rigid mu. Finger/lid rigid contact uses actual shape values subject to VBD mixing. Record separately."
+      ],
+      "not_tested": [
+        "dynamic URDF hand or servo",
+        "electric continuity",
+        "contact springs",
+        "copper traces",
+        "specific connector part or rated pull-out force"
+      ],
+      "negative": "Remove press; remove feed; do not allow high final insertion without passively staying shut and full release.",
+      "sensitivity": "Provisional: same class under half step, depth ±0.20 mm, lid angle ±1°, press and hold reaction ±15%, pullback reduced relative to open. Treat both runs as a pair.",
+      "metrics_code": "bench/metrics_scene09.py",
+      "criteria": [
+        {
+          "id": "09-stage3-R01",
+          "group": "protocol",
+          "metric": "min_pad_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/0",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R02",
+          "group": "protocol",
+          "metric": "pad_fixture_overlap_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/1",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R03",
+          "group": "behavior",
+          "metric": "depth_before_m",
+          "op": ">=",
+          "threshold": 0.007000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.007,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/2",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R04",
+          "group": "behavior",
+          "metric": "skew_press_m",
+          "op": "<=",
+          "threshold": 0.00039999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.0004,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/3",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R05",
+          "group": "behavior",
+          "metric": "grip_min_N",
+          "op": ">=",
+          "threshold": 0.020000000000000004,
+          "original_op": ">",
+          "original_threshold": 0.02,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/4",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R06",
+          "group": "behavior",
+          "metric": "free_tip_peak_N",
+          "op": "<=",
+          "threshold": 0.003999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.004,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/5",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R07",
+          "group": "behavior",
+          "metric": "free_depth_m",
+          "op": ">=",
+          "threshold": 0.0068000000000000005,
+          "original_op": ">",
+          "original_threshold": 0.0068,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/6",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R08",
+          "group": "behavior",
+          "metric": "free_angle_deg",
+          "op": "<=",
+          "threshold": 3.9999999999999996,
+          "original_op": "<",
+          "original_threshold": 4,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/7",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R09",
+          "group": "behavior",
+          "metric": "lid_min_reaction_N",
+          "op": ">=",
+          "threshold": 0.010000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.01,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/8",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R10",
+          "group": "behavior",
+          "metric": "index_peak_N",
+          "op": ">=",
+          "threshold": 0.010000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.01,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/9",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R11",
+          "group": "behavior",
+          "metric": "pre_angle_deg",
+          "op": ">=",
+          "threshold": 45.00000000000001,
+          "original_op": ">",
+          "original_threshold": 45,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/10",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R12",
+          "group": "numerical_guard",
+          "metric": "min_area_ratio",
+          "op": ">=",
+          "threshold": 0.8500000000000001,
+          "original_op": ">",
+          "original_threshold": 0.85,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/11",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R13",
+          "group": "numerical_guard",
+          "metric": "fixture_overlap_m",
+          "op": "<=",
+          "threshold": 0.00015999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.00016,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/12",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R14",
+          "group": "numerical_guard",
+          "metric": "lid_overlap_m",
+          "op": "<=",
+          "threshold": 0.00017999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.00018,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/13",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R15",
+          "group": "numerical_guard",
+          "metric": "pad_overlap_m",
+          "op": "<=",
+          "threshold": 0.0004999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.0005,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/14",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R16",
+          "group": "numerical_guard",
+          "metric": "lateral_m",
+          "op": "<=",
+          "threshold": 0.014499999999999999,
+          "original_op": "<",
+          "original_threshold": 0.0145,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/15",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R17",
+          "group": "numerical_guard",
+          "metric": "hold_zlow_m",
+          "op": ">=",
+          "threshold": -0.00015999999999999999,
+          "original_op": ">",
+          "original_threshold": -0.00016,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/16",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R18",
+          "group": "numerical_guard",
+          "metric": "hold_zhigh_m",
+          "op": "<=",
+          "threshold": 0.0002799999999999999,
+          "original_op": "<",
+          "original_threshold": 0.00028,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/17",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R19",
+          "group": "numerical_guard",
+          "metric": "pivot_error_m",
+          "op": "<=",
+          "threshold": 4.9999999999999996e-05,
+          "original_op": "<",
+          "original_threshold": 5e-05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/18",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R20",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/19",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R21",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/20",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        },
+        {
+          "id": "09-stage3-R22",
+          "group": "numerical_guard",
+          "metric": "hold_force_error_over_weight",
+          "op": "<=",
+          "threshold": 0.1,
+          "original_op": "<=",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/09-stage3.json#/rules/21",
+            "scope": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。"
+          }
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "time_base": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+    "coordinates": "局部工装基准和正方向见阶段、读数与对应实现。长度、质量、力和时间默认 m、kg、N、s，带 deg 或 mm 时按显式单位。刚体四元数 xyzw。",
+    "force_convention": "每路力先明确施加方和受力方。接触对按同一观测边合成。位置命令、关节目标、接触反力与推断量分列，零时刻没有接触积分。",
+    "rule_scope": "每份台架只按自身 criteria 判分。original_op 保留严格开区间，op 对浮点数使用相邻可表示边界，未知阈值一律待定。负对照按主任务判失败可能是正确结果。完整任务以 acceptance 另验。",
+    "parameter_policy": "来源程序和初态是演示先验，碰撞皮层、间距、罚刚度、迭代和扫参网格均为试验设计。未经实物测量不得改写为实测参数。模型缺陷与传感器误差不得由调参相互抵消。",
+    "calibration_policy": "先几何与单位、质量和工具，再静态、本构与接触，最后速率和耦合。只在拟合集上选参数，按整件与工况分组留出，冻结参数后再确认。缺实物证据时只能给出计算检验或同源参照误差。",
+    "measurement_policy": "channels 是建议采购或采集的信号和起步采样率。接触峰值先做带宽试验，记录实际采样、校准和同步误差。缺测填空并标记，绝不补零。单一接触统计量不可替代完整任务。"
+  },
+  "references": [
+    {
+      "title": "Hirose FH12 系列产品与操作资料",
+      "url": "https://www.hirose.com/en/product/series/FH12",
+      "scope": "水平插入与致动器闭合的工艺参考。同系列有不同方向，需按具体料号核对触点面与尺寸。"
+    },
+    {
+      "title": "原案例说明与实现",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-allegro-ffc-insertion",
+      "scope": "该版本正好九项。这里的数字和模型属于原仿真。"
+    },
+    {
+      "title": "run.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-allegro-ffc-insertion/run.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "hands.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-allegro-ffc-insertion/hands.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "measure.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-allegro-ffc-insertion/measure.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "README.md",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-allegro-ffc-insertion/README.md",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "evidence/assembly.json",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-allegro-ffc-insertion/evidence/assembly.json",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "evidence/open-control/assembly.json",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-allegro-ffc-insertion/evidence/open-control/assembly.json",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "Newton v1.9.0 正式版",
+      "url": "https://github.com/newton-physics/newton/releases/tag/v1.9.0",
+      "scope": "代码、安装版本和设备运行采用同一正式标签。"
+    },
+    {
+      "title": "VBD 求解器说明",
+      "url": "https://github.com/newton-physics/newton/blob/56dd2bfd51de05685693de631222687bfb5676ea/docs/solvers/vbd.rst",
+      "scope": "刚体、杆、三角壳、四面体和接触的能力及边界。"
+    },
+    {
+      "title": "求解器观测接口",
+      "url": "https://github.com/newton-physics/newton/blob/56dd2bfd51de05685693de631222687bfb5676ea/docs/concepts/solver_observables.rst",
+      "scope": "接触力方向、行号布局和残差量纲。"
+    }
+  ],
+  "evidence_path": "cases/C09/evidence.json",
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0
+  }
+}

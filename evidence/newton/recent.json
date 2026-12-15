@@ -1,0 +1,582 @@
+{
+  "version": "1.10.0.dev0",
+  "commit": "9aa5cb0ab115cb883dfa5c5c31fb7c53221b6b6d",
+  "trials": [
+    {
+      "key": "02s-stop",
+      "probe": "02s",
+      "baseline": "screw-stop/02s-nominal",
+      "protocol": "02s-stop",
+      "variant": "nominal",
+      "release": "pass",
+      "dev": "pass",
+      "raw_sha_match": true,
+      "trace_sha_match": true,
+      "rescore_match": true,
+      "protocol_sha": "cfdd8fd9d2fe013718d26d3eac2e301fd396a9c59cc9ecb47cee70993f31ef31",
+      "dev_score_sha": "af4b7c4225747b7a34e8347e2afa8c51c0cc0a76fa48cf7272975cc7f9b341e7",
+      "metric_count": 32,
+      "focus": {
+        "thread_peak_Nm": {
+          "release": 0.04192289539875872,
+          "dev": 0.04192289539875872
+        },
+        "open_min_deg": {
+          "release": 270.0000008716122,
+          "dev": 270.0000008716122
+        }
+      }
+    },
+    {
+      "key": "03b",
+      "probe": "03b",
+      "baseline": "rod-boundary/03b-nominal",
+      "protocol": "03b",
+      "variant": "nominal",
+      "release": "pass",
+      "dev": "pass",
+      "raw_sha_match": true,
+      "trace_sha_match": true,
+      "rescore_match": true,
+      "protocol_sha": "001af2658b61152bbbeadee763459a5b8dbb8c7585d8c817e65885379b66db1e",
+      "dev_score_sha": "59edd3300486af15b078bdf562f05ca028d7dc15b81ee6e59687120ea05fe959",
+      "metric_count": 21,
+      "focus": {
+        "bottom_excursion_m": {
+          "release": 0.3029686951332256,
+          "dev": 0.3029686951332256
+        },
+        "min_clearance_m": {
+          "release": 0.20901621936887982,
+          "dev": 0.20901621936887982
+        }
+      }
+    },
+    {
+      "key": "04-grid",
+      "probe": "04",
+      "baseline": "rod-grid/04-n54-hz2304-i40",
+      "protocol": "04-grid",
+      "variant": "n54-hz2304-i40",
+      "release": "pass",
+      "dev": "pass",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "77943162dad5530c2b4011bb0213c421149e13a7674103bdf27c7ab69a035c6a",
+      "dev_score_sha": "69e68cf9b0245bab073d805a57a2c44a651615f941dbdcb2f53182da343100f9",
+      "metric_count": 19,
+      "focus": {
+        "hold_mean_N": {
+          "release": [
+            5.280310966222184,
+            5.982822192350675,
+            5.229592194698791
+          ],
+          "dev": [
+            5.2803109620013915,
+            5.982822197731277,
+            5.229592188404656
+          ]
+        },
+        "nonadjacent_gap_m": {
+          "release": 0.0015866196593812831,
+          "dev": 0.0015866196593812831
+        }
+      }
+    },
+    {
+      "key": "05p",
+      "probe": "05p",
+      "baseline": "clip-placed/05p-hz4800",
+      "protocol": "05p",
+      "variant": "hz4800",
+      "release": "fail",
+      "dev": "fail",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "99f0338b2587bc02c1055d435f1e38fdf97ea668e22278085dd5fa09630c890b",
+      "dev_score_sha": "07db0c50685e79fd68b7e4fa547cc155637a8edce8b02aec838e217710fce34a",
+      "metric_count": 48,
+      "focus": {
+        "peak_flap_deg": {
+          "release": 92.81017559004722,
+          "dev": 92.81000648390216
+        },
+        "final_base_gap_m": {
+          "release": -4.893737578712254e-08,
+          "dev": -5.0528205620872096e-08
+        },
+        "peak_tool_N": {
+          "release": 0.7239896059036255,
+          "dev": 0.7239896059036255
+        }
+      }
+    },
+    {
+      "key": "06j",
+      "probe": "06j",
+      "baseline": "cloth-drive/06j-nominal",
+      "protocol": "06j",
+      "variant": "nominal",
+      "release": "pass",
+      "dev": "pass",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2",
+      "dev_score_sha": "3dca7386917ec6f040dc435a962d808048e64751bb207e1024c01a6437dd982b",
+      "metric_count": 30,
+      "focus": {
+        "near_end": {
+          "release": 0.6811342596537154,
+          "dev": 0.6828703624783193
+        },
+        "grip_median_N": {
+          "release": 1.1214865446090698,
+          "dev": 1.1218675374984741
+        }
+      }
+    },
+    {
+      "key": "07-refine",
+      "probe": "07",
+      "baseline": "soft-refine/07-hz2880-i40",
+      "protocol": "07-refine",
+      "variant": "hz2880-i40",
+      "release": "pass",
+      "dev": "pass",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "ddf45343630f4de4bf3b33f7e7c5225b219404dbe30a225ab935ea783933c667",
+      "dev_score_sha": "4cf76f99faaf714eb05a66a0759d19d72bc3c87475dd15c888056881f8be4672",
+      "metric_count": 30,
+      "focus": {
+        "captured_min": {
+          "release": 48,
+          "dev": 48
+        },
+        "lower_margin_m": {
+          "release": 2.310585975645596e-05,
+          "dev": 1.5550971031175198e-05
+        },
+        "peak_push_N": {
+          "release": 6.025021553039551,
+          "dev": 6.025637149810791
+        }
+      }
+    },
+    {
+      "key": "07-refine-b",
+      "probe": "07",
+      "baseline": "soft-refine/07-hz5760-i40",
+      "protocol": "07-refine",
+      "variant": "hz5760-i40",
+      "release": "pass",
+      "dev": "pass",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "ddf45343630f4de4bf3b33f7e7c5225b219404dbe30a225ab935ea783933c667",
+      "dev_score_sha": "784e9e11b2418d9d89f89afba01c8e87742bca05a66be4a27332e78098d860d6",
+      "metric_count": 30,
+      "focus": {
+        "captured_min": {
+          "release": 48,
+          "dev": 48
+        },
+        "lower_margin_m": {
+          "release": 0.0013888270854949814,
+          "dev": 0.0014253647327422958
+        },
+        "peak_push_N": {
+          "release": 5.993187427520752,
+          "dev": 5.9919962882995605
+        }
+      }
+    },
+    {
+      "key": "08j-transfer",
+      "probe": "08j",
+      "baseline": "hose-transfer/08j-nominal",
+      "protocol": "08j-transfer",
+      "variant": "nominal",
+      "release": "pass",
+      "dev": "pass",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "9a06ab1a9753f46c137ce68bbbb16bec7b6540bd8ebd1244c1253d67a09e10ce",
+      "dev_score_sha": "f1b818e3a95e044f71fdb63a4d389425146cba968f9ddc4ed2a33d8899970b16",
+      "metric_count": 37,
+      "focus": {
+        "hold_max_gap_m": {
+          "release": 0.0004873399734497061,
+          "dev": 0.0004881409108638754
+        },
+        "peak_push_N": {
+          "release": 9.507967114448547,
+          "dev": 9.447952389717102
+        }
+      }
+    },
+    {
+      "key": "08j-transfer-b",
+      "probe": "08j",
+      "baseline": "hose-transfer/08j-far",
+      "protocol": "08j-transfer",
+      "variant": "far",
+      "release": "fail",
+      "dev": "fail",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "9a06ab1a9753f46c137ce68bbbb16bec7b6540bd8ebd1244c1253d67a09e10ce",
+      "dev_score_sha": "889cd1881a335e5a824ef5af2a1c6fcdf099f5f3f83ff56e185e544d6f4f0303",
+      "metric_count": 37,
+      "focus": {
+        "hold_max_gap_m": {
+          "release": 0.002987352490425109,
+          "dev": 0.002988578110933303
+        },
+        "peak_push_N": {
+          "release": 9.384141206741333,
+          "dev": 9.348133206367493
+        }
+      }
+    },
+    {
+      "key": "09-fine",
+      "probe": "09",
+      "baseline": "ffc-fine/09-nominal",
+      "protocol": "09-fine",
+      "variant": "nominal",
+      "release": "pass",
+      "dev": "pass",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "a98bc928eec74f347a8efb703465c111d2fd367e5370fd46fb9797e5e073031a",
+      "dev_score_sha": "bea2ca75af83ccef10102f3a7c234fa9889541fa1a5907fac96947e7ec419870",
+      "metric_count": 40,
+      "focus": {
+        "free_depth_m": {
+          "release": 0.007512934040278196,
+          "dev": 0.007512122392654419
+        },
+        "lid_min_reaction_N": {
+          "release": 0.17468301951885223,
+          "dev": 0.17348673939704895
+        },
+        "hold_force_error_over_weight": {
+          "release": 0.04942860934034659,
+          "dev": 0.04925570447408044
+        }
+      }
+    },
+    {
+      "key": "09-fine-b",
+      "probe": "09",
+      "baseline": "ffc-fine/09-open",
+      "protocol": "09-fine",
+      "variant": "open",
+      "release": "fail",
+      "dev": "fail",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "a98bc928eec74f347a8efb703465c111d2fd367e5370fd46fb9797e5e073031a",
+      "dev_score_sha": "7cb06d936d41a72138ff75427656eac31fb5aad6917378bddb121101a9411277",
+      "metric_count": 40,
+      "focus": {
+        "free_depth_m": {
+          "release": 0.007445343770086765,
+          "dev": 0.007445385213941336
+        },
+        "lid_min_reaction_N": {
+          "release": 0.0,
+          "dev": 0.0
+        },
+        "hold_force_error_over_weight": {
+          "release": 0.0501078642763381,
+          "dev": 0.05011277100660343
+        }
+      }
+    },
+    {
+      "key": "01c",
+      "probe": "01c",
+      "baseline": "zipper-seated/01c-nominal",
+      "protocol": "01c",
+      "variant": "nominal",
+      "release": "fail",
+      "dev": "fail",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "3f9b1799d8d7110db5c08610c04185875116a5f7605fbc2e48516f1c9cbe96a9",
+      "dev_score_sha": "650bdfc56357b160d593865634f7566b1a5a2a2346c2efc0f6da7fcdf21f06c2",
+      "metric_count": 36,
+      "focus": {
+        "unzipped_max": {
+          "release": 45,
+          "dev": 46
+        },
+        "relocked_min": {
+          "release": 40,
+          "dev": 41
+        }
+      }
+    },
+    {
+      "key": "01b-area",
+      "probe": "01b",
+      "baseline": "zipper-full-area/01b-nominal",
+      "protocol": "01b-area",
+      "variant": "nominal",
+      "release": "pass",
+      "dev": "pass",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "068466fe6f755dc4201f5841d3a03bac4121e5d6b3b2c8e6e0c87fce1ed028f2",
+      "dev_score_sha": "2bc1b71c10f18f3c5571eaf8d5d4c36d1bc5800ce83396c3182ca66955191c38",
+      "metric_count": 35,
+      "focus": {
+        "unzipped_max": {
+          "release": 0,
+          "dev": 0
+        },
+        "relocked_min": {
+          "release": 51,
+          "dev": 51
+        },
+        "proof_weakest_N": {
+          "release": 0.03418215024727365,
+          "dev": 0.03418895624817754
+        }
+      }
+    },
+    {
+      "key": "02",
+      "probe": "02",
+      "baseline": "shell-v1/02-nominal",
+      "protocol": "02",
+      "variant": "nominal",
+      "release": "pass",
+      "dev": "pass",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "4c0696a9b4ea713b2f027ebe02dc2ec6db09762c500404c7e2ee49fb0bedbe72",
+      "dev_score_sha": "2bc423c7bf60d94f043264af7b8ab76719141a7b22ad9e6cd2c12d33559cc833",
+      "metric_count": 28,
+      "focus": {
+        "firm_N": {
+          "release": [
+            17.66690444946289,
+            83.01496887207031,
+            41.595462799072266,
+            99.83219146728516
+          ],
+          "dev": [
+            17.66722297668457,
+            83.01753234863281,
+            41.60115051269531,
+            99.83705139160156
+          ]
+        },
+        "firm_dent_m": {
+          "release": [
+            0.00445002221219043,
+            0.006314035482799737,
+            0.003093728973716098,
+            0.006025911884279096
+          ],
+          "dev": [
+            0.0044500131026276105,
+            0.006314005161523004,
+            0.003093673187846098,
+            0.006025878523965387
+          ]
+        }
+      }
+    },
+    {
+      "key": "02c",
+      "probe": "02c",
+      "baseline": "proxy-water/02c-nominal",
+      "protocol": "02c",
+      "variant": "nominal",
+      "release": "pass",
+      "dev": "pass",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "ef752aeb0dfca1884a6d362a252318739bb874bac0886b38adf6ecd31d867e77",
+      "dev_score_sha": "f56f6f3c9e7358f790349e0ef3d0b5c714aa11a884be3a6687d5279dbecee89a",
+      "metric_count": 25,
+      "focus": {
+        "max_leak_count": {
+          "release": 0,
+          "dev": 0
+        },
+        "mean_support_N": {
+          "release": 2.9817538200385556,
+          "dev": 2.9839023843816834
+        }
+      }
+    },
+    {
+      "key": "02c-b",
+      "probe": "02c",
+      "baseline": "proxy-water/02c-half",
+      "protocol": "02c",
+      "variant": "half",
+      "release": "fail",
+      "dev": "pass",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "ef752aeb0dfca1884a6d362a252318739bb874bac0886b38adf6ecd31d867e77",
+      "dev_score_sha": "311fb3914d450266bb05bd97c89150b301816abad7dfc025e3d767695dc958a2",
+      "metric_count": 25,
+      "focus": {
+        "max_leak_count": {
+          "release": 3,
+          "dev": 0
+        },
+        "mean_support_N": {
+          "release": 2.9734085960684076,
+          "dev": 2.9811305953683784
+        }
+      }
+    },
+    {
+      "key": "02d",
+      "probe": "02d",
+      "baseline": "proxy-bench/02d-half",
+      "protocol": "02d",
+      "variant": "half",
+      "release": "fail",
+      "dev": "fail",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "c7b69fb1e5f9af384d71870300b45898fb909db63d5befc6c11232896df95751",
+      "dev_score_sha": "37dff0f42c41ae8cd4e62e018828f35f740b334257f06f7793539470918ea6cb",
+      "metric_count": 33,
+      "focus": {
+        "max_leak_count": {
+          "release": 15,
+          "dev": 3
+        },
+        "mean_support_N": {
+          "release": 2.9784689726300986,
+          "dev": 2.9780717154649676
+        },
+        "late_level_change_m": {
+          "release": 0.010038486719131476,
+          "dev": 0.008471725881099706
+        }
+      }
+    },
+    {
+      "key": "02d-b",
+      "probe": "02d",
+      "baseline": "proxy-bench/02d-press-half",
+      "protocol": "02d",
+      "variant": "press-half",
+      "release": "fail",
+      "dev": "fail",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "c7b69fb1e5f9af384d71870300b45898fb909db63d5befc6c11232896df95751",
+      "dev_score_sha": "0df2fb308ea39bcf039958d4da3bf685416554732253dfa27a10006a220358ba",
+      "metric_count": 33,
+      "focus": {
+        "max_leak_count": {
+          "release": 18,
+          "dev": 9
+        },
+        "mean_support_N": {
+          "release": 2.976042764804449,
+          "dev": 2.9771287309677814
+        },
+        "late_level_change_m": {
+          "release": 0.010036055743694303,
+          "dev": 0.009160251021385193
+        }
+      }
+    },
+    {
+      "key": "05v",
+      "probe": "05v",
+      "baseline": "clip-rise/05v-nominal",
+      "protocol": "05v",
+      "variant": "nominal",
+      "release": "fail",
+      "dev": "fail",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "6dca83c6423721507460ac69f33fae5f5545494dc77d7ab73763f2d2a0cbd1d4",
+      "dev_score_sha": "aaff75bc228291ca5408c0aefd53e0f61586e2d02ffd1c8e75943c724190b7b5",
+      "metric_count": 49,
+      "focus": {
+        "peak_tool_N": {
+          "release": 0.5741474032402039,
+          "dev": 0.6471822261810303
+        },
+        "open_s": {
+          "release": 0.03135416666666667,
+          "dev": 0.03135416666666667
+        },
+        "first_load_s": {
+          "release": 0.10729166666666666,
+          "dev": 0.10729166666666666
+        },
+        "clear_s": {
+          "release": 0.4440625,
+          "dev": 0.4448958333333333
+        },
+        "final_base_gap_m": {
+          "release": 0.002542688812928488,
+          "dev": 0.0025378783248218547
+        }
+      }
+    },
+    {
+      "key": "07m",
+      "probe": "07m",
+      "baseline": "ring-refine/07m-both",
+      "protocol": "07m",
+      "variant": "both",
+      "release": "pass",
+      "dev": "pass",
+      "raw_sha_match": false,
+      "trace_sha_match": false,
+      "rescore_match": true,
+      "protocol_sha": "93353ec94e7937b5b46579b917a324756cdcd64415e31f7ec903f3843397c189",
+      "dev_score_sha": "5f5f4c4380a200b69367f454fef797b06801cc4150158a3653e5ed4ee42938ae",
+      "metric_count": 37,
+      "focus": {
+        "captured_min": {
+          "release": 96,
+          "dev": 96
+        },
+        "lower_margin_m": {
+          "release": 0.0003329159021377426,
+          "dev": 0.00025870811939238125
+        },
+        "peak_push_N": {
+          "release": 5.629550457000732,
+          "dev": 5.630988597869873
+        }
+      }
+    }
+  ]
+}

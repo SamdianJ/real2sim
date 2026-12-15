@@ -1,0 +1,246 @@
+{
+  "case": "C01",
+  "id": "01c",
+  "source_sha256": "3f9b1799d8d7110db5c08610c04185875116a5f7605fbc2e48516f1c9cbe96a9",
+  "solver": "SolverVBD",
+  "representation": "Same two R25 shoulders, 103 free teeth, a free slider. Both banks anchored at fixed closed-flap geometry. Alternative assembly with positive geometric clearance for all hard pairs. Two smooth 4.15 s strokes with a grip-limited equivalent actuator and passive end detents, compressed transfer after unzip. Release and witness transverse load. No prescribed body states.",
+  "nominal": {
+    "steps_per_s": 1000,
+    "duration_s": 9.25,
+    "iterations": 32,
+    "mu": 0.08,
+    "gap_m": 0.00012,
+    "margin_m": 1.5e-05,
+    "kd_Ns_m": 0.08,
+    "proof_N": 0.03308207999999999,
+    "tape_ky_scale": 1.0,
+    "pull_limit_N": 7.0,
+    "plain": false,
+    "tooth_contact": true,
+    "capacity": 16384,
+    "per_body": 2048,
+    "area_k_N_m3": 600000000.0,
+    "gate": 0.08,
+    "tooth_subdiv": 0,
+    "tool_subdiv": 0,
+    "local_area": false,
+    "pull": true,
+    "ke_N_m": 10000.0,
+    "sdf_res": 64
+  },
+  "variants": [
+    "nominal",
+    "half",
+    "iter",
+    "no_pull",
+    "plain",
+    "no_teeth",
+    "stiffer",
+    "softer",
+    "repeat"
+  ],
+  "windows_s": {
+    "initial": [
+      0.0,
+      0.17
+    ],
+    "opening": [
+      0.17,
+      4.32
+    ],
+    "ungripped_open": [
+      4.44,
+      4.52
+    ],
+    "closing": [
+      4.65,
+      8.8
+    ],
+    "proof": [
+      9.05,
+      9.25
+    ]
+  },
+  "rules": [
+    {
+      "id": "01c-R01",
+      "group": "protocol",
+      "metric": "initial_locked",
+      "original_op": "==",
+      "original_threshold": 51,
+      "op": "==",
+      "threshold": 51
+    },
+    {
+      "id": "01c-R02",
+      "group": "protocol",
+      "metric": "proof_ok",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "01c-R03",
+      "group": "behavior",
+      "metric": "unzipped_max",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01c-R04",
+      "group": "behavior",
+      "metric": "opened_order",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "01c-R05",
+      "group": "behavior",
+      "metric": "closed_order",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "01c-R06",
+      "group": "behavior",
+      "metric": "opening_reach_m",
+      "original_op": ">",
+      "original_threshold": 0.22,
+      "op": ">=",
+      "threshold": 0.22000000000000003
+    },
+    {
+      "id": "01c-R07",
+      "group": "behavior",
+      "metric": "closing_reach_m",
+      "original_op": ">",
+      "original_threshold": 0.22,
+      "op": ">=",
+      "threshold": 0.22000000000000003
+    },
+    {
+      "id": "01c-R08",
+      "group": "behavior",
+      "metric": "end_error_m",
+      "original_op": "<",
+      "original_threshold": 0.001,
+      "op": "<=",
+      "threshold": 0.0009999999999999998
+    },
+    {
+      "id": "01c-R09",
+      "group": "behavior",
+      "metric": "relocked_min",
+      "original_op": "==",
+      "original_threshold": 51,
+      "op": "==",
+      "threshold": 51
+    },
+    {
+      "id": "01c-R10",
+      "group": "behavior",
+      "metric": "proof_weakest_N",
+      "original_op": ">",
+      "original_threshold": 0.005,
+      "op": ">=",
+      "threshold": 0.005000000000000001
+    },
+    {
+      "id": "01c-R11",
+      "group": "behavior",
+      "metric": "pull_under_proof_N",
+      "original_op": "<",
+      "original_threshold": 0.001,
+      "op": "<=",
+      "threshold": 0.0009999999999999998
+    },
+    {
+      "id": "01c-R12",
+      "group": "behavior",
+      "metric": "slider_l1_under_proof_N",
+      "original_op": "<",
+      "original_threshold": 0.002,
+      "op": "<=",
+      "threshold": 0.0019999999999999996
+    },
+    {
+      "id": "01c-R13",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01c-R14",
+      "group": "numerical_guard",
+      "metric": "list_overflow",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01c-R15",
+      "group": "numerical_guard",
+      "metric": "max_tooth_step_m",
+      "original_op": "<",
+      "original_threshold": 0.001,
+      "op": "<=",
+      "threshold": 0.0009999999999999998
+    },
+    {
+      "id": "01c-R16",
+      "group": "numerical_guard",
+      "metric": "pair_sum_force_error_N",
+      "original_op": "<",
+      "original_threshold": 0.0001,
+      "op": "<=",
+      "threshold": 9.999999999999999e-05
+    },
+    {
+      "id": "01c-R17",
+      "group": "numerical_guard",
+      "metric": "normalized_impulse_error",
+      "original_op": "<",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.09999999999999999
+    },
+    {
+      "id": "01c-R18",
+      "group": "numerical_guard",
+      "metric": "hold_defect_over_proof",
+      "original_op": "<",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.09999999999999999
+    },
+    {
+      "id": "01c-R19",
+      "group": "protocol",
+      "metric": "initial_hard_intersections",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01c-R20",
+      "group": "numerical_guard",
+      "metric": "initial_free_gap_m",
+      "original_op": ">",
+      "original_threshold": 0.0,
+      "op": ">=",
+      "threshold": 5e-324
+    }
+  ]
+}

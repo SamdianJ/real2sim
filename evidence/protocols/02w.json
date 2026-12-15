@@ -1,0 +1,122 @@
+{
+  "case": "C02",
+  "id": "02w",
+  "source_sha256": "0dbc965e3598c892d9ced83850073a0e8e31f3398889017fac86c40db2f929ea",
+  "solver": "SolverImplicitMPM",
+  "representation": "Rigid open-neck carrier at rest above ground. Static receiver. No recapture or post-projection unless explicitly indicated. Tests containment and weight transmission without a deformable bottle.",
+  "nominal": {
+    "steps_per_s": 400,
+    "duration_s": 0.5,
+    "iterations": 50,
+    "tolerance": 0.001,
+    "spacing_m": 0.0042,
+    "density_kg_m3": 1030,
+    "viscosity": 0.0,
+    "wall_mu": 0.0,
+    "wall_m": 0.008,
+    "drain": false,
+    "voxel_m": 0.0084,
+    "sectors": 64,
+    "recovery_s": null,
+    "project": false,
+    "projection_threshold_m": 0.0,
+    "tilt": false,
+    "feedback": false,
+    "cup_x_m": 0.211
+  },
+  "variants": [
+    "nominal",
+    "half",
+    "high_resolution",
+    "coarse",
+    "thin_wall",
+    "hole",
+    "project",
+    "recovery",
+    "repeat"
+  ],
+  "windows_s": {
+    "settle": [
+      0.0,
+      0.25
+    ],
+    "static": [
+      0.25,
+      0.5
+    ]
+  },
+  "rules": [
+    {
+      "id": "02w-R01",
+      "group": "protocol",
+      "metric": "particle_count",
+      "original_op": "==",
+      "original_threshold": 3973,
+      "op": "==",
+      "threshold": 3973
+    },
+    {
+      "id": "02w-R02",
+      "group": "protocol",
+      "metric": "initial_inside",
+      "original_op": "==",
+      "original_threshold": 3973,
+      "op": "==",
+      "threshold": 3973
+    },
+    {
+      "id": "02w-R03",
+      "group": "behavior",
+      "metric": "min_inside_static",
+      "original_op": "==",
+      "original_threshold": 3973,
+      "op": "==",
+      "threshold": 3973
+    },
+    {
+      "id": "02w-R04",
+      "group": "behavior",
+      "metric": "vertical_support_error",
+      "original_op": "<",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.09999999999999999
+    },
+    {
+      "id": "02w-R05",
+      "group": "numerical_guard",
+      "metric": "momentum_defect_over_weight",
+      "original_op": "<",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.09999999999999999
+    },
+    {
+      "id": "02w-R06",
+      "group": "numerical_guard",
+      "metric": "peak_position_edit_m",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "02w-R07",
+      "group": "numerical_guard",
+      "metric": "peak_step_m",
+      "original_op": "<",
+      "original_threshold": 0.0042,
+      "op": "<=",
+      "threshold": 0.004199999999999999
+    },
+    {
+      "id": "02w-R08",
+      "group": "numerical_guard",
+      "metric": "rest_level_change_m",
+      "original_op": "<",
+      "original_threshold": 0.0084,
+      "op": "<=",
+      "threshold": 0.008399999999999998
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "case": "C06",
+  "id": "06",
+  "source_sha256": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+  "solver": "SolverVBD",
+  "representation": "Only the two pairs of wide pads are driven. All cloth particles have mass. Normal constraint from pad geometry, no fixed vertices or position correction. Analytic plate and cap.",
+  "nominal": {
+    "steps_per_s": 576,
+    "duration_s": 4.25,
+    "iterations": 16,
+    "mode": "direct",
+    "drive": "command",
+    "open_gap_m": 0.03,
+    "closed_gap_m": 0.0004,
+    "density_kg_m2": 0.24,
+    "thick_m": 0.0005,
+    "tri_ke_N_m": 110,
+    "tri_ka_N_m": 75,
+    "edge_ke_N": 0.00065,
+    "tri_kd": 0.0,
+    "edge_kd": 0.0,
+    "mu": 0.6,
+    "jaw_mu": 0.6,
+    "eps_m_s": 0.008,
+    "gap_m": 0.001,
+    "contact_ke_N_m": 1150,
+    "contact_kd_Ns_m": 0.025,
+    "full_surface": true,
+    "jaws": true,
+    "capacity": 8192
+  },
+  "variants": [
+    "nominal",
+    "progressive",
+    "half",
+    "prog_half",
+    "no_pads",
+    "jaw_zero_mu",
+    "no_bending",
+    "stiff_bend",
+    "vertices",
+    "raw_fk",
+    "iter",
+    "repeat"
+  ],
+  "windows_s": {
+    "hold": [
+      0.15,
+      2.35
+    ],
+    "release": [
+      2.4,
+      2.78
+    ],
+    "withdraw": [
+      2.78,
+      3.28
+    ],
+    "free": [
+      3.28,
+      4.25
+    ]
+  },
+  "rules": [
+    {
+      "id": "06-R01",
+      "group": "protocol",
+      "metric": "min_pad_gap_m",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "06-R02",
+      "group": "behavior",
+      "metric": "min_opposing_jaw_N",
+      "original_op": ">",
+      "original_threshold": 0.02,
+      "op": ">=",
+      "threshold": 0.020000000000000004
+    },
+    {
+      "id": "06-R03",
+      "group": "behavior",
+      "metric": "min_edge_retained",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "06-R04",
+      "group": "behavior",
+      "metric": "middle_confirmed",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "06-R05",
+      "group": "behavior",
+      "metric": "near_end",
+      "original_op": ">=",
+      "original_threshold": 0.55,
+      "op": ">=",
+      "threshold": 0.55
+    },
+    {
+      "id": "06-R06",
+      "group": "behavior",
+      "metric": "release_force_N",
+      "original_op": "<",
+      "original_threshold": 0.01,
+      "op": "<=",
+      "threshold": 0.009999999999999998
+    },
+    {
+      "id": "06-R07",
+      "group": "behavior",
+      "metric": "release_clearance_m",
+      "original_op": ">",
+      "original_threshold": 0.01,
+      "op": ">=",
+      "threshold": 0.010000000000000002
+    },
+    {
+      "id": "06-R08",
+      "group": "numerical_guard",
+      "metric": "min_signed_area_ratio",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "06-R09",
+      "group": "numerical_guard",
+      "metric": "tool_overlap_m",
+      "original_op": "<",
+      "original_threshold": 0.00055,
+      "op": "<=",
+      "threshold": 0.0005499999999999999
+    },
+    {
+      "id": "06-R10",
+      "group": "numerical_guard",
+      "metric": "last_max_speed_m_s",
+      "original_op": "<",
+      "original_threshold": 0.05,
+      "op": "<=",
+      "threshold": 0.049999999999999996
+    },
+    {
+      "id": "06-R11",
+      "group": "numerical_guard",
+      "metric": "outside_platen",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "06-R12",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    }
+  ]
+}

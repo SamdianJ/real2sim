@@ -1,0 +1,263 @@
+{
+  "id": "09",
+  "rev": 3,
+  "kind": "derived_probe",
+  "source": "09c621d:tasks/dual-allegro-ffc-insertion/{run.py,hands.py,measure.py,evidence/episode.npz,evidence/open-control/episode.npz}. FFC initial shape, connectivity, 8 fixed boxes, fingertip centres only.",
+  "motion": "Robot finger sphere paths prescribed, with an optional lower bound on pad separation. Left trajectory identical in pressed and open trials. Free, inhomogeneous membrane. Dynamic lever with angle-dependent detent, PD damping and angular stops.",
+  "nominal": {
+    "steps_per_s": 960,
+    "duration_s": 2.95,
+    "iterations": 32,
+    "press": true,
+    "feed": true,
+    "min_tip_gap_m": 0.0001,
+    "right_z_offset_m": 0.0,
+    "density_kg_m2": 0.58,
+    "thick_m": 0.0003,
+    "tri_ke_N_m": 1600,
+    "tri_ka_N_m": 2300,
+    "edge_ke_N": 0.006,
+    "tri_kd": 0.0,
+    "edge_kd": 0.0,
+    "reinforce": 1.65,
+    "mu": 0.48,
+    "grip_mu": 0.48,
+    "eps_m_s": 0.0006,
+    "gap_m": 0.00022,
+    "contact_ke_N_m": 1800,
+    "contact_kd_Ns_m": 0.01,
+    "joint_ke_N_m": 1000000,
+    "joint_ka_Nm": 15,
+    "full_surface": true,
+    "capacity": 8192,
+    "detent": 1.0
+  },
+  "design_assumptions": [
+    "The archived two 12 mm spherical pads overlap each other by 0.0268 mm briefly. Nominal path increases gap symmetrically to at least 0.10 mm, raw path separately checked.",
+    "Edge stiffness uses order D/h with effective h ~ 3 mm. Contact stiffness per point is a design prior, not a conversion of the old barrier / area law.",
+    "Shape mu=mu_desired²/0.48 and soft_mu=0.48 to preserve particle/rigid mu. Finger/lid rigid contact uses actual shape values subject to VBD mixing. Record separately."
+  ],
+  "variations": {
+    "hz1920-i64": {
+      "steps_per_s": 1920,
+      "iterations": 64
+    },
+    "hz3840-i32": {
+      "steps_per_s": 3840,
+      "iterations": 32
+    },
+    "hz3840-i64": {
+      "steps_per_s": 3840,
+      "iterations": 64
+    },
+    "hz1920-i128": {
+      "steps_per_s": 1920,
+      "iterations": 128
+    },
+    "hz3840-i128": {
+      "steps_per_s": 3840,
+      "iterations": 128
+    },
+    "hz7680-i32": {
+      "steps_per_s": 7680,
+      "iterations": 32
+    },
+    "hz7680-i64": {
+      "steps_per_s": 7680,
+      "iterations": 64
+    },
+    "hz3840-open": {
+      "steps_per_s": 3840,
+      "iterations": 64,
+      "press": false
+    },
+    "hz3840-nofeed": {
+      "steps_per_s": 3840,
+      "iterations": 64,
+      "feed": false
+    },
+    "hz3840-k450": {
+      "steps_per_s": 3840,
+      "iterations": 64,
+      "contact_ke_N_m": 450
+    },
+    "hz3840-k900": {
+      "steps_per_s": 3840,
+      "iterations": 64,
+      "contact_ke_N_m": 900
+    },
+    "hz3840-k3600": {
+      "steps_per_s": 3840,
+      "iterations": 64,
+      "contact_ke_N_m": 3600
+    },
+    "hz3840-rpt": {
+      "steps_per_s": 3840,
+      "iterations": 64
+    }
+  },
+  "windows_s": {
+    "grip": [
+      0.34,
+      1.01
+    ],
+    "before": 1.08,
+    "press": [
+      1.09,
+      1.75
+    ],
+    "pull": [
+      1.86,
+      2.08
+    ],
+    "hold": [
+      2.56,
+      2.95
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "min_pad_gap_m",
+      ">",
+      0
+    ],
+    [
+      "protocol",
+      "pad_fixture_overlap_m",
+      "<",
+      0.0001
+    ],
+    [
+      "behavior",
+      "depth_before_m",
+      ">",
+      0.007
+    ],
+    [
+      "behavior",
+      "skew_press_m",
+      "<",
+      0.0004
+    ],
+    [
+      "behavior",
+      "grip_min_N",
+      ">",
+      0.02
+    ],
+    [
+      "behavior",
+      "free_tip_peak_N",
+      "<",
+      0.004
+    ],
+    [
+      "behavior",
+      "free_depth_m",
+      ">",
+      0.0068
+    ],
+    [
+      "behavior",
+      "free_angle_deg",
+      "<",
+      4
+    ],
+    [
+      "behavior",
+      "lid_min_reaction_N",
+      ">",
+      0.01
+    ],
+    [
+      "behavior",
+      "index_peak_N",
+      ">",
+      0.01
+    ],
+    [
+      "behavior",
+      "pre_angle_deg",
+      ">",
+      45
+    ],
+    [
+      "numerical_guard",
+      "min_area_ratio",
+      ">",
+      0.85
+    ],
+    [
+      "numerical_guard",
+      "fixture_overlap_m",
+      "<",
+      0.00016
+    ],
+    [
+      "numerical_guard",
+      "lid_overlap_m",
+      "<",
+      0.00018
+    ],
+    [
+      "numerical_guard",
+      "pad_overlap_m",
+      "<",
+      0.0005
+    ],
+    [
+      "numerical_guard",
+      "lateral_m",
+      "<",
+      0.0145
+    ],
+    [
+      "numerical_guard",
+      "hold_zlow_m",
+      ">",
+      -0.00016
+    ],
+    [
+      "numerical_guard",
+      "hold_zhigh_m",
+      "<",
+      0.00028
+    ],
+    [
+      "numerical_guard",
+      "pivot_error_m",
+      "<",
+      5e-05
+    ],
+    [
+      "numerical_guard",
+      "capacity_hit",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "list_overflow",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "hold_force_error_over_weight",
+      "<=",
+      0.1
+    ]
+  ],
+  "rule_source": "插深、歪斜、夹力、释放、转角、反力、面积及重叠取原 measure.py。指垫间与工装净空、压指力、枢轴漂移、力平衡、缓存为新增预筛。开盖对照成功应保持插入但角度 >45° 且无保持反力，在主任务规则下理应失败。",
+  "sensitivity_screen": "Provisional: same class under half step, depth ±0.20 mm, lid angle ±1°, press and hold reaction ±15%, pullback reduced relative to open. Treat both runs as a pair.",
+  "negative": "Remove press; remove feed; do not allow high final insertion without passively staying shut and full release.",
+  "not_tested": [
+    "dynamic URDF hand or servo",
+    "electric continuity",
+    "contact springs",
+    "copper traces",
+    "specific connector part or rated pull-out force"
+  ],
+  "followup": "Exploratory grid after earlier sweeps. Gates unchanged. Test hold force bias and passive closure across time step, contact stiffness and iteration count."
+}

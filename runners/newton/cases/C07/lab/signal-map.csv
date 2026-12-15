@@ -1,0 +1,11 @@
+﻿probe,signal,unit,simulation_column,scope_zh
+07,sleeve_height_m,m,sleeve_height_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+07,push_N,N,push_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+07,stretch,1,stretch,同名列。按采样定义核对正方向、工装坐标和时间零点。
+07,sections,count,sections,同名列。按采样定义核对正方向、工装坐标和时间零点。
+07,lower_margin_m,m,lower_margin_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+07m,sleeve_height_m,m,sleeve_height_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+07m,push_N,N,push_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+07m,stretch,1,stretch,同名列。按采样定义核对正方向、工装坐标和时间零点。
+07m,sections,count,sections,48 个等弧长标记截面。判定完整入槽时另验 sections_all，要求全部建模截面通过。
+07m,lower_margin_m,m,lower_margin_m,同名列。按采样定义核对正方向、工装坐标和时间零点。

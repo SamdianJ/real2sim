@@ -1,0 +1,232 @@
+{
+  "case": "C06",
+  "id": "06j",
+  "source_sha256": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2",
+  "solver": "SolverVBD",
+  "representation": "Analytic left/right carriers and four free Z prismatic pad coordinates with independent PD, gravity compensation and contact. Initial open space exactly 0.5 mm. Desired centre-to-carrier distance uses 2 mm offset plus the original jaw command. A negative unloaded clearance is a target in the motor, never applied as the actual pose.",
+  "nominal": {
+    "steps_per_s": 1152,
+    "duration_s": 4.25,
+    "iterations": 32,
+    "mode": "direct",
+    "drive": "command",
+    "open_gap_m": 0.03,
+    "closed_gap_m": 0.0004,
+    "density_kg_m2": 0.24,
+    "thick_m": 0.0005,
+    "tri_ke_N_m": 110,
+    "tri_ka_N_m": 75,
+    "edge_ke_N": 0.0013,
+    "tri_kd": 0.0,
+    "edge_kd": 0.0,
+    "mu": 0.6,
+    "jaw_mu": 0.6,
+    "eps_m_s": 0.008,
+    "gap_m": 0.001,
+    "contact_ke_N_m": 1150,
+    "contact_kd_Ns_m": 0.025,
+    "full_surface": true,
+    "jaws": true,
+    "capacity": 16384,
+    "initial_gap_m": 0.0005,
+    "kp_N_m": 2400.0,
+    "kd_Ns_m": 5.0,
+    "finger_mass_kg": 0.018,
+    "carrier_k": 1000000.0,
+    "carrier_ka": 100.0,
+    "feedforward": false,
+    "grip_m": 0.00075,
+    "refine_mesh": false
+  },
+  "variants": [
+    "nominal",
+    "progressive",
+    "half",
+    "prog-half",
+    "zero-kp",
+    "mu0",
+    "kp1200",
+    "kp4800",
+    "weak",
+    "stiff",
+    "soft",
+    "iter64",
+    "repeat",
+    "mesh-fixed",
+    "mesh-scaled",
+    "mesh-scaled-prog"
+  ],
+  "windows_s": {
+    "hold": [
+      0.15,
+      2.35
+    ],
+    "release": [
+      2.4,
+      2.78
+    ],
+    "withdraw": [
+      2.78,
+      3.28
+    ],
+    "free": [
+      3.28,
+      4.25
+    ]
+  },
+  "rules": [
+    {
+      "id": "06j-R01",
+      "group": "protocol",
+      "metric": "min_pad_gap_m",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "06j-R02",
+      "group": "behavior",
+      "metric": "min_opposing_jaw_N",
+      "original_op": ">",
+      "original_threshold": 0.02,
+      "op": ">=",
+      "threshold": 0.020000000000000004
+    },
+    {
+      "id": "06j-R03",
+      "group": "behavior",
+      "metric": "min_edge_retained",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "06j-R04",
+      "group": "behavior",
+      "metric": "middle_confirmed",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "06j-R05",
+      "group": "behavior",
+      "metric": "near_end",
+      "original_op": ">=",
+      "original_threshold": 0.55,
+      "op": ">=",
+      "threshold": 0.55
+    },
+    {
+      "id": "06j-R06",
+      "group": "behavior",
+      "metric": "release_force_N",
+      "original_op": "<",
+      "original_threshold": 0.01,
+      "op": "<=",
+      "threshold": 0.009999999999999998
+    },
+    {
+      "id": "06j-R07",
+      "group": "behavior",
+      "metric": "release_clearance_m",
+      "original_op": ">",
+      "original_threshold": 0.01,
+      "op": ">=",
+      "threshold": 0.010000000000000002
+    },
+    {
+      "id": "06j-R08",
+      "group": "numerical_guard",
+      "metric": "min_signed_area_ratio",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "06j-R09",
+      "group": "numerical_guard",
+      "metric": "tool_overlap_m",
+      "original_op": "<",
+      "original_threshold": 0.00055,
+      "op": "<=",
+      "threshold": 0.0005499999999999999
+    },
+    {
+      "id": "06j-R10",
+      "group": "numerical_guard",
+      "metric": "last_max_speed_m_s",
+      "original_op": "<",
+      "original_threshold": 0.05,
+      "op": "<=",
+      "threshold": 0.049999999999999996
+    },
+    {
+      "id": "06j-R11",
+      "group": "numerical_guard",
+      "metric": "outside_platen",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "06j-R12",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "06j-R13",
+      "group": "numerical_guard",
+      "metric": "hold_force_error_over_weight",
+      "original_op": "<=",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.1
+    },
+    {
+      "id": "06j-R14",
+      "group": "protocol",
+      "metric": "physical_min_gap_m",
+      "original_op": ">",
+      "original_threshold": 0.0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "06j-R15",
+      "group": "numerical_guard",
+      "metric": "max_axis_error_m",
+      "original_op": "<",
+      "original_threshold": 0.0001,
+      "op": "<=",
+      "threshold": 9.999999999999999e-05
+    },
+    {
+      "id": "06j-R16",
+      "group": "numerical_guard",
+      "metric": "max_pad_angle_deg",
+      "original_op": "<",
+      "original_threshold": 1.0,
+      "op": "<=",
+      "threshold": 0.9999999999999999
+    },
+    {
+      "id": "06j-R17",
+      "group": "numerical_guard",
+      "metric": "list_overflow",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    }
+  ]
+}

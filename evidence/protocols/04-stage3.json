@@ -1,0 +1,136 @@
+{
+  "case": "C04",
+  "id": "04-stage3",
+  "source_sha256": "9c04da4a0d38d94393063bce5885b27490955d5f751711f6a8bfde6c6dcbb4e2",
+  "solver": "SolverVBD",
+  "representation": "Interpolate the two FK end positions, ball-joint anchors, no orientation control of the wire and no projection of the interior onto the board. Six fixed sphere cheeks. Zero friction. Rod self collisions disabled and spacing checked independently.",
+  "nominal": {
+    "steps_per_s": 576,
+    "duration_s": 7,
+    "iterations": 20,
+    "segments": 36,
+    "gravity_m_s2": 9.81,
+    "rhoL_kg_m": 0.085,
+    "radius_m": 0.006,
+    "EA_N": 350,
+    "kGA_N": 350,
+    "EI_Nm2": 0.00065,
+    "GJ_Nm2": 0.0005,
+    "peg_radius_m": 0.039,
+    "waist_m": 0.018,
+    "contact_ke_N_m": 100000,
+    "joint_ke_N_m": 1000000,
+    "mu": 0.0,
+    "guides": true
+  },
+  "variants": [
+    "nominal",
+    "n96-hz2304-i40",
+    "n96-hz4608-i40",
+    "n96-hz4608-i80",
+    "n108-hz2304-i40",
+    "n108-hz4608-i40",
+    "n108-hz4608-i80",
+    "n144-hz2304-i40",
+    "n144-hz4608-i40",
+    "n144-hz4608-i80"
+  ],
+  "windows_s": {
+    "hold": [
+      6.5,
+      7.0
+    ]
+  },
+  "rules": [
+    {
+      "id": "04-stage3-R01",
+      "group": "protocol",
+      "metric": "anchor_error_m",
+      "original_op": "<",
+      "original_threshold": 0.0001,
+      "op": "<=",
+      "threshold": 9.999999999999999e-05
+    },
+    {
+      "id": "04-stage3-R02",
+      "group": "behavior",
+      "metric": "min_hold_N",
+      "original_op": ">",
+      "original_threshold": 0.05,
+      "op": ">=",
+      "threshold": 0.05000000000000001
+    },
+    {
+      "id": "04-stage3-R03",
+      "group": "behavior",
+      "metric": "ordered",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "04-stage3-R04",
+      "group": "behavior",
+      "metric": "side_margin_m",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "04-stage3-R05",
+      "group": "numerical_guard",
+      "metric": "peg_penetration_m",
+      "original_op": "<",
+      "original_threshold": 0.003,
+      "op": "<=",
+      "threshold": 0.0029999999999999996
+    },
+    {
+      "id": "04-stage3-R06",
+      "group": "numerical_guard",
+      "metric": "out_of_plane_m",
+      "original_op": "<",
+      "original_threshold": 0.002,
+      "op": "<=",
+      "threshold": 0.0019999999999999996
+    },
+    {
+      "id": "04-stage3-R07",
+      "group": "numerical_guard",
+      "metric": "max_edge_strain",
+      "original_op": "<",
+      "original_threshold": 0.05,
+      "op": "<=",
+      "threshold": 0.049999999999999996
+    },
+    {
+      "id": "04-stage3-R08",
+      "group": "numerical_guard",
+      "metric": "max_joint_jump_ratio",
+      "original_op": "<",
+      "original_threshold": 0.05,
+      "op": "<=",
+      "threshold": 0.049999999999999996
+    },
+    {
+      "id": "04-stage3-R09",
+      "group": "numerical_guard",
+      "metric": "nonadjacent_gap_m",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "04-stage3-R10",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    }
+  ]
+}

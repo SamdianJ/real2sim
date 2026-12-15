@@ -1,0 +1,581 @@
+{
+  "flaps": [
+    {
+      "body": 0,
+      "pivot": [
+        0.0,
+        0.00925000011920929,
+        0.008750000037252903
+      ],
+      "mass": 0.004999999888241291,
+      "ke": 50.0,
+      "kd": 14.142135620117188,
+      "lo": -90.0,
+      "hi": 90.0,
+      "label": "CableHolder001_Prop001"
+    },
+    {
+      "body": 1,
+      "pivot": [
+        0.0,
+        -0.00925000011920929,
+        0.008750000037252903
+      ],
+      "mass": 0.004999999888241291,
+      "ke": 50.0,
+      "kd": 14.142135620117188,
+      "lo": -90.0,
+      "hi": 90.0,
+      "label": "CableHolder001_Prop002"
+    }
+  ],
+  "pieces": [
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_0"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_1"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_2"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_3"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_4"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_5"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_6"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_7"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_8"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_9"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_10"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_11"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_12"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_13"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_14"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_15"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_16"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_17"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_01",
+      "key": "v_18"
+    },
+    {
+      "body": 0,
+      "holder": "CableHolder001_01",
+      "key": "v_19"
+    },
+    {
+      "body": 0,
+      "holder": "CableHolder001_01",
+      "key": "v_20"
+    },
+    {
+      "body": 1,
+      "holder": "CableHolder001_01",
+      "key": "v_21"
+    },
+    {
+      "body": 1,
+      "holder": "CableHolder001_01",
+      "key": "v_22"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_23"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_24"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_25"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_26"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_27"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_28"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_29"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_30"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_31"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_32"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_33"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_34"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_35"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_36"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_37"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_38"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_39"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_40"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_41"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_42"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_43"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_44"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_02",
+      "key": "v_45"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_46"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_47"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_48"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_49"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_50"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_51"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_52"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_53"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_54"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_55"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_56"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_57"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_58"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_59"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_60"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_61"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_62"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_63"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_64"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_65"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_66"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_67"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder001_03",
+      "key": "v_68"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_69"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_70"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_71"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_72"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_73"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_74"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_75"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_76"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_77"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_78"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_79"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_80"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_81"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_82"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_83"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_84"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_85"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_86"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_87"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002",
+      "key": "v_88"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_89"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_90"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_91"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_92"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_93"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_94"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_95"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_96"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_97"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_98"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_99"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_100"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_101"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_102"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_103"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_104"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_105"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_106"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_107"
+    },
+    {
+      "body": -1,
+      "holder": "CableHolder002_03",
+      "key": "v_108"
+    }
+  ],
+  "source": "09c621d:tasks/franka-cable-clip/assets",
+  "sha256": "ebfc7bd9ba1a6e811347a8ae11fab1dbedd4e3dc31e7db47a97f28e3d36764fd"
+}

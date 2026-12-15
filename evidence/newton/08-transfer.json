@@ -1,0 +1,127 @@
+{
+  "selected_mu": 0.24,
+  "paired": {
+    "near": {
+      "coarse": {
+        "id": "hose-drive/08j-fit24-near",
+        "mu": 0.24,
+        "mode": "near",
+        "eligible": true,
+        "obj": 0.3537554467327544,
+        "response": [
+          0.0004936282634735098,
+          9.472141146659851,
+          0.002145657380035403,
+          0.00029593611323423563
+        ],
+        "normalized": [
+          0.18318986892700007,
+          -1.157575291256572,
+          0.192130229481835,
+          0.06759200281872241
+        ],
+        "hz": 1920,
+        "task": "pass",
+        "guards": "pass",
+        "max_grip_error": 0.006839241300310407,
+        "balance_error": 0.06843882493055348,
+        "class_same": true,
+        "fit_ok": false,
+        "score_sha": "1b6cd8d0a1ff28ecb46ff9a349732599288657fa6de69f2e08df5ad3e3ff72f9"
+      },
+      "fine": {
+        "id": "hose-transfer/08j-nominal",
+        "mu": 0.24,
+        "mode": "near",
+        "eligible": true,
+        "obj": 0.3349369568965537,
+        "response": [
+          0.0004873399734497061,
+          9.507967114448547,
+          0.0020982996882008224,
+          0.00030405136319890883
+        ],
+        "normalized": [
+          0.17061328887939264,
+          -1.1367462402166322,
+          0.0974148458126739,
+          0.09464283603429974
+        ],
+        "hz": 3840,
+        "task": "pass",
+        "guards": "pass",
+        "max_grip_error": 0.0041365282876150945,
+        "balance_error": 0.016309170090633575,
+        "class_same": true,
+        "fit_ok": false,
+        "score_sha": "ef43a277dea9dab91b0a493c9dfa582f30e67e404fce25e59d980d5c7620913f"
+      },
+      "gap_abs_m": 6.288290023803711e-06,
+      "force_relative": 0.0037679944995028247,
+      "verification": true,
+      "surrogate_ok": false
+    },
+    "far": {
+      "coarse": {
+        "id": "hose-drive/08j-fit24-far",
+        "mu": 0.24,
+        "mode": "far",
+        "eligible": true,
+        "obj": 4.514813636644163,
+        "response": [
+          0.0029923108518123617,
+          9.36312448978424,
+          0.0004739871763619341,
+          0.0012617822978158591
+        ],
+        "normalized": [
+          -3.803801834583285,
+          -1.0730240234108859,
+          -0.3698645135676304,
+          1.517288975964692
+        ],
+        "hz": 1920,
+        "task": "fail",
+        "guards": "pass",
+        "max_grip_error": 0.007338183266775948,
+        "balance_error": 0.06799048154903907,
+        "class_same": true,
+        "fit_ok": false,
+        "score_sha": "e7b91bed145f7467ca37db9530b3a012dfeed2dc0f24cb01cc4c530effef8f0f"
+      },
+      "fine": {
+        "id": "hose-transfer/08j-far",
+        "mu": 0.24,
+        "mode": "far",
+        "eligible": true,
+        "obj": 4.414760535193295,
+        "response": [
+          0.002987352490425109,
+          9.384141206741333,
+          0.00047164030681451363,
+          0.0012145285152413195
+        ],
+        "normalized": [
+          -3.8137185573577908,
+          -1.0608050019242043,
+          -0.37455825266247134,
+          1.3597763673828933
+        ],
+        "hz": 3840,
+        "task": "fail",
+        "guards": "pass",
+        "max_grip_error": 0.004246200834001813,
+        "balance_error": 0.01381693037712962,
+        "class_same": true,
+        "fit_ok": false,
+        "score_sha": "2481173b8fe20fe847db0b6781d0b186b4b36ccf2fabee9e4746536a209ebeb7"
+      },
+      "gap_abs_m": 4.958361387252808e-06,
+      "force_relative": 0.0022395993937084357,
+      "verification": true,
+      "surrogate_ok": false
+    }
+  },
+  "all_ok": false,
+  "real": "inconclusive"
+}

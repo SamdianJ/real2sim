@@ -1,0 +1,10 @@
+﻿trial_id,specimen_id,condition,split,source_kind,signal,unit,time_s,value,sigma,valid,instrument_id,calibration_ref,sync_uncertainty_s
+,,,,,min_depth_m,m,,,,,,,
+,,,,,skew_m,m,,,,,,,
+,,,,,lid_angle_deg,deg,,,,,,,
+,,,,,tip_grip_N,N,,,,,,,
+,,,,,index_lid_N,N,,,,,,,
+,,,,,lid_sheet_z_N,N,,,,,,,
+,,,,,left_x_m,m,,,,,,,
+,,,,,left_pair_x_N,N,,,,,,,
+,,,,,mean_depth_m,m,,,,,,,

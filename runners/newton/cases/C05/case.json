@@ -1,0 +1,2528 @@
+{
+  "id": "MNT-05",
+  "version": "1.0.0",
+  "kind": "derived_probe",
+  "title": "长线缆压入双瓣卡扣",
+  "scenario": "franka-cable-clip",
+  "source": {
+    "path": "tasks/franka-cable-clip/media/franka-cable-clip.mp4",
+    "sha256": "90bd5ef92f1254fe4d7582b1a51779c1a0d32eaea62e50c9f7a6b69d807eb361",
+    "duration_s": 5.23,
+    "fps": 30.0,
+    "segment_s": [
+      0.0,
+      5.23
+    ],
+    "origin": "archived_simulation_video",
+    "pts_map": "evidence/video/05-clock.csv",
+    "reviewed_frames": [
+      "evidence/video/05-overview.jpg",
+      "evidence/video/05-events.jpg"
+    ],
+    "observations": [
+      "片时 0.03–0.47 s，压头接近，弹片大幅打开。1.67–2.53 s 缆线进入槽内、叶片逐步回转。",
+      "片时 3.50–4.70 s，压头撤离，线留在两瓣下方。右下角近景比俯视图更适合估角。"
+    ],
+    "limits": "局部为四分之一速度，必须用 pose_steps。叶片闭合遮住护套下沿，难从视频确认底面距离和接触力。",
+    "review_samples": [
+      {
+        "video_s": 0.0333333,
+        "simulation_s": 0.008333333333333333
+      },
+      {
+        "video_s": 0.166667,
+        "simulation_s": 0.04166666666666667
+      },
+      {
+        "video_s": 0.333333,
+        "simulation_s": 0.08333333333333334
+      },
+      {
+        "video_s": 0.466667,
+        "simulation_s": 0.11666666666666667
+      },
+      {
+        "video_s": 0.8,
+        "simulation_s": 0.2
+      },
+      {
+        "video_s": 1.266667,
+        "simulation_s": 0.3166666666666667
+      },
+      {
+        "video_s": 1.666667,
+        "simulation_s": 0.4166666666666667
+      },
+      {
+        "video_s": 2.0,
+        "simulation_s": 0.5
+      },
+      {
+        "video_s": 2.533333,
+        "simulation_s": 0.6333333333333334
+      },
+      {
+        "video_s": 3.5,
+        "simulation_s": 1.55
+      },
+      {
+        "video_s": 3.933333,
+        "simulation_s": 1.9833333333333334
+      },
+      {
+        "video_s": 4.7,
+        "simulation_s": 2.75
+      }
+    ]
+  },
+  "task": "用双齿压头把整板长线缆中间拱起的一段压过双瓣卡扣。由线缆接触力撑开两瓣，护套整体通过后卡瓣复位。撤走压头，线仍留在卡槽里，两端插头和远处走线保持约束。",
+  "initial": "沿原任务板把 5 段曲线拼成单根材料线，保留两个插头和四个固定导向件。静态 CAD 走线 790.08 mm，抬高工作段后的压装初态 796.06 mm。首帧双瓣近闭合。按首帧重构，压头最近处尚余 0.19 mm，远端导线夹却已有 5 对穿透。新增等长走线对照保留参考曲率，只在 t=0 调整远端 15 个材料点。",
+  "boundary": "两端各固定两个材料点。目标卡扣 CableHolder001_01 两瓣独立转动，指向零位的被动回位驱动与软限位同时生效。线受重力，弹片重力补偿。对照中压头可见但关掉压头接触，线仍保留对工装的碰撞。",
+  "entities": [
+    {
+      "name": "一台 FR3 与腕部转接座",
+      "classification": "刚体铰链",
+      "state": "关节角、速度、末端位姿及夹具开度，若带测力再记驱动与外力。",
+      "standardization": "量产机械臂，末端工装以现场装配为准。",
+      "geometry_evidence": "原案例使用 FR3 资产或运动学，缺本工位的校准外参和装配公差。",
+      "material_hypothesis": "连杆按刚体，指垫材质与涂层待核。",
+      "unresolved": "腕部柔顺、载荷、伺服带宽、指面摩擦。"
+    },
+    {
+      "name": "双齿压头",
+      "classification": "纯刚体",
+      "state": "压头高度、速度、左右接触力及偏心。",
+      "standardization": "定制工具。",
+      "geometry_evidence": "有两块碰撞盒与 TCP 参考，中心间隔 24 mm。缺实物加工与偏心公差。",
+      "material_hypothesis": "硬质压头，涂层及边缘圆角未知。",
+      "unresolved": "两齿载荷差、软垫压缩与装夹歪斜。"
+    },
+    {
+      "name": "护套长线与两端固定段",
+      "classification": "1D deformable",
+      "state": "整条 70 节点、69 段，直径 7.07 mm。记录材料走线、弯曲、轴伸和接缝跳量。",
+      "standardization": "装配路径有来源，具体护套型号未给。",
+      "geometry_evidence": "USD 有原装配曲线，wire_path.py 给出工作段。无芯线截面图。",
+      "material_hypothesis": "等效线密度 0.05 kg/m、EA=100 N、EI=GJ=0.0013 N·m² 为演示值。",
+      "unresolved": "护套压扁、预张力、端部扭转及局部屈曲。"
+    },
+    {
+      "name": "双瓣回位机构",
+      "classification": "刚体铰链",
+      "state": "两铰链角、角速度、力矩与瞬时瓣口。每瓣约 5 g，限位 ±90°。",
+      "standardization": "来自 Genesis 任务板的原装配资产，现场型号未知。",
+      "geometry_evidence": "有 USD 几何、铰轴和加速度驱动参数，缺力矩曲线和实测惯量。",
+      "material_hypothesis": "可用刚瓣加扭簧表示。若为一体注塑柔性片，需要测试弯曲柔顺。",
+      "unresolved": "预紧、空行程、轴摩擦、碰撞止挡和疲劳。"
+    },
+    {
+      "name": "底座、固定导向件、两端插头",
+      "classification": "纯刚体",
+      "state": "底部间隙、固定出线姿态和导向件反力。",
+      "standardization": "有数字装配件名，不能据此认定为计量基准件。",
+      "geometry_evidence": "USD 保留几何，台架从装配提取 109 个凸体，另建板面及压头。",
+      "material_hypothesis": "刚性工装，饰面未知。",
+      "unresolved": "导向件变形、插头松动、底板翘曲。"
+    }
+  ],
+  "physics": {
+    "behavior": "压头把外力传入线缆，护套与瓣唇的接触力矩超过回位矩后开口。护套擦过喉部，回位机构关闭。撤具时弯曲释放与反向挡止竞争，可能弹出。",
+    "proposed_model": "同一个 VBD 系统求解整链、两转动副和凸体接触。首轮只给压头的高度律，压装力来自接触。原加速度驱动按轴上等效惯量折算成扭矩刚度和阻尼，转换值要跟空载试验核验。",
+    "omissions": "不模拟接头拔出、臂电流环、护套破坏或循环寿命。基准线–卡扣无摩擦，工装对工装过滤，需独立证明压头不撞底座或卡瓣。接触主导变成护套压扁时，局部改成壳或实体。"
+  },
+  "stages": [
+    {
+      "phase": "接触与起开",
+      "window_s": [
+        0,
+        0.15
+      ],
+      "command": "压头由接触前位置下行并减速。",
+      "interaction_force": "两齿对护套的向下法向力，经线传到两瓣产生相反的开口力矩。",
+      "expected_response": "压头加载应早于有效起开。须与只受重力对照分开。",
+      "readout": "合载首次 >1 mN、两瓣角及材料点位移。1 mN 为本台架事件阈值。"
+    },
+    {
+      "phase": "过喉与压入",
+      "window_s": [
+        0.15,
+        0.46
+      ],
+      "command": "继续向下直至最低点。",
+      "interaction_force": "压头反力、两唇法向力、回位弹簧矩、限位碰撞与线内力。",
+      "expected_response": "分别识别线心过口和护套上缘完全通过，防止把局部穿入当作入槽。",
+      "readout": "量瞬时两唇间距、过口分数、护套最高点和最小底隙。若提前过口，保留原时间。"
+    },
+    {
+      "phase": "保压与回闭",
+      "window_s": [
+        0.46,
+        1.5
+      ],
+      "command": "保持工具高度。",
+      "interaction_force": "回位矩与铰链阻尼使瓣口收窄，线对底部可产生支反力。",
+      "expected_response": "检查双瓣都回到接近零位，留足挡止。",
+      "readout": "角度–时间、工具力–位移、护套对闭合口的几何余量。"
+    },
+    {
+      "phase": "撤具",
+      "window_s": [
+        1.5,
+        2.22
+      ],
+      "command": "压头上撤约 103 mm。",
+      "interaction_force": "工具压力消失，护套回复力转由导向件、端头和卡口承担。",
+      "expected_response": "无粘连或随工具抬起，两个远端支点仍自由。",
+      "readout": "由压头最后接触反力识别撤具时刻，另查几何分离。"
+    },
+    {
+      "phase": "自由留槽",
+      "window_s": [
+        2.22,
+        2.85
+      ],
+      "command": "保持压头远离。",
+      "interaction_force": "只有重力、内力、端座与卡扣被动约束。",
+      "expected_response": "最后 0.25 s 两瓣关闭，护套连续位于唇下。",
+      "readout": "记录每步留槽、底隙和回弹。用户可另加规定拔脱力，原任务只有撤具。"
+    }
+  ],
+  "calibration": [
+    {
+      "parameter": "各瓣 kθ、cθ、预紧与止挡",
+      "unit": "N·m/rad，N·m·s/rad，N·m",
+      "prior_source": "原驱动 50 s⁻² 和 14.14 s⁻¹ 乘轴上惯量作先验。",
+      "response": "开瓣峰值、自由回位时间、接触止挡反弹。",
+      "video_constraint": "可辨转角和近零位回归，角度不能独立给出惯量与扭簧刚度。",
+      "additional_test": "拆除线缆，对单瓣做已知力臂慢推和两个起始角无驱释放。独立称重或测惯量。",
+      "reject_if": "单位误当 N·m/rad，或空载回位无阻尼而在夹线时靠增大接触耗散拟合。"
+    },
+    {
+      "parameter": "线缆自由长度、EI 和预张力",
+      "unit": "m，N·m²，N",
+      "prior_source": "两端夹持基准、裸线弯曲试验。",
+      "response": "无压头时的下垂、起开门槛和压入力曲线。",
+      "video_constraint": "可看拱高和远端移动，不能由拱高反推唯一预张力。",
+      "additional_test": "先静置，再让压头分级加载。改变初始拱高和端间距，记录力与线形。",
+      "reject_if": "压头缺席仍可完全入槽，或只能靠锁死中间材料点保持拱高。"
+    },
+    {
+      "parameter": "有效线径、唇口间隙和摩擦",
+      "unit": "m，1",
+      "prior_source": "塞规、影像量测及拉拔试片。",
+      "response": "过喉时刻、最大开角、回弹和拔脱力。",
+      "video_constraint": "近景能估口宽，遮挡期间需双视角或同步触发。",
+      "additional_test": "多档线径与偏心压装，慢速压入再回拉，单独测护套压缩。",
+      "reject_if": "穿透替代开口、封口后穿出、或底部间隙小于测量分辨率却报告确定正间隙。"
+    }
+  ],
+  "channels": [
+    {
+      "key": "tool_z_m",
+      "label": "压头高度",
+      "unit": "m",
+      "instrument": "编码器或标志点",
+      "proposed_min_hz": 500,
+      "definition": "在卡扣局部坐标系，向上为正。"
+    },
+    {
+      "key": "tool_N",
+      "label": "压头反力",
+      "unit": "N",
+      "instrument": "双齿测力计",
+      "proposed_min_hz": 2000,
+      "definition": "两齿接触反力向量之和的模，另存轴向与左右分配。2 kHz 仅作工序时程起点。启动冲击须先校验频响并以更高频率预采。"
+    },
+    {
+      "key": "angle1_deg",
+      "label": "第一瓣角度",
+      "unit": "deg",
+      "instrument": "铰轴编码器或高速近摄",
+      "proposed_min_hz": 500,
+      "definition": "绕局部 X 轴，带符号，以闭合为零。"
+    },
+    {
+      "key": "angle2_deg",
+      "label": "第二瓣角度",
+      "unit": "deg",
+      "instrument": "铰轴编码器或高速近摄",
+      "proposed_min_hz": 500,
+      "definition": "同一坐标约定，通常与第一瓣异号。"
+    },
+    {
+      "key": "throat_m",
+      "label": "瓣唇有效距离",
+      "unit": "m",
+      "instrument": "标定近摄与 CAD",
+      "proposed_min_hz": 500,
+      "definition": "在工作截面上求两条实际瓣唇的最近距离。"
+    }
+  ],
+  "acceptance": {
+    "task": "必须出现加载、开口、线心过喉、护套完全越口、脱离、连续留槽。过口时有效宽度至少为线径的 95%，最终两瓣在 ±2° 内，工具上撤 >80 mm，脱离后留槽 >0.5 s。单列底座正净距和软限位检查。",
+    "physics": {
+      "verification": "用直线段对方盒、斜切棱和穿入凸体测试距离核。逐子步查线段到凸体距离、夹端误差、两侧回位、压头净距及峰值限位。对照步长减半与限位刚度变化，纳米级正负值列作未分辨，同时保留严格门槛判分。",
+      "validation": "对留出拱高或线径，比较接触先后、过口时刻、最大开角、压头峰值与功、回位和拔脱。只有视频时可评事件与角度，底部支承和工具反力待测。",
+      "uncertainty_quantification": "联动采样有效直径、预弯、唇口间距、两瓣预紧与压头偏心。分开统计不开口、单边卡滞、过口未闭、底隙不足与回弹。给出接近零间隙的测量不确定区间。",
+      "dynamics": "压头功应能解释杆和回位弹簧储能、势能变化、摩擦及限位耗散。空载角频率取决于 kθ/I，工具力需扣工具惯性。对离散尖峰同时报告冲量和采样带宽。"
+    },
+    "anti_cheat": [
+      {
+        "path": "直接给铰链角或隐藏固定点。",
+        "check": "只给工具轨迹。关掉回位矩应破坏可靠回闭，检查两处原辅助节点真实运动。"
+      },
+      {
+        "path": "线心一闪过口便计成功。",
+        "check": "在唇间验证宽度和穿越位置，接着检查整个护套上缘与完整自由保持窗口。"
+      },
+      {
+        "path": "允许压头穿过卡瓣，或靠接触深穿塞入。",
+        "check": "用独立 CAD 距离测压头、底座及卡瓣，单列所有过滤对。若自己撑开或完全落槽，不计作主动压装。"
+      }
+    ],
+    "calibration": "卡扣设计者可核实材料、预紧、最大工作角和寿命曲线。空载力矩–角度及回位测量优于仅按视频调 cθ。未拿到实物时用卡扣近景和旧轨迹逐事件比较。",
+    "mechanisms": {
+      "success": "工具施力使护套推开双瓣，完全越口后两瓣被动回闭并在撤具时挡住回弹。",
+      "failure": "预紧过大导致不入槽，预紧不足时重力就能开瓣，偏心导致单边卡滞，回位过慢会脱槽。",
+      "counterfactual": "无压头或关闭压头接触时不应完整入槽。无回位簧时不能照常合口。允许重力引起短时开瓣，必须记录它对主动因果判断的影响。"
+    },
+    "rl": {
+      "observation": "局部线形、工具位姿、腕力和可见开角。",
+      "action": "压头位置、横向微调、推进速度和限力退让。",
+      "reward_constraints": "奖励实质过口和撤具保持。禁止借助穿透、锁死远端或高冲击，未撤具不得完成。",
+      "evaluation": "与定行程、限力压装两种基线比。盲测线径、偏心、预紧和初始拱高，统计峰力、卡滞恢复、误锁及成功率。",
+      "status": "未训练或验证策略"
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "适配层",
+      "target": "装配初值与无应力形状",
+      "change": "先查整条线的每段胶囊与全部凸件、压头、板面。只允许在仿真前做装配求解，固定原端头、压装区和每段长度，以最小位移和曲率变化绕开远端导线夹。保存无应力参考，不使用稳态答案回填。",
+      "regression": "首帧全域净距非负。比对原起点、等长预变形、改参考形状和停压头。首 10 ms 的远端尖峰不得用于拟合卡簧。"
+    },
+    {
+      "layer": "配置",
+      "target": "Rod 与 revolute 回位驱动",
+      "change": "保留完整走线、重力和两个独立铰链。加速度增益换算使用 I轴=I质心+m d²。先测无压头下垂和单瓣回位，再合并压装。",
+      "regression": "禁压与无簧对照均触发预期失败。对照实测角度和工具载荷，不用 90° 截断状态。"
+    },
+    {
+      "layer": "适配层",
+      "target": "双齿压头与限位接触",
+      "change": "将双齿分力、底座载荷和开口力矩独立输出。用实测行程驱动柔性滑台或 FR3，恢复压头对工装碰撞。把限位止挡形状和轴摩擦做成参数。",
+      "regression": "在负、零、正偏心下检查工具净距、完全过口、回闭及压头冲量。"
+    },
+    {
+      "layer": "有条件改内核",
+      "target": "VBD 活动限位和杆–凸体接触",
+      "change": "若步长收敛后仍过冲，用单边限位约束或局部隐式限位替代软弹簧过冲。连续过口会漏检时加扫掠距离触发局部细分。若试片显示压扁，再引入截面柔度。",
+      "regression": "单瓣撞止挡时不增加净能量。细分时间和凸体后通过时刻、角峰及底隙的结论稳定，严禁夹角硬裁剪。"
+    }
+  ],
+  "probes": [
+    {
+      "key": "05",
+      "engine": "SolverVBD",
+      "study": "",
+      "config_path": "bench/protocols/05.json",
+      "sha256": "42b96c8f803793247b123695262bbd687bc1c05812df02fc3a65388e2ffa20b6",
+      "source": "09c621d:tasks/franka-cable-clip/{wire_path.py,clip_physics.py,arm.py,verify.py,assets/taskboard}. 109 convex pieces extracted in the gate frame; no saved jaw-angle or rod state used.",
+      "representation": "70-node single chain represented by 69 capsules with ROD joints. First/last segment clamped. Commanded fork from path_height(t). Both gate flaps dynamic, gravity compensated; cable retains gravity. No filtering between wire and the gate. Only fixture-fixture pairs and rod self-pairs filtered.",
+      "nominal": {
+        "steps_per_s": 1200,
+        "duration_s": 2.85,
+        "iterations": 32,
+        "radius_m": 0.003535,
+        "EA_N": 100,
+        "kGA_N": 100,
+        "EI_Nm2": 0.0013,
+        "GJ_Nm2": 0.0013,
+        "rhoL_kg_m": 0.05,
+        "mu": 0,
+        "ke_N_m": 50000,
+        "gap_m": 0.0004,
+        "joint_ke_N_m": 1000000,
+        "joint_ka_Nm": 50,
+        "press": true,
+        "spring": 1,
+        "contact": true,
+        "limit_ke_Nm": 0.05,
+        "capacity": 2048
+      },
+      "variants": [
+        "nominal",
+        "half",
+        "stop",
+        "tool_off",
+        "no_spring",
+        "iter",
+        "soft_stop",
+        "stiff_stop",
+        "repeat"
+      ],
+      "windows_s": {
+        "press": [
+          0,
+          0.46
+        ],
+        "hold": [
+          0.46,
+          1.5
+        ],
+        "withdraw": [
+          1.5,
+          2.22
+        ],
+        "settled": [
+          2.6,
+          2.85
+        ]
+      },
+      "hypothesis": [
+        "Use joint-specific stiffness I*50 and damping I*14.1421. ROD shear equals EA. Rigid contact coefficients are numerical priors.",
+        "The original drive is a compensated arm; the prescribed motion here tests transmission into the free wire rather than actuator torque tracking. Other board hardware and plugs not in this model."
+      ],
+      "not_tested": [
+        "arm dynamics",
+        "plug extraction",
+        "production latch cycles",
+        "wire damage"
+      ],
+      "negative": "stop and tool_off must not insert. Return should weaken with no_spring. Negative case no geometry filters added to the wire.",
+      "sensitivity": "Provisional: half dt changes clear time by <=20 ms, pinch peak by <=15%, no guard or insertion class changes.",
+      "metrics_code": "bench/metrics_scene05.py",
+      "criteria": [
+        {
+          "id": "05-R01",
+          "group": "protocol",
+          "metric": "clamp_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-06,
+          "original_op": "<",
+          "original_threshold": 1e-05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/0",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R02",
+          "group": "protocol",
+          "metric": "length_m",
+          "op": ">=",
+          "threshold": 0.7500000000000001,
+          "original_op": ">",
+          "original_threshold": 0.75,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/1",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R03",
+          "group": "behavior",
+          "metric": "former_support_free_m",
+          "op": ">=",
+          "threshold": 0.0005000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.0005,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/2",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R04",
+          "group": "behavior",
+          "metric": "sequence",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/3",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R05",
+          "group": "behavior",
+          "metric": "passes_throat",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/4",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R06",
+          "group": "behavior",
+          "metric": "held_below",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/5",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R07",
+          "group": "behavior",
+          "metric": "closed_025",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/6",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R08",
+          "group": "behavior",
+          "metric": "after_release_s",
+          "op": ">=",
+          "threshold": 0.5000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.5,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/7",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R09",
+          "group": "behavior",
+          "metric": "retract_m",
+          "op": ">=",
+          "threshold": 0.08000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.08,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/8",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R10",
+          "group": "numerical_guard",
+          "metric": "final_base_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/9",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R11",
+          "group": "numerical_guard",
+          "metric": "min_base_gap_m",
+          "op": ">=",
+          "threshold": -0.0003534999999999999,
+          "original_op": ">",
+          "original_threshold": -0.0003535,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/10",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R12",
+          "group": "numerical_guard",
+          "metric": "peak_flap_deg",
+          "op": "<=",
+          "threshold": 92,
+          "original_op": "<=",
+          "original_threshold": 92,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/11",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R13",
+          "group": "numerical_guard",
+          "metric": "hinge_pivot_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/12",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R14",
+          "group": "numerical_guard",
+          "metric": "peak_jump",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/13",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-R15",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05.json#/rules/14",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "05p",
+      "engine": "SolverVBD",
+      "study": "",
+      "config_path": "bench/protocols/05p.json",
+      "sha256": "99f0338b2587bc02c1055d435f1e38fdf97ea668e22278085dd5fa09630c890b",
+      "source": "09c621d:tasks/franka-cable-clip/{wire_path.py,clip_physics.py,arm.py,verify.py,assets/taskboard}. 109 convex pieces extracted in the gate frame; no saved jaw-angle or rod state used. Alternative initial placement from scripts/clip_placement.py with all 69 segment lengths constrained.",
+      "representation": "70-node single chain represented by 69 capsules with ROD joints. First/last segment clamped. Commanded fork from path_height(t). Both gate flaps dynamic, gravity compensated; cable retains gravity. No filtering between wire and the gate. Only fixture-fixture pairs and rod self-pairs filtered. Place nodes 52..66 under the remote guide before t=0. Keep original structural rest pose and lengths unless specifically testing a reformed cable.",
+      "nominal": {
+        "steps_per_s": 1200,
+        "duration_s": 2.85,
+        "iterations": 32,
+        "radius_m": 0.003535,
+        "EA_N": 100,
+        "kGA_N": 100,
+        "EI_Nm2": 0.0013,
+        "GJ_Nm2": 0.0013,
+        "rhoL_kg_m": 0.05,
+        "mu": 0,
+        "ke_N_m": 50000,
+        "gap_m": 0.0004,
+        "joint_ke_N_m": 1000000,
+        "joint_ka_Nm": 50,
+        "press": true,
+        "spring": 1,
+        "contact": true,
+        "limit_ke_Nm": 0.05,
+        "capacity": 2048,
+        "place": true,
+        "reform": false
+      },
+      "variants": [
+        "nominal",
+        "hz2400",
+        "hz4800",
+        "hz9600",
+        "hz1200-strong",
+        "hz2400-strong",
+        "hz4800-strong",
+        "hz9600-strong",
+        "no-press",
+        "no-spring",
+        "original",
+        "reform",
+        "repeat"
+      ],
+      "windows_s": {
+        "press": [
+          0,
+          0.46
+        ],
+        "hold": [
+          0.46,
+          1.5
+        ],
+        "withdraw": [
+          1.5,
+          2.22
+        ],
+        "settled": [
+          2.6,
+          2.85
+        ]
+      },
+      "hypothesis": [
+        "Use joint-specific stiffness I*50 and damping I*14.1421. ROD shear equals EA. Rigid contact coefficients are numerical priors.",
+        "The original drive is a compensated arm; the prescribed motion here tests transmission into the free wire rather than actuator torque tracking. Other board hardware and plugs not in this model.",
+        "Only t=0 changes. Alternative cable follows an admissible path under the remote support with ≥0.20 mm clearance there. Integral lengths preserved. Original curvature retained except the explicit reform sensitivity. Not measured routing or prestress."
+      ],
+      "not_tested": [
+        "arm dynamics",
+        "plug extraction",
+        "production latch cycles",
+        "wire damage"
+      ],
+      "negative": "stop and tool_off must not insert. Return should weaken with no_spring. Negative case no geometry filters added to the wire. Added original configuration as a positive check of overlap detection and a separate changed rest-shape sensitivity.",
+      "sensitivity": "Provisional: half dt changes clear time by <=20 ms, pinch peak by <=15%, no guard or insertion class changes.",
+      "metrics_code": "bench/metrics_scene05p.py",
+      "criteria": [
+        {
+          "id": "05p-R01",
+          "group": "protocol",
+          "metric": "clamp_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-06,
+          "original_op": "<",
+          "original_threshold": 1e-05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/0",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R02",
+          "group": "protocol",
+          "metric": "length_m",
+          "op": ">=",
+          "threshold": 0.7500000000000001,
+          "original_op": ">",
+          "original_threshold": 0.75,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/1",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R03",
+          "group": "behavior",
+          "metric": "former_support_free_m",
+          "op": ">=",
+          "threshold": 0.0005000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.0005,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/2",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R04",
+          "group": "behavior",
+          "metric": "sequence",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/3",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R05",
+          "group": "behavior",
+          "metric": "passes_throat",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/4",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R06",
+          "group": "behavior",
+          "metric": "held_below",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/5",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R07",
+          "group": "behavior",
+          "metric": "closed_025",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/6",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R08",
+          "group": "behavior",
+          "metric": "after_release_s",
+          "op": ">=",
+          "threshold": 0.5000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.5,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/7",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R09",
+          "group": "behavior",
+          "metric": "retract_m",
+          "op": ">=",
+          "threshold": 0.08000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.08,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/8",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R10",
+          "group": "numerical_guard",
+          "metric": "final_base_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/9",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R11",
+          "group": "numerical_guard",
+          "metric": "min_base_gap_m",
+          "op": ">=",
+          "threshold": -0.0003534999999999999,
+          "original_op": ">",
+          "original_threshold": -0.0003535,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/10",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R12",
+          "group": "numerical_guard",
+          "metric": "peak_flap_deg",
+          "op": "<=",
+          "threshold": 92,
+          "original_op": "<=",
+          "original_threshold": 92,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/11",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R13",
+          "group": "numerical_guard",
+          "metric": "hinge_pivot_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/12",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R14",
+          "group": "numerical_guard",
+          "metric": "peak_jump",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/13",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R15",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/14",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R16",
+          "group": "protocol",
+          "metric": "requested_length_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-09,
+          "original_op": "<",
+          "original_threshold": 1e-08,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/15",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R17",
+          "group": "protocol",
+          "metric": "placement_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999997e-07,
+          "original_op": "<",
+          "original_threshold": 1e-06,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/16",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R18",
+          "group": "protocol",
+          "metric": "initial_gate_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999997e-07,
+          "original_op": "<",
+          "original_threshold": 1e-06,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/17",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R19",
+          "group": "protocol",
+          "metric": "clamp_initial_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999997e-07,
+          "original_op": "<",
+          "original_threshold": 1e-06,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/18",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R20",
+          "group": "numerical_guard",
+          "metric": "all_initial_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0.0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/19",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R21",
+          "group": "numerical_guard",
+          "metric": "initial_overlaps",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/20",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-R22",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p.json#/rules/21",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "05v",
+      "engine": "SolverVBD",
+      "study": "",
+      "config_path": "bench/protocols/05v.json",
+      "sha256": "6dca83c6423721507460ac69f33fae5f5545494dc77d7ab73763f2d2a0cbd1d4",
+      "source": "09c621d:tasks/franka-cable-clip/{wire_path.py,clip_physics.py,arm.py,verify.py,assets/taskboard}. 109 convex pieces extracted in the gate frame; no saved jaw-angle or rod state used. Alternative initial placement from scripts/clip_placement.py with all 69 segment lengths constrained.",
+      "representation": "70-node single chain represented by 69 capsules with ROD joints. First/last segment clamped. Commanded fork from path_height(t). Both gate flaps dynamic, gravity compensated; cable retains gravity. No filtering between wire and the gate. Only fixture-fixture pairs and rod self-pairs filtered. Place nodes 52..66 under the remote guide before t=0. The reformed cable uses this path to define material bend/twist rest rotations at every joint. The start is unchanged across the series. Only the first 12.8 mm of the prescribed approach are changed, retaining start/end positions and zero speed at the transition to rest. Original boundary can be selected separately.",
+      "nominal": {
+        "steps_per_s": 9600,
+        "duration_s": 2.85,
+        "iterations": 32,
+        "radius_m": 0.003535,
+        "EA_N": 100,
+        "kGA_N": 100,
+        "EI_Nm2": 0.0013,
+        "GJ_Nm2": 0.0013,
+        "rhoL_kg_m": 0.05,
+        "mu": 0,
+        "ke_N_m": 50000,
+        "gap_m": 0.0004,
+        "joint_ke_N_m": 1000000,
+        "joint_ka_Nm": 50,
+        "press": true,
+        "spring": 1,
+        "contact": true,
+        "limit_ke_Nm": 0.05,
+        "capacity": 2048,
+        "place": true,
+        "reform": true,
+        "rise": "quintic",
+        "approach_s": 0.105
+      },
+      "variants": [
+        "nominal",
+        "half",
+        "coarse",
+        "slow",
+        "original",
+        "no-press",
+        "no-spring"
+      ],
+      "windows_s": {
+        "press": [
+          0,
+          0.46
+        ],
+        "hold": [
+          0.46,
+          1.5
+        ],
+        "withdraw": [
+          1.5,
+          2.22
+        ],
+        "settled": [
+          2.6,
+          2.85
+        ]
+      },
+      "hypothesis": [
+        "Use joint-specific stiffness I*50 and damping I*14.1421. ROD shear equals EA. Rigid contact coefficients are numerical priors.",
+        "The original drive is a compensated arm; the prescribed motion here tests transmission into the free wire rather than actuator torque tracking. Other board hardware and plugs not in this model.",
+        "The length-preserving admissible routing is also the hypothetical zero-stress curve. This changes the initial elastic state. Do not claim this is the measured free shape of the original cable.",
+        "Initial approach speed vanishes with a quintic smooth step. Default 105 ms has a short pause until 150 ms. Slow variant uses the full 150 ms. Original position history retained from 150 ms onward."
+      ],
+      "not_tested": [
+        "arm dynamics",
+        "plug extraction",
+        "production latch cycles",
+        "wire damage"
+      ],
+      "negative": "no-press and no-spring should fail independent of the approach shape.",
+      "sensitivity": "Provisional: half dt changes clear time by <=20 ms, pinch peak by <=15%, no guard or insertion class changes.",
+      "metrics_code": "bench/metrics_scene05v.py",
+      "criteria": [
+        {
+          "id": "05v-R01",
+          "group": "protocol",
+          "metric": "clamp_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-06,
+          "original_op": "<",
+          "original_threshold": 1e-05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/0",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R02",
+          "group": "protocol",
+          "metric": "length_m",
+          "op": ">=",
+          "threshold": 0.7500000000000001,
+          "original_op": ">",
+          "original_threshold": 0.75,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/1",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R03",
+          "group": "behavior",
+          "metric": "former_support_free_m",
+          "op": ">=",
+          "threshold": 0.0005000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.0005,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/2",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R04",
+          "group": "behavior",
+          "metric": "sequence",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/3",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R05",
+          "group": "behavior",
+          "metric": "passes_throat",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/4",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R06",
+          "group": "behavior",
+          "metric": "held_below",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/5",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R07",
+          "group": "behavior",
+          "metric": "closed_025",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/6",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R08",
+          "group": "behavior",
+          "metric": "after_release_s",
+          "op": ">=",
+          "threshold": 0.5000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.5,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/7",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R09",
+          "group": "behavior",
+          "metric": "retract_m",
+          "op": ">=",
+          "threshold": 0.08000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.08,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/8",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R10",
+          "group": "numerical_guard",
+          "metric": "final_base_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/9",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R11",
+          "group": "numerical_guard",
+          "metric": "min_base_gap_m",
+          "op": ">=",
+          "threshold": -0.0003534999999999999,
+          "original_op": ">",
+          "original_threshold": -0.0003535,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/10",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R12",
+          "group": "numerical_guard",
+          "metric": "peak_flap_deg",
+          "op": "<=",
+          "threshold": 92,
+          "original_op": "<=",
+          "original_threshold": 92,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/11",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R13",
+          "group": "numerical_guard",
+          "metric": "hinge_pivot_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/12",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R14",
+          "group": "numerical_guard",
+          "metric": "peak_jump",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/13",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R15",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/14",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R16",
+          "group": "protocol",
+          "metric": "requested_length_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-09,
+          "original_op": "<",
+          "original_threshold": 1e-08,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/15",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R17",
+          "group": "protocol",
+          "metric": "placement_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999997e-07,
+          "original_op": "<",
+          "original_threshold": 1e-06,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/16",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R18",
+          "group": "protocol",
+          "metric": "initial_gate_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999997e-07,
+          "original_op": "<",
+          "original_threshold": 1e-06,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/17",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R19",
+          "group": "protocol",
+          "metric": "clamp_initial_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999997e-07,
+          "original_op": "<",
+          "original_threshold": 1e-06,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/18",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R20",
+          "group": "numerical_guard",
+          "metric": "all_initial_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0.0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/19",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R21",
+          "group": "numerical_guard",
+          "metric": "initial_overlaps",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/20",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05v-R22",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05v.json#/rules/21",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "05",
+      "engine": "SolverVBD",
+      "study": "-stage3",
+      "config_path": "bench/protocols/05-stage3.json",
+      "sha256": "b00f3c56ad5f24a79ca2083940a6bb4abccb16f6b99acdf23d6c2a5b0b90d04c",
+      "source": "09c621d:tasks/franka-cable-clip/{wire_path.py,clip_physics.py,arm.py,verify.py,assets/taskboard}. 109 convex pieces extracted in the gate frame; no saved jaw-angle or rod state used.",
+      "representation": "70-node single chain represented by 69 capsules with ROD joints. First/last segment clamped. Commanded fork from path_height(t). Both gate flaps dynamic, gravity compensated; cable retains gravity. No filtering between wire and the gate. Only fixture-fixture pairs and rod self-pairs filtered.",
+      "nominal": {
+        "steps_per_s": 1200,
+        "duration_s": 2.85,
+        "iterations": 32,
+        "radius_m": 0.003535,
+        "EA_N": 100,
+        "kGA_N": 100,
+        "EI_Nm2": 0.0013,
+        "GJ_Nm2": 0.0013,
+        "rhoL_kg_m": 0.05,
+        "mu": 0,
+        "ke_N_m": 50000,
+        "gap_m": 0.0004,
+        "joint_ke_N_m": 1000000,
+        "joint_ka_Nm": 50,
+        "press": true,
+        "spring": 1,
+        "contact": true,
+        "limit_ke_Nm": 0.05,
+        "capacity": 2048
+      },
+      "variants": [
+        "nominal",
+        "hz2400-i64",
+        "hz4800-i32",
+        "hz4800-i64",
+        "hz9600-i32",
+        "hz9600-i64",
+        "hz4800-no-press",
+        "hz4800-free",
+        "hz4800-rpt",
+        "hz2400-limit10",
+        "hz4800-limit10",
+        "hz9600-limit10",
+        "hz2400-limit20",
+        "hz4800-limit20",
+        "hz9600-limit20",
+        "hz2400-limit100",
+        "hz4800-limit100",
+        "hz9600-limit100"
+      ],
+      "windows_s": {
+        "press": [
+          0,
+          0.46
+        ],
+        "hold": [
+          0.46,
+          1.5
+        ],
+        "withdraw": [
+          1.5,
+          2.22
+        ],
+        "settled": [
+          2.6,
+          2.85
+        ]
+      },
+      "hypothesis": [
+        "Use joint-specific stiffness I*50 and damping I*14.1421. ROD shear equals EA. Rigid contact coefficients are numerical priors.",
+        "The original drive is a compensated arm; the prescribed motion here tests transmission into the free wire rather than actuator torque tracking. Other board hardware and plugs not in this model."
+      ],
+      "not_tested": [
+        "arm dynamics",
+        "plug extraction",
+        "production latch cycles",
+        "wire damage"
+      ],
+      "negative": "stop and tool_off must not insert. Return should weaken with no_spring. Negative case no geometry filters added to the wire.",
+      "sensitivity": "Provisional: half dt changes clear time by <=20 ms, pinch peak by <=15%, no guard or insertion class changes.",
+      "metrics_code": "bench/metrics_scene05.py",
+      "criteria": [
+        {
+          "id": "05-stage3-R01",
+          "group": "protocol",
+          "metric": "clamp_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-06,
+          "original_op": "<",
+          "original_threshold": 1e-05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/0",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R02",
+          "group": "protocol",
+          "metric": "length_m",
+          "op": ">=",
+          "threshold": 0.7500000000000001,
+          "original_op": ">",
+          "original_threshold": 0.75,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/1",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R03",
+          "group": "behavior",
+          "metric": "former_support_free_m",
+          "op": ">=",
+          "threshold": 0.0005000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.0005,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/2",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R04",
+          "group": "behavior",
+          "metric": "sequence",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/3",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R05",
+          "group": "behavior",
+          "metric": "passes_throat",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/4",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R06",
+          "group": "behavior",
+          "metric": "held_below",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/5",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R07",
+          "group": "behavior",
+          "metric": "closed_025",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/6",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R08",
+          "group": "behavior",
+          "metric": "after_release_s",
+          "op": ">=",
+          "threshold": 0.5000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.5,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/7",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R09",
+          "group": "behavior",
+          "metric": "retract_m",
+          "op": ">=",
+          "threshold": 0.08000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.08,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/8",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R10",
+          "group": "numerical_guard",
+          "metric": "final_base_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/9",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R11",
+          "group": "numerical_guard",
+          "metric": "min_base_gap_m",
+          "op": ">=",
+          "threshold": -0.0003534999999999999,
+          "original_op": ">",
+          "original_threshold": -0.0003535,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/10",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R12",
+          "group": "numerical_guard",
+          "metric": "peak_flap_deg",
+          "op": "<=",
+          "threshold": 92,
+          "original_op": "<=",
+          "original_threshold": 92,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/11",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R13",
+          "group": "numerical_guard",
+          "metric": "hinge_pivot_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/12",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R14",
+          "group": "numerical_guard",
+          "metric": "peak_jump",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/13",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        },
+        {
+          "id": "05-stage3-R15",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05-stage3.json#/rules/14",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "05p",
+      "engine": "SolverVBD",
+      "study": "-band",
+      "config_path": "bench/protocols/05p-band.json",
+      "sha256": "15081fb607d5f061191fd580c5df3fbad75680514c7b5e02c4ee2ecb563cac81",
+      "source": "09c621d:tasks/franka-cable-clip/{wire_path.py,clip_physics.py,arm.py,verify.py,assets/taskboard}. 109 convex pieces extracted in the gate frame; no saved jaw-angle or rod state used. Alternative initial placement from scripts/clip_placement.py with all 69 segment lengths constrained.",
+      "representation": "70-node single chain represented by 69 capsules with ROD joints. First/last segment clamped. Commanded fork from path_height(t). Both gate flaps dynamic, gravity compensated; cable retains gravity. No filtering between wire and the gate. Only fixture-fixture pairs and rod self-pairs filtered. Place nodes 52..66 under the remote guide before t=0. The reformed cable uses this path to define material bend/twist rest rotations at every joint. The start is unchanged across the series.",
+      "nominal": {
+        "steps_per_s": 19200,
+        "duration_s": 2.85,
+        "iterations": 32,
+        "radius_m": 0.003535,
+        "EA_N": 100,
+        "kGA_N": 100,
+        "EI_Nm2": 0.0013,
+        "GJ_Nm2": 0.0013,
+        "rhoL_kg_m": 0.05,
+        "mu": 0,
+        "ke_N_m": 50000,
+        "gap_m": 0.0004,
+        "joint_ke_N_m": 1000000,
+        "joint_ka_Nm": 50,
+        "press": true,
+        "spring": 1,
+        "contact": true,
+        "limit_ke_Nm": 0.05,
+        "capacity": 2048,
+        "place": true,
+        "reform": true
+      },
+      "variants": [
+        "nominal",
+        "half",
+        "it",
+        "low-contact",
+        "high-contact"
+      ],
+      "windows_s": {
+        "press": [
+          0,
+          0.46
+        ],
+        "hold": [
+          0.46,
+          1.5
+        ],
+        "withdraw": [
+          1.5,
+          2.22
+        ],
+        "settled": [
+          2.6,
+          2.85
+        ]
+      },
+      "hypothesis": [
+        "Use joint-specific stiffness I*50 and damping I*14.1421. ROD shear equals EA. Rigid contact coefficients are numerical priors.",
+        "The original drive is a compensated arm; the prescribed motion here tests transmission into the free wire rather than actuator torque tracking. Other board hardware and plugs not in this model.",
+        "The length-preserving admissible routing is also the hypothetical zero-stress curve. This changes the initial elastic state. Do not claim this is the measured free shape of the original cable."
+      ],
+      "not_tested": [
+        "arm dynamics",
+        "plug extraction",
+        "production latch cycles",
+        "wire damage"
+      ],
+      "negative": "stop and tool_off must not insert. Return should weaken with no_spring. Negative case no geometry filters added to the wire. Added original configuration as a positive check of overlap detection and a separate changed rest-shape sensitivity.",
+      "sensitivity": "Provisional: half dt changes clear time by <=20 ms, pinch peak by <=15%, no guard or insertion class changes.",
+      "metrics_code": "bench/metrics_scene05p.py",
+      "criteria": [
+        {
+          "id": "05p-band-R01",
+          "group": "protocol",
+          "metric": "clamp_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-06,
+          "original_op": "<",
+          "original_threshold": 1e-05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/0",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R02",
+          "group": "protocol",
+          "metric": "length_m",
+          "op": ">=",
+          "threshold": 0.7500000000000001,
+          "original_op": ">",
+          "original_threshold": 0.75,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/1",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R03",
+          "group": "behavior",
+          "metric": "former_support_free_m",
+          "op": ">=",
+          "threshold": 0.0005000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.0005,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/2",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R04",
+          "group": "behavior",
+          "metric": "sequence",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/3",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R05",
+          "group": "behavior",
+          "metric": "passes_throat",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/4",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R06",
+          "group": "behavior",
+          "metric": "held_below",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/5",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R07",
+          "group": "behavior",
+          "metric": "closed_025",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/6",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R08",
+          "group": "behavior",
+          "metric": "after_release_s",
+          "op": ">=",
+          "threshold": 0.5000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.5,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/7",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R09",
+          "group": "behavior",
+          "metric": "retract_m",
+          "op": ">=",
+          "threshold": 0.08000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.08,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/8",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R10",
+          "group": "numerical_guard",
+          "metric": "final_base_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/9",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R11",
+          "group": "numerical_guard",
+          "metric": "min_base_gap_m",
+          "op": ">=",
+          "threshold": -0.0003534999999999999,
+          "original_op": ">",
+          "original_threshold": -0.0003535,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/10",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R12",
+          "group": "numerical_guard",
+          "metric": "peak_flap_deg",
+          "op": "<=",
+          "threshold": 92,
+          "original_op": "<=",
+          "original_threshold": 92,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/11",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R13",
+          "group": "numerical_guard",
+          "metric": "hinge_pivot_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/12",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R14",
+          "group": "numerical_guard",
+          "metric": "peak_jump",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/13",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R15",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/14",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R16",
+          "group": "protocol",
+          "metric": "requested_length_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-09,
+          "original_op": "<",
+          "original_threshold": 1e-08,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/15",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R17",
+          "group": "protocol",
+          "metric": "placement_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999997e-07,
+          "original_op": "<",
+          "original_threshold": 1e-06,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/16",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R18",
+          "group": "protocol",
+          "metric": "initial_gate_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999997e-07,
+          "original_op": "<",
+          "original_threshold": 1e-06,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/17",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R19",
+          "group": "protocol",
+          "metric": "clamp_initial_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999997e-07,
+          "original_op": "<",
+          "original_threshold": 1e-06,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/18",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R20",
+          "group": "numerical_guard",
+          "metric": "all_initial_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0.0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/19",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R21",
+          "group": "numerical_guard",
+          "metric": "initial_overlaps",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/20",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-band-R22",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-band.json#/rules/21",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "05p",
+      "engine": "SolverVBD",
+      "study": "-rest",
+      "config_path": "bench/protocols/05p-rest.json",
+      "sha256": "e88c9c5c6fe079959c68dd368ba90e616af94744cfc918392488c33f239e36d6",
+      "source": "09c621d:tasks/franka-cable-clip/{wire_path.py,clip_physics.py,arm.py,verify.py,assets/taskboard}. 109 convex pieces extracted in the gate frame; no saved jaw-angle or rod state used. Alternative initial placement from scripts/clip_placement.py with all 69 segment lengths constrained.",
+      "representation": "70-node single chain represented by 69 capsules with ROD joints. First/last segment clamped. Commanded fork from path_height(t). Both gate flaps dynamic, gravity compensated; cable retains gravity. No filtering between wire and the gate. Only fixture-fixture pairs and rod self-pairs filtered. Place nodes 52..66 under the remote guide before t=0. The reformed cable uses this path to define material bend/twist rest rotations at every joint. The start is unchanged across the series.",
+      "nominal": {
+        "steps_per_s": 4800,
+        "duration_s": 2.85,
+        "iterations": 32,
+        "radius_m": 0.003535,
+        "EA_N": 100,
+        "kGA_N": 100,
+        "EI_Nm2": 0.0013,
+        "GJ_Nm2": 0.0013,
+        "rhoL_kg_m": 0.05,
+        "mu": 0,
+        "ke_N_m": 50000,
+        "gap_m": 0.0004,
+        "joint_ke_N_m": 1000000,
+        "joint_ka_Nm": 50,
+        "press": true,
+        "spring": 1,
+        "contact": true,
+        "limit_ke_Nm": 0.05,
+        "capacity": 2048,
+        "place": true,
+        "reform": true
+      },
+      "variants": [
+        "nominal",
+        "half",
+        "coarse",
+        "it",
+        "it-half",
+        "stop",
+        "stop-half",
+        "stop-it",
+        "stop-it-half",
+        "no-press",
+        "no-spring",
+        "no-tool"
+      ],
+      "windows_s": {
+        "press": [
+          0,
+          0.46
+        ],
+        "hold": [
+          0.46,
+          1.5
+        ],
+        "withdraw": [
+          1.5,
+          2.22
+        ],
+        "settled": [
+          2.6,
+          2.85
+        ]
+      },
+      "hypothesis": [
+        "Use joint-specific stiffness I*50 and damping I*14.1421. ROD shear equals EA. Rigid contact coefficients are numerical priors.",
+        "The original drive is a compensated arm; the prescribed motion here tests transmission into the free wire rather than actuator torque tracking. Other board hardware and plugs not in this model.",
+        "The length-preserving admissible routing is also the hypothetical zero-stress curve. This changes the initial elastic state. Do not claim this is the measured free shape of the original cable."
+      ],
+      "not_tested": [
+        "arm dynamics",
+        "plug extraction",
+        "production latch cycles",
+        "wire damage"
+      ],
+      "negative": "stop and tool_off must not insert. Return should weaken with no_spring. Negative case no geometry filters added to the wire. Added original configuration as a positive check of overlap detection and a separate changed rest-shape sensitivity.",
+      "sensitivity": "Provisional: half dt changes clear time by <=20 ms, pinch peak by <=15%, no guard or insertion class changes.",
+      "metrics_code": "bench/metrics_scene05p.py",
+      "criteria": [
+        {
+          "id": "05p-rest-R01",
+          "group": "protocol",
+          "metric": "clamp_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-06,
+          "original_op": "<",
+          "original_threshold": 1e-05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/0",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R02",
+          "group": "protocol",
+          "metric": "length_m",
+          "op": ">=",
+          "threshold": 0.7500000000000001,
+          "original_op": ">",
+          "original_threshold": 0.75,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/1",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R03",
+          "group": "behavior",
+          "metric": "former_support_free_m",
+          "op": ">=",
+          "threshold": 0.0005000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.0005,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/2",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R04",
+          "group": "behavior",
+          "metric": "sequence",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/3",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R05",
+          "group": "behavior",
+          "metric": "passes_throat",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/4",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R06",
+          "group": "behavior",
+          "metric": "held_below",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/5",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R07",
+          "group": "behavior",
+          "metric": "closed_025",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/6",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R08",
+          "group": "behavior",
+          "metric": "after_release_s",
+          "op": ">=",
+          "threshold": 0.5000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.5,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/7",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R09",
+          "group": "behavior",
+          "metric": "retract_m",
+          "op": ">=",
+          "threshold": 0.08000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.08,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/8",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R10",
+          "group": "numerical_guard",
+          "metric": "final_base_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/9",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R11",
+          "group": "numerical_guard",
+          "metric": "min_base_gap_m",
+          "op": ">=",
+          "threshold": -0.0003534999999999999,
+          "original_op": ">",
+          "original_threshold": -0.0003535,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/10",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R12",
+          "group": "numerical_guard",
+          "metric": "peak_flap_deg",
+          "op": "<=",
+          "threshold": 92,
+          "original_op": "<=",
+          "original_threshold": 92,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/11",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R13",
+          "group": "numerical_guard",
+          "metric": "hinge_pivot_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/12",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R14",
+          "group": "numerical_guard",
+          "metric": "peak_jump",
+          "op": "<=",
+          "threshold": 0.09999999999999999,
+          "original_op": "<",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/13",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R15",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/14",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R16",
+          "group": "protocol",
+          "metric": "requested_length_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-09,
+          "original_op": "<",
+          "original_threshold": 1e-08,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/15",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R17",
+          "group": "protocol",
+          "metric": "placement_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999997e-07,
+          "original_op": "<",
+          "original_threshold": 1e-06,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/16",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R18",
+          "group": "protocol",
+          "metric": "initial_gate_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999997e-07,
+          "original_op": "<",
+          "original_threshold": 1e-06,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/17",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R19",
+          "group": "protocol",
+          "metric": "clamp_initial_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999997e-07,
+          "original_op": "<",
+          "original_threshold": 1e-06,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/18",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R20",
+          "group": "numerical_guard",
+          "metric": "all_initial_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0.0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/19",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R21",
+          "group": "numerical_guard",
+          "metric": "initial_overlaps",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/20",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        },
+        {
+          "id": "05p-rest-R22",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/05p-rest.json#/rules/21",
+            "scope": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。"
+          }
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "time_base": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+    "coordinates": "局部工装基准和正方向见阶段、读数与对应实现。长度、质量、力和时间默认 m、kg、N、s，带 deg 或 mm 时按显式单位。刚体四元数 xyzw。",
+    "force_convention": "每路力先明确施加方和受力方。接触对按同一观测边合成。位置命令、关节目标、接触反力与推断量分列，零时刻没有接触积分。",
+    "rule_scope": "每份台架只按自身 criteria 判分。original_op 保留严格开区间，op 对浮点数使用相邻可表示边界，未知阈值一律待定。负对照按主任务判失败可能是正确结果。完整任务以 acceptance 另验。",
+    "parameter_policy": "来源程序和初态是演示先验，碰撞皮层、间距、罚刚度、迭代和扫参网格均为试验设计。未经实物测量不得改写为实测参数。模型缺陷与传感器误差不得由调参相互抵消。",
+    "calibration_policy": "先几何与单位、质量和工具，再静态、本构与接触，最后速率和耦合。只在拟合集上选参数，按整件与工况分组留出，冻结参数后再确认。缺实物证据时只能给出计算检验或同源参照误差。",
+    "measurement_policy": "channels 是建议采购或采集的信号和起步采样率。接触峰值先做带宽试验，记录实际采样、校准和同步误差。缺测填空并标记，绝不补零。单一接触统计量不可替代完整任务。"
+  },
+  "references": [
+    {
+      "title": "Guden 弹簧铰链力矩说明",
+      "url": "https://www.guden.com/notes/spring-hinge-torque",
+      "scope": "用于区分回位弹簧与铰链摩擦，对应的角度–力矩关系需实测。"
+    },
+    {
+      "title": "Franka Research 3 操作手册，关节扭矩传感器",
+      "url": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+      "scope": "说明关节扭矩传感和标定背景。不能从关节读数直接获得多接触点独立反力。"
+    },
+    {
+      "title": "原案例说明与实现",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-cable-clip",
+      "scope": "该版本正好九项。这里的数字和模型属于原仿真。"
+    },
+    {
+      "title": "wire_path.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-cable-clip/wire_path.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "run.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-cable-clip/run.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "clip_physics.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-cable-clip/clip_physics.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "arm.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-cable-clip/arm.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "verify.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-cable-clip/verify.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "README.md",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-cable-clip/README.md",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "evidence/summary.json",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-cable-clip/evidence/summary.json",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "Newton v1.9.0 正式版",
+      "url": "https://github.com/newton-physics/newton/releases/tag/v1.9.0",
+      "scope": "代码、安装版本和设备运行采用同一正式标签。"
+    },
+    {
+      "title": "VBD 求解器说明",
+      "url": "https://github.com/newton-physics/newton/blob/56dd2bfd51de05685693de631222687bfb5676ea/docs/solvers/vbd.rst",
+      "scope": "刚体、杆、三角壳、四面体和接触的能力及边界。"
+    },
+    {
+      "title": "求解器观测接口",
+      "url": "https://github.com/newton-physics/newton/blob/56dd2bfd51de05685693de631222687bfb5676ea/docs/concepts/solver_observables.rst",
+      "scope": "接触力方向、行号布局和残差量纲。"
+    }
+  ],
+  "evidence_path": "cases/C05/evidence.json",
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0
+  }
+}

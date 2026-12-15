@@ -1,0 +1,48 @@
+{
+  "case_id": "MNT-09",
+  "protocol": "09-fine",
+  "base_variant": "nominal",
+  "purpose": "按合盖和开盖对照。detent 是原力矩函数倍数，另测预压力与扭矩回线。",
+  "candidates": [
+    {
+      "label": "P1",
+      "parameters": {
+        "detent": 0.8
+      }
+    },
+    {
+      "label": "P2",
+      "parameters": {
+        "detent": 1.0
+      }
+    },
+    {
+      "label": "P3",
+      "parameters": {
+        "detent": 1.2
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "label": "close",
+      "split": "fit",
+      "inputs": {
+        "press": true
+      }
+    },
+    {
+      "label": "open",
+      "split": "holdout",
+      "inputs": {
+        "press": false
+      }
+    }
+  ],
+  "signals": [
+    "min_depth_m",
+    "lid_angle_deg",
+    "lid_sheet_z_N",
+    "left_pair_x_N"
+  ]
+}

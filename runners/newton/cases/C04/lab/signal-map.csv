@@ -1,0 +1,7 @@
+﻿probe,signal,unit,simulation_column,scope_zh
+04,feed_m,m,,左端驱动点并非实测放线量。
+04,left_terminal_x_m,m,raw/left_terminal_x_m,由实际位姿重建左侧首段起点，包含球铰误差。
+04,load_1_N,N,load_1_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+04,load_2_N,N,load_2_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+04,load_3_N,N,load_3_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+04,out_of_plane_m,m,out_of_plane_m,同名列。按采样定义核对正方向、工装坐标和时间零点。

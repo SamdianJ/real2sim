@@ -1,0 +1,7 @@
+﻿trial_id,specimen_id,condition,split,source_kind,signal,unit,time_s,value,sigma,valid,instrument_id,calibration_ref,sync_uncertainty_s
+,,,,,gap_max_m,m,,,,,,,
+,,,,,axial_N,N,,,,,,,
+,,,,,min_grip_N,N,,,,,,,
+,,,,,slip_m,m,,,,,,,
+,,,,,bow_m,m,,,,,,,
+,,,,,shortening_m,m,,,,,,,

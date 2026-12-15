@@ -1,0 +1,7 @@
+﻿key,label,unit,instrument,proposed_min_hz,definition
+slider_m,Slider arc length,m,Calibrated stereo or seam encoder,500,Signed projection onto the track centerline. Zero the bag and coupon independently.
+pull_N,Tangential traction,N,Six-axis load cell with pose,2000,"Project tab force onto the local tangent, positive along increasing arc. Exclude stop load and correct for tab inertia when comparing to rig drive. Store total magnitude and pad normals separately."
+sites,Engaged sites,count,Close-up or tomographic inspection,500,Inspect overlap with both adjacent shoulders at 51 bag sites or 13 coupon sites. Mark hidden sites missing.
+opening_deg,Mouth angle,deg,Rim markers and angular measurement,240,Equivalent rim angle relative to the bag floor.
+vial_bottom_z_m,Bottle base height,m,Multiview markers,240,Recover the bottom center from bottle pose. Cap height alone is insufficient.
+floor_N,Floor support,N,Separate thin force plate,1000,Tare the empty bag. Up is positive. Separate stand loads.

@@ -1,0 +1,176 @@
+{
+  "id": "02c",
+  "rev": 1,
+  "kind": "mechanism_coupon",
+  "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+  "source": "09c621d:tasks/cola-pour-bimanual/evidence/episode.npz (rest shape and fill only). Upstream newton/examples/multiphysics/example_vbd_mpm_coupled_solver.py.",
+  "nominal": {
+    "E_Pa": 1400000000,
+    "nu": 0.36,
+    "thick_m": 0.0007,
+    "rho_kg_m3": 1380,
+    "gamma_s": 3200,
+    "bend_scale": 1.0,
+    "steps_per_s": 400,
+    "duration_s": 0.4,
+    "iterations": 32,
+    "mpm_iterations": 50,
+    "tolerance": 0.001,
+    "proxy_iterations": 1,
+    "spacing_m": 0.0042,
+    "density_kg_m3": 1030.0,
+    "voxel_m": 0.0126,
+    "viscosity": 0.0,
+    "recovery_s": 0.025,
+    "skin_m": 0.00035,
+    "wall_mu": 0.0,
+    "mass_scale": 1.0,
+    "press_N": 0.0,
+    "base_cap": true,
+    "reverse": false,
+    "feedback": true
+  },
+  "motion": "Original VBD bottle shell (96 fixed, 240 moving vertices), flat fixed base triangles and open neck. Mesh MPM boundary oriented toward the fluid. No rigid carrier rotation, no moving cap. Compare two-way dynamics against an intercept disabling feedback. No capture or recentering.",
+  "variations": {
+    "one-way": {
+      "feedback": false
+    },
+    "press": {
+      "press_N": 4.0
+    },
+    "press-one-way": {
+      "press_N": 4.0,
+      "feedback": false
+    },
+    "half": {
+      "steps_per_s": 800
+    },
+    "press-half": {
+      "press_N": 4.0,
+      "steps_per_s": 800
+    },
+    "no-base": {
+      "base_cap": false
+    },
+    "no-skin": {
+      "skin_m": 0.0
+    },
+    "no-recovery": {
+      "recovery_s": null
+    },
+    "no-drag": {
+      "gamma_s": 0.0
+    },
+    "repeat": {}
+  },
+  "design_assumptions": [
+    "Original side wall triangulation. Additional fixed floor of 22 triangles. Mobility relative to a fixed neck/base. Inward MPM normals, explicit open top.",
+    "MPM mass is exactly 3973 × 1030 × (4.2 mm)^3. VBD wall uses the same velocity-damping mass treatment as the isolated shell. No static pressure term.",
+    "The input press test uses equal opposite 4 N distributed over two small regions. Its amplitude is a diagnostic load, independent of the legacy fingertip readings."
+  ],
+  "windows_s": {
+    "settle": [
+      0,
+      0.1
+    ],
+    "press": [
+      0.1,
+      0.32
+    ],
+    "late": [
+      0.32,
+      0.4
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "n_water",
+      "==",
+      3973
+    ],
+    [
+      "protocol",
+      "fixed_error_m",
+      "<",
+      1e-07
+    ],
+    [
+      "behavior",
+      "max_leak_count",
+      "==",
+      0
+    ],
+    [
+      "behavior",
+      "support_relative_error",
+      "<=",
+      0.1
+    ],
+    [
+      "behavior",
+      "mean_applied_over_water_weight",
+      ">",
+      0.8
+    ],
+    [
+      "behavior",
+      "mobile_vertex_transfer_N",
+      ">",
+      0.001
+    ],
+    [
+      "numerical_guard",
+      "liquid_impulse_defect",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "harvest_defect",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "lagged_transfer_defect",
+      "<",
+      0.01
+    ],
+    [
+      "numerical_guard",
+      "late_level_change_m",
+      "<",
+      0.0084
+    ],
+    [
+      "numerical_guard",
+      "area_ratio_min",
+      ">",
+      0.2
+    ],
+    [
+      "numerical_guard",
+      "orientation_min",
+      ">",
+      0
+    ],
+    [
+      "numerical_guard",
+      "max_particle_one_step_m",
+      "<",
+      0.0042
+    ]
+  ],
+  "rule_source": "耦合先查逐步总冲量、实际回写和壁面变形。按瓶口以下分片线性内壁交点加 0.2 mm 公差查泄漏。重量和冲量误差 10%、回写误差 1% 与液面两粒距均为台架工程筛查。",
+  "sensitivity_screen": "Keep static load, lagged transfer and mass closure under half dt. Compare with same wall inputs and no feedback.",
+  "negative": "Disable feedback after recording the MPM harvest. Zero applied wall transfer must not pass two-way criteria. Remove the floor as a separate leak test.",
+  "not_tested": [
+    "moving bottle carrier",
+    "hand contact",
+    "rotation and pouring",
+    "thread",
+    "real material",
+    "full interface work convergence"
+  ]
+}

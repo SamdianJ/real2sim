@@ -1,0 +1,280 @@
+{
+  "case": "C01",
+  "id": "01a",
+  "source_sha256": "1f376ed572c2ad0cda4e0665cba6f46e43382a6b668fdce0d5b99730940bd920",
+  "solver": "SolverVBD + local area adapter",
+  "representation": "27 dynamic teeth with raised welt on two elastic stitched rails, five-part dynamic slider with 6-DOF compliant drive. Applied transverse loads and spring forces, gravity off as in source. No lock constraints. Independent directional P1Q3 per triangle, paired half area, closest point on closed opposing mesh, first-order contact planes held over one VBD step. VBD cached contact stiffness overridden per row. No change to saved trajectories.",
+  "nominal": {
+    "steps_per_s": 1000,
+    "duration_s": 2.6,
+    "iterations": 32,
+    "mu": 0.08,
+    "gap_m": 0.0002,
+    "margin_m": 1.5e-05,
+    "kd_Ns_m": 0.0,
+    "proof_N": 0.06,
+    "tape_ky_scale": 1.0,
+    "pull_limit_N": 7.0,
+    "plain": false,
+    "tooth_contact": true,
+    "capacity": 8192,
+    "per_body": 2048,
+    "area_k_N_m3": 600000000.0,
+    "gate": 0.08,
+    "tooth_subdiv": 0,
+    "tool_subdiv": 0
+  },
+  "variants": [
+    "nominal",
+    "half",
+    "quarter",
+    "iter",
+    "plain",
+    "no_teeth",
+    "no_pull",
+    "mu0",
+    "no-margin",
+    "low",
+    "high",
+    "repeat",
+    "tooth-fine",
+    "tooth-tool-fine",
+    "fine-half"
+  ],
+  "windows_s": {
+    "forward": [
+      0.06,
+      1.06
+    ],
+    "proof": [
+      1.22,
+      1.36
+    ],
+    "reverse": [
+      1.43,
+      2.43
+    ],
+    "free": [
+      2.52,
+      2.6
+    ]
+  },
+  "rules": [
+    {
+      "id": "01a-R01",
+      "group": "protocol",
+      "metric": "initial_engaged",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01a-R02",
+      "group": "protocol",
+      "metric": "proof_ok",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "01a-R03",
+      "group": "behavior",
+      "metric": "drop_m",
+      "original_op": ">",
+      "original_threshold": 0.04,
+      "op": ">=",
+      "threshold": 0.04000000000000001
+    },
+    {
+      "id": "01a-R04",
+      "group": "behavior",
+      "metric": "heading_deg",
+      "original_op": ">",
+      "original_threshold": 85,
+      "op": ">=",
+      "threshold": 85.00000000000001
+    },
+    {
+      "id": "01a-R05",
+      "group": "behavior",
+      "metric": "heading_deg",
+      "original_op": "<",
+      "original_threshold": 95,
+      "op": "<=",
+      "threshold": 94.99999999999999
+    },
+    {
+      "id": "01a-R06",
+      "group": "behavior",
+      "metric": "roll_deg",
+      "original_op": ">",
+      "original_threshold": 15,
+      "op": ">=",
+      "threshold": 15.000000000000002
+    },
+    {
+      "id": "01a-R07",
+      "group": "behavior",
+      "metric": "roll_deg",
+      "original_op": "<",
+      "original_threshold": 25,
+      "op": "<=",
+      "threshold": 24.999999999999996
+    },
+    {
+      "id": "01a-R08",
+      "group": "behavior",
+      "metric": "max_track_error_m",
+      "original_op": "<",
+      "original_threshold": 0.0015,
+      "op": "<=",
+      "threshold": 0.0014999999999999998
+    },
+    {
+      "id": "01a-R09",
+      "group": "behavior",
+      "metric": "min_exit_m",
+      "original_op": ">",
+      "original_threshold": 0.014,
+      "op": ">=",
+      "threshold": 0.014000000000000002
+    },
+    {
+      "id": "01a-R10",
+      "group": "behavior",
+      "metric": "slider_hold_peak_N",
+      "original_op": "<",
+      "original_threshold": 0.002,
+      "op": "<=",
+      "threshold": 0.0019999999999999996
+    },
+    {
+      "id": "01a-R11",
+      "group": "behavior",
+      "metric": "min_peak_insertion_m",
+      "original_op": ">",
+      "original_threshold": 0.00015,
+      "op": ">=",
+      "threshold": 0.00015000000000000001
+    },
+    {
+      "id": "01a-R12",
+      "group": "behavior",
+      "metric": "min_hold",
+      "original_op": "==",
+      "original_threshold": 13,
+      "op": "==",
+      "threshold": 13
+    },
+    {
+      "id": "01a-R13",
+      "group": "behavior",
+      "metric": "weakest_mean_N",
+      "original_op": ">",
+      "original_threshold": 0.009,
+      "op": ">=",
+      "threshold": 0.009000000000000001
+    },
+    {
+      "id": "01a-R14",
+      "group": "behavior",
+      "metric": "close_order",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "01a-R15",
+      "group": "behavior",
+      "metric": "open_order",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "01a-R16",
+      "group": "behavior",
+      "metric": "max_late",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01a-R17",
+      "group": "behavior",
+      "metric": "late_cross_m",
+      "original_op": "<",
+      "original_threshold": -0.0002,
+      "op": "<=",
+      "threshold": -0.00020000000000000004
+    },
+    {
+      "id": "01a-R18",
+      "group": "behavior",
+      "metric": "return_error_m",
+      "original_op": "<",
+      "original_threshold": 0.001,
+      "op": "<=",
+      "threshold": 0.0009999999999999998
+    },
+    {
+      "id": "01a-R19",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01a-R20",
+      "group": "numerical_guard",
+      "metric": "list_overflow",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01a-R21",
+      "group": "numerical_guard",
+      "metric": "hold_defect_over_proof",
+      "original_op": "<",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.09999999999999999
+    },
+    {
+      "id": "01a-R22",
+      "group": "numerical_guard",
+      "metric": "max_tooth_step_m",
+      "original_op": "<",
+      "original_threshold": 0.001,
+      "op": "<=",
+      "threshold": 0.0009999999999999998
+    },
+    {
+      "id": "01a-R23",
+      "group": "numerical_guard",
+      "metric": "force_pair_error_N",
+      "original_op": "<",
+      "original_threshold": 0.0001,
+      "op": "<=",
+      "threshold": 9.999999999999999e-05
+    },
+    {
+      "id": "01a-R24",
+      "group": "numerical_guard",
+      "metric": "area_override_failures",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    }
+  ]
+}

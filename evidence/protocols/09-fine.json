@@ -1,0 +1,264 @@
+{
+  "case": "C09",
+  "id": "09-fine",
+  "source_sha256": "a98bc928eec74f347a8efb703465c111d2fd367e5370fd46fb9797e5e073031a",
+  "solver": "SolverVBD",
+  "representation": "Robot finger sphere paths prescribed, with an optional lower bound on pad separation. Left trajectory identical in pressed and open trials. Free, inhomogeneous membrane. Dynamic lever with angle-dependent detent, PD damping and angular stops.",
+  "nominal": {
+    "steps_per_s": 7680,
+    "duration_s": 2.95,
+    "iterations": 64,
+    "press": true,
+    "feed": true,
+    "min_tip_gap_m": 0.0001,
+    "right_z_offset_m": 0.0,
+    "density_kg_m2": 0.58,
+    "thick_m": 0.0003,
+    "tri_ke_N_m": 1600,
+    "tri_ka_N_m": 2300,
+    "edge_ke_N": 0.006,
+    "tri_kd": 0.0,
+    "edge_kd": 0.0,
+    "reinforce": 1.65,
+    "mu": 0.48,
+    "grip_mu": 0.48,
+    "eps_m_s": 0.0006,
+    "gap_m": 0.00022,
+    "contact_ke_N_m": 1800,
+    "contact_kd_Ns_m": 0.01,
+    "joint_ke_N_m": 1000000,
+    "joint_ka_Nm": 15,
+    "full_surface": true,
+    "capacity": 8192,
+    "detent": 1.0
+  },
+  "variants": [
+    "nominal",
+    "open",
+    "nofeed",
+    "half",
+    "more",
+    "half-open",
+    "no-detent",
+    "no-grip"
+  ],
+  "windows_s": {
+    "grip": [
+      0.34,
+      1.01
+    ],
+    "before": 1.08,
+    "press": [
+      1.09,
+      1.75
+    ],
+    "pull": [
+      1.86,
+      2.08
+    ],
+    "hold": [
+      2.56,
+      2.95
+    ]
+  },
+  "rules": [
+    {
+      "id": "09-fine-R01",
+      "group": "protocol",
+      "metric": "min_pad_gap_m",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "09-fine-R02",
+      "group": "protocol",
+      "metric": "pad_fixture_overlap_m",
+      "original_op": "<",
+      "original_threshold": 0.0001,
+      "op": "<=",
+      "threshold": 9.999999999999999e-05
+    },
+    {
+      "id": "09-fine-R03",
+      "group": "behavior",
+      "metric": "depth_before_m",
+      "original_op": ">",
+      "original_threshold": 0.007,
+      "op": ">=",
+      "threshold": 0.007000000000000001
+    },
+    {
+      "id": "09-fine-R04",
+      "group": "behavior",
+      "metric": "skew_press_m",
+      "original_op": "<",
+      "original_threshold": 0.0004,
+      "op": "<=",
+      "threshold": 0.00039999999999999996
+    },
+    {
+      "id": "09-fine-R05",
+      "group": "behavior",
+      "metric": "grip_min_N",
+      "original_op": ">",
+      "original_threshold": 0.02,
+      "op": ">=",
+      "threshold": 0.020000000000000004
+    },
+    {
+      "id": "09-fine-R06",
+      "group": "behavior",
+      "metric": "free_tip_peak_N",
+      "original_op": "<",
+      "original_threshold": 0.004,
+      "op": "<=",
+      "threshold": 0.003999999999999999
+    },
+    {
+      "id": "09-fine-R07",
+      "group": "behavior",
+      "metric": "free_depth_m",
+      "original_op": ">",
+      "original_threshold": 0.0068,
+      "op": ">=",
+      "threshold": 0.0068000000000000005
+    },
+    {
+      "id": "09-fine-R08",
+      "group": "behavior",
+      "metric": "free_angle_deg",
+      "original_op": "<",
+      "original_threshold": 4,
+      "op": "<=",
+      "threshold": 3.9999999999999996
+    },
+    {
+      "id": "09-fine-R09",
+      "group": "behavior",
+      "metric": "lid_min_reaction_N",
+      "original_op": ">",
+      "original_threshold": 0.01,
+      "op": ">=",
+      "threshold": 0.010000000000000002
+    },
+    {
+      "id": "09-fine-R10",
+      "group": "behavior",
+      "metric": "index_peak_N",
+      "original_op": ">",
+      "original_threshold": 0.01,
+      "op": ">=",
+      "threshold": 0.010000000000000002
+    },
+    {
+      "id": "09-fine-R11",
+      "group": "behavior",
+      "metric": "pre_angle_deg",
+      "original_op": ">",
+      "original_threshold": 45,
+      "op": ">=",
+      "threshold": 45.00000000000001
+    },
+    {
+      "id": "09-fine-R12",
+      "group": "numerical_guard",
+      "metric": "min_area_ratio",
+      "original_op": ">",
+      "original_threshold": 0.85,
+      "op": ">=",
+      "threshold": 0.8500000000000001
+    },
+    {
+      "id": "09-fine-R13",
+      "group": "numerical_guard",
+      "metric": "fixture_overlap_m",
+      "original_op": "<",
+      "original_threshold": 0.00016,
+      "op": "<=",
+      "threshold": 0.00015999999999999999
+    },
+    {
+      "id": "09-fine-R14",
+      "group": "numerical_guard",
+      "metric": "lid_overlap_m",
+      "original_op": "<",
+      "original_threshold": 0.00018,
+      "op": "<=",
+      "threshold": 0.00017999999999999998
+    },
+    {
+      "id": "09-fine-R15",
+      "group": "numerical_guard",
+      "metric": "pad_overlap_m",
+      "original_op": "<",
+      "original_threshold": 0.0005,
+      "op": "<=",
+      "threshold": 0.0004999999999999999
+    },
+    {
+      "id": "09-fine-R16",
+      "group": "numerical_guard",
+      "metric": "lateral_m",
+      "original_op": "<",
+      "original_threshold": 0.0145,
+      "op": "<=",
+      "threshold": 0.014499999999999999
+    },
+    {
+      "id": "09-fine-R17",
+      "group": "numerical_guard",
+      "metric": "hold_zlow_m",
+      "original_op": ">",
+      "original_threshold": -0.00016,
+      "op": ">=",
+      "threshold": -0.00015999999999999999
+    },
+    {
+      "id": "09-fine-R18",
+      "group": "numerical_guard",
+      "metric": "hold_zhigh_m",
+      "original_op": "<",
+      "original_threshold": 0.00028,
+      "op": "<=",
+      "threshold": 0.0002799999999999999
+    },
+    {
+      "id": "09-fine-R19",
+      "group": "numerical_guard",
+      "metric": "pivot_error_m",
+      "original_op": "<",
+      "original_threshold": 5e-05,
+      "op": "<=",
+      "threshold": 4.9999999999999996e-05
+    },
+    {
+      "id": "09-fine-R20",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "09-fine-R21",
+      "group": "numerical_guard",
+      "metric": "list_overflow",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "09-fine-R22",
+      "group": "numerical_guard",
+      "metric": "hold_force_error_over_weight",
+      "original_op": "<=",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.1
+    }
+  ]
+}

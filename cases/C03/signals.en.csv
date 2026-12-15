@@ -1,0 +1,6 @@
+﻿key,label,unit,instrument,proposed_min_hz,definition
+carriage_x_m,Carriage coordinate,m,Encoder,240,Right is positive in the work frame. Record both measured clamp frames.
+lowest_m,Lowest jacket point,m,Synchronized stereo and scale,240,Minimum centerline z minus outer radius. Keep occlusion flags and sample at camera times.
+clearance_m,Minimum clearance,m,Stereo and surveyed datum,240,Minimum signed distance from the outer surface to the measured table or obstacles.
+joint_pair_z_N,Vertical resultant at both ends,N,End plates and high-rate accelerometer,1000,Force from both clamped spans on the free cable. Up is positive. Tare clamp and gripped mass and inertia. In simulation difference free-span momentum. Prefer settled means because quantized poses bias peaks.
+anchor_x_N,Moving-end axial force,N,Tared mount load cell,1000,Clamp-on-free-cable force along X. Remove inertia between sensor and mount.

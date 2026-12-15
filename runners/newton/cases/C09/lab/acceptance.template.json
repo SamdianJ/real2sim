@@ -1,0 +1,110 @@
+{
+  "case_id": "MNT-09",
+  "status": "draft",
+  "reviewed_by": null,
+  "source_kind": "physical_measurement",
+  "purpose": null,
+  "protocol": null,
+  "observable_limits": [
+    {
+      "signal": "min_depth_m",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "skew_m",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "lid_angle_deg",
+      "unit": "deg",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "tip_grip_N",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "index_lid_N",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "lid_sheet_z_N",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "left_x_m",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "left_pair_x_N",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "mean_depth_m",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    }
+  ],
+  "fit_conditions": [],
+  "holdout_conditions": [],
+  "condition_fields": [],
+  "fit_fields": [],
+  "candidates": [
+    {
+      "label": "A",
+      "runs": {}
+    }
+  ]
+}

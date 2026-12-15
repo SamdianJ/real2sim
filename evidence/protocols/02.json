@@ -1,0 +1,177 @@
+{
+  "case": "C02",
+  "id": "02",
+  "source_sha256": "4c0696a9b4ea713b2f027ebe02dc2ec6db09762c500404c7e2ee49fb0bedbe72",
+  "solver": "SolverVBD",
+  "representation": "336-node 624-triangle bottle-frame shell, 96 base and neck nodes fixed, four moving spherical tips. Local gravity plus hydrostatic pressure on the deformed triangles. Additional release and recovery until 5.40 s. No measured indentation or fluid forces supplied.",
+  "nominal": {
+    "duration_s": 5.4,
+    "steps_per_s": 800,
+    "iterations": 48,
+    "E_Pa": 1400000000,
+    "nu": 0.36,
+    "thick_m": 0.0007,
+    "rho_kg_m3": 1380,
+    "gamma_s": 3200,
+    "fluid_rho_kg_m3": 1030,
+    "mu": 0,
+    "gap_m": 0.001,
+    "contact_ke_N_m": 12000,
+    "contact_kd_Ns_m": 0.1,
+    "capacity": 4096,
+    "full_surface": true,
+    "bend_scale": 1.0,
+    "extra": true,
+    "pads": true
+  },
+  "variants": [
+    "nominal",
+    "empty",
+    "no_pads",
+    "no_extra",
+    "half",
+    "iter",
+    "low_E",
+    "high_ke",
+    "vertices",
+    "no_bend",
+    "repeat"
+  ],
+  "windows_s": {
+    "gentle": [
+      1.2,
+      1.4
+    ],
+    "firm": [
+      2.1,
+      2.9
+    ],
+    "eased": [
+      3.66,
+      4.4
+    ],
+    "released": [
+      5.05,
+      5.4
+    ]
+  },
+  "rules": [
+    {
+      "id": "02-R01",
+      "group": "protocol",
+      "metric": "fixed_err_m",
+      "original_op": "<",
+      "original_threshold": 1e-07,
+      "op": "<=",
+      "threshold": 9.999999999999998e-08
+    },
+    {
+      "id": "02-R02",
+      "group": "protocol",
+      "metric": "tip_margin_m",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "02-R03",
+      "group": "behavior",
+      "metric": "min_firm_N",
+      "original_op": ">",
+      "original_threshold": 0.12,
+      "op": ">=",
+      "threshold": 0.12000000000000001
+    },
+    {
+      "id": "02-R04",
+      "group": "behavior",
+      "metric": "min_added_dent_m",
+      "original_op": ">",
+      "original_threshold": 0.0001,
+      "op": ">=",
+      "threshold": 0.00010000000000000002
+    },
+    {
+      "id": "02-R05",
+      "group": "behavior",
+      "metric": "recovery_vs_gentle_m",
+      "original_op": "<",
+      "original_threshold": 0.0003,
+      "op": "<=",
+      "threshold": 0.0002999999999999999
+    },
+    {
+      "id": "02-R06",
+      "group": "behavior",
+      "metric": "released_N",
+      "original_op": "<",
+      "original_threshold": 0.004,
+      "op": "<=",
+      "threshold": 0.003999999999999999
+    },
+    {
+      "id": "02-R07",
+      "group": "behavior",
+      "metric": "release_rest_err_m",
+      "original_op": "<",
+      "original_threshold": 0.0003,
+      "op": "<=",
+      "threshold": 0.0002999999999999999
+    },
+    {
+      "id": "02-R08",
+      "group": "numerical_guard",
+      "metric": "area_ratio_min",
+      "original_op": ">",
+      "original_threshold": 0.2,
+      "op": ">=",
+      "threshold": 0.20000000000000004
+    },
+    {
+      "id": "02-R09",
+      "group": "numerical_guard",
+      "metric": "orientation_min",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "02-R10",
+      "group": "numerical_guard",
+      "metric": "max_overlap_m",
+      "original_op": "<",
+      "original_threshold": 0.002,
+      "op": "<=",
+      "threshold": 0.0019999999999999996
+    },
+    {
+      "id": "02-R11",
+      "group": "numerical_guard",
+      "metric": "max_step_m",
+      "original_op": "<",
+      "original_threshold": 0.001,
+      "op": "<=",
+      "threshold": 0.0009999999999999998
+    },
+    {
+      "id": "02-R12",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "02-R13",
+      "group": "numerical_guard",
+      "metric": "list_overflow",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    }
+  ]
+}

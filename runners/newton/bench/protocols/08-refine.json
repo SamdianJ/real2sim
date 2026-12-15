@@ -1,0 +1,173 @@
+{
+  "id": "08",
+  "rev": 2,
+  "kind": "derived_probe",
+  "source": "09c621d:tasks/dual-franka-coolant-hose/{hose.py,measure.py,evidence/{near,far}.npz}, geometry and FK jaws only",
+  "motion": "Replay the eight jaw poses (FK at 240 Hz), independent of deformable response. All 1800 hose vertices free, 5280 tets. Both barbs, full inner and outer walls, gravity, deck, 4 mm initial engagement. No prescribed push on the hose.",
+  "nominal": {
+    "steps_per_s": 480,
+    "duration_s": 2.75,
+    "iterations": 24,
+    "E_Pa": 450000,
+    "nu": 0.39,
+    "rho_kg_m3": 1100,
+    "mu": 0.48,
+    "eps_m_s": 0.001,
+    "radius_m": 0.0001,
+    "gap_m": 0.0009,
+    "contact_ke_N_m": 3000,
+    "contact_kd_Ns_m": 0.05,
+    "tet_damping": 0,
+    "mesh_sectors": 80,
+    "full_surface": true,
+    "mode": "near",
+    "jaws": true,
+    "capacity": 32768,
+    "jaw_mu": 0.48,
+    "deck_mu": 0.48
+  },
+  "design_assumptions": [
+    "Effective mu is set independently for jaw, deck and fitting via VBD geometric mean. Gap, artificial contact radius and contact penalty are probe choices.",
+    "Kinematic pose playback does not maintain a prescribed normal force. Actual clamp reaction must be reported separately."
+  ],
+  "variations": {
+    "hz960-i48": {
+      "steps_per_s": 960,
+      "iterations": 48
+    },
+    "hz1920-i24": {
+      "steps_per_s": 1920,
+      "iterations": 24
+    },
+    "hz1920-i48": {
+      "steps_per_s": 1920,
+      "iterations": 48
+    },
+    "hz3840-i24": {
+      "steps_per_s": 3840,
+      "iterations": 24
+    },
+    "hz3840-i48": {
+      "steps_per_s": 3840,
+      "iterations": 48
+    },
+    "hz1920-far": {
+      "steps_per_s": 1920,
+      "iterations": 48,
+      "mode": "far"
+    },
+    "hz3840-far": {
+      "steps_per_s": 3840,
+      "iterations": 48,
+      "mode": "far"
+    },
+    "hz1920-nojaw": {
+      "steps_per_s": 1920,
+      "iterations": 48,
+      "jaws": false
+    },
+    "hz1920-vtx": {
+      "steps_per_s": 1920,
+      "iterations": 48,
+      "full_surface": false
+    }
+  },
+  "windows_s": {
+    "push": [
+      0.32,
+      1.53
+    ],
+    "pull": [
+      1.53,
+      1.7
+    ],
+    "hold": [
+      2.38,
+      2.75
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "jaw_deck_clearance_m",
+      ">",
+      0
+    ],
+    [
+      "behavior",
+      "best_push_gap_m",
+      "<=",
+      0.0015
+    ],
+    [
+      "behavior",
+      "hold_max_gap_m",
+      "<=",
+      0.002
+    ],
+    [
+      "behavior",
+      "barbs_held",
+      "==",
+      2
+    ],
+    [
+      "behavior",
+      "crest_margin_m",
+      ">",
+      -0.00055
+    ],
+    [
+      "behavior",
+      "free_jaw_N",
+      "<",
+      0.02
+    ],
+    [
+      "numerical_guard",
+      "J_min",
+      ">",
+      0.2
+    ],
+    [
+      "numerical_guard",
+      "fit_overlap_m",
+      "<",
+      0.0006
+    ],
+    [
+      "numerical_guard",
+      "floor_overlap_m",
+      "<",
+      0.0006
+    ],
+    [
+      "numerical_guard",
+      "pad_overlap_m",
+      "<",
+      0.001
+    ],
+    [
+      "numerical_guard",
+      "capacity_hit",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "hold_force_error_over_weight",
+      "<=",
+      0.1
+    ]
+  ],
+  "rule_source": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。",
+  "sensitivity_screen": "Provisional: both jaw locations give unchanged seating class, no inversion, release gap change <=0.5 mm and peak push change <=15% upon halving the time step.",
+  "negative": "no_jaws must not seat. Far is a contrasting input with a known legacy outcome, not a prescribed failure.",
+  "not_tested": [
+    "force-regulated gripping",
+    "dynamics of the two arms",
+    "leakage and pressure",
+    "wear"
+  ],
+  "followup": "Stage two after the initial sweep. Compare h and iterations with fixed materials first. Classify numerical quality separately from fit or success."
+}

@@ -1,0 +1,245 @@
+{
+  "case_id": "MNT-02",
+  "status": "demonstration",
+  "reviewed_by": "synthetic_pipeline_only",
+  "source_kind": "synthetic_fixture",
+  "purpose": "合成正例。检验锁定参数、换向轴载留出与单位检查。只用中段转动与换握，不含止挡峰值。",
+  "protocol": "02s-grid",
+  "observable_limits": [
+    {
+      "signal": "cap_deg",
+      "unit": "deg",
+      "start_s": 0.5,
+      "end_s": 3.9,
+      "max_dt_s": 0.004001,
+      "rmse_limit": 0.6000000000000001,
+      "peak_abs_error_limit": 1.2000000000000002,
+      "limit_basis": "合成软件自测尺度。分别为注入高斯噪声标准差的三倍和六倍，不来自实物。"
+    },
+    {
+      "signal": "cap_lift_m",
+      "unit": "m",
+      "start_s": 0.5,
+      "end_s": 3.9,
+      "max_dt_s": 0.004001,
+      "rmse_limit": 4.5e-05,
+      "peak_abs_error_limit": 9e-05,
+      "limit_basis": "合成软件自测尺度。分别为注入高斯噪声标准差的三倍和六倍，不来自实物。"
+    },
+    {
+      "signal": "thread_Nm",
+      "unit": "N·m",
+      "start_s": 0.5,
+      "end_s": 3.9,
+      "max_dt_s": 0.004001,
+      "rmse_limit": 0.0024000000000000002,
+      "peak_abs_error_limit": 0.0048000000000000004,
+      "limit_basis": "合成软件自测尺度。分别为注入高斯噪声标准差的三倍和六倍，不来自实物。"
+    }
+  ],
+  "fit_conditions": [
+    "down"
+  ],
+  "holdout_conditions": [
+    "up"
+  ],
+  "condition_fields": [
+    "axial_N"
+  ],
+  "fit_fields": [
+    "lead_m",
+    "running_Nm",
+    "viscous_Nms"
+  ],
+  "candidates": [
+    {
+      "label": "L0C0D0",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L0C0D0",
+        "up": "archive:screw-grid/02s-up-L0C0D0"
+      }
+    },
+    {
+      "label": "L0C0D1",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L0C0D1",
+        "up": "archive:screw-grid/02s-up-L0C0D1"
+      }
+    },
+    {
+      "label": "L0C0D2",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L0C0D2",
+        "up": "archive:screw-grid/02s-up-L0C0D2"
+      }
+    },
+    {
+      "label": "L0C1D0",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L0C1D0",
+        "up": "archive:screw-grid/02s-up-L0C1D0"
+      }
+    },
+    {
+      "label": "L0C1D1",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L0C1D1",
+        "up": "archive:screw-grid/02s-up-L0C1D1"
+      }
+    },
+    {
+      "label": "L0C1D2",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L0C1D2",
+        "up": "archive:screw-grid/02s-up-L0C1D2"
+      }
+    },
+    {
+      "label": "L0C2D0",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L0C2D0",
+        "up": "archive:screw-grid/02s-up-L0C2D0"
+      }
+    },
+    {
+      "label": "L0C2D1",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L0C2D1",
+        "up": "archive:screw-grid/02s-up-L0C2D1"
+      }
+    },
+    {
+      "label": "L0C2D2",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L0C2D2",
+        "up": "archive:screw-grid/02s-up-L0C2D2"
+      }
+    },
+    {
+      "label": "L1C0D0",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L1C0D0",
+        "up": "archive:screw-grid/02s-up-L1C0D0"
+      }
+    },
+    {
+      "label": "L1C0D1",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L1C0D1",
+        "up": "archive:screw-grid/02s-up-L1C0D1"
+      }
+    },
+    {
+      "label": "L1C0D2",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L1C0D2",
+        "up": "archive:screw-grid/02s-up-L1C0D2"
+      }
+    },
+    {
+      "label": "L1C1D0",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L1C1D0",
+        "up": "archive:screw-grid/02s-up-L1C1D0"
+      }
+    },
+    {
+      "label": "L1C1D1",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L1C1D1",
+        "up": "archive:screw-grid/02s-up-L1C1D1"
+      }
+    },
+    {
+      "label": "L1C1D2",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L1C1D2",
+        "up": "archive:screw-grid/02s-up-L1C1D2"
+      }
+    },
+    {
+      "label": "L1C2D0",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L1C2D0",
+        "up": "archive:screw-grid/02s-up-L1C2D0"
+      }
+    },
+    {
+      "label": "L1C2D1",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L1C2D1",
+        "up": "archive:screw-grid/02s-up-L1C2D1"
+      }
+    },
+    {
+      "label": "L1C2D2",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L1C2D2",
+        "up": "archive:screw-grid/02s-up-L1C2D2"
+      }
+    },
+    {
+      "label": "L2C0D0",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L2C0D0",
+        "up": "archive:screw-grid/02s-up-L2C0D0"
+      }
+    },
+    {
+      "label": "L2C0D1",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L2C0D1",
+        "up": "archive:screw-grid/02s-up-L2C0D1"
+      }
+    },
+    {
+      "label": "L2C0D2",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L2C0D2",
+        "up": "archive:screw-grid/02s-up-L2C0D2"
+      }
+    },
+    {
+      "label": "L2C1D0",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L2C1D0",
+        "up": "archive:screw-grid/02s-up-L2C1D0"
+      }
+    },
+    {
+      "label": "L2C1D1",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L2C1D1",
+        "up": "archive:screw-grid/02s-up-L2C1D1"
+      }
+    },
+    {
+      "label": "L2C1D2",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L2C1D2",
+        "up": "archive:screw-grid/02s-up-L2C1D2"
+      }
+    },
+    {
+      "label": "L2C2D0",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L2C2D0",
+        "up": "archive:screw-grid/02s-up-L2C2D0"
+      }
+    },
+    {
+      "label": "L2C2D1",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L2C2D1",
+        "up": "archive:screw-grid/02s-up-L2C2D1"
+      }
+    },
+    {
+      "label": "L2C2D2",
+      "runs": {
+        "down": "archive:screw-grid/02s-down-L2C2D2",
+        "up": "archive:screw-grid/02s-up-L2C2D2"
+      }
+    }
+  ]
+}

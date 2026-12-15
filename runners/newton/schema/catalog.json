@@ -1,0 +1,108 @@
+{
+  "schema_sha256": "818dbb22dacf847b6c3a0b90391360e6a7909dc8a1458d8d4a7b2cbbad679806",
+  "cases": [
+    {
+      "id": "MNT-01",
+      "title": "旅行包开合与放瓶",
+      "path": "cases/C01/case.json",
+      "sha256": "5ab54fa4e459adb0df0aa5c656667a90d93f2df39e8cb611977e707393d3a693",
+      "stages": 6,
+      "channels": 6,
+      "probes": 10,
+      "case_schema_path": "cases/C01/case.schema.json",
+      "case_schema_sha256": "f4cb290390fbbcb4d95026d9915cd37b7d2942a6afe4d2062e62698a6c82d074"
+    },
+    {
+      "id": "MNT-02",
+      "title": "双手开盖倒半瓶与复盖",
+      "path": "cases/C02/case.json",
+      "sha256": "91e0f13a9ae0e63badaf0c264d5a525fe7ae3826468577d8a379aa36a5ca7a27",
+      "stages": 7,
+      "channels": 12,
+      "probes": 12,
+      "case_schema_path": "cases/C02/case.schema.json",
+      "case_schema_sha256": "2af5ecf530f5be929eaa2539bbd80da7a7f83e4188ef7c233228ac825f9f64a0"
+    },
+    {
+      "id": "MNT-03",
+      "title": "滑台随行电缆",
+      "path": "cases/C03/case.json",
+      "sha256": "71b4398d81ee7e98081c6acf3a0edb3d5fcc30e36452bd1e4fe3e8ed7e3ddebf",
+      "stages": 5,
+      "channels": 5,
+      "probes": 4,
+      "case_schema_path": "cases/C03/case.schema.json",
+      "case_schema_sha256": "c0b09bbd85fd832fb77ea07fdaad3f378ca6f65f17be50289ac9c90059bbbfbd"
+    },
+    {
+      "id": "MNT-04",
+      "title": "双臂绕三柱布线",
+      "path": "cases/C04/case.json",
+      "sha256": "093a05148add0283e6baa05affadc7a7e855bd91c13a0911fff9a5d6a0241814",
+      "stages": 5,
+      "channels": 6,
+      "probes": 3,
+      "case_schema_path": "cases/C04/case.schema.json",
+      "case_schema_sha256": "4024a671d0c6f0e39fdead03f7c29e9e71765f9de67b564126176661934288cf"
+    },
+    {
+      "id": "MNT-05",
+      "title": "长线缆压入双瓣卡扣",
+      "path": "cases/C05/case.json",
+      "sha256": "bb0b49e41160ed613f6703e213cd950e3caf994653a25ffed83b021e9ad678ef",
+      "stages": 5,
+      "channels": 5,
+      "probes": 6,
+      "case_schema_path": "cases/C05/case.schema.json",
+      "case_schema_sha256": "19f1ac15dba9e3544ba163d6d5541508cb528d94b8408466ded7a5bc6da5d10c"
+    },
+    {
+      "id": "MNT-06",
+      "title": "碳纤维布曲面铺放",
+      "path": "cases/C06/case.json",
+      "sha256": "474356d00eede8a5f248e9dd81c5eca83eb73d047ae7d9e3f7a751dfb91b7324",
+      "stages": 5,
+      "channels": 6,
+      "probes": 3,
+      "case_schema_path": "cases/C06/case.schema.json",
+      "case_schema_sha256": "d97b4f886a8e839287d8feeb5b1db24296fb5fd54e933a16f66eda3c1ed8dd7c"
+    },
+    {
+      "id": "MNT-07",
+      "title": "O 形圈装入外槽",
+      "path": "cases/C07/case.json",
+      "sha256": "a1022bc972780017c5f5f233cfca7a833de7b380f28a37f4e1eb4ffea1a8c3d1",
+      "stages": 5,
+      "channels": 5,
+      "probes": 4,
+      "case_schema_path": "cases/C07/case.schema.json",
+      "case_schema_sha256": "5a6bc2860189813211e545da9c0812f8b9138eeda961cb609f133dcb4aee5dd6"
+    },
+    {
+      "id": "MNT-08",
+      "title": "冷却软管套双倒刺",
+      "path": "cases/C08/case.json",
+      "sha256": "0209583443ca8085cd1b0d7275a5969c7026c1b58f57ee764db03febe034b79e",
+      "stages": 5,
+      "channels": 6,
+      "probes": 4,
+      "case_schema_path": "cases/C08/case.schema.json",
+      "case_schema_sha256": "3cac2b3bab230d774b6ee40b24af0436ff78fa64d782848dd8fc285df6992cd9"
+    },
+    {
+      "id": "MNT-09",
+      "title": "柔性排线插装与合盖",
+      "path": "cases/C09/case.json",
+      "sha256": "bca6160c239ef154d13ba65acc0ca95d58fded23525210d626847dd39d84218c",
+      "stages": 5,
+      "channels": 9,
+      "probes": 3,
+      "case_schema_path": "cases/C09/case.schema.json",
+      "case_schema_sha256": "36678723dfd8d97ca00bac073763a24e85cf8a5191a28a090f137feda1b2aa2f"
+    }
+  ],
+  "all_cases_path": "schema/nine-cases.json",
+  "all_cases_sha256": "1c6dc37bee58add1643554f4aec18835b3bf07d2b04384d3b2b6287d2527b742",
+  "schema_path": "schema/case.schema.json",
+  "draft": "2020-12"
+}

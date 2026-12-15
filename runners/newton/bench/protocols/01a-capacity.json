@@ -1,0 +1,223 @@
+{
+  "id": "01a",
+  "rev": 2,
+  "kind": "mechanism_coupon",
+  "source": "Same free bodies as 01. Contact area and margins informed by public fork 026f3881 (contact_sampling.py, contact.py).",
+  "motion": "27 dynamic teeth with raised welt on two elastic stitched rails, five-part dynamic slider with 6-DOF compliant drive. Applied transverse loads and spring forces, gravity off as in source. No lock constraints. Independent directional P1Q3 per triangle, paired half area, closest point on closed opposing mesh, first-order contact planes held over one VBD step. VBD cached contact stiffness overridden per row. No change to saved trajectories.",
+  "nominal": {
+    "steps_per_s": 1000,
+    "duration_s": 2.6,
+    "iterations": 32,
+    "mu": 0.08,
+    "gap_m": 0.0002,
+    "margin_m": 1.5e-05,
+    "kd_Ns_m": 0.0,
+    "proof_N": 0.06,
+    "tape_ky_scale": 1.0,
+    "pull_limit_N": 7.0,
+    "plain": false,
+    "tooth_contact": true,
+    "capacity": 24576,
+    "per_body": 8192,
+    "area_k_N_m3": 600000000.0,
+    "gate": 0.08,
+    "tooth_subdiv": 0,
+    "tool_subdiv": 0
+  },
+  "variations": {
+    "tooth-fine": {
+      "tooth_subdiv": 1
+    },
+    "tooth-tool-fine": {
+      "tool_subdiv": 1,
+      "tooth_subdiv": 1
+    },
+    "fine-half": {
+      "tool_subdiv": 1,
+      "tooth_subdiv": 1,
+      "steps_per_s": 2000
+    }
+  },
+  "design_assumptions": [
+    "6e8 N/m^3 times half face sample area times frozen orientation weight yields row stiffness N/m. Both directions are queried. Signed distance via closest point. Contact shells 15 micrometres per side.",
+    "Uses the same drives, original released VBD integrator and CONTACT_F, no custom postintegration forces. No smoothing of target surface or smooth penetration law.",
+    "Extra rules: force pair cancellation within 0.1 mN and observed row stiffness matches. Inspect overlaps, displacement and impulse separately."
+  ],
+  "windows_s": {
+    "forward": [
+      0.06,
+      1.06
+    ],
+    "proof": [
+      1.22,
+      1.36
+    ],
+    "reverse": [
+      1.43,
+      2.43
+    ],
+    "free": [
+      2.52,
+      2.6
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "initial_engaged",
+      "==",
+      0
+    ],
+    [
+      "protocol",
+      "proof_ok",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "drop_m",
+      ">",
+      0.04
+    ],
+    [
+      "behavior",
+      "heading_deg",
+      ">",
+      85
+    ],
+    [
+      "behavior",
+      "heading_deg",
+      "<",
+      95
+    ],
+    [
+      "behavior",
+      "roll_deg",
+      ">",
+      15
+    ],
+    [
+      "behavior",
+      "roll_deg",
+      "<",
+      25
+    ],
+    [
+      "behavior",
+      "max_track_error_m",
+      "<",
+      0.0015
+    ],
+    [
+      "behavior",
+      "min_exit_m",
+      ">",
+      0.014
+    ],
+    [
+      "behavior",
+      "slider_hold_peak_N",
+      "<",
+      0.002
+    ],
+    [
+      "behavior",
+      "min_peak_insertion_m",
+      ">",
+      0.00015
+    ],
+    [
+      "behavior",
+      "min_hold",
+      "==",
+      13
+    ],
+    [
+      "behavior",
+      "weakest_mean_N",
+      ">",
+      0.009
+    ],
+    [
+      "behavior",
+      "close_order",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "open_order",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "max_late",
+      "==",
+      0
+    ],
+    [
+      "behavior",
+      "late_cross_m",
+      "<",
+      -0.0002
+    ],
+    [
+      "behavior",
+      "return_error_m",
+      "<",
+      0.001
+    ],
+    [
+      "numerical_guard",
+      "capacity_hit",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "list_overflow",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "hold_defect_over_proof",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "max_tooth_step_m",
+      "<",
+      0.001
+    ],
+    [
+      "numerical_guard",
+      "force_pair_error_N",
+      "<",
+      0.0001
+    ],
+    [
+      "numerical_guard",
+      "area_override_failures",
+      "==",
+      0
+    ]
+  ],
+  "rule_source": "原 R25 台架验收项目。额外要求单步齿根跳变低于 1 mm、无满缓存、最差齿的保持期平均动量缺口低于外加横拉力的 10%。均为研究筛查。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。",
+  "sensitivity_screen": "Provisional: same count, same order, weakest mean reaction within 15% under half step, separate timing scatter.",
+  "negative": "Plain control must feed, then max hold count=0 and both shoulders separated by >0.2 mm on all sites. No tooth-to-tooth response is a second negative.",
+  "not_tested": [
+    "bag's full 103 teeth here",
+    "two R25 shoulders",
+    "robot gripper compliance",
+    "mouth opening",
+    "bottle pick-release",
+    "long-cycle wear"
+  ],
+  "solver": "SolverVBD + local area adapter",
+  "followup": "New, separately registered capacity audit. Earlier refined quadrature exceeded 4096 per-body slots. Changes capacities only. Compare the actual loads and locks only for trials with no drops."
+}

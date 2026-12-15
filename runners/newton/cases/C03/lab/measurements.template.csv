@@ -1,0 +1,6 @@
+﻿trial_id,specimen_id,condition,split,source_kind,signal,unit,time_s,value,sigma,valid,instrument_id,calibration_ref,sync_uncertainty_s
+,,,,,carriage_x_m,m,,,,,,,
+,,,,,lowest_m,m,,,,,,,
+,,,,,clearance_m,m,,,,,,,
+,,,,,joint_pair_z_N,N,,,,,,,
+,,,,,anchor_x_N,N,,,,,,,

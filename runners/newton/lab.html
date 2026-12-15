@@ -1,0 +1,333 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Newton 九案 · 现场试验单</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+    <style>@page{size:A4;margin:0}
+:root{--ink:#122e42;--teal:#006f69;--rule:#cfdde0;--muted:#456072;--wash:#f0f5f6;--orange:#903912}
+*{box-sizing:border-box}
+body{background:#e9f0f1;color:var(--ink);margin:0;font:10pt/1.55 'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{background:white;width:210mm;height:296.8mm;padding:10mm 14mm 8mm;display:flex;flex-direction:column;margin:0 auto;break-after:page}
+.sheet:last-child{break-after:auto}
+.tools{background:#123448;color:white;margin:0 auto;padding:16px 12px;position:sticky;top:0;z-index:3}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+button,select,nav a{font:inherit;cursor:pointer;border-radius:5px;padding:6px 10px;background:#eaf4f6;color:#143649;max-width:100%;text-decoration:none;border:0}
+nav a{background:none;color:white;text-decoration:underline;text-underline-offset:3px}
+#save{color:white;background:#027e74}
+nav a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #ffb682}
+#message{margin:7px 0 0;color:#d5ebef;text-align:center}
+header,footer{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:9pt}
+header{padding-bottom:2.6mm;border-bottom:1px solid var(--rule);margin-bottom:3.5mm}
+header b,footer b{color:var(--ink)}
+header strong{letter-spacing:.08em;color:var(--teal);font:700 10pt 'Segoe UI',sans-serif}
+footer{margin-top:auto;border-top:1px solid var(--rule);padding-top:2.2mm;font-size:8.4pt}
+h1{font-size:17.8pt;line-height:1.34;margin:0 0 1.7mm;letter-spacing:-.015em}
+.flow{font-size:9.3pt;color:var(--muted)}
+.meta,.ids,.choice,.remark{display:grid;gap:4mm;margin-top:3.7mm}
+.meta{grid-template-columns:repeat(4,1fr)}
+.ids{grid-template-columns:1fr 1fr .75fr}
+.choice{grid-template-columns:1.6fr 1fr}
+label{display:block;min-width:0}
+label span{display:block;font-size:8.8pt;color:var(--muted);font-weight:550}
+input{display:block;height:7.7mm;width:100%;border:none;border-bottom:1px solid #8399a4;padding:0 3px;background:#f6fafb;color:var(--ink);font:10pt 'Microsoft YaHei',sans-serif}
+input[hidden]{display:none}
+input:focus{outline:2px solid var(--teal);background:#ecfaf6}
+h2{font-size:11.6pt;margin:4.6mm 0 1.8mm;display:flex;align-items:baseline;justify-content:space-between;color:var(--teal)}
+h2 span{font-size:8.4pt;font-weight:400;color:var(--muted)}
+p{margin:0}
+.method>div{display:flex;align-items:baseline;gap:3mm;margin:1.6mm 0}
+.method>div b{color:var(--teal);font-family:'Segoe UI',sans-serif;font-size:9.3pt}
+.method p{flex:1;font-size:9.8pt}
+.reject,.bench{padding:2.4mm 3mm;margin-top:2mm;border-left:2.5px solid #b45227;background:#fdf4ec;color:#713418;font-size:9.6pt}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.7pt}
+th,td{padding:1.45mm 1.5mm;text-align:left;overflow-wrap:anywhere;vertical-align:middle;line-height:1.4}
+th{background:var(--wash);color:var(--muted);font-size:8.1pt}
+td{border-bottom:1px solid var(--rule)}
+td small{display:block;font:8pt/1.35 Consolas,monospace;color:var(--muted)}
+td input{height:7.2mm;font-size:9pt}
+.sense{color:var(--muted);font-size:9.1pt;margin-top:2mm}
+.bench{background:#f1f7f6;border-color:var(--teal);color:var(--ink);font-size:9.2pt;font-weight:400}
+code{font:9pt Consolas,monospace}
+.bench>p:last-child{font-size:9pt;color:var(--muted)}
+ul{display:flex;list-style:none;padding:0;margin:1mm 0;gap:8mm}
+li{min-width:36%;font-size:9.6pt}
+li strong{margin-right:3mm;color:var(--teal)}
+@media screen{
+.sheet{height:auto;min-height:296.8mm;margin:18px auto;box-shadow:0 2px 20px #25465815}
+.sheet footer{margin-top:7mm}.ready .sheet:not(.active){display:none}
+}
+@media screen and (max-width:810px){
+.tools{position:relative}.sheet{width:100%;padding:6mm 4mm}nav{gap:5px}
+h1{font-size:15.5pt}header b{max-width:48%}header strong,header span{font-size:8pt}
+.meta,.ids,.choice,.remark{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice,.remark{grid-template-columns:1fr}
+h2{display:block}h2 span{display:block;margin-top:4px}
+table,thead,tbody,tr,td{display:block}thead{display:none}
+tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:#f6f9fa;margin:8px auto;padding:6px}
+td{border:none}td:nth-last-child(-n+3)::before{display:block;font-size:8pt;color:var(--muted);content:attr(data-caption)}
+td input,input{background:white;font-size:11pt;height:10mm}footer{display:block}
+}
+@media print{
+.tools,noscript{display:none}body{background:white}input{background:none}
+body.single .sheet:not(.active){display:none}
+body.single .active{break-after:auto}
+}
+</style></head><body data-sha="1c6dc37bee58add1643554f4aec18835b3bf07d2b04384d3b2b6287d2527b742">
+    <div class="tools"><nav><a href="../../index.html#lab">标定手册</a><select id="jump" aria-label="选择场景"><option value="C01">C01　旅行包开合与放瓶</option><option value="C02">C02　双手开盖倒半瓶与复盖</option><option value="C03">C03　滑台随行电缆</option><option value="C04">C04　双臂绕三柱布线</option><option value="C05">C05　长线缆压入双瓣卡扣</option><option value="C06">C06　碳纤维布曲面铺放</option><option value="C07">C07　O 形圈装入外槽</option><option value="C08">C08　冷却软管套双倒刺</option><option value="C09">C09　柔性排线插装与合盖</option></select>
+    <a id="case" href="../../index.html#C01">查看场景</a><button id="current">打印本案</button><button id="all">打印九案</button>
+    <button id="save">保存九案草稿</button><button id="restore">导入草稿</button><input type="file" hidden id="source" accept="application/json,.json">
+    </nav><p id="message" role="status">仅在本页编辑。关闭或刷新前请保存草稿。采集的实测时序另填 CSV。</p></div>
+    <main><section class="sheet" id="C01" data-case="MNT-01">
+    <header><strong>NEWTON　 /　 C01</strong><b>现场试验单　·　旅行包开合与放瓶</b><span>标定准备　 /　 01</span></header>
+    <article>
+    <h1>过肩后能否靠齿肩独立承载</h1>
+    <div class="flow">抓片并开链　→　换抓并展开包边　→　抓瓶、抬升、转移　→　穿口、释放与落底　→　合拢包边并回抓　→　带载复链与撤手</div>
+    <div class="meta"><label><span>批次 / 材料</span><input name="batch" aria-label="批次 / 材料" maxlength="14" autocomplete="off"></label><label><span>工装编号</span><input name="fixture" aria-label="工装编号" maxlength="14" autocomplete="off"></label><label><span>记录人</span><input name="operator" aria-label="记录人" maxlength="12" autocomplete="off"></label><label><span>试验日期</span><input name="date" aria-label="试验日期" maxlength="12" autocomplete="off"></label></div>
+    <h2>先做哪些试验</h2>
+    <div class="method"><div><b>01</b><p><strong>独立量测</strong>　先量齿距、肩部倒扣、织带厚度与拉头槽宽。在单齿和三齿上分别做横向拉脱、根部弯曲，记录加载及卸载。</p></div><div><b>02</b><p><strong>加载与同步</strong>　在直段往返牵引。沿局部切线测拉力，同步记录每一位解锁和复锁的时刻。卸去拉头驱动力再横向加载。</p></div><div><b>03</b><p><strong>留出与排伪</strong>　留出弯肩、反向和完整包边。正常齿与削平肩对照使用相同装配。最后加入换抓、穿口和瓶底支承。</p></div></div>
+    <div class="reject"><strong>拒绝条件</strong>　齿体相交、越齿或削肩后同样承载，均拒绝。开合计数正确仍要核实载荷路径。</div>
+    <h2>建议先采的信号<span>表中 Hz 是试采起点。先做带宽、时钟和零载检查。</span></h2>
+    <table><colgroup><col style="width:22%"><col style="width:13%"><col style="width:22%"><col style="width:18%"><col style="width:12%"><col style="width:13%"></colgroup><thead><tr>
+    <th>量与字段</th><th>单位 · Hz</th><th>建议量具</th><th>仪器或证书号</th><th>实采 Hz</th><th>标准不确定度</th></tr></thead><tbody><tr><td><strong>切向牵引</strong><small>pull_N</small></td><td>N · 2000</td><td>带姿态的六维拉力计</td><td><label><input name="ref__pull_N" aria-label="切向牵引 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__pull_N" aria-label="切向牵引 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__pull_N" aria-label="切向牵引 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>实际啮合位数</strong><small>sites</small></td><td>count · 500</td><td>齿肩近摄或断层复核</td><td><label><input name="ref__sites" aria-label="实际啮合位数 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__sites" aria-label="实际啮合位数 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__sites" aria-label="实际啮合位数 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>拉头弧长</strong><small>slider_m</small></td><td>m · 500</td><td>沿缝标定双目或编码器</td><td><label><input name="ref__slider_m" aria-label="拉头弧长 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__slider_m" aria-label="拉头弧长 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__slider_m" aria-label="拉头弧长 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr></tbody></table>
+    <p class="sense">拉头弧长按行程为正。拉力投影到轨道切线，不能拿法向抓片力替换。</p>
+    <h2>把拟合组与留出组分开<span>按试件和工况划分，冻结后再查看留出结果。</span></h2>
+    <div class="bench">
+    <p><strong>01c-area　局部仿真示例</strong>　导槽等效摩擦　<code>mu</code></p>
+    <ul><li><strong>拟合</strong>横载 0.0200 N</li><li><strong>留出</strong>横载 0.03308 N</li></ul><p>只核面积法拉头对横载的敏感性。先过硬体交叠审计，不能把越齿当闭合。 数值条件仅用于该台架。</p></div>
+    <div class="ids"><label><span>拟合试件 / 工况号</span><input name="fit_id" aria-label="拟合试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>留出试件 / 工况号</span><input name="holdout_id" aria-label="留出试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>同步不确定度 / ms</span><input name="sync_ms" aria-label="同步不确定度 / ms" maxlength="10" autocomplete="off"></label></div><div class="choice"><label><span>误差上限、单位与依据</span><input name="limits" aria-label="误差上限、单位与依据" maxlength="39" autocomplete="off"></label><label><span>原始记录编号</span><input name="file" aria-label="原始记录编号" maxlength="20" autocomplete="off"></label></div><div class="remark"><label><span>异常、拒绝原因或补测</span><input name="remark" aria-label="异常、拒绝原因或补测" maxlength="54" autocomplete="off"></label></div><div class="ids"><label><span>专家或量测依据编号</span><input name="review_id" aria-label="专家或量测依据编号" maxlength="20" autocomplete="off"></label><label><span>留出结果 / 待补证据</span><input name="holdout_state" aria-label="留出结果 / 待补证据" maxlength="21" autocomplete="off"></label><label><span>判据版本</span><input name="revision" aria-label="判据版本" maxlength="12" autocomplete="off"></label></div>
+    </article>
+    <footer><span>原始时序另填 <code>cases/C01/lab/measurements.template.csv</code>。本单仅记录计划与现场备注。</span>
+    <b>MNT-01</b></footer></section><section class="sheet" id="C02" data-case="MNT-02">
+    <header><strong>NEWTON　 /　 C02</strong><b>现场试验单　·　双手开盖倒半瓶与复盖</b><span>标定准备　 /　 02</span></header>
+    <article>
+    <h1>分开量瓶壁挤压、旋盖阻力和倒液损失</h1>
+    <div class="flow">左手抓持与抬瓶　→　挤压与回松　→　右手换握旋开　→　脱盖并移瓶到杯前　→　倾倒和提前回正　→　回位、对准和旋紧　→　释放与盘点</div>
+    <div class="meta"><label><span>批次 / 材料</span><input name="batch" aria-label="批次 / 材料" maxlength="14" autocomplete="off"></label><label><span>工装编号</span><input name="fixture" aria-label="工装编号" maxlength="14" autocomplete="off"></label><label><span>记录人</span><input name="operator" aria-label="记录人" maxlength="12" autocomplete="off"></label><label><span>试验日期</span><input name="date" aria-label="试验日期" maxlength="12" autocomplete="off"></label></div>
+    <h2>先做哪些试验</h2>
+    <div class="method"><div><b>01</b><p><strong>独立量测</strong>　量螺纹导程、瓶壳厚度与空重。空瓶及定量装水分别偏心压入。测四垫法向力、压痕与退载回弹。</p></div><div><b>02</b><p><strong>加载与同步</strong>　固定瓶身，对啮合盖施加正、反向轴载。同步测瓶盖相对转角、升程与扭矩，单独截取启转和止挡。</p></div><div><b>03</b><p><strong>留出与排伪</strong>　留出装水量与倾角速率。称杯、瓶和接漏盘。在等水位静置时复核分区壁压或已校准的环向应变。</p></div></div>
+    <div class="reject"><strong>拒绝条件</strong>　瓶与盖共同转动、数值穿漏、质量盘点不闭合，均拒绝。总支承接近水重仍需查局部壁载。</div>
+    <h2>建议先采的信号<span>表中 Hz 是试采起点。先做带宽、时钟和零载检查。</span></h2>
+    <table><colgroup><col style="width:22%"><col style="width:13%"><col style="width:22%"><col style="width:18%"><col style="width:12%"><col style="width:13%"></colgroup><thead><tr>
+    <th>量与字段</th><th>单位 · Hz</th><th>建议量具</th><th>仪器或证书号</th><th>实采 Hz</th><th>标准不确定度</th></tr></thead><tbody><tr><td><strong>瓶盖相对转角</strong><small>cap_deg</small></td><td>deg · 240</td><td>盖、颈相位标记或编码器</td><td><label><input name="ref__cap_deg" aria-label="瓶盖相对转角 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__cap_deg" aria-label="瓶盖相对转角 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__cap_deg" aria-label="瓶盖相对转角 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>瓶盖升程</strong><small>cap_lift_m</small></td><td>m · 240</td><td>轴向编码器或双视角</td><td><label><input name="ref__cap_lift_m" aria-label="瓶盖升程 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__cap_lift_m" aria-label="瓶盖升程 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__cap_lift_m" aria-label="瓶盖升程 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>螺旋反扭矩</strong><small>thread_Nm</small></td><td>N·m · 2000</td><td>盖扭矩计与瓶架反力计</td><td><label><input name="ref__thread_Nm" aria-label="螺旋反扭矩 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__thread_Nm" aria-label="螺旋反扭矩 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__thread_Nm" aria-label="螺旋反扭矩 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr></tbody></table>
+    <p class="sense">旋角相对瓶体，扭矩注明作用方。液位和杯重共用时钟。下表只覆盖啮合台架。</p>
+    <h2>把拟合组与留出组分开<span>按试件和工况划分，冻结后再查看留出结果。</span></h2>
+    <div class="bench">
+    <p><strong>02s-grid　局部仿真示例</strong>　螺纹导程　<code>lead_m</code></p>
+    <ul><li><strong>拟合</strong>轴载 −2 N</li><li><strong>留出</strong>轴载 +2 N</li></ul><p>只核同轴啮合段。不给自由落盖结论。 数值条件仅用于该台架。</p></div>
+    <div class="ids"><label><span>拟合试件 / 工况号</span><input name="fit_id" aria-label="拟合试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>留出试件 / 工况号</span><input name="holdout_id" aria-label="留出试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>同步不确定度 / ms</span><input name="sync_ms" aria-label="同步不确定度 / ms" maxlength="10" autocomplete="off"></label></div><div class="choice"><label><span>误差上限、单位与依据</span><input name="limits" aria-label="误差上限、单位与依据" maxlength="39" autocomplete="off"></label><label><span>原始记录编号</span><input name="file" aria-label="原始记录编号" maxlength="20" autocomplete="off"></label></div><div class="remark"><label><span>异常、拒绝原因或补测</span><input name="remark" aria-label="异常、拒绝原因或补测" maxlength="54" autocomplete="off"></label></div><div class="ids"><label><span>专家或量测依据编号</span><input name="review_id" aria-label="专家或量测依据编号" maxlength="20" autocomplete="off"></label><label><span>留出结果 / 待补证据</span><input name="holdout_state" aria-label="留出结果 / 待补证据" maxlength="21" autocomplete="off"></label><label><span>判据版本</span><input name="revision" aria-label="判据版本" maxlength="12" autocomplete="off"></label></div>
+    </article>
+    <footer><span>原始时序另填 <code>cases/C02/lab/measurements.template.csv</code>。本单仅记录计划与现场备注。</span>
+    <b>MNT-02</b></footer></section><section class="sheet" id="C03" data-case="MNT-03">
+    <header><strong>NEWTON　 /　 C03</strong><b>现场试验单　·　滑台随行电缆</b><span>标定准备　 /　 03</span></header>
+    <article>
+    <h1>同一条下垂曲线能否同时解释端部反力</h1>
+    <div class="flow">静置下垂　→　向右展开　→　远端停顿　→　回程　→　回零后保持</div>
+    <div class="meta"><label><span>批次 / 材料</span><input name="batch" aria-label="批次 / 材料" maxlength="14" autocomplete="off"></label><label><span>工装编号</span><input name="fixture" aria-label="工装编号" maxlength="14" autocomplete="off"></label><label><span>记录人</span><input name="operator" aria-label="记录人" maxlength="12" autocomplete="off"></label><label><span>试验日期</span><input name="date" aria-label="试验日期" maxlength="12" autocomplete="off"></label></div>
+    <h2>先做哪些试验</h2>
+    <div class="method"><div><b>01</b><p><strong>独立量测</strong>　先称线密度，量出线方向、两端夹持长度与自由弯形。静置后记录护套最低点、净空和两端自重反力。</p></div><div><b>02</b><p><strong>加载与同步</strong>　测两跨距弯曲和自由衰减，再跑慢速滑台往返。逐帧对齐转向、最低点与两端力。扭转另做扭矩角度试验。</p></div><div><b>03</b><p><strong>留出与排伪</strong>　留出新速度与加速度组合，并改变重力相对方向或增加出平面弯曲。检查回程余振和最低净空。</p></div></div>
+    <div class="reject"><strong>拒绝条件</strong>　只匹配视频轮廓、实际夹长错误、用双端力代替单端力，均不能确认刚度。扭转未激励时不得拟合扭转刚度。</div>
+    <h2>建议先采的信号<span>表中 Hz 是试采起点。先做带宽、时钟和零载检查。</span></h2>
+    <table><colgroup><col style="width:22%"><col style="width:13%"><col style="width:22%"><col style="width:18%"><col style="width:12%"><col style="width:13%"></colgroup><thead><tr>
+    <th>量与字段</th><th>单位 · Hz</th><th>建议量具</th><th>仪器或证书号</th><th>实采 Hz</th><th>标准不确定度</th></tr></thead><tbody><tr><td><strong>护套最低点</strong><small>lowest_m</small></td><td>m · 240</td><td>同步双目与标尺</td><td><label><input name="ref__lowest_m" aria-label="护套最低点 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__lowest_m" aria-label="护套最低点 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__lowest_m" aria-label="护套最低点 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>双端竖向合力</strong><small>joint_pair_z_N</small></td><td>N · 1000</td><td>两端力台与高频加速度计</td><td><label><input name="ref__joint_pair_z_N" aria-label="双端竖向合力 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__joint_pair_z_N" aria-label="双端竖向合力 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__joint_pair_z_N" aria-label="双端竖向合力 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr></tbody></table>
+    <p class="sense">两端竖向支承统一到同一坐标系后求和。护套最低点应计入半径。</p>
+    <h2>把拟合组与留出组分开<span>按试件和工况划分，冻结后再查看留出结果。</span></h2>
+    <div class="bench">
+    <p><strong>03b　局部仿真示例</strong>　等效弯曲刚度 EI　<code>EI_Nm2</code></p>
+    <ul><li><strong>拟合</strong>行程 2.05 s</li><li><strong>留出</strong>行程 1.60 s</li></ul><p>先称重。反力为两端合力的动量估算，不能与单端称重比较。 数值条件仅用于该台架。</p></div>
+    <div class="ids"><label><span>拟合试件 / 工况号</span><input name="fit_id" aria-label="拟合试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>留出试件 / 工况号</span><input name="holdout_id" aria-label="留出试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>同步不确定度 / ms</span><input name="sync_ms" aria-label="同步不确定度 / ms" maxlength="10" autocomplete="off"></label></div><div class="choice"><label><span>误差上限、单位与依据</span><input name="limits" aria-label="误差上限、单位与依据" maxlength="39" autocomplete="off"></label><label><span>原始记录编号</span><input name="file" aria-label="原始记录编号" maxlength="20" autocomplete="off"></label></div><div class="remark"><label><span>异常、拒绝原因或补测</span><input name="remark" aria-label="异常、拒绝原因或补测" maxlength="54" autocomplete="off"></label></div><div class="ids"><label><span>专家或量测依据编号</span><input name="review_id" aria-label="专家或量测依据编号" maxlength="20" autocomplete="off"></label><label><span>留出结果 / 待补证据</span><input name="holdout_state" aria-label="留出结果 / 待补证据" maxlength="21" autocomplete="off"></label><label><span>判据版本</span><input name="revision" aria-label="判据版本" maxlength="12" autocomplete="off"></label></div>
+    </article>
+    <footer><span>原始时序另填 <code>cases/C03/lab/measurements.template.csv</code>。本单仅记录计划与现场备注。</span>
+    <b>MNT-03</b></footer></section><section class="sheet" id="C04" data-case="MNT-04">
+    <header><strong>NEWTON　 /　 C04</strong><b>现场试验单　·　双臂绕三柱布线</b><span>标定准备　 /　 04</span></header>
+    <article>
+    <h1>绕行顺序正确时，三根柱子的反力是否也正确</h1>
+    <div class="flow">供线预定位　→　上绕第一柱　→　下绕第二柱　→　上绕第三柱　→　收余量并持载</div>
+    <div class="meta"><label><span>批次 / 材料</span><input name="batch" aria-label="批次 / 材料" maxlength="14" autocomplete="off"></label><label><span>工装编号</span><input name="fixture" aria-label="工装编号" maxlength="14" autocomplete="off"></label><label><span>记录人</span><input name="operator" aria-label="记录人" maxlength="12" autocomplete="off"></label><label><span>试验日期</span><input name="date" aria-label="试验日期" maxlength="12" autocomplete="off"></label></div>
+    <h2>先做哪些试验</h2>
+    <div class="method"><div><b>01</b><p><strong>独立量测</strong>　标定柱心、柱腰轮廓、出线端和三套测力台。单柱做正反向绕线，独立测线长、拉伸与弯曲。</p></div><div><b>02</b><p><strong>加载与同步</strong>　同步记录左端放线量、右端路径和三柱反力。逐柱检查上绕、下绕、再上绕，标记首次接触与离柱。</p></div><div><b>03</b><p><strong>留出与排伪</strong>　留出新柱腰尺寸、柱距或左右手时间差，记录持载力和最大偏面量。加错侧绕柱及提前脱柱对照。</p></div></div>
+    <div class="reject"><strong>拒绝条件</strong>　绕错侧、跨柱、穿线或固定材料点挂柱均拒绝。只靠增加分段消去近邻自交提示也要复查。</div>
+    <h2>建议先采的信号<span>表中 Hz 是试采起点。先做带宽、时钟和零载检查。</span></h2>
+    <table><colgroup><col style="width:22%"><col style="width:13%"><col style="width:22%"><col style="width:18%"><col style="width:12%"><col style="width:13%"></colgroup><thead><tr>
+    <th>量与字段</th><th>单位 · Hz</th><th>建议量具</th><th>仪器或证书号</th><th>实采 Hz</th><th>标准不确定度</th></tr></thead><tbody><tr><td><strong>第一柱合载</strong><small>load_1_N</small></td><td>N · 1000</td><td>柱底测力台</td><td><label><input name="ref__load_1_N" aria-label="第一柱合载 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__load_1_N" aria-label="第一柱合载 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__load_1_N" aria-label="第一柱合载 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>第二柱合载</strong><small>load_2_N</small></td><td>N · 1000</td><td>柱底测力台</td><td><label><input name="ref__load_2_N" aria-label="第二柱合载 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__load_2_N" aria-label="第二柱合载 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__load_2_N" aria-label="第二柱合载 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>第三柱合载</strong><small>load_3_N</small></td><td>N · 1000</td><td>柱底测力台</td><td><label><input name="ref__load_3_N" aria-label="第三柱合载 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__load_3_N" aria-label="第三柱合载 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__load_3_N" aria-label="第三柱合载 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr></tbody></table>
+    <p class="sense">三柱独立标零。逐柱先合成力矢量，再取指定分量或模。标记线缆材料坐标。</p>
+    <h2>把拟合组与留出组分开<span>按试件和工况划分，冻结后再查看留出结果。</span></h2>
+    <div class="bench">
+    <p><strong>04-grid　局部仿真示例</strong>　等效弯曲刚度 EI　<code>EI_Nm2</code></p>
+    <ul><li><strong>拟合</strong>柱腰半间距 18 mm</li><li><strong>留出</strong>柱腰半间距 19 mm</li></ul><p>使用两个独立标定的柱腰半间距。必须复核变更后的实际柱面。 数值条件仅用于该台架。</p></div>
+    <div class="ids"><label><span>拟合试件 / 工况号</span><input name="fit_id" aria-label="拟合试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>留出试件 / 工况号</span><input name="holdout_id" aria-label="留出试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>同步不确定度 / ms</span><input name="sync_ms" aria-label="同步不确定度 / ms" maxlength="10" autocomplete="off"></label></div><div class="choice"><label><span>误差上限、单位与依据</span><input name="limits" aria-label="误差上限、单位与依据" maxlength="39" autocomplete="off"></label><label><span>原始记录编号</span><input name="file" aria-label="原始记录编号" maxlength="20" autocomplete="off"></label></div><div class="remark"><label><span>异常、拒绝原因或补测</span><input name="remark" aria-label="异常、拒绝原因或补测" maxlength="54" autocomplete="off"></label></div><div class="ids"><label><span>专家或量测依据编号</span><input name="review_id" aria-label="专家或量测依据编号" maxlength="20" autocomplete="off"></label><label><span>留出结果 / 待补证据</span><input name="holdout_state" aria-label="留出结果 / 待补证据" maxlength="21" autocomplete="off"></label><label><span>判据版本</span><input name="revision" aria-label="判据版本" maxlength="12" autocomplete="off"></label></div>
+    </article>
+    <footer><span>原始时序另填 <code>cases/C04/lab/measurements.template.csv</code>。本单仅记录计划与现场备注。</span>
+    <b>MNT-04</b></footer></section><section class="sheet" id="C05" data-case="MNT-05">
+    <header><strong>NEWTON　 /　 C05</strong><b>现场试验单　·　长线缆压入双瓣卡扣</b><span>标定准备　 /　 05</span></header>
+    <article>
+    <h1>卡扣是否由压头真实顶开</h1>
+    <div class="flow">接触与起开　→　过喉与压入　→　保压与回闭　→　撤具　→　自由留槽</div>
+    <div class="meta"><label><span>批次 / 材料</span><input name="batch" aria-label="批次 / 材料" maxlength="14" autocomplete="off"></label><label><span>工装编号</span><input name="fixture" aria-label="工装编号" maxlength="14" autocomplete="off"></label><label><span>记录人</span><input name="operator" aria-label="记录人" maxlength="12" autocomplete="off"></label><label><span>试验日期</span><input name="date" aria-label="试验日期" maxlength="12" autocomplete="off"></label></div>
+    <h2>先做哪些试验</h2>
+    <div class="method"><div><b>01</b><p><strong>独立量测</strong>　分别测无应力线形和安装后线形。先核对远端导件、线径与初始间隙，再单独测两瓣回簧及限位回线。</p></div><div><b>02</b><p><strong>加载与同步</strong>　从压头静止前开始同步采样。对齐首个载荷、瓣角起开、过喉、回闭与撤头。保留原始力和带宽限制后的力。</p></div><div><b>03</b><p><strong>留出与排伪</strong>　无压头用来排查预载自开。另留出一组新压速和新试件，复核回闭后底隙、撤力留槽及释放机理。</p></div></div>
+    <div class="reject"><strong>拒绝条件</strong>　张开早于受力、起点穿插或无压头也完成过喉，均拒绝。起步尖峰随带宽变化时，另核冲量与功。</div>
+    <h2>建议先采的信号<span>表中 Hz 是试采起点。先做带宽、时钟和零载检查。</span></h2>
+    <table><colgroup><col style="width:22%"><col style="width:13%"><col style="width:22%"><col style="width:18%"><col style="width:12%"><col style="width:13%"></colgroup><thead><tr>
+    <th>量与字段</th><th>单位 · Hz</th><th>建议量具</th><th>仪器或证书号</th><th>实采 Hz</th><th>标准不确定度</th></tr></thead><tbody><tr><td><strong>压头反力</strong><small>tool_N</small></td><td>N · 2000</td><td>双齿测力计</td><td><label><input name="ref__tool_N" aria-label="压头反力 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__tool_N" aria-label="压头反力 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__tool_N" aria-label="压头反力 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>第一瓣角度</strong><small>angle1_deg</small></td><td>deg · 500</td><td>铰轴编码器或高速近摄</td><td><label><input name="ref__angle1_deg" aria-label="第一瓣角度 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__angle1_deg" aria-label="第一瓣角度 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__angle1_deg" aria-label="第一瓣角度 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>第二瓣角度</strong><small>angle2_deg</small></td><td>deg · 500</td><td>铰轴编码器或高速近摄</td><td><label><input name="ref__angle2_deg" aria-label="第二瓣角度 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__angle2_deg" aria-label="第二瓣角度 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__angle2_deg" aria-label="第二瓣角度 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr></tbody></table>
+    <p class="sense">主表取两齿反力矢量和的模，另存轴向分量与左右分配。2 kHz 只供起步，先查带宽。</p>
+    <h2>把拟合组与留出组分开<span>按试件和工况划分，冻结后再查看留出结果。</span></h2>
+    <div class="bench">
+    <p><strong>05p-rest　局部仿真示例</strong>　回簧力矩倍率　<code>spring</code></p>
+    <ul><li><strong>拟合</strong>正常压入</li><li><strong>留出</strong>撤掉压头动作，仅排伪</li></ul><p>spring 为相对原回簧力矩的倍数。无压头只做排伪，另需新速度和实物回线。 数值条件仅用于该台架。</p></div>
+    <div class="ids"><label><span>拟合试件 / 工况号</span><input name="fit_id" aria-label="拟合试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>留出试件 / 工况号</span><input name="holdout_id" aria-label="留出试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>同步不确定度 / ms</span><input name="sync_ms" aria-label="同步不确定度 / ms" maxlength="10" autocomplete="off"></label></div><div class="choice"><label><span>误差上限、单位与依据</span><input name="limits" aria-label="误差上限、单位与依据" maxlength="39" autocomplete="off"></label><label><span>原始记录编号</span><input name="file" aria-label="原始记录编号" maxlength="20" autocomplete="off"></label></div><div class="remark"><label><span>异常、拒绝原因或补测</span><input name="remark" aria-label="异常、拒绝原因或补测" maxlength="54" autocomplete="off"></label></div><div class="ids"><label><span>专家或量测依据编号</span><input name="review_id" aria-label="专家或量测依据编号" maxlength="20" autocomplete="off"></label><label><span>留出结果 / 待补证据</span><input name="holdout_state" aria-label="留出结果 / 待补证据" maxlength="21" autocomplete="off"></label><label><span>判据版本</span><input name="revision" aria-label="判据版本" maxlength="12" autocomplete="off"></label></div>
+    </article>
+    <footer><span>原始时序另填 <code>cases/C05/lab/measurements.template.csv</code>。本单仅记录计划与现场备注。</span>
+    <b>MNT-05</b></footer></section><section class="sheet" id="C06" data-case="MNT-06">
+    <header><strong>NEWTON　 /　 C06</strong><b>现场试验单　·　碳纤维布曲面铺放</b><span>标定准备　 /　 06</span></header>
+    <article>
+    <h1>改善贴合是否以丢掉夹持为代价</h1>
+    <div class="flow">预夹与静置　→　开始落料　→　向两侧展开　→　松爪与撤离　→　自由贴合</div>
+    <div class="meta"><label><span>批次 / 材料</span><input name="batch" aria-label="批次 / 材料" maxlength="14" autocomplete="off"></label><label><span>工装编号</span><input name="fixture" aria-label="工装编号" maxlength="14" autocomplete="off"></label><label><span>记录人</span><input name="operator" aria-label="记录人" maxlength="12" autocomplete="off"></label><label><span>试验日期</span><input name="date" aria-label="试验日期" maxlength="12" autocomplete="off"></label></div>
+    <h2>先做哪些试验</h2>
+    <div class="method"><div><b>01</b><p><strong>独立量测</strong>　称面密度，记录经纬方向与裁片尺寸。测经向、纬向拉伸，偏轴剪切、悬垂及夹面抽拔。</p></div><div><b>02</b><p><strong>加载与同步</strong>　复核实际指面预压力、滑移和速度。按直接落料路径跟踪中段、两翼和整片近面率，记录褶皱与正间隙。</p></div><div><b>03</b><p><strong>留出与排伪</strong>　冻结材料和指垫，留出中心先落的路径、不同模面曲率与铺层方向。另做低摩擦掉布对照。</p></div></div>
+    <div class="reject"><strong>拒绝条件</strong>　夹爪脱落后靠重力贴模、穿模或只优化末帧近面率，均拒绝。先核夹持与时序，再看自由贴合。</div>
+    <h2>建议先采的信号<span>表中 Hz 是试采起点。先做带宽、时钟和零载检查。</span></h2>
+    <table><colgroup><col style="width:22%"><col style="width:13%"><col style="width:22%"><col style="width:18%"><col style="width:12%"><col style="width:13%"></colgroup><thead><tr>
+    <th>量与字段</th><th>单位 · Hz</th><th>建议量具</th><th>仪器或证书号</th><th>实采 Hz</th><th>标准不确定度</th></tr></thead><tbody><tr><td><strong>全片近面率</strong><small>all</small></td><td>1 · 60</td><td>实测模面与布面点云</td><td><label><input name="ref__all" aria-label="全片近面率 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__all" aria-label="全片近面率 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__all" aria-label="全片近面率 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>最弱夹面反力</strong><small>opposing_min_N</small></td><td>N · 1000</td><td>四路薄型测力</td><td><label><input name="ref__opposing_min_N" aria-label="最弱夹面反力 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__opposing_min_N" aria-label="最弱夹面反力 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__opposing_min_N" aria-label="最弱夹面反力 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>平均正间隙</strong><small>gap_m</small></td><td>m · 60</td><td>双面扫描或双目</td><td><label><input name="ref__gap_m" aria-label="平均正间隙 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__gap_m" aria-label="平均正间隙 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__gap_m" aria-label="平均正间隙 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr></tbody></table>
+    <p class="sense">夹力取四个夹面法向反力的最小值。间隙用标定三维面形，不能用单幅轮廓代替。</p>
+    <h2>把拟合组与留出组分开<span>按试件和工况划分，冻结后再查看留出结果。</span></h2>
+    <div class="bench">
+    <p><strong>06j　局部仿真示例</strong>　固定网格上的弯曲边系数　<code>edge_ke_N</code></p>
+    <ul><li><strong>拟合</strong>直接落料</li><li><strong>留出</strong>中心先落</li></ul><p>按网格冻结单边系数，再改变落料路径。 数值条件仅用于该台架。</p></div>
+    <div class="ids"><label><span>拟合试件 / 工况号</span><input name="fit_id" aria-label="拟合试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>留出试件 / 工况号</span><input name="holdout_id" aria-label="留出试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>同步不确定度 / ms</span><input name="sync_ms" aria-label="同步不确定度 / ms" maxlength="10" autocomplete="off"></label></div><div class="choice"><label><span>误差上限、单位与依据</span><input name="limits" aria-label="误差上限、单位与依据" maxlength="39" autocomplete="off"></label><label><span>原始记录编号</span><input name="file" aria-label="原始记录编号" maxlength="20" autocomplete="off"></label></div><div class="remark"><label><span>异常、拒绝原因或补测</span><input name="remark" aria-label="异常、拒绝原因或补测" maxlength="54" autocomplete="off"></label></div><div class="ids"><label><span>专家或量测依据编号</span><input name="review_id" aria-label="专家或量测依据编号" maxlength="20" autocomplete="off"></label><label><span>留出结果 / 待补证据</span><input name="holdout_state" aria-label="留出结果 / 待补证据" maxlength="21" autocomplete="off"></label><label><span>判据版本</span><input name="revision" aria-label="判据版本" maxlength="12" autocomplete="off"></label></div>
+    </article>
+    <footer><span>原始时序另填 <code>cases/C06/lab/measurements.template.csv</code>。本单仅记录计划与现场备注。</span>
+    <b>MNT-06</b></footer></section><section class="sheet" id="C07" data-case="MNT-07">
+    <header><strong>NEWTON　 /　 C07</strong><b>现场试验单　·　O 形圈装入外槽</b><span>标定准备　 /　 07</span></header>
+    <article>
+    <h1>撤掉推套以后是否全周在槽内</h1>
+    <div class="flow">对中与接近　→　沿锥面扩径　→　越肩、回缩与短暂停留　→　撤套　→　自由保持</div>
+    <div class="meta"><label><span>批次 / 材料</span><input name="batch" aria-label="批次 / 材料" maxlength="14" autocomplete="off"></label><label><span>工装编号</span><input name="fixture" aria-label="工装编号" maxlength="14" autocomplete="off"></label><label><span>记录人</span><input name="operator" aria-label="记录人" maxlength="12" autocomplete="off"></label><label><span>试验日期</span><input name="date" aria-label="试验日期" maxlength="12" autocomplete="off"></label></div>
+    <h2>先做哪些试验</h2>
+    <div class="method"><div><b>01</b><p><strong>独立量测</strong>　不加载时量内径、截径、偏心与槽沿圆角。做拉伸卸载与压缩试片。沿周向做材料标记，便于识别滚转。</p></div><div><b>02</b><p><strong>加载与同步</strong>　推套对中后低速推进，按位移记录推力和环向应变。分角度量上、下槽沿余量，撤套后继续观察回弹。</p></div><div><b>03</b><p><strong>留出与排伪</strong>　无推套作为排伪。另留出一批尺寸公差和不同速度或润滑状态。换截面采样相位，完整复核全周。</p></div></div>
+    <div class="reject"><strong>拒绝条件</strong>　任一截面脱槽、体积翻折或撤套后无余量均拒绝。只看截面计数不能确认密封，需独立检漏。</div>
+    <h2>建议先采的信号<span>表中 Hz 是试采起点。先做带宽、时钟和零载检查。</span></h2>
+    <table><colgroup><col style="width:22%"><col style="width:13%"><col style="width:22%"><col style="width:18%"><col style="width:12%"><col style="width:13%"></colgroup><thead><tr>
+    <th>量与字段</th><th>单位 · Hz</th><th>建议量具</th><th>仪器或证书号</th><th>实采 Hz</th><th>标准不确定度</th></tr></thead><tbody><tr><td><strong>持续到位截面数</strong><small>sections</small></td><td>count · 240</td><td>全周成像或分度扫描</td><td><label><input name="ref__sections" aria-label="持续到位截面数 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__sections" aria-label="持续到位截面数 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__sections" aria-label="持续到位截面数 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>轴向反力</strong><small>push_N</small></td><td>N · 2000</td><td>六维力台</td><td><label><input name="ref__push_N" aria-label="轴向反力 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__push_N" aria-label="轴向反力 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__push_N" aria-label="轴向反力 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>中心周长应变</strong><small>stretch</small></td><td>1 · 240</td><td>双目或多视角标点</td><td><label><input name="ref__stretch" aria-label="中心周长应变 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__stretch" aria-label="中心周长应变 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__stretch" aria-label="中心周长应变 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr></tbody></table>
+    <p class="sense">推力按实际接触面合成。截面总数与角度相位固定，另记最小下沿余量。</p>
+    <h2>把拟合组与留出组分开<span>按试件和工况划分，冻结后再查看留出结果。</span></h2>
+    <div class="bench">
+    <p><strong>07m　局部仿真示例</strong>　等效弹性模量　<code>E_Pa</code></p>
+    <ul><li><strong>拟合</strong>正常推套</li><li><strong>留出</strong>取消推套，仅排伪</li></ul><p>撤去推套动作只做排伪。需另做推速和公差留出，不能据此推断密封性。 数值条件仅用于该台架。</p></div>
+    <div class="ids"><label><span>拟合试件 / 工况号</span><input name="fit_id" aria-label="拟合试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>留出试件 / 工况号</span><input name="holdout_id" aria-label="留出试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>同步不确定度 / ms</span><input name="sync_ms" aria-label="同步不确定度 / ms" maxlength="10" autocomplete="off"></label></div><div class="choice"><label><span>误差上限、单位与依据</span><input name="limits" aria-label="误差上限、单位与依据" maxlength="39" autocomplete="off"></label><label><span>原始记录编号</span><input name="file" aria-label="原始记录编号" maxlength="20" autocomplete="off"></label></div><div class="remark"><label><span>异常、拒绝原因或补测</span><input name="remark" aria-label="异常、拒绝原因或补测" maxlength="54" autocomplete="off"></label></div><div class="ids"><label><span>专家或量测依据编号</span><input name="review_id" aria-label="专家或量测依据编号" maxlength="20" autocomplete="off"></label><label><span>留出结果 / 待补证据</span><input name="holdout_state" aria-label="留出结果 / 待补证据" maxlength="21" autocomplete="off"></label><label><span>判据版本</span><input name="revision" aria-label="判据版本" maxlength="12" autocomplete="off"></label></div>
+    </article>
+    <footer><span>原始时序另填 <code>cases/C07/lab/measurements.template.csv</code>。本单仅记录计划与现场备注。</span>
+    <b>MNT-07</b></footer></section><section class="sheet" id="C08" data-case="MNT-08">
+    <header><strong>NEWTON　 /　 C08</strong><b>现场试验单　·　冷却软管套双倒刺</b><span>标定准备　 /　 08</span></header>
+    <article>
+    <h1>近夹识别的参数能否预测远夹传力</h1>
+    <div class="flow">导入后夹持　→　同步推进　→　保压靠挡　→　轻回拉　→　打开、撤离与保持</div>
+    <div class="meta"><label><span>批次 / 材料</span><input name="batch" aria-label="批次 / 材料" maxlength="14" autocomplete="off"></label><label><span>工装编号</span><input name="fixture" aria-label="工装编号" maxlength="14" autocomplete="off"></label><label><span>记录人</span><input name="operator" aria-label="记录人" maxlength="12" autocomplete="off"></label><label><span>试验日期</span><input name="date" aria-label="试验日期" maxlength="12" autocomplete="off"></label></div>
+    <h2>先做哪些试验</h2>
+    <div class="method"><div><b>01</b><p><strong>独立量测</strong>　量倒刺峰径、管口内外径和夹距。独立测扩口回线、轴向压缩以及接头、夹爪、托板三处摩擦。</p></div><div><b>02</b><p><strong>加载与同步</strong>　只用近夹试件选参。同步跟踪管口整周最差止挡间隙、轴向推进力、弱指夹力与前爪内的材料滑移。</p></div><div><b>03</b><p><strong>留出与排伪</strong>　冻结参数后换远夹，另留一组新夹距。按同一预压力和速度检查跨段弓曲、回拉脱落与松手余隙。</p></div></div>
+    <div class="reject"><strong>拒绝条件</strong>　近夹到位而远夹不到位仅说明类别一致。远夹间隙、滑移或推力超出预定限值即拒绝迁移。</div>
+    <h2>建议先采的信号<span>表中 Hz 是试采起点。先做带宽、时钟和零载检查。</span></h2>
+    <table><colgroup><col style="width:22%"><col style="width:13%"><col style="width:22%"><col style="width:18%"><col style="width:12%"><col style="width:13%"></colgroup><thead><tr>
+    <th>量与字段</th><th>单位 · Hz</th><th>建议量具</th><th>仪器或证书号</th><th>实采 Hz</th><th>标准不确定度</th></tr></thead><tbody><tr><td><strong>管口最差止挡间隙</strong><small>gap_max_m</small></td><td>m · 240</td><td>多视角或轮廓测头</td><td><label><input name="ref__gap_max_m" aria-label="管口最差止挡间隙 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__gap_max_m" aria-label="管口最差止挡间隙 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__gap_max_m" aria-label="管口最差止挡间隙 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>四指轴向推进力</strong><small>axial_N</small></td><td>N · 2000</td><td>腕部或夹具测力</td><td><label><input name="ref__axial_N" aria-label="四指轴向推进力 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__axial_N" aria-label="四指轴向推进力 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__axial_N" aria-label="四指轴向推进力 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>前爪内材料滑移</strong><small>slip_m</small></td><td>m · 240</td><td>管身标记与夹爪编码</td><td><label><input name="ref__slip_m" aria-label="前爪内材料滑移 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__slip_m" aria-label="前爪内材料滑移 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__slip_m" aria-label="前爪内材料滑移 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>最弱指侧向夹力</strong><small>min_grip_N</small></td><td>N · 1000</td><td>四路指力</td><td><label><input name="ref__min_grip_N" aria-label="最弱指侧向夹力 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__min_grip_N" aria-label="最弱指侧向夹力 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__min_grip_N" aria-label="最弱指侧向夹力 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr></tbody></table>
+    <p class="sense">四指轴向分量先统一方向再相加。管口最大间隙要看整周，夹爪位移不能当作材料位移。</p>
+    <h2>把拟合组与留出组分开<span>按试件和工况划分，冻结后再查看留出结果。</span></h2>
+    <div class="bench">
+    <p><strong>08j-transfer　局部仿真示例</strong>　接头与软管的摩擦　<code>mu</code></p>
+    <ul><li><strong>拟合</strong>近夹</li><li><strong>留出</strong>远夹</li></ul><p>只调接头。夹面、托板以及排布固定。按夹距留出。 数值条件仅用于该台架。</p></div>
+    <div class="ids"><label><span>拟合试件 / 工况号</span><input name="fit_id" aria-label="拟合试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>留出试件 / 工况号</span><input name="holdout_id" aria-label="留出试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>同步不确定度 / ms</span><input name="sync_ms" aria-label="同步不确定度 / ms" maxlength="10" autocomplete="off"></label></div><div class="choice"><label><span>误差上限、单位与依据</span><input name="limits" aria-label="误差上限、单位与依据" maxlength="39" autocomplete="off"></label><label><span>原始记录编号</span><input name="file" aria-label="原始记录编号" maxlength="20" autocomplete="off"></label></div><div class="remark"><label><span>异常、拒绝原因或补测</span><input name="remark" aria-label="异常、拒绝原因或补测" maxlength="54" autocomplete="off"></label></div><div class="ids"><label><span>专家或量测依据编号</span><input name="review_id" aria-label="专家或量测依据编号" maxlength="20" autocomplete="off"></label><label><span>留出结果 / 待补证据</span><input name="holdout_state" aria-label="留出结果 / 待补证据" maxlength="21" autocomplete="off"></label><label><span>判据版本</span><input name="revision" aria-label="判据版本" maxlength="12" autocomplete="off"></label></div>
+    </article>
+    <footer><span>原始时序另填 <code>cases/C08/lab/measurements.template.csv</code>。本单仅记录计划与现场备注。</span>
+    <b>MNT-08</b></footer></section><section class="sheet" id="C09" data-case="MNT-09">
+    <header><strong>NEWTON　 /　 C09</strong><b>现场试验单　·　柔性排线插装与合盖</b><span>标定准备　 /　 09</span></header>
+    <article>
+    <h1>合盖后保持力是否来自翻盖压条</h1>
+    <div class="flow">夹紧　→　水平送料　→　压盖并先撤右手　→　左手轻回拉　→　松手后保持</div>
+    <div class="meta"><label><span>批次 / 材料</span><input name="batch" aria-label="批次 / 材料" maxlength="14" autocomplete="off"></label><label><span>工装编号</span><input name="fixture" aria-label="工装编号" maxlength="14" autocomplete="off"></label><label><span>记录人</span><input name="operator" aria-label="记录人" maxlength="12" autocomplete="off"></label><label><span>试验日期</span><input name="date" aria-label="试验日期" maxlength="12" autocomplete="off"></label></div>
+    <h2>先做哪些试验</h2>
+    <div class="method"><div><b>01</b><p><strong>独立量测</strong>　先测入口、补强区厚度、盖轴力矩回线和指垫行程。无盖送料，分开测指面、底座和压条摩擦。</p></div><div><b>02</b><p><strong>加载与同步</strong>　两侧插深分别记录。实际合盖再撤右手，左手轻拉。同步记录两指预压、压条载荷、盖角与退量。</p></div><div><b>03</b><p><strong>留出与排伪</strong>　以同一实测行程、预压力和速度做开盖对照，再留出偏斜送料与新试件。独立量接触电阻及导通。</p></div></div>
+    <div class="reject"><strong>拒绝条件</strong>　开盖仍同样保持、夹爪轻拉不同载或只有一边插到位，均拒绝。机械到位不能替代电测。</div>
+    <h2>建议先采的信号<span>表中 Hz 是试采起点。先做带宽、时钟和零载检查。</span></h2>
+    <table><colgroup><col style="width:22%"><col style="width:13%"><col style="width:22%"><col style="width:18%"><col style="width:12%"><col style="width:13%"></colgroup><thead><tr>
+    <th>量与字段</th><th>单位 · Hz</th><th>建议量具</th><th>仪器或证书号</th><th>实采 Hz</th><th>标准不确定度</th></tr></thead><tbody><tr><td><strong>最浅插深</strong><small>min_depth_m</small></td><td>m · 240</td><td>标定近摄或透明座多视角</td><td><label><input name="ref__min_depth_m" aria-label="最浅插深 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__min_depth_m" aria-label="最浅插深 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__min_depth_m" aria-label="最浅插深 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>翻盖转角</strong><small>lid_angle_deg</small></td><td>deg · 500</td><td>角度标志或编码器</td><td><label><input name="ref__lid_angle_deg" aria-label="翻盖转角 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__lid_angle_deg" aria-label="翻盖转角 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__lid_angle_deg" aria-label="翻盖转角 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>压条保持反力</strong><small>lid_sheet_z_N</small></td><td>N · 2000</td><td>压条测力或经校验的基座力</td><td><label><input name="ref__lid_sheet_z_N" aria-label="压条保持反力 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__lid_sheet_z_N" aria-label="压条保持反力 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__lid_sheet_z_N" aria-label="压条保持反力 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr><tr><td><strong>轻拉时两指轴向总反力</strong><small>left_pair_x_N</small></td><td>N · 2000</td><td>两枚指面测力，分别换到工装轴后求和</td><td><label><input name="ref__left_pair_x_N" aria-label="轻拉时两指轴向总反力 仪器或证书号" maxlength="10" autocomplete="off"></label></td><td><label><input name="hz__left_pair_x_N" aria-label="轻拉时两指轴向总反力 实际采样率" maxlength="8" autocomplete="off"></label></td><td><label><input name="sigma__left_pair_x_N" aria-label="轻拉时两指轴向总反力 标准不确定度" maxlength="8" autocomplete="off"></label></td></tr></tbody></table>
+    <p class="sense">回拉力取两指轴向合力。插深取两侧较浅值。盖角零位、压条方向和回拉前基准必须一致。</p>
+    <h2>把拟合组与留出组分开<span>按试件和工况划分，冻结后再查看留出结果。</span></h2>
+    <div class="bench">
+    <p><strong>09-fine　局部仿真示例</strong>　翻盖定位力矩倍率　<code>detent</code></p>
+    <ul><li><strong>拟合</strong>合盖并轻拉</li><li><strong>留出</strong>开盖同载轻拉</li></ul><p>按合盖和开盖对照。detent 是原力矩函数倍数，另测预压力与扭矩回线。 数值条件仅用于该台架。</p></div>
+    <div class="ids"><label><span>拟合试件 / 工况号</span><input name="fit_id" aria-label="拟合试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>留出试件 / 工况号</span><input name="holdout_id" aria-label="留出试件 / 工况号" maxlength="22" autocomplete="off"></label><label><span>同步不确定度 / ms</span><input name="sync_ms" aria-label="同步不确定度 / ms" maxlength="10" autocomplete="off"></label></div><div class="choice"><label><span>误差上限、单位与依据</span><input name="limits" aria-label="误差上限、单位与依据" maxlength="39" autocomplete="off"></label><label><span>原始记录编号</span><input name="file" aria-label="原始记录编号" maxlength="20" autocomplete="off"></label></div><div class="remark"><label><span>异常、拒绝原因或补测</span><input name="remark" aria-label="异常、拒绝原因或补测" maxlength="54" autocomplete="off"></label></div><div class="ids"><label><span>专家或量测依据编号</span><input name="review_id" aria-label="专家或量测依据编号" maxlength="20" autocomplete="off"></label><label><span>留出结果 / 待补证据</span><input name="holdout_state" aria-label="留出结果 / 待补证据" maxlength="21" autocomplete="off"></label><label><span>判据版本</span><input name="revision" aria-label="判据版本" maxlength="12" autocomplete="off"></label></div>
+    </article>
+    <footer><span>原始时序另填 <code>cases/C09/lab/measurements.template.csv</code>。本单仅记录计划与现场备注。</span>
+    <b>MNT-09</b></footer></section></main><noscript>启用脚本可编辑、导出和恢复草稿。打印版可直接使用。</noscript>
+    <script>(()=>{
+'use strict';
+const all=(s,r=document)=>Array.from(r.querySelectorAll(s)),get=s=>document.querySelector(s);
+const sheets=all('.sheet'),picker=get('#jump'),notice=get('#message');
+const inputs=s=>all('input[name]',s);
+const show=()=>{
+ const target=sheets.find(q=>q.id===location.hash.slice(1))||sheets[0];
+ for(const s of sheets)s.classList.toggle('active',s===target);
+ picker.value=target.id;get('#case').href='../../index.html#'+target.id;
+ window.scrollTo(0,0);
+};
+const fit=i=>{
+ i.style.fontSize='';
+ if(!i.offsetWidth)return;
+ let size=parseFloat(getComputedStyle(i).fontSize);
+ while(size>9&&i.scrollWidth>i.clientWidth+1){size-=.5;i.style.fontSize=size+'px'}
+};
+for(const s of sheets){
+ all('tr',s).forEach(r=>all('td',r).forEach((e,i)=>{if(i>=3)e.dataset.caption=['仪器或证书号','实采 Hz','标准不确定度'][i-3]}));
+ for(const i of inputs(s))i.addEventListener('input',()=>{
+  fit(i);notice.textContent='当前修改只保留在本页。关闭前请保存草稿。'
+ });
+}
+document.body.classList.add('ready');show();
+window.addEventListener('hashchange',()=>{show();inputs(get('.active')).forEach(fit)});
+picker.onchange=()=>{location.hash=picker.value};
+function prepare(){
+ const fields=inputs(document);
+ fields.forEach(fit);
+ return fields.filter(x=>x.offsetWidth&&x.scrollWidth>x.clientWidth+2);
+}
+window.addEventListener('beforeprint',prepare);
+window.addEventListener('afterprint',()=>document.body.classList.remove('single'));
+function printSheets(single){
+ document.body.classList.toggle('single',single);
+ window.print();
+}
+get('#current').onclick=()=>printSheets(true);
+get('#all').onclick=()=>printSheets(false);
+const pack=()=>({
+ kind:'planning_notes_only',version:'1.0',cases_sha256:document.body.dataset.sha,
+ cards:Object.fromEntries(sheets.map(s=>[s.dataset.case,Object.fromEntries(inputs(s).map(e=>[e.name,e.value]))]))
+});
+get('#save').onclick=()=>{
+ const payload=new Blob([JSON.stringify(pack(),null,2)+'\n'],{type:'application/json'});
+ const url=URL.createObjectURL(payload),a=document.createElement('a');
+ a.href=url;a.download='Newton-nine-field-notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ notice.textContent='已请求保存九案草稿。请确认本地下载成功。该文件仅记录试验计划和备注。';
+};
+const file=get('#source');
+get('#restore').onclick=()=>{file.value='';file.click()};
+const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+file.onchange=async()=>{
+ if(!file.files.length)return;
+ try{
+  const src=file.files[0];
+  if(src.size>200000)throw Error('size');
+  const x=JSON.parse(await src.text()),base=pack();
+  if(!record(x)||Object.keys(x).length!==4||x.kind!==base.kind||x.version!==base.version||
+    x.cases_sha256!==base.cases_sha256||!record(x.cards)||Object.keys(x.cards).length!==sheets.length)throw Error('version');
+  const entries=[];
+  for(const s of sheets){
+   const q=x.cards[s.dataset.case],fields=inputs(s);
+   if(!record(q)||Object.keys(q).length!==fields.length)throw Error('object');
+   for(const i of fields){
+    const v=q[i.name];
+    if(typeof v!=='string'||v.length>i.maxLength||/[\r\n]/.test(v))throw Error('value');
+    entries.push([i,v]);
+   }
+  }
+  if(entries.some(([i,v])=>i.value&&i.value!==v)&&!confirm('导入后会替换本页已填内容。继续导入吗？'))return;
+  for(const [i,v] of entries){i.value=v;fit(i)}
+  notice.textContent='已载入九案草稿。实测数据和正式验收条件另行保存。';
+ }catch(err){notice.textContent='未导入。请使用本版九案草稿 JSON，原有填写仍保留。'}
+};
+})();
+</script></body></html>

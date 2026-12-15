@@ -1,0 +1,150 @@
+{
+  "id": "04",
+  "task": "dual-franka-wire-routing",
+  "scope_commit": "09c621d9a5ac47813a9ad2ca3f83d899c3292358",
+  "sources": [
+    {
+      "path": "tasks/dual-franka-wire-routing/evidence/arms.npz",
+      "sha256": "39d14a2986f69437feac14d4060d996c40eeffa62227ea03d5fb47b9c9d588d1",
+      "bytes": 271343,
+      "matches_ref": true,
+      "fields": {
+        "poses": [
+          "float64",
+          [
+            169,
+            2,
+            11,
+            7
+          ]
+        ],
+        "joint_angles": [
+          "float64",
+          [
+            2017,
+            2,
+            7
+          ]
+        ],
+        "link_names": [
+          "<U15",
+          [
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "path": "tasks/dual-franka-wire-routing/evidence/cable.npz",
+      "sha256": "67f5db8201bedfca3574894a11ad65b554131e545d420f04d8c12ffa40bb8160",
+      "bytes": 618533,
+      "matches_ref": true,
+      "fields": {
+        "xyz": [
+          "float32",
+          [
+            169,
+            37,
+            3
+          ]
+        ],
+        "substep_xyz": [
+          "float32",
+          [
+            2017,
+            37,
+            3
+          ]
+        ],
+        "substep_loads": [
+          "float64",
+          [
+            2017,
+            3
+          ]
+        ],
+        "substeps": [
+          "int64",
+          []
+        ],
+        "controls": [
+          "float64",
+          [
+            2017,
+            2,
+            3
+          ]
+        ],
+        "loads": [
+          "float64",
+          [
+            169,
+            3
+          ]
+        ],
+        "guides": [
+          "float64",
+          [
+            3,
+            2
+          ]
+        ],
+        "peg_radius": [
+          "float64",
+          []
+        ],
+        "waist": [
+          "float64",
+          []
+        ],
+        "radius": [
+          "float64",
+          []
+        ],
+        "z0": [
+          "float64",
+          []
+        ],
+        "y": [
+          "float64",
+          []
+        ],
+        "fps": [
+          "int64",
+          []
+        ]
+      }
+    },
+    {
+      "path": "tasks/dual-franka-wire-routing/evidence/kinematics.json",
+      "sha256": "1a2d4b132bf42deeb01fd20f11f9361821fd5e175638d7271a5482278e39ea9a",
+      "bytes": 530,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-wire-routing/evidence/routing.json",
+      "sha256": "3c46bde6edd5bae6fb4542f667d9907f6805dd3208a6840e5c759f0ee62df3e8",
+      "bytes": 981,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-wire-routing/evidence/summary.json",
+      "sha256": "3985b68b1434a89ea685c46117e97e3b3cd64378f061b9f1508aeb6557261704",
+      "bytes": 475,
+      "matches_ref": true
+    }
+  ],
+  "video": {
+    "path": "tasks/dual-franka-wire-routing/media/dual-franka-routing.mp4",
+    "sha256": "26e4720a657862b4e62069e1bb6e44b4f714c50a9c551a260373e767082a012a",
+    "bytes": 1336322,
+    "matches_ref": true,
+    "frames": 168,
+    "duration_s": 7.0,
+    "fps": 24.0,
+    "size": [
+      1600,
+      900
+    ]
+  }
+}

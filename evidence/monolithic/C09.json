@@ -1,0 +1,306 @@
+{
+  "id": "09",
+  "task": "dual-allegro-ffc-insertion",
+  "scope_commit": "09c621d9a5ac47813a9ad2ca3f83d899c3292358",
+  "sources": [
+    {
+      "path": "tasks/dual-allegro-ffc-insertion/evidence/assembly.json",
+      "sha256": "799fc898d613fe7963d612711ab356fed10a06ebebb9018e4901626473008be5",
+      "bytes": 1273,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-allegro-ffc-insertion/evidence/clearance.json",
+      "sha256": "df9a4d17ac38acc5a38c6521be44d72965091293ba8262dc8fec7680686fa2af",
+      "bytes": 1032,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-allegro-ffc-insertion/evidence/episode.npz",
+      "sha256": "29a30ede441dd52255b04ae015ffd73e68113e0bb6748949b751ec4dcd920d9b",
+      "bytes": 4574633,
+      "matches_ref": true,
+      "fields": {
+        "t": [
+          "float64",
+          [
+            709
+          ]
+        ],
+        "x": [
+          "float64",
+          [
+            709,
+            275,
+            3
+          ]
+        ],
+        "q": [
+          "float64",
+          [
+            709,
+            14
+          ]
+        ],
+        "body": [
+          "float32",
+          [
+            709,
+            14,
+            7
+          ]
+        ],
+        "F": [
+          "float64",
+          [
+            709,
+            4,
+            6
+          ]
+        ],
+        "publication": [
+          "<U16",
+          [
+            709
+          ]
+        ],
+        "targets": [
+          "float64",
+          [
+            709,
+            14
+          ]
+        ],
+        "faces": [
+          "int32",
+          [
+            480,
+            3
+          ]
+        ],
+        "hinge": [
+          "int64",
+          []
+        ],
+        "body_labels": [
+          "<U27",
+          [
+            14
+          ]
+        ],
+        "left_map": [
+          "int64",
+          [
+            9,
+            2
+          ]
+        ],
+        "right_map": [
+          "int64",
+          [
+            4,
+            2
+          ]
+        ],
+        "tips": [
+          "int64",
+          [
+            3
+          ]
+        ],
+        "lever": [
+          "int64",
+          []
+        ],
+        "left_base": [
+          "float64",
+          [
+            4,
+            4
+          ]
+        ],
+        "right_base": [
+          "float64",
+          [
+            4,
+            4
+          ]
+        ],
+        "left_open": [
+          "float64",
+          [
+            16
+          ]
+        ],
+        "right_open": [
+          "float64",
+          [
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "path": "tasks/dual-allegro-ffc-insertion/evidence/open-control/assembly.json",
+      "sha256": "927f4ebd8605777a54f73d7409697a1fbc7755f56560c854c3fd003ccb07bdd4",
+      "bytes": 1223,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-allegro-ffc-insertion/evidence/open-control/clearance.json",
+      "sha256": "dfd8de9f566b4910e04e55123bcf25c5e59807b980d0ce606a9d917dbda7108e",
+      "bytes": 1024,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-allegro-ffc-insertion/evidence/open-control/episode.npz",
+      "sha256": "a5e2c4945baf8cc66f5ce4e14cdb9f63cb313859dedcb9e76f9ffd4941f68326",
+      "bytes": 4600331,
+      "matches_ref": true,
+      "fields": {
+        "t": [
+          "float64",
+          [
+            709
+          ]
+        ],
+        "x": [
+          "float64",
+          [
+            709,
+            275,
+            3
+          ]
+        ],
+        "q": [
+          "float64",
+          [
+            709,
+            14
+          ]
+        ],
+        "body": [
+          "float32",
+          [
+            709,
+            14,
+            7
+          ]
+        ],
+        "F": [
+          "float64",
+          [
+            709,
+            4,
+            6
+          ]
+        ],
+        "publication": [
+          "<U16",
+          [
+            709
+          ]
+        ],
+        "targets": [
+          "float64",
+          [
+            709,
+            14
+          ]
+        ],
+        "faces": [
+          "int32",
+          [
+            480,
+            3
+          ]
+        ],
+        "hinge": [
+          "int64",
+          []
+        ],
+        "body_labels": [
+          "<U27",
+          [
+            14
+          ]
+        ],
+        "left_map": [
+          "int64",
+          [
+            9,
+            2
+          ]
+        ],
+        "right_map": [
+          "int64",
+          [
+            4,
+            2
+          ]
+        ],
+        "tips": [
+          "int64",
+          [
+            3
+          ]
+        ],
+        "lever": [
+          "int64",
+          []
+        ],
+        "left_base": [
+          "float64",
+          [
+            4,
+            4
+          ]
+        ],
+        "right_base": [
+          "float64",
+          [
+            4,
+            4
+          ]
+        ],
+        "left_open": [
+          "float64",
+          [
+            16
+          ]
+        ],
+        "right_open": [
+          "float64",
+          [
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "path": "tasks/dual-allegro-ffc-insertion/evidence/open-control/run.json",
+      "sha256": "06ea4e76dded440cce8cfbb3753cd7ce3606787f4f56b998f6423f523e470073",
+      "bytes": 1460,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-allegro-ffc-insertion/evidence/run.json",
+      "sha256": "d2517fea7a095399577d142c8cd488119ad1f77dce3e75d9dcafbdb393d03f0f",
+      "bytes": 1461,
+      "matches_ref": true
+    }
+  ],
+  "video": {
+    "path": "tasks/dual-allegro-ffc-insertion/media/dual-allegro-ffc-insertion.mp4",
+    "sha256": "0e19ff8a685c55974ac312cb4ca2706b6f31f510c2cccf3730710a00161590a9",
+    "bytes": 889783,
+    "matches_ref": true,
+    "frames": 174,
+    "duration_s": 7.25,
+    "fps": 24.0,
+    "size": [
+      1432,
+      850
+    ]
+  }
+}

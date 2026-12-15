@@ -1,0 +1,189 @@
+{
+  "id": "07m",
+  "rev": 4,
+  "kind": "derived_probe",
+  "source": "09c621d:tasks/franka-oring-install/{geometry.py,measure.py,evidence/trajectory.npz} (rest, tets, faces, tool, t, shaft and sleeve only)",
+  "motion": "Prescribed sleeve as in 07. Zero initial velocity, free tetrahedral torus. Fixed physical radii, density and controller. 48 or 96 angular sections, 10 or 16 peripheral vertices plus center each. No prescribed torus states. Record all sections and legacy 48-station subset.",
+  "nominal": {
+    "steps_per_s": 5760,
+    "duration_s": 3,
+    "iterations": 40,
+    "E_Pa": 220000,
+    "nu": 0.4,
+    "rho_kg_m3": 1100,
+    "mu": 0.16,
+    "eps_m_s": 0.0008,
+    "radius_m": 0.0001,
+    "gap_m": 0.0009,
+    "contact_ke_N_m": 2500,
+    "contact_kd_Ns_m": 0.05,
+    "tet_damping": 0,
+    "mesh_sectors": 96,
+    "full_surface": true,
+    "press": true,
+    "capacity": 32768,
+    "ring_sectors": 48,
+    "cross_sides": 10,
+    "phase_deg": 0.0
+  },
+  "design_assumptions": [
+    "The VBD penalty, damping, gap and 0.10 mm collision radius are numerical choices for this probe. Evaluate overlap on the physical surface, without subtracting the radius.",
+    "Public VBD's stable Neo-Hookean is used directly, with measured-by-source rest geometry. The legacy E and nu are demonstration priors.",
+    "Full capture on every modeled section. sections is the count on 48 evenly indexed sections, sections_all uses all nodes. The reference is the undeformed polygonal solid at constant density, mass changes with polygonization. Ring phase 1.875 degrees is a half tool face at 96 sectors."
+  ],
+  "variations": {
+    "tool192": {
+      "mesh_sectors": 192
+    },
+    "tool192-64k": {
+      "mesh_sectors": 192,
+      "capacity": 65536
+    },
+    "tool48": {
+      "mesh_sectors": 48
+    },
+    "phase": {
+      "phase_deg": 1.875
+    },
+    "ring96": {
+      "ring_sectors": 96
+    },
+    "ring96-lo": {
+      "ring_sectors": 96,
+      "steps_per_s": 2880
+    },
+    "cross16": {
+      "cross_sides": 16
+    },
+    "both": {
+      "ring_sectors": 96,
+      "cross_sides": 16,
+      "capacity": 65536
+    },
+    "both-lo": {
+      "ring_sectors": 96,
+      "cross_sides": 16,
+      "capacity": 65536,
+      "steps_per_s": 2880
+    },
+    "nopress": {
+      "press": false
+    },
+    "phase-lo": {
+      "phase_deg": 1.875,
+      "steps_per_s": 2880
+    },
+    "tool192-lo": {
+      "mesh_sectors": 192,
+      "steps_per_s": 2880
+    }
+  },
+  "windows_s": {
+    "approach": [
+      0,
+      0.25
+    ],
+    "down": [
+      0.25,
+      1.35
+    ],
+    "retract": [
+      1.48,
+      2.12
+    ],
+    "hold": [
+      2.12,
+      3
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "bore_clearance_m",
+      ">",
+      0
+    ],
+    [
+      "behavior",
+      "stretch_peak",
+      ">",
+      0.05
+    ],
+    [
+      "behavior",
+      "recovery",
+      ">",
+      0.03
+    ],
+    [
+      "behavior",
+      "captured_fraction",
+      "==",
+      1.0
+    ],
+    [
+      "behavior",
+      "peak_push_N",
+      ">",
+      0.05
+    ],
+    [
+      "behavior",
+      "free_gap_m",
+      ">",
+      0.01
+    ],
+    [
+      "behavior",
+      "released_peak_N",
+      "<",
+      0.01
+    ],
+    [
+      "behavior",
+      "drift_m",
+      "<",
+      0.0005
+    ],
+    [
+      "numerical_guard",
+      "overlap_m",
+      "<",
+      0.00055
+    ],
+    [
+      "numerical_guard",
+      "J_min",
+      ">",
+      0.2
+    ],
+    [
+      "numerical_guard",
+      "capacity_hit",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "hold_force_error_over_weight",
+      "<=",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "overflow_max",
+      "==",
+      0
+    ]
+  ],
+  "rule_source": "原 measure.py 的几何、工具、位移及载荷判据。另拒绝接触计数达容量。未给定实物目标载荷。记录采样未覆盖所有连续时间与三角形内部。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 截面全通过按本工况总数计算，并独立复核逐体接触溢出为零。",
+  "sensitivity_screen": "Provisional: seating unchanged, peak input force within 15%, onset within 50 ms, penetration below geometric bound, positive J under half time step.",
+  "negative": "no_press must remove tool force and must not result in capture",
+  "not_tested": [
+    "dynamic arm load feedback",
+    "real O-ring grade",
+    "leakage",
+    "long-term compression set"
+  ],
+  "followup": "07-stage3 with 192 tool sectors exhausted 16384 rows. Enlarge before comparing. Original 07 measurement thresholds apply at all sections. Test tool tessellation, tetrahedral mesh resolution, relative circumferential phase and time step. No acceptance relaxation."
+}

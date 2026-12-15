@@ -1,0 +1,1254 @@
+{
+  "id": "MNT-06",
+  "version": "1.0.0",
+  "kind": "derived_probe",
+  "title": "碳纤维布曲面铺放",
+  "scenario": "dual-franka-cloth-drape",
+  "source": {
+    "path": "tasks/dual-franka-cloth-drape/media/dual-franka-cloth-drape.mp4",
+    "sha256": "ee7f794e1a26ab7983e951b7f62ca70a6c97f82cba717782528a2220f9a73106",
+    "duration_s": 10.08,
+    "fps": 24.0,
+    "segment_s": [
+      0.0,
+      10.08
+    ],
+    "origin": "archived_simulation_video",
+    "pts_map": "evidence/video/06-clock.csv",
+    "reviewed_frames": [
+      "evidence/video/06-overview.jpg",
+      "evidence/video/06-events.jpg"
+    ],
+    "observations": [
+      "同一时刻左为直接下放，右为中心先落。片时 2.42 s 右侧已触顶，左侧仍悬空。",
+      "片时 3.50–4.33 s 右侧左右依次铺放，5.58–7.83 s 两组松开、退离。8.83 s 仍可见皱褶。"
+    ],
+    "limits": "分屏中的 2 mm 面积条为计算量。透明间隙、背面自接触、经纬剪切和微小滑移不能从该投影直接定量。",
+    "review_samples": [
+      {
+        "video_s": 1.333333,
+        "simulation_s": 0.41666666666666663
+      },
+      {
+        "video_s": 2.0,
+        "simulation_s": 0.75
+      },
+      {
+        "video_s": 2.416667,
+        "simulation_s": 0.9583333333333333
+      },
+      {
+        "video_s": 2.833333,
+        "simulation_s": 1.1666666666666665
+      },
+      {
+        "video_s": 3.5,
+        "simulation_s": 1.5
+      },
+      {
+        "video_s": 4.333333,
+        "simulation_s": 1.9166666666666665
+      },
+      {
+        "video_s": 5.083333,
+        "simulation_s": 2.2916666666666665
+      },
+      {
+        "video_s": 5.583333,
+        "simulation_s": 2.5416666666666665
+      },
+      {
+        "video_s": 6.083333,
+        "simulation_s": 2.7916666666666665
+      },
+      {
+        "video_s": 6.833333,
+        "simulation_s": 3.1666666666666665
+      },
+      {
+        "video_s": 7.833333,
+        "simulation_s": 3.6666666666666665
+      },
+      {
+        "video_s": 8.833333,
+        "simulation_s": 4.166666666666666
+      }
+    ]
+  },
+  "task": "两台机械臂从已夹住同一张干碳纤维布开始，用同步下放和中心先搭、左右顺次放料两种方法覆盖球冠。松爪撤离后同时比较局部接触时序、悬空、滑移和褶皱。两种工艺的优劣由测量决定。",
+  "initial": "384 × 184 mm 干布水平放置，起始高度 510 mm，两臂夹持中心位于 X=±182 mm。两条工艺使用同一片初态、材料坐标、重力和终点。所有材料点有质量。",
+  "boundary": "末端沿解析指令运动，球冠和底座固定。首轮给四面开度，追加试验只给夹具中心与电机目标，四个滑指可受力退让。松爪后不写布片状态。原版无布自接触，若出现折返重叠，需补上自接触再验。",
+  "entities": [
+    {
+      "name": "两台 FR3 与宽夹具",
+      "classification": "刚体铰链",
+      "state": "关节角、速度、末端位姿及夹具开度，若带测力再记驱动与外力。",
+      "standardization": "量产机械臂，末端工装以现场装配为准。",
+      "geometry_evidence": "原案例使用 FR3 资产或运动学，缺本工位的校准外参和装配公差。",
+      "material_hypothesis": "连杆按刚体，指垫材质与涂层待核。",
+      "unresolved": "腕部柔顺、载荷、伺服带宽、指面摩擦。"
+    },
+    {
+      "name": "四个宽夹面",
+      "classification": "纯刚体",
+      "state": "每片 128 × 34 × 6 mm，记录开度、法向夹力、有效接触长度和边缘滑移。",
+      "standardization": "专用夹板。",
+      "geometry_evidence": "run.py 有局部偏置、指面半尺寸和控制增益。无现场平行度与软垫压缩图。",
+      "material_hypothesis": "先用硬板，真实指面可能覆弹性层。",
+      "unresolved": "有效间隙、柔顺、压痕、方向性摩擦及手腕跟踪。"
+    },
+    {
+      "name": "单层干碳纤维布",
+      "classification": "2D deformable(shell)",
+      "state": "325 个材料节点、576 个三角形，存经纬方向、面内应变、剪切角、曲率和静止面积。",
+      "standardization": "干织物为商品类别，无布卷批次或组织检验单。",
+      "geometry_evidence": "平片尺寸和三角网格有记录，外观 2/2 斜纹不证明求解器有纱线。",
+      "material_hypothesis": "面密度 240 g/m²，厚度 0.50 mm。原演示膜参数 110、75 N/m，等效各向同性。",
+      "unresolved": "经纬拉伸、偏轴剪切锁止、非对称弯曲、纱束滑移和含湿率。"
+    },
+    {
+      "name": "球冠与平底板",
+      "classification": "纯刚体",
+      "state": "球半径 190 mm，球心 z=215 mm，板面 z=260 mm，露出高度 145 mm。",
+      "standardization": "解析工装。",
+      "geometry_evidence": "有几何与基准面，缺实物扫描、粗糙度和平整度。",
+      "material_hypothesis": "刚性模面，原演示摩擦 0.60。",
+      "unresolved": "模具涂层、边缘倒角和局部摩擦差异。"
+    }
+  ],
+  "physics": {
+    "behavior": "双曲率要求织物在面内剪切、弯曲和滑移之间重新分配余长。夹持摩擦决定布边是否送进。接触摩擦与弯曲能决定松爪后悬空和褶皱的位置。",
+    "proposed_model": "先用 VBD 三角膜、二面角弯曲和全表面接触，在每个阶段测指面反力、材料点位移与模面间距。对织物预测，使用材料经纬标架，分开拟合拉伸、剪切与弯曲。大折叠须启用布自接触。",
+    "omissions": "首轮不含纱线级滑移、层间剥离、树脂、真空、压实和固化。贴合指距表面在 2 mm 内，不能解释为压力足够、无褶皱或制品质量合格。"
+  },
+  "stages": [
+    {
+      "phase": "预夹与静置",
+      "window_s": [
+        0,
+        0.35
+      ],
+      "command": "两臂保持，夹面预闭合。",
+      "interaction_force": "四片法向压紧，面内摩擦承担布自重并阻止边缘滑出。",
+      "expected_response": "实测夹力和边界偏移稳定，各点仍自由。",
+      "readout": "沿 Z 给上、下夹面反力取相反正号，每时刻取四面较弱值。记录 0.15–2.35 s 的最小及中位。"
+    },
+    {
+      "phase": "开始落料",
+      "window_s": [
+        0.35,
+        1.18
+      ],
+      "command": "同步组保持间距下行。顺序组两侧各内收 19 mm、下移 76 mm。",
+      "interaction_force": "重力使中区下垂，首次接触后球冠提供法向支撑。",
+      "expected_response": "中区接触先后和悬空幅度可分辨。",
+      "readout": "以材料坐标划区，区内近面面积 ≥20% 持续三个 24 Hz 样本才确认，回报首样本。"
+    },
+    {
+      "phase": "向两侧展开",
+      "window_s": [
+        1.18,
+        2.35
+      ],
+      "command": "顺序组左侧先外放下降，右侧在 1.76 s 后跟进。同步组继续同速下放。",
+      "interaction_force": "两边张力、切向摩擦、剪切力和模面支撑重分配。",
+      "expected_response": "对照左右区域起触时间与滑移，相同终点仍可有不同褶皱。",
+      "readout": "跟踪中、左、右区近面比例、剪切角与边缘材料点。"
+    },
+    {
+      "phase": "松爪与撤离",
+      "window_s": [
+        2.4,
+        3.28
+      ],
+      "command": "2.40 s 张开，2.78 s 外退并抬升。",
+      "interaction_force": "夹力衰减为零，布边可短时擦碰夹具。",
+      "expected_response": "排除吸附、拖拽和被夹具带走。",
+      "readout": "每片接触合力和几何脱离量须同时合格。"
+    },
+    {
+      "phase": "自由贴合",
+      "window_s": [
+        3.28,
+        4.25
+      ],
+      "command": "两夹具停在远处。",
+      "interaction_force": "重力、曲面支反力、弯曲回复和摩擦决定余形。",
+      "expected_response": "比较全片与分区面积、平均正间隙和褶皱。",
+      "readout": "每个三角形三个重心坐标积分点，按初始面积加权，扣除半布厚后取绝对间隙 ≤2 mm。"
+    }
+  ],
+  "calibration": [
+    {
+      "parameter": "面密度、厚度、参考标架",
+      "unit": "kg/m²，m，deg",
+      "prior_source": "裁片称量、低压测厚、经纬标线。",
+      "response": "静态下垂、初始贴合位置、支撑总重量。",
+      "video_constraint": "标尺可约束平面尺寸及经纬方向。近景纹理可能只是渲染。",
+      "additional_test": "拍空模、称整片并测多点厚度，布面布置不易滑动的标点。",
+      "reject_if": "由纹理猜测本构，或将布的中面直接贴到模面造成半厚度偏差。"
+    },
+    {
+      "parameter": "经纬膜刚度与剪切曲线",
+      "unit": "N/m，N/m–rad",
+      "prior_source": "经纬条带与画框剪切或偏轴拉伸。",
+      "response": "材料网格角、局部主伸长和折皱起点。",
+      "video_constraint": "双目可约束材料点，单视轮廓不区分剪切和滑动。",
+      "additional_test": "0°、90° 拉伸与 ±45° 偏轴试验，跨锁止区加测卸载回线。",
+      "reject_if": "仅用最终面积拟合全部膜参数，或交换经纬方向仍用同一曲线却预测错误。"
+    },
+    {
+      "parameter": "弯曲刚度 D 与离散边系数",
+      "unit": "N·m，N",
+      "prior_source": "悬臂垂弯或纯弯试验。旧 α、β 仅作数量级参照。",
+      "response": "折弯半径、搭接前下垂和最终正间隙。",
+      "video_constraint": "标定侧视能约束折线轮廓及长波褶皱，背面需补视角。",
+      "additional_test": "两方向、两自由长度和双网格复测。VBD 边刚度初值按 D/对偶高度估算，再做试片反演。",
+      "reject_if": "只把旧 N·m 数值填入 N 字段，或通过调大穿透得到高贴合率。"
+    },
+    {
+      "parameter": "夹面与模面摩擦、夹具增益",
+      "unit": "1，N/m",
+      "prior_source": "夹条抽拔、斜面滑移和夹爪力–开度曲线。",
+      "response": "较弱夹面的夹力、边缘材料滑移、区域落料顺序。",
+      "video_constraint": "像素轨迹可约束滑移和起触，不能确定夹力。",
+      "additional_test": "分别换夹力和模面处理。用同步组定参，锁住参数预测顺序组与另一夹力。",
+      "reject_if": "面积相近但夹力不符，夹爪互穿，撤走后仍有约束或必须换参数才能转移。"
+    }
+  ],
+  "channels": [
+    {
+      "key": "middle",
+      "label": "中区近面率",
+      "unit": "1",
+      "instrument": "双目或结构光",
+      "proposed_min_hz": 60,
+      "definition": "按标定材料点回算原面积。中区 |X|<45 mm 且 |Y|<46 mm。"
+    },
+    {
+      "key": "left",
+      "label": "左区近面率",
+      "unit": "1",
+      "instrument": "双目或结构光",
+      "proposed_min_hz": 60,
+      "definition": "原始 X 在 −140 至 −76 mm，且 |Y|<46 mm。"
+    },
+    {
+      "key": "right",
+      "label": "右区近面率",
+      "unit": "1",
+      "instrument": "双目或结构光",
+      "proposed_min_hz": 60,
+      "definition": "原始 X 在 76 至 140 mm，且 |Y|<46 mm。"
+    },
+    {
+      "key": "all",
+      "label": "全片近面率",
+      "unit": "1",
+      "instrument": "实测模面与布面点云",
+      "proposed_min_hz": 60,
+      "definition": "使用未变形面积作分母，不可只统计可见区或拉伸后的投影面积。"
+    },
+    {
+      "key": "gap_m",
+      "label": "平均正间隙",
+      "unit": "m",
+      "instrument": "双面扫描或双目",
+      "proposed_min_hz": 60,
+      "definition": "模面距离扣半厚度再取正部，按静止面积加权。穿透另计。"
+    },
+    {
+      "key": "opposing_min_N",
+      "label": "最弱夹面反力",
+      "unit": "N",
+      "instrument": "四路薄型测力",
+      "proposed_min_hz": 1000,
+      "definition": "四面向外法向力中的最小值，不能由双指合力替代。"
+    }
+  ],
+  "acceptance": {
+    "task": "两种工艺都从已持布开始并完成释放。按中、左、右区确认落料时序，撤离后无夹面接触。原任务给比较量，不要求顺序组终态面积更大。试算另设两组近面率 ≥55%、释放反力 <0.01 N、夹具余距 >10 mm。",
+    "physics": {
+      "verification": "检查平片面积和重量、弯曲试片、面内剪切、端部滑移、积分点和模面有向距离。半步、加迭代、细网格、换对角线分别做。XY 投影面积变负只能提示绕折，需在三维核实局部法向、自交及三角形退化。",
+      "validation": "先核对夹持实测力与时间，再比较两种工艺的区间起触、终态间隙图、材料点三维误差和褶皱谱。用未见过的布料方向、曲率或内收量做确认。只有渲染视频时，按分区事件与投影轮廓比较。",
+      "uncertainty_quantification": "从布样批次联合抽取面密度、厚度、经纬刚度、剪切锁止角和两类摩擦。成对使用同一批次比较面积差和区域时差。另改变 2 mm 阈值和扫描偏置，若排序易翻转则不下工艺优劣结论。",
+      "dynamics": "检查四面压力与布边滑移的对应，松开后每片夹具反力趋零。末段用布片动量变化和模面支反力对重力闭合，避免仅靠静止末帧。统计退爪后最大速度与残余振动。"
+    },
+    "anti_cheat": [
+      {
+        "path": "钉住布边或给模具表面吸附。",
+        "check": "全粒子质量为正，逐步审计外力。撤夹面或置零夹持摩擦后，检查边缘是否仍被强制带走。"
+      },
+      {
+        "path": "拉伸网格、删除悬空片或只计可见点提高覆盖。",
+        "check": "固定初始面积和全三角形清单，正间隙与穿透同时报。"
+      },
+      {
+        "path": "用某组终态面积替代过程控制，或同一轨迹换两个标签。",
+        "check": "锁定相同材料和初态，核对指令差异、各区首触和实际夹力。"
+      }
+    ],
+    "calibration": "复材成形工程师可复核试片取向、剪切锁止和允许褶皱。织物剪切试验文献支持激励设计，不能代替这卷布的参数。没有实物时只做同源参考的几何转移。",
+    "mechanisms": {
+      "success": "夹持足够且给料有余量，中区先承重，再由两侧释放剪切和悬空。",
+      "failure": "夹力不足会提前掉布，过大张力会架桥，面内剪切锁止或模面摩擦过大使局部打褶。",
+      "counterfactual": "去夹面对照可能靠重力落在模具上，却不应通过持布与落料顺序要求。增加弯曲刚度应改变悬空与接触分布。"
+    },
+    "rl": {
+      "observation": "两侧腕力、夹距、可见布边和稀疏高度图。",
+      "action": "内收量、左右相位、放料速度、夹力与松爪时刻。",
+      "reward_constraints": "要求有效夹持后完整释放，综合间隙、褶皱、纱线角和节拍。严重穿透、过伸与掉布一票否决。",
+      "evaluation": "比较同步、顺序、等张力三种基线。留出模具曲率、布向及摩擦，按同批次成对测贴合、皱折和失夹率。",
+      "status": "未训练或验证策略"
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "配置",
+      "target": "VBD cloth、全表面接触与夹具滑指",
+      "change": "分别设置布–夹面、布–模面摩擦。先用有质量的滑指和电机目标替代理想夹距。开度目标可有预紧，实际开度不得互穿。",
+      "regression": "比较四面弱侧夹力、边缘滑移、两组首触与自由段平衡。不允许只靠更硬的惩罚接触拟合面积。"
+    },
+    {
+      "layer": "适配层",
+      "target": "材料坐标、网格尺度与几何量测",
+      "change": "几何内保存经纬方向、静止面积和边对偶高度。把 D 转成网格相关边系数。输出剪切角、拉伸比、间隙图与皱褶高度。",
+      "regression": "加密网格并换三角形对角线，按同一布样的弯垂和剪切曲线验证。"
+    },
+    {
+      "layer": "有条件改内核",
+      "target": "膜能与弯曲能或评估 SolverStyle3D",
+      "change": "若经纬与偏轴试验显示方向性，先验证原生材料选项和耦合范围，再为 VBD 增加正交各向异性膜能、非线性剪切锁止与方向弯曲。保留单元能量及一致导数。",
+      "regression": "经纬互换、纯剪、等距圆柱弯曲、旋转网格与双折叠试验。材料参数固定时两种落料方式均需解释。"
+    }
+  ],
+  "probes": [
+    {
+      "key": "06",
+      "engine": "SolverVBD",
+      "study": "",
+      "config_path": "bench/protocols/06.json",
+      "sha256": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f",
+      "source": "09c621d:tasks/dual-franka-cloth-drape/{run.py::command,measure.py,evidence/direct.npz and progressive.npz}. Both groups use the original grid, same two arms' commanded centers and moving finite jaws.",
+      "representation": "Only the two pairs of wide pads are driven. All cloth particles have mass. Normal constraint from pad geometry, no fixed vertices or position correction. Analytic plate and cap.",
+      "nominal": {
+        "steps_per_s": 576,
+        "duration_s": 4.25,
+        "iterations": 16,
+        "mode": "direct",
+        "drive": "command",
+        "open_gap_m": 0.03,
+        "closed_gap_m": 0.0004,
+        "density_kg_m2": 0.24,
+        "thick_m": 0.0005,
+        "tri_ke_N_m": 110,
+        "tri_ka_N_m": 75,
+        "edge_ke_N": 0.00065,
+        "tri_kd": 0.0,
+        "edge_kd": 0.0,
+        "mu": 0.6,
+        "jaw_mu": 0.6,
+        "eps_m_s": 0.008,
+        "gap_m": 0.001,
+        "contact_ke_N_m": 1150,
+        "contact_kd_Ns_m": 0.025,
+        "full_surface": true,
+        "jaws": true,
+        "capacity": 8192
+      },
+      "variants": [
+        "nominal",
+        "progressive",
+        "half",
+        "prog_half",
+        "no_pads",
+        "jaw_zero_mu",
+        "no_bending",
+        "stiff_bend",
+        "vertices",
+        "raw_fk",
+        "iter",
+        "repeat"
+      ],
+      "windows_s": {
+        "hold": [
+          0.15,
+          2.35
+        ],
+        "release": [
+          2.4,
+          2.78
+        ],
+        "withdraw": [
+          2.78,
+          3.28
+        ],
+        "free": [
+          3.28,
+          4.25
+        ]
+      },
+      "hypothesis": [
+        "Controlled opening starts at 0.40 mm, close to the archived settled gap. Raw FK initially overlaps pads by 0.50 mm, tested separately. The real pressure is not known.",
+        "The VBD discrete hinge energy is 0.5*edge_ke*L*(theta-theta0)^2. For order of magnitude use D_eff/h with h ~ 15.5 mm. This is a new prior, not an exact conversion of the fork's alpha/beta.",
+        "Checks for minimum hold force, contact area, projected orientation, late speed and penetration are pilot limits unless indicated otherwise."
+      ],
+      "not_tested": [
+        "arm torque limits",
+        "woven anisotropy",
+        "fiber locking",
+        "multilayer delamination",
+        "resin and compaction"
+      ],
+      "negative": "no_pads must fail the contact and edge retention rules even if fabric lands on the tool",
+      "sensitivity": "Provisional: half dt changes coverage by <=5 percentage points, each zone crossing by <=0.1 s, does not reverse the intended feed order. Force balance error <=10% of weight as an independent calibration gate.",
+      "metrics_code": "bench/metrics_scene06.py",
+      "criteria": [
+        {
+          "id": "06-R01",
+          "group": "protocol",
+          "metric": "min_pad_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06.json#/rules/0",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。"
+          }
+        },
+        {
+          "id": "06-R02",
+          "group": "behavior",
+          "metric": "min_opposing_jaw_N",
+          "op": ">=",
+          "threshold": 0.020000000000000004,
+          "original_op": ">",
+          "original_threshold": 0.02,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06.json#/rules/1",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。"
+          }
+        },
+        {
+          "id": "06-R03",
+          "group": "behavior",
+          "metric": "min_edge_retained",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06.json#/rules/2",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。"
+          }
+        },
+        {
+          "id": "06-R04",
+          "group": "behavior",
+          "metric": "middle_confirmed",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06.json#/rules/3",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。"
+          }
+        },
+        {
+          "id": "06-R05",
+          "group": "behavior",
+          "metric": "near_end",
+          "op": ">=",
+          "threshold": 0.55,
+          "original_op": ">=",
+          "original_threshold": 0.55,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06.json#/rules/4",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。"
+          }
+        },
+        {
+          "id": "06-R06",
+          "group": "behavior",
+          "metric": "release_force_N",
+          "op": "<=",
+          "threshold": 0.009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.01,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06.json#/rules/5",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。"
+          }
+        },
+        {
+          "id": "06-R07",
+          "group": "behavior",
+          "metric": "release_clearance_m",
+          "op": ">=",
+          "threshold": 0.010000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.01,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06.json#/rules/6",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。"
+          }
+        },
+        {
+          "id": "06-R08",
+          "group": "numerical_guard",
+          "metric": "min_signed_area_ratio",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06.json#/rules/7",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。"
+          }
+        },
+        {
+          "id": "06-R09",
+          "group": "numerical_guard",
+          "metric": "tool_overlap_m",
+          "op": "<=",
+          "threshold": 0.0005499999999999999,
+          "original_op": "<",
+          "original_threshold": 0.00055,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06.json#/rules/8",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。"
+          }
+        },
+        {
+          "id": "06-R10",
+          "group": "numerical_guard",
+          "metric": "last_max_speed_m_s",
+          "op": "<=",
+          "threshold": 0.049999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06.json#/rules/9",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。"
+          }
+        },
+        {
+          "id": "06-R11",
+          "group": "numerical_guard",
+          "metric": "outside_platen",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06.json#/rules/10",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。"
+          }
+        },
+        {
+          "id": "06-R12",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06.json#/rules/11",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "06j",
+      "engine": "SolverVBD",
+      "study": "",
+      "config_path": "bench/protocols/06j.json",
+      "sha256": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2",
+      "source": "09c621d:tasks/dual-franka-cloth-drape/{run.py::command,measure.py,evidence/direct.npz and progressive.npz}. Both groups use the original grid, same two arms' commanded centers and moving finite jaws.",
+      "representation": "Analytic left/right carriers and four free Z prismatic pad coordinates with independent PD, gravity compensation and contact. Initial open space exactly 0.5 mm. Desired centre-to-carrier distance uses 2 mm offset plus the original jaw command. A negative unloaded clearance is a target in the motor, never applied as the actual pose.",
+      "nominal": {
+        "steps_per_s": 1152,
+        "duration_s": 4.25,
+        "iterations": 32,
+        "mode": "direct",
+        "drive": "command",
+        "open_gap_m": 0.03,
+        "closed_gap_m": 0.0004,
+        "density_kg_m2": 0.24,
+        "thick_m": 0.0005,
+        "tri_ke_N_m": 110,
+        "tri_ka_N_m": 75,
+        "edge_ke_N": 0.0013,
+        "tri_kd": 0.0,
+        "edge_kd": 0.0,
+        "mu": 0.6,
+        "jaw_mu": 0.6,
+        "eps_m_s": 0.008,
+        "gap_m": 0.001,
+        "contact_ke_N_m": 1150,
+        "contact_kd_Ns_m": 0.025,
+        "full_surface": true,
+        "jaws": true,
+        "capacity": 16384,
+        "initial_gap_m": 0.0005,
+        "kp_N_m": 2400.0,
+        "kd_Ns_m": 5.0,
+        "finger_mass_kg": 0.018,
+        "carrier_k": 1000000.0,
+        "carrier_ka": 100.0,
+        "feedforward": false,
+        "grip_m": 0.00075,
+        "refine_mesh": false
+      },
+      "variants": [
+        "nominal",
+        "progressive",
+        "half",
+        "prog-half",
+        "zero-kp",
+        "mu0",
+        "kp1200",
+        "kp4800",
+        "weak",
+        "stiff",
+        "soft",
+        "iter64",
+        "repeat",
+        "mesh-fixed",
+        "mesh-scaled",
+        "mesh-scaled-prog"
+      ],
+      "windows_s": {
+        "hold": [
+          0.15,
+          2.35
+        ],
+        "release": [
+          2.4,
+          2.78
+        ],
+        "withdraw": [
+          2.78,
+          3.28
+        ],
+        "free": [
+          3.28,
+          4.25
+        ]
+      },
+      "hypothesis": [
+        "Finger plus pad 18 g is a prior, diagonal box inertia. Approach starts at physical contact. Position-only target and zero target velocity. Original 2400 N/m and 5 N s/m servo parameters and 0.75 to 16 mm aperture command are preserved. Mesh refinement splits each triangle into four."
+      ],
+      "not_tested": [
+        "arm torques",
+        "real material",
+        "yarn migration and lock",
+        "multi-ply layup",
+        "resin"
+      ],
+      "negative": "Set effective gripping friction or proportional drive to zero. If retention becomes independent of both, inspect contact or unexpected constraints.",
+      "sensitivity": "Within imposed reference: force median within 15%, coverage within 5 points and onset error no more than 0.10 s for middle, left and right. Same demands for leave-condition-out transfer. Follow numerical gates in all cases.",
+      "metrics_code": "bench/metrics_scene06j.py",
+      "criteria": [
+        {
+          "id": "06j-R01",
+          "group": "protocol",
+          "metric": "min_pad_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/0",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R02",
+          "group": "behavior",
+          "metric": "min_opposing_jaw_N",
+          "op": ">=",
+          "threshold": 0.020000000000000004,
+          "original_op": ">",
+          "original_threshold": 0.02,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/1",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R03",
+          "group": "behavior",
+          "metric": "min_edge_retained",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/2",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R04",
+          "group": "behavior",
+          "metric": "middle_confirmed",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/3",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R05",
+          "group": "behavior",
+          "metric": "near_end",
+          "op": ">=",
+          "threshold": 0.55,
+          "original_op": ">=",
+          "original_threshold": 0.55,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/4",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R06",
+          "group": "behavior",
+          "metric": "release_force_N",
+          "op": "<=",
+          "threshold": 0.009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.01,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/5",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R07",
+          "group": "behavior",
+          "metric": "release_clearance_m",
+          "op": ">=",
+          "threshold": 0.010000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.01,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/6",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R08",
+          "group": "numerical_guard",
+          "metric": "min_signed_area_ratio",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/7",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R09",
+          "group": "numerical_guard",
+          "metric": "tool_overlap_m",
+          "op": "<=",
+          "threshold": 0.0005499999999999999,
+          "original_op": "<",
+          "original_threshold": 0.00055,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/8",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R10",
+          "group": "numerical_guard",
+          "metric": "last_max_speed_m_s",
+          "op": "<=",
+          "threshold": 0.049999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/9",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R11",
+          "group": "numerical_guard",
+          "metric": "outside_platen",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/10",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R12",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/11",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R13",
+          "group": "numerical_guard",
+          "metric": "hold_force_error_over_weight",
+          "op": "<=",
+          "threshold": 0.1,
+          "original_op": "<=",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/12",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R14",
+          "group": "protocol",
+          "metric": "physical_min_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0.0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/13",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R15",
+          "group": "numerical_guard",
+          "metric": "max_axis_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/14",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R16",
+          "group": "numerical_guard",
+          "metric": "max_pad_angle_deg",
+          "op": "<=",
+          "threshold": 0.9999999999999999,
+          "original_op": "<",
+          "original_threshold": 1.0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/15",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        },
+        {
+          "id": "06j-R17",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06j.json#/rules/16",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "06",
+      "engine": "SolverVBD",
+      "study": "-refine",
+      "config_path": "bench/protocols/06-refine.json",
+      "sha256": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+      "source": "09c621d:tasks/dual-franka-cloth-drape/{run.py::command,measure.py,evidence/direct.npz and progressive.npz}. Both groups use the original grid, same two arms' commanded centers and moving finite jaws.",
+      "representation": "Only the two pairs of wide pads are driven. All cloth particles have mass. Normal constraint from pad geometry, no fixed vertices or position correction. Analytic plate and cap.",
+      "nominal": {
+        "steps_per_s": 576,
+        "duration_s": 4.25,
+        "iterations": 16,
+        "mode": "direct",
+        "drive": "command",
+        "open_gap_m": 0.03,
+        "closed_gap_m": 0.0004,
+        "density_kg_m2": 0.24,
+        "thick_m": 0.0005,
+        "tri_ke_N_m": 110,
+        "tri_ka_N_m": 75,
+        "edge_ke_N": 0.00065,
+        "tri_kd": 0.0,
+        "edge_kd": 0.0,
+        "mu": 0.6,
+        "jaw_mu": 0.6,
+        "eps_m_s": 0.008,
+        "gap_m": 0.001,
+        "contact_ke_N_m": 1150,
+        "contact_kd_Ns_m": 0.025,
+        "full_surface": true,
+        "jaws": true,
+        "capacity": 8192
+      },
+      "variants": [
+        "nominal",
+        "direct-hz576-k0.00065",
+        "direct-hz576-k0.0013",
+        "direct-hz576-k0.0026",
+        "progressive-hz576-k0.00065",
+        "progressive-hz576-k0.0013",
+        "progressive-hz576-k0.0026",
+        "direct-hz1152-k0.00065",
+        "direct-hz1152-k0.0013",
+        "direct-hz1152-k0.0026",
+        "progressive-hz1152-k0.00065",
+        "progressive-hz1152-k0.0013",
+        "progressive-hz1152-k0.0026",
+        "direct-hz2304-k0.00065",
+        "direct-hz2304-k0.0013",
+        "direct-hz2304-k0.0026",
+        "progressive-hz2304-k0.00065",
+        "progressive-hz2304-k0.0013",
+        "progressive-hz2304-k0.0026"
+      ],
+      "windows_s": {
+        "hold": [
+          0.15,
+          2.35
+        ],
+        "release": [
+          2.4,
+          2.78
+        ],
+        "withdraw": [
+          2.78,
+          3.28
+        ],
+        "free": [
+          3.28,
+          4.25
+        ]
+      },
+      "hypothesis": [
+        "Controlled opening starts at 0.40 mm, close to the archived settled gap. Raw FK initially overlaps pads by 0.50 mm, tested separately. The real pressure is not known.",
+        "The VBD discrete hinge energy is 0.5*edge_ke*L*(theta-theta0)^2. For order of magnitude use D_eff/h with h ~ 15.5 mm. This is a new prior, not an exact conversion of the fork's alpha/beta.",
+        "Checks for minimum hold force, contact area, projected orientation, late speed and penetration are pilot limits unless indicated otherwise."
+      ],
+      "not_tested": [
+        "arm torque limits",
+        "woven anisotropy",
+        "fiber locking",
+        "multilayer delamination",
+        "resin and compaction"
+      ],
+      "negative": "no_pads must fail the contact and edge retention rules even if fabric lands on the tool",
+      "sensitivity": "Provisional: half dt changes coverage by <=5 percentage points, each zone crossing by <=0.1 s, does not reverse the intended feed order. Force balance error <=10% of weight as an independent calibration gate.",
+      "metrics_code": "bench/metrics_scene06.py",
+      "criteria": [
+        {
+          "id": "06-refine-R01",
+          "group": "protocol",
+          "metric": "min_pad_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06-refine.json#/rules/0",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "06-refine-R02",
+          "group": "behavior",
+          "metric": "min_opposing_jaw_N",
+          "op": ">=",
+          "threshold": 0.020000000000000004,
+          "original_op": ">",
+          "original_threshold": 0.02,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06-refine.json#/rules/1",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "06-refine-R03",
+          "group": "behavior",
+          "metric": "min_edge_retained",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06-refine.json#/rules/2",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "06-refine-R04",
+          "group": "behavior",
+          "metric": "middle_confirmed",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06-refine.json#/rules/3",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "06-refine-R05",
+          "group": "behavior",
+          "metric": "near_end",
+          "op": ">=",
+          "threshold": 0.55,
+          "original_op": ">=",
+          "original_threshold": 0.55,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06-refine.json#/rules/4",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "06-refine-R06",
+          "group": "behavior",
+          "metric": "release_force_N",
+          "op": "<=",
+          "threshold": 0.009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.01,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06-refine.json#/rules/5",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "06-refine-R07",
+          "group": "behavior",
+          "metric": "release_clearance_m",
+          "op": ">=",
+          "threshold": 0.010000000000000002,
+          "original_op": ">",
+          "original_threshold": 0.01,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06-refine.json#/rules/6",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "06-refine-R08",
+          "group": "numerical_guard",
+          "metric": "min_signed_area_ratio",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06-refine.json#/rules/7",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "06-refine-R09",
+          "group": "numerical_guard",
+          "metric": "tool_overlap_m",
+          "op": "<=",
+          "threshold": 0.0005499999999999999,
+          "original_op": "<",
+          "original_threshold": 0.00055,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06-refine.json#/rules/8",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "06-refine-R10",
+          "group": "numerical_guard",
+          "metric": "last_max_speed_m_s",
+          "op": "<=",
+          "threshold": 0.049999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06-refine.json#/rules/9",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "06-refine-R11",
+          "group": "numerical_guard",
+          "metric": "outside_platen",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06-refine.json#/rules/10",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "06-refine-R12",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06-refine.json#/rules/11",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "06-refine-R13",
+          "group": "numerical_guard",
+          "metric": "hold_force_error_over_weight",
+          "op": "<=",
+          "threshold": 0.1,
+          "original_op": "<=",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/06-refine.json#/rules/12",
+            "scope": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "time_base": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+    "coordinates": "局部工装基准和正方向见阶段、读数与对应实现。长度、质量、力和时间默认 m、kg、N、s，带 deg 或 mm 时按显式单位。刚体四元数 xyzw。",
+    "force_convention": "每路力先明确施加方和受力方。接触对按同一观测边合成。位置命令、关节目标、接触反力与推断量分列，零时刻没有接触积分。",
+    "rule_scope": "每份台架只按自身 criteria 判分。original_op 保留严格开区间，op 对浮点数使用相邻可表示边界，未知阈值一律待定。负对照按主任务判失败可能是正确结果。完整任务以 acceptance 另验。",
+    "parameter_policy": "来源程序和初态是演示先验，碰撞皮层、间距、罚刚度、迭代和扫参网格均为试验设计。未经实物测量不得改写为实测参数。模型缺陷与传感器误差不得由调参相互抵消。",
+    "calibration_policy": "先几何与单位、质量和工具，再静态、本构与接触，最后速率和耦合。只在拟合集上选参数，按整件与工况分组留出，冻结参数后再确认。缺实物证据时只能给出计算检验或同源参照误差。",
+    "measurement_policy": "channels 是建议采购或采集的信号和起步采样率。接触峰值先做带宽试验，记录实际采样、校准和同步误差。缺测填空并标记，绝不补零。单一接触统计量不可替代完整任务。"
+  },
+  "references": [
+    {
+      "title": "Sharma、Sutcliffe 与 Chang，干织物铺放材料表征",
+      "url": "https://doi.org/10.1016/j.compositesa.2003.09.001",
+      "scope": "偏轴拉伸、双轴与画框试验可用于识别干织物剪切行为。需对实际布样复测。"
+    },
+    {
+      "title": "Franka Research 3 操作手册，关节扭矩传感器",
+      "url": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+      "scope": "说明关节扭矩传感和标定背景。不能从关节读数直接获得多接触点独立反力。"
+    },
+    {
+      "title": "原案例说明与实现",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape",
+      "scope": "该版本正好九项。这里的数字和模型属于原仿真。"
+    },
+    {
+      "title": "run.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape/run.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "measure.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape/measure.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "clearance.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape/clearance.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "README.md",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape/README.md",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "evidence/comparison.json",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape/evidence/comparison.json",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "Newton v1.9.0 正式版",
+      "url": "https://github.com/newton-physics/newton/releases/tag/v1.9.0",
+      "scope": "代码、安装版本和设备运行采用同一正式标签。"
+    },
+    {
+      "title": "VBD 求解器说明",
+      "url": "https://github.com/newton-physics/newton/blob/56dd2bfd51de05685693de631222687bfb5676ea/docs/solvers/vbd.rst",
+      "scope": "刚体、杆、三角壳、四面体和接触的能力及边界。"
+    },
+    {
+      "title": "求解器观测接口",
+      "url": "https://github.com/newton-physics/newton/blob/56dd2bfd51de05685693de631222687bfb5676ea/docs/concepts/solver_observables.rst",
+      "scope": "接触力方向、行号布局和残差量纲。"
+    }
+  ],
+  "evidence_path": "cases/C06/evidence.json",
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "id": "C06",
+  "source_id": "MNT-06",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "monolithic-nine",
+  "scenario": "dual-franka-cloth-drape",
+  "title": "Draping carbon fabric over a curved tool",
+  "task": {
+    "description": "Two arms already grip the same dry carbon fabric. Compare synchronized lowering with center-first draping followed by sequential edge feed over a spherical cap. After release and withdrawal, compare local contact times, bridging, slip and wrinkles. Let measurements determine the ranking.",
+    "initial": "A horizontal 384 × 184 mm sheet starts at 510 mm with grip centers at X=±182 mm. Both paths share the same initial sheet, material coordinates, gravity and final tool targets. Every material point has mass.",
+    "boundary": "The cap and base are fixed. End effectors follow analytical commands. First prescribe four jaw faces, then drive only fixture centers and motor targets with four compliant sliding fingers. The released sheet evolves freely. The original omits self-contact. Recheck with self-contact if folds overlap."
+  },
+  "entities": [
+    {
+      "id": "ent-01",
+      "class": "articulated",
+      "name": "Two FR3 arms and wide clamps",
+      "state": "Joint angles and rates, end poses, openings and measured drive and external loads.",
+      "standardization": "Production arms, custom tooling.",
+      "geometry_evidence": "FR3 assets or kinematics are available. Calibration extrinsics and assembly tolerances are missing.",
+      "material_hypothesis": "Rigid links. Check pad materials and coating.",
+      "unresolved": "Wrist compliance, payload, servo bandwidth and pad friction."
+    },
+    {
+      "id": "ent-02",
+      "class": "rigid",
+      "name": "Four wide jaw faces",
+      "state": "Each measures 128 × 34 × 6 mm. Track aperture, normal load, effective contact length and edge slip.",
+      "standardization": "Custom jaws.",
+      "geometry_evidence": "Local offsets, half dimensions and gains are known. No parallelism or pad compression drawings.",
+      "material_hypothesis": "Use hard plates initially. Real faces may have elastic layers.",
+      "unresolved": "Gap, compliance, imprint, directional friction and wrist tracking."
+    },
+    {
+      "id": "ent-03",
+      "class": "shell_2d",
+      "name": "Single dry carbon-fiber ply",
+      "state": "325 material nodes and 576 triangles. Store warp and weft, in-plane strain, shear angle, curvature and rest area.",
+      "standardization": "Commercial fabric class, no roll lot or weave certificate.",
+      "geometry_evidence": "Flat dimensions and mesh are available. The 2/2 twill texture gives no yarn-level mechanics.",
+      "material_hypothesis": "Areal density 240 g/m², thickness 0.50 mm. Original membrane coefficients 110 and 75 N/m are effectively isotropic.",
+      "unresolved": "Warp and weft stretch, bias shear locking, asymmetric bending, tow slip and humidity."
+    },
+    {
+      "id": "ent-04",
+      "class": "rigid",
+      "name": "Spherical cap and flat base",
+      "state": "Sphere radius 190 mm, center z=215 mm, base z=260 mm and exposed height 145 mm.",
+      "standardization": "Analytical tool.",
+      "geometry_evidence": "Geometry and datum exist. Physical scan, roughness and flatness are missing.",
+      "material_hypothesis": "Rigid tool with source friction 0.60.",
+      "unresolved": "Coating, chamfers and spatial friction variation."
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-01",
+      "window_s": [
+        0,
+        0.35
+      ],
+      "phase": "Pregrip and hold",
+      "command": "Hold both arms with jaws preclosed.",
+      "interaction_force": "Four normal loads and in-plane friction support the sheet and prevent pull-through.",
+      "expected_response": "Grip and edge offset settle with all material points free.",
+      "readout": "Assign opposite Z signs to top and bottom reactions. Track the weakest face each instant and its minimum and median over 0.15–2.35 s."
+    },
+    {
+      "id": "stage-02",
+      "window_s": [
+        0.35,
+        1.18
+      ],
+      "phase": "Begin lowering",
+      "command": "Direct feed holds spacing. Sequential feed moves each side inward 19 mm and down 76 mm.",
+      "interaction_force": "Gravity sags the center until the cap supplies normal support.",
+      "expected_response": "Resolve center contact timing and bridging.",
+      "readout": "Define zones in material coordinates. Require ≥20% proximity for three consecutive 24 Hz samples and timestamp the first."
+    },
+    {
+      "id": "stage-03",
+      "window_s": [
+        1.18,
+        2.35
+      ],
+      "phase": "Spread to both sides",
+      "command": "In sequential feed lower and extend the left first. Follow with the right after 1.76 s. Continue direct feed synchronously.",
+      "interaction_force": "Redistribute edge tension, tangential friction, shear and tool support.",
+      "expected_response": "Compare first contact and slip on each side. Equal endpoints may leave different wrinkles.",
+      "readout": "Track center, left and right proximity fractions, shear angles and edge points."
+    },
+    {
+      "id": "stage-04",
+      "window_s": [
+        2.4,
+        3.28
+      ],
+      "phase": "Release and withdraw",
+      "command": "Open at 2.40 s. Retreat and lift at 2.78 s.",
+      "interaction_force": "Pinch decays to zero with possible transient rubbing.",
+      "expected_response": "Exclude adhesion, dragging or pickup by jaws.",
+      "readout": "Require both contact resultant and separation to pass on every face."
+    },
+    {
+      "id": "stage-05",
+      "window_s": [
+        3.28,
+        4.25
+      ],
+      "phase": "Free drape",
+      "command": "Park both grippers away.",
+      "interaction_force": "Gravity, support, bending recovery and friction shape the remaining sheet.",
+      "expected_response": "Compare global and regional area, mean positive gap and wrinkles.",
+      "readout": "Use three barycentric samples per triangle weighted by initial area. Subtract half thickness and count absolute gap ≤2 mm."
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-01",
+      "unit": "kg/m², m, deg",
+      "parameter": "Areal density, thickness and reference frame",
+      "prior_source": "Weigh the cut ply, measure thickness under low pressure and mark yarn axes.",
+      "response": "Static sag, initial contact location and total support.",
+      "video_constraint": "A scale constrains dimensions and directions. Texture may be rendered.",
+      "additional_test": "Image the empty tool, weigh the sheet and measure thickness at several points. Use stable fabric markers.",
+      "reject_if": "Inferring material law from texture or placing the midsurface directly on the tool with a half-thickness bias."
+    },
+    {
+      "id": "cal-02",
+      "unit": "N/m, N/m–rad",
+      "parameter": "Warp and weft membrane stiffness and shear curve",
+      "prior_source": "Strip tests and picture-frame shear or bias tension.",
+      "response": "Material grid angles, principal stretch and wrinkle onset.",
+      "video_constraint": "Stereo constrains material points. A single outline cannot separate shear and slip.",
+      "additional_test": "Test tension at 0° and 90° plus ±45° bias. Include unloading across locking.",
+      "reject_if": "Fitting every parameter to final area or failing after swapping yarn directions with an unchanged curve."
+    },
+    {
+      "id": "cal-03",
+      "unit": "N·m, N",
+      "parameter": "Flexural rigidity D and edge coefficients",
+      "prior_source": "Cantilever drape or pure bending. Use old α and β as order-of-magnitude references.",
+      "response": "Bend radius, sag before contact and final positive gap.",
+      "video_constraint": "Calibrated side views resolve long waves. Add a back view.",
+      "additional_test": "Test both directions, two free lengths and two meshes. Initialize edge stiffness from D divided by dual height, then fit coupons.",
+      "reject_if": "Copying a value in N·m directly into an N field or increasing penetration to boost proximity."
+    },
+    {
+      "id": "cal-04",
+      "unit": "1, N/m",
+      "parameter": "Jaw and tool friction and drive gain",
+      "prior_source": "Strip pull-out, incline sliding and jaw force versus opening.",
+      "response": "Weakest jaw load, edge slip and regional feed order.",
+      "video_constraint": "Pixel paths constrain slip and contact timing. Grip force remains unknown.",
+      "additional_test": "Vary clamp force and tool finish separately. Fit on direct feed, freeze and predict sequential feed and another grip level.",
+      "reject_if": "Area agrees while grip is wrong, jaws overlap, constraints persist after release or transfer requires refitting."
+    }
+  ],
+  "physics": {
+    "behavior": "Double curvature redistributes slack through in-plane shear, bending and slip. Jaw friction controls edge feed. Tool friction and bending energy govern bridging and wrinkles after release.",
+    "proposed_model": "Begin with VBD triangular membranes, dihedral bending and surface contact. Measure jaw reaction, material motion and tool gap by phase. For fabric prediction use warp and weft frames and fit stretch, shear and bending separately. Large folds require self-contact.",
+    "omissions": "Yarn slip, delamination, resin, vacuum, compaction and curing are excluded. Proximity within 2 mm measures geometry only. Pressure, wrinkles and part quality need other tests."
+  },
+  "acceptance": {
+    "task": "Both paths start held and end released. Confirm contact timing in center, left and right with no face contact after withdrawal. The original compares paths without preferring the sequential endpoint. Probe thresholds for both are proximity ≥55%, release reaction <0.01 N and jaw distance >10 mm.",
+    "physics": {
+      "verification": "Verify sheet area and weight, bending coupons, shear, edge slip, quadrature and signed tool distances. Vary step, iterations, mesh and diagonals separately. Negative projected XY area flags possible folding. Inspect normals, self-intersection and degeneracy in three dimensions.",
+      "validation": "Check measured grip load and timing first. Compare regional onset, gap maps, three-dimensional material errors and wrinkle spectra. Hold out orientation, curvature or inward feed. With renders compare region events and projected outlines only.",
+      "uncertainty_quantification": "Jointly sample lot-specific density, thickness, directional stiffness, locking angle and both friction pairs. Pair both paths within each lot. Vary the 2 mm threshold and scan bias. Withhold a ranking if minor changes reverse it.",
+      "dynamics": "Match pressure on each face to edge slip and require reactions to vanish after release. Balance terminal sheet momentum and support with gravity. Report maximum speed and residual vibration after withdrawal."
+    },
+    "anti_cheat": [
+      {
+        "path": "Pin sheet edges or attract the fabric to the tool.",
+        "check": "Require positive masses and audit loads. Remove jaws or zero jaw friction to detect forced edge motion."
+      },
+      {
+        "path": "Stretch the mesh, omit floating triangles or count visible points only.",
+        "check": "Freeze rest areas and triangle inventory. Report positive gaps and penetration together."
+      },
+      {
+        "path": "Score only final area or apply two labels to one command.",
+        "check": "Lock material and start state. Check command differences, regional onset and actual grip."
+      }
+    ],
+    "calibration": "A composites forming specialist can review orientation, locking and wrinkle limits. Shear literature guides test design. Parameters for this roll still require coupons. Only same-source geometry can currently be compared.",
+    "mechanisms": {
+      "success": "Adequate grip and slack let the center bear weight before the sides release shear and bridging.",
+      "failure": "Weak grip drops the sheet early. High tension causes bridging. Shear locking or excessive tool friction causes local wrinkles.",
+      "counterfactual": "Without jaws, gravity can deposit the cloth but the hold and feed gates should fail. Raising bending stiffness should redistribute bridging and contact."
+    },
+    "rl": {
+      "observation": "Bilateral wrist forces, jaw gaps, visible edges and a sparse height map.",
+      "action": "Command inward motion, left–right phase, feed rate, grip and release time.",
+      "reward_constraints": "Require valid holding and full release. Score gap, wrinkles, yarn angle and cycle time. Reject severe penetration, overstretch and drops.",
+      "evaluation": "Compare synchronized, sequential and equal-tension controls. Hold out curvature, orientation and friction. Compare proximity, wrinkles and grip loss using paired lots.",
+      "status": "No policy trained or evaluated."
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "Configuration",
+      "target": "VBD cloth, full contact and sliding jaws",
+      "change": "Separate cloth–jaw and cloth–tool friction. Give fingers mass and motor targets. Allow preload commands while preventing physical overlap.",
+      "regression": "Compare weakest grip, edge slip, onset for both paths and free equilibrium. Avoid fitting area by increasing penalty stiffness alone."
+    },
+    {
+      "layer": "Adapter",
+      "target": "Material coordinates, mesh scale and metrology",
+      "change": "Store yarn directions, rest area and edge dual height. Convert D to a mesh-dependent edge coefficient. Output shear, stretch, gap maps and wrinkle height.",
+      "regression": "Refine and flip mesh diagonals. Validate against the same bending and shear coupons."
+    },
+    {
+      "layer": "Conditional kernel work",
+      "target": "Membrane and bending energies or evaluation of SolverStyle3D",
+      "change": "If warp, weft and bias tests show directionality, evaluate native material options and coupling first. Then consider orthotropic VBD membrane energy, nonlinear shear locking and directional bending with consistent derivatives.",
+      "regression": "Test exchanged axes, pure shear, isometric cylindrical bending, mesh rotation and double folding. Use fixed properties for both paths."
+    }
+  ],
+  "channels": [
+    {
+      "key": "middle",
+      "label": "Center proximity",
+      "unit": "1",
+      "instrument": "Stereo or structured light",
+      "proposed_min_hz": 60,
+      "definition": "Reconstruct rest area using calibrated material points in the region |X|<45 mm and |Y|<46 mm."
+    },
+    {
+      "key": "left",
+      "label": "Left proximity",
+      "unit": "1",
+      "instrument": "Stereo or structured light",
+      "proposed_min_hz": 60,
+      "definition": "Rest X from −140 to −76 mm and |Y|<46 mm."
+    },
+    {
+      "key": "right",
+      "label": "Right proximity",
+      "unit": "1",
+      "instrument": "Stereo or structured light",
+      "proposed_min_hz": 60,
+      "definition": "Rest X from 76 to 140 mm and |Y|<46 mm."
+    },
+    {
+      "key": "all",
+      "label": "Whole-sheet proximity",
+      "unit": "1",
+      "instrument": "Surveyed tool and fabric point cloud",
+      "proposed_min_hz": 60,
+      "definition": "Use the whole undeformed area as denominator. Include occluded zones and avoid stretched projected areas."
+    },
+    {
+      "key": "gap_m",
+      "label": "Mean positive gap",
+      "unit": "m",
+      "instrument": "Two-sided scan or stereo",
+      "proposed_min_hz": 60,
+      "definition": "Positive part of tool distance after subtracting half thickness, weighted by rest area. Record penetration separately."
+    },
+    {
+      "key": "opposing_min_N",
+      "label": "Weakest jaw reaction",
+      "unit": "N",
+      "instrument": "Four thin load cells",
+      "proposed_min_hz": 1000,
+      "definition": "Minimum of the four outward normals. The combined force can hide a weak face."
+    }
+  ],
+  "protocols": [
+    {
+      "id": "06",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/06.json",
+      "sha256": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f"
+    },
+    {
+      "id": "06j",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/06j.json",
+      "sha256": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2"
+    },
+    {
+      "id": "06-refine",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/06-refine.json",
+      "sha256": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e"
+    }
+  ],
+  "decision": {
+    "priority": "early_migration",
+    "native": "VBD shells with sliding jaws can compare two feed sequences.",
+    "blocker": "Final proximity can reward a dropped sheet. Timing errors remain after improving grip.",
+    "witness": "Held-out grip RMSE falls from 3.00 to 0.075 N, while proximity still differs by about 15 percentage points at peak.",
+    "first_test": "Pull-out, cantilever drape and bias shear"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 40
+  },
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C06.mp4",
+    "sha256": "ee7f794e1a26ab7983e951b7f62ca70a6c97f82cba717782528a2220f9a73106",
+    "duration_s": 10.08,
+    "fps": 24.0,
+    "release_item": 7,
+    "clock": "evidence/video/C06-clock.csv",
+    "thumbnail": "evidence/video/C06.jpg",
+    "clock_scope": "Windows use source simulation seconds. Gaps and overlaps are intentional. Each rig starts a separate clock. Use the frame map for slow motion and edits.",
+    "projection_scope": "Project all 325 points into the corresponding lower view for each path. Compare the friction-free control to direct feed."
+  },
+  "evidence": [
+    {
+      "id": "mono-inputs",
+      "kind": "simulation_source",
+      "href": "evidence/monolithic/C06.json",
+      "label": "Source artifact manifest",
+      "note": "Original simulation file names and SHA-256 hashes."
+    },
+    {
+      "id": "mono-task",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape",
+      "label": "Source task and trajectories",
+      "note": "Access to the source repository is required."
+    },
+    {
+      "id": "newton-runs",
+      "kind": "simulation_result",
+      "href": "evidence/newton/C06.json",
+      "label": "Newton trial records",
+      "note": "Includes controls and repeats scored under local rules."
+    },
+    {
+      "id": "newton-source",
+      "kind": "code",
+      "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+      "label": "Newton release source",
+      "note": "Pinned upstream baseline."
+    },
+    {
+      "id": "projection",
+      "kind": "simulation_result",
+      "href": "evidence/projection/C06.json",
+      "label": "Frame-by-frame projection",
+      "note": "Project all 325 points into the corresponding lower view for each path. Compare the friction-free control to direct feed."
+    },
+    {
+      "id": "method-1",
+      "kind": "method_reference",
+      "href": "https://doi.org/10.1016/j.compositesa.2003.09.001",
+      "label": "Sharma, Sutcliffe and Chang on dry fabric characterization",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "method-2",
+      "kind": "method_reference",
+      "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+      "label": "Franka Research 3 operating manual",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "mj-runs",
+      "kind": "simulation_result",
+      "href": "evidence/mujoco/C06.json",
+      "label": "Independent MuJoCo runs and controls",
+      "note": "Archived 4.0.1 results based on 9589fcc. Recorded separately from Newton."
+    },
+    {
+      "id": "mono-film",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape/media/dual-franka-cloth-drape.mp4",
+      "label": "Original video location",
+      "note": "Source access is restricted. A byte-identical video is included here."
+    }
+  ],
+  "engines": [
+    {
+      "id": "monolithic",
+      "engine": "Newton Monolithic",
+      "version": "d50ead9b",
+      "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+      "status": "source_task",
+      "components": [
+        "Monolithic"
+      ],
+      "evidence_ids": [
+        "mono-task",
+        "mono-inputs",
+        "mono-film"
+      ],
+      "scope": "Published reference process and its original scoring conventions.",
+      "result": "Area within 2 mm of the tool is 69.97% direct and 69.04% center first. Median weak grip is 1.048 and 1.057 N.",
+      "local_changes": "Dedicated Monolithic fork of Newton."
+    },
+    {
+      "id": "vbd",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverVBD"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "325 free nodes and 576 triangles. Compare prescribed jaw motion to four compliant sliders.",
+      "result": "VBD shells with sliding jaws can compare two feed sequences.",
+      "local_changes": "Add four massive, target-driven sliders. Measure the weakest grip and release. Absolute proximity remains unconfirmed."
+    },
+    {
+      "id": "mujoco",
+      "engine": "MuJoCo",
+      "version": "4.0.1",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "MuJoCo flex 2D"
+      ],
+      "evidence_ids": [
+        "mj-runs"
+      ],
+      "scope": "Elastic shell with 325 vertices and 576 triangles across two paths.",
+      "result": "Proximity 75.23% and 73.73%, then 79.92% and 77.60% at half step. Step sensitivity exceeds the path difference.",
+      "local_changes": "Frictional jaw hold with rest-area weighting."
+    }
+  ]
+}

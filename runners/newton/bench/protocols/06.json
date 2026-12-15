@@ -1,0 +1,14 @@
+{
+  "id":"06","rev":1,"kind":"derived_probe",
+  "source":"09c621d:tasks/dual-franka-cloth-drape/{run.py::command,measure.py,evidence/direct.npz and progressive.npz}. Both groups use the original grid, same two arms' commanded centers and moving finite jaws.",
+  "motion":"Only the two pairs of wide pads are driven. All cloth particles have mass. Normal constraint from pad geometry, no fixed vertices or position correction. Analytic plate and cap.",
+  "nominal":{"steps_per_s":576,"duration_s":4.25,"iterations":16,"mode":"direct","drive":"command","open_gap_m":0.03,"closed_gap_m":0.0004,"density_kg_m2":0.24,"thick_m":0.0005,"tri_ke_N_m":110,"tri_ka_N_m":75,"edge_ke_N":0.00065,"tri_kd":0.0,"edge_kd":0.0,"mu":0.60,"jaw_mu":0.60,"eps_m_s":0.008,"gap_m":0.001,"contact_ke_N_m":1150,"contact_kd_Ns_m":0.025,"full_surface":true,"jaws":true,"capacity":8192},
+  "design_assumptions":["Controlled opening starts at 0.40 mm, close to the archived settled gap. Raw FK initially overlaps pads by 0.50 mm, tested separately. The real pressure is not known.","The VBD discrete hinge energy is 0.5*edge_ke*L*(theta-theta0)^2. For order of magnitude use D_eff/h with h ~ 15.5 mm. This is a new prior, not an exact conversion of the fork's alpha/beta.","Checks for minimum hold force, contact area, projected orientation, late speed and penetration are pilot limits unless indicated otherwise."],
+  "variations":{"progressive":{"mode":"progressive"},"half":{"steps_per_s":1152},"prog_half":{"steps_per_s":1152,"mode":"progressive"},"no_pads":{"jaws":false},"jaw_zero_mu":{"jaw_mu":0},"no_bending":{"edge_ke_N":0},"stiff_bend":{"edge_ke_N":0.00130},"vertices":{"full_surface":false},"raw_fk":{"drive":"archive"},"iter":{"iterations":32},"repeat":{}},
+  "windows_s":{"hold":[0.15,2.35],"release":[2.4,2.78],"withdraw":[2.78,3.28],"free":[3.28,4.25]},
+  "rules":[["protocol","min_pad_gap_m",">",0],["behavior","min_opposing_jaw_N",">",0.02],["behavior","min_edge_retained","==",1],["behavior","middle_confirmed","==",1],["behavior","near_end",">=",0.55],["behavior","release_force_N","<",0.01],["behavior","release_clearance_m",">",0.01],["numerical_guard","min_signed_area_ratio",">",0],["numerical_guard","tool_overlap_m","<",0.00055],["numerical_guard","last_max_speed_m_s","<",0.05],["numerical_guard","outside_platen","==",0],["numerical_guard","capacity_hit","==",0]],
+  "rule_source":"原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。",
+  "sensitivity_screen":"Provisional: half dt changes coverage by <=5 percentage points, each zone crossing by <=0.1 s, does not reverse the intended feed order. Force balance error <=10% of weight as an independent calibration gate.",
+  "negative":"no_pads must fail the contact and edge retention rules even if fabric lands on the tool",
+  "not_tested":["arm torque limits","woven anisotropy","fiber locking","multilayer delamination","resin and compaction"]
+}

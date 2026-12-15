@@ -1,0 +1,7 @@
+﻿trial_id,specimen_id,condition,split,source_kind,signal,unit,time_s,value,sigma,valid,instrument_id,calibration_ref,sync_uncertainty_s
+,,,,,slider_m,m,,,,,,,
+,,,,,pull_N,N,,,,,,,
+,,,,,sites,count,,,,,,,
+,,,,,opening_deg,deg,,,,,,,
+,,,,,vial_bottom_z_m,m,,,,,,,
+,,,,,floor_N,N,,,,,,,

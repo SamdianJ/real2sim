@@ -1,0 +1,220 @@
+{
+  "id": "05v",
+  "rev": 1,
+  "kind": "derived_probe",
+  "source": "09c621d:tasks/franka-cable-clip/{wire_path.py,clip_physics.py,arm.py,verify.py,assets/taskboard}. 109 convex pieces extracted in the gate frame; no saved jaw-angle or rod state used. Alternative initial placement from scripts/clip_placement.py with all 69 segment lengths constrained.",
+  "motion": "70-node single chain represented by 69 capsules with ROD joints. First/last segment clamped. Commanded fork from path_height(t). Both gate flaps dynamic, gravity compensated; cable retains gravity. No filtering between wire and the gate. Only fixture-fixture pairs and rod self-pairs filtered. Place nodes 52..66 under the remote guide before t=0. The reformed cable uses this path to define material bend/twist rest rotations at every joint. The start is unchanged across the series. Only the first 12.8 mm of the prescribed approach are changed, retaining start/end positions and zero speed at the transition to rest. Original boundary can be selected separately.",
+  "nominal": {
+    "steps_per_s": 9600,
+    "duration_s": 2.85,
+    "iterations": 32,
+    "radius_m": 0.003535,
+    "EA_N": 100,
+    "kGA_N": 100,
+    "EI_Nm2": 0.0013,
+    "GJ_Nm2": 0.0013,
+    "rhoL_kg_m": 0.05,
+    "mu": 0,
+    "ke_N_m": 50000,
+    "gap_m": 0.0004,
+    "joint_ke_N_m": 1000000,
+    "joint_ka_Nm": 50,
+    "press": true,
+    "spring": 1,
+    "contact": true,
+    "limit_ke_Nm": 0.05,
+    "capacity": 2048,
+    "place": true,
+    "reform": true,
+    "rise": "quintic",
+    "approach_s": 0.105
+  },
+  "design_assumptions": [
+    "Use joint-specific stiffness I*50 and damping I*14.1421. ROD shear equals EA. Rigid contact coefficients are numerical priors.",
+    "The original drive is a compensated arm; the prescribed motion here tests transmission into the free wire rather than actuator torque tracking. Other board hardware and plugs not in this model.",
+    "The length-preserving admissible routing is also the hypothetical zero-stress curve. This changes the initial elastic state. Do not claim this is the measured free shape of the original cable.",
+    "Initial approach speed vanishes with a quintic smooth step. Default 105 ms has a short pause until 150 ms. Slow variant uses the full 150 ms. Original position history retained from 150 ms onward."
+  ],
+  "variations": {
+    "half": {
+      "steps_per_s": 19200
+    },
+    "coarse": {
+      "steps_per_s": 4800
+    },
+    "slow": {
+      "approach_s": 0.15
+    },
+    "original": {
+      "rise": "original"
+    },
+    "no-press": {
+      "press": false
+    },
+    "no-spring": {
+      "spring": 0.0
+    }
+  },
+  "windows_s": {
+    "press": [
+      0,
+      0.46
+    ],
+    "hold": [
+      0.46,
+      1.5
+    ],
+    "withdraw": [
+      1.5,
+      2.22
+    ],
+    "settled": [
+      2.6,
+      2.85
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "clamp_error_m",
+      "<",
+      1e-05
+    ],
+    [
+      "protocol",
+      "length_m",
+      ">",
+      0.75
+    ],
+    [
+      "behavior",
+      "former_support_free_m",
+      ">",
+      0.0005
+    ],
+    [
+      "behavior",
+      "sequence",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "passes_throat",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "held_below",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "closed_025",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "after_release_s",
+      ">",
+      0.5
+    ],
+    [
+      "behavior",
+      "retract_m",
+      ">",
+      0.08
+    ],
+    [
+      "numerical_guard",
+      "final_base_gap_m",
+      ">",
+      0
+    ],
+    [
+      "numerical_guard",
+      "min_base_gap_m",
+      ">",
+      -0.0003535
+    ],
+    [
+      "numerical_guard",
+      "peak_flap_deg",
+      "<=",
+      92
+    ],
+    [
+      "numerical_guard",
+      "hinge_pivot_error_m",
+      "<",
+      0.0001
+    ],
+    [
+      "numerical_guard",
+      "peak_jump",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "capacity_hit",
+      "==",
+      0
+    ],
+    [
+      "protocol",
+      "requested_length_error_m",
+      "<",
+      1e-08
+    ],
+    [
+      "protocol",
+      "placement_error_m",
+      "<",
+      1e-06
+    ],
+    [
+      "protocol",
+      "initial_gate_error_m",
+      "<",
+      1e-06
+    ],
+    [
+      "protocol",
+      "clamp_initial_error_m",
+      "<",
+      1e-06
+    ],
+    [
+      "numerical_guard",
+      "all_initial_gap_m",
+      ">",
+      0.0
+    ],
+    [
+      "numerical_guard",
+      "initial_overlaps",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "list_overflow",
+      "==",
+      0
+    ]
+  ],
+  "rule_source": "沿用原 verify.py 对过程因果、喉口直径 ≥95%、最终回闭 ±2°、自由保持、底座距离和撤头的检验。由实际压头受力 >0.001 N 识别接触，替代旧臂扭矩。另设 92° 软限位、轴心漂移、杆接缝和容量筛查，皆为设计门槛。 追加初始几何无重叠和逐段等长、两端及主工位不变。原判据不变。",
+  "sensitivity_screen": "Provisional: half dt changes clear time by <=20 ms, pinch peak by <=15%, no guard or insertion class changes.",
+  "negative": "no-press and no-spring should fail independent of the approach shape.",
+  "not_tested": [
+    "arm dynamics",
+    "plug extraction",
+    "production latch cycles",
+    "wire damage"
+  ],
+  "followup": "Large peak sensitivity observed in 05p-band. Keep all original scoring thresholds. Compare 4.8, 9.6 and 19.2 kHz. Separate start-up impulse from the insertion load. No real measured fork input. Source SHA256 15081fb607d5f061191fd580c5df3fbad75680514c7b5e02c4ee2ecb563cac81"
+}

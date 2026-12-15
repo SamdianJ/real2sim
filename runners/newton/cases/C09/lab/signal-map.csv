@@ -1,0 +1,10 @@
+﻿probe,signal,unit,simulation_column,scope_zh
+09,min_depth_m,m,min_depth_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+09,skew_m,m,skew_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+09,lid_angle_deg,deg,lid_angle_deg,同名列。按采样定义核对正方向、工装坐标和时间零点。
+09,tip_grip_N,N,tip_grip_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+09,index_lid_N,N,index_lid_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+09,lid_sheet_z_N,N,lid_sheet_z_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+09,left_x_m,m,left_x_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+09,left_pair_x_N,N,raw/left_pair_x_N,两夹持指的世界轴 +X 接触反力相加，核对刚体接触项是否为零。
+09,mean_depth_m,m,mean_depth_m,同名列。按采样定义核对正方向、工装坐标和时间零点。

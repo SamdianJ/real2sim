@@ -1,0 +1,175 @@
+{
+  "id": "03b",
+  "rev": 4,
+  "kind": "derived_probe",
+  "source": "09c621d:tasks/gantry-service-loop/run.py, benchmark/reproduction of the prescribed end conditions",
+  "motion": "Same clamped arc length (original 1/36 of rest arc) at both ends for every n. Same X command except speed and stopped controls. Free capsules under gravity only.",
+  "nominal": {
+    "steps_per_s": 2304,
+    "duration_s": 6,
+    "iterations": 40,
+    "segments": 36,
+    "stroke_m": 0.58,
+    "gravity_m_s2": 9.81,
+    "rhoL_kg_m": 0.16,
+    "radius_m": 0.009,
+    "EA_N": 1200,
+    "kGA_N": 1200,
+    "EI_Nm2": 0.006,
+    "GJ_Nm2": 0.003,
+    "deck_z_m": 0.045,
+    "clamp_length_m": 0.03019173900505724,
+    "travel_s": 2.05
+  },
+  "design_assumptions": [
+    "kGA=EA is a numerical hypothesis for transverse compliance. No physical target force given.",
+    "Rod segmentation differs from the nodal fork. Check axial joint jumps and reconstructed edge strains separately."
+  ],
+  "variations": {
+    "n36-hz4608": {
+      "segments": 36,
+      "steps_per_s": 4608
+    },
+    "n54-hz2304": {
+      "segments": 54,
+      "steps_per_s": 2304
+    },
+    "n54-hz4608": {
+      "segments": 54,
+      "steps_per_s": 4608
+    },
+    "n72-hz2304": {
+      "segments": 72,
+      "steps_per_s": 2304
+    },
+    "n72-hz4608": {
+      "segments": 72,
+      "steps_per_s": 4608
+    },
+    "n108-hz2304": {
+      "segments": 108,
+      "steps_per_s": 2304
+    },
+    "n108-hz4608": {
+      "segments": 108,
+      "steps_per_s": 4608
+    },
+    "n144-hz2304": {
+      "segments": 144,
+      "steps_per_s": 2304
+    },
+    "n144-hz4608": {
+      "segments": 144,
+      "steps_per_s": 4608
+    },
+    "similar-0.5": {
+      "EA_N": 600.0,
+      "kGA_N": 600.0,
+      "EI_Nm2": 0.003,
+      "GJ_Nm2": 0.0015,
+      "rhoL_kg_m": 0.08
+    },
+    "EI-0.5": {
+      "EI_Nm2": 0.003
+    },
+    "GJ-0.5": {
+      "GJ_Nm2": 0.0015
+    },
+    "similar-2.0": {
+      "EA_N": 2400.0,
+      "kGA_N": 2400.0,
+      "EI_Nm2": 0.012,
+      "GJ_Nm2": 0.006,
+      "rhoL_kg_m": 0.32
+    },
+    "EI-2.0": {
+      "EI_Nm2": 0.012
+    },
+    "GJ-2.0": {
+      "GJ_Nm2": 0.006
+    },
+    "quick": {
+      "travel_s": 1.35
+    },
+    "off": {
+      "stroke_m": 0.0
+    }
+  },
+  "windows_s": {
+    "start_settle": [
+      0,
+      0.6
+    ],
+    "out": [
+      0.6,
+      2.65
+    ],
+    "turn": [
+      2.65,
+      3.25
+    ],
+    "back": [
+      3.25,
+      5.3
+    ],
+    "tail": [
+      5.3,
+      6
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "anchor_error_m",
+      "<=",
+      1e-05
+    ],
+    [
+      "behavior",
+      "stroke_error_m",
+      "<=",
+      1e-05
+    ],
+    [
+      "behavior",
+      "bottom_excursion_m",
+      ">",
+      0.08
+    ],
+    [
+      "numerical_guard",
+      "min_clearance_m",
+      ">",
+      0
+    ],
+    [
+      "numerical_guard",
+      "max_edge_strain",
+      "<",
+      0.02
+    ],
+    [
+      "numerical_guard",
+      "max_joint_jump_ratio",
+      "<",
+      0.02
+    ],
+    [
+      "protocol",
+      "clamp_length_error_m",
+      "<",
+      1e-07
+    ]
+  ],
+  "rule_source": "原 run.py 的行程、端点、最低点起伏、台面净空和轴向应变界。另以 2% 限制杆接缝总跳量/对偶长度作为保守设计筛查。行程误差始终针对 580 mm，含停机对照。 增设固定夹持长度构造精度 0.1 µm，避免无意中改变物理边界。",
+  "sensitivity_screen": "Provisional: change under half dt <=5 mm in bottom excursion, <=5 mm in minimum clearance, and unchanged task and guard signs.",
+  "negative": "hold should fail the nominal stroke and excursion checks",
+  "not_tested": [
+    "real hysteresis",
+    "fatigue",
+    "gripper slip",
+    "table contact",
+    "physical calibration"
+  ],
+  "followup": "Use equal physical clamping lengths and separate timing from mesh refinement. Compare simultaneous scaling of mass and elastic rigidities to independent rigidity variation as an inverse-problem counterexample. Equivalent total clamp force comes from momentum balance, not a sensor. For quick(), end times change but max stroke and final rest evaluation persist."
+}

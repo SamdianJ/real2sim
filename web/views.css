@@ -1,0 +1,19 @@
+
+.trajectory{background:#f3f7f7;border:1px solid #d3e1e1;border-radius:8px;padding:.82rem 1rem;color:#173648;margin:12px 0 18px}
+.trajectory summary{cursor:pointer;font-size:15px;color:#035e58;font-weight:650}
+.trajectory summary:hover{text-decoration:underline}
+.trailtop,.scrub{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:.65rem 0}
+.trailtop div,.scrub,.traillegend{font-size:14px}
+.trailtop button,.scrub button{padding:4px 11px;border:1px solid #b7c9cc;border-radius:5px;font-weight:500;background:#fff;color:var(--ink);font-size:14px}
+.trailtop button:hover,.scrub button:hover{border-color:var(--teal);background:#e6f3ef}
+.trailtop select{font-size:14px;min-width:9em;padding:6px}
+.traillegend{display:flex;gap:14px;color:var(--muted);line-height:1.5;flex-wrap:wrap}
+.traillegend span{font-weight:650;color:#a1450f}.traillegend b{font-weight:650;color:#026c74}
+.trajbox{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) max-content;align-items:center;margin:.7rem 0}
+.trajbox canvas{display:block;width:100%;height:auto;max-height:345px;object-fit:contain;background:white;border-radius:6px}
+.trajbox .stats{font-size:14px;font-variant-numeric:tabular-nums;line-height:1.65;min-width:185px}
+.trtime,.trerror{margin-bottom:9px}.trerror strong{font-size:1.28rem;color:#034e52}
+.scrub input{min-width:0;flex:1;padding:0;border:0;cursor:ew-resize;accent-color:#046f64}
+.trajectory .trailnote{font-size:13px;color:var(--muted)}
+@media(max-width:800px){.trajbox{display:block}.trajbox .stats{padding-top:.5rem;min-width:0}.traillegend{gap:5px}.scrub button{padding:4px 8px}}
+@media print{.trajectory{display:none!important}}

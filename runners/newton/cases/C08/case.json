@@ -1,0 +1,1522 @@
+{
+  "id": "MNT-08",
+  "version": "1.0.0",
+  "kind": "derived_probe",
+  "title": "冷却软管套双倒刺",
+  "scenario": "dual-franka-coolant-hose",
+  "source": {
+    "path": "tasks/dual-franka-coolant-hose/media/dual-franka-coolant-hose.mp4",
+    "sha256": "639b6537b1795b1941c906e4060504a64420991007bbdeb7dc4745076a5f22c9",
+    "duration_s": 7.0,
+    "fps": 24.0,
+    "segment_s": [
+      0.0,
+      7.0
+    ],
+    "origin": "archived_simulation_video",
+    "pts_map": "evidence/video/08-clock.csv",
+    "reviewed_frames": [
+      "evidence/video/08-overview.jpg",
+      "evidence/video/08-events.jpg"
+    ],
+    "observations": [
+      "同屏两种夹点。片时 1.83–3.50 s 两组推进，近端组左图管口比靠后组更接近止挡。",
+      "片时 3.75–4.33 s 轻拉、退爪，5.92 s 靠后组仍可见间距，近端组贴近。"
+    ],
+    "limits": "剖面和曲线来自仿真。画面不给出整圈包覆、接触压力或密封性，真实材质需另测。",
+    "review_samples": [
+      {
+        "video_s": 0.833333,
+        "simulation_s": 0.16666666666666666
+      },
+      {
+        "video_s": 1.166667,
+        "simulation_s": 0.3333333333333333
+      },
+      {
+        "video_s": 1.833333,
+        "simulation_s": 0.6666666666666666
+      },
+      {
+        "video_s": 2.333333,
+        "simulation_s": 0.9166666666666666
+      },
+      {
+        "video_s": 2.916667,
+        "simulation_s": 1.2083333333333333
+      },
+      {
+        "video_s": 3.5,
+        "simulation_s": 1.5
+      },
+      {
+        "video_s": 3.75,
+        "simulation_s": 1.625
+      },
+      {
+        "video_s": 4.0,
+        "simulation_s": 1.75
+      },
+      {
+        "video_s": 4.333333,
+        "simulation_s": 1.9166666666666667
+      },
+      {
+        "video_s": 4.833333,
+        "simulation_s": 2.1666666666666665
+      },
+      {
+        "video_s": 5.333333,
+        "simulation_s": 2.4166666666666665
+      },
+      {
+        "video_s": 5.916667,
+        "simulation_s": 2.7083333333333335
+      }
+    ]
+  },
+  "task": "两台 FR3 扶住已套上导向鼻端 4 mm 的空心冷却软管。在同一推进行程下，比较前夹爪距管口 53 mm 与 148 mm 两种夹法。越过双倒刺后轻拉、松手、撤爪，确认整圈管口是否仍抵近止挡。",
+  "initial": "软管长 230 mm、内径 20 mm、外径 28 mm。管口已导入 4 mm，初始管轴相对接头约有 1° 水平偏角，托板承重。后夹点距管口 192 mm。两工况只改变前夹点。",
+  "boundary": "接头与托板固定，接头轴向 +X。管体全自由。比较 8 片刚性指面位姿回放和 4 个横向滑指的力控近似。夹持指令是每指 7 N，侧向实际力、接头反力和轴向推力分别记录。",
+  "entities": [
+    {
+      "name": "两台 FR3 与夹具腕座",
+      "classification": "刚体铰链",
+      "state": "关节角、速度、末端位姿及夹具开度，若带测力再记驱动与外力。",
+      "standardization": "量产机械臂，末端工装以现场装配为准。",
+      "geometry_evidence": "原案例使用 FR3 资产或运动学，缺本工位的校准外参和装配公差。",
+      "material_hypothesis": "连杆按刚体，指垫材质与涂层待核。",
+      "unresolved": "腕部柔顺、载荷、伺服带宽、指面摩擦。"
+    },
+    {
+      "name": "双手四指与八片斜夹面",
+      "classification": "刚体铰链",
+      "state": "每指沿一个移动副开合，存开度、横向力、轴向合力与夹点材料滑移。",
+      "standardization": "手为商品部件，V 形面为专用工装。",
+      "geometry_evidence": "有偏置、局部盒形和夹持位置，缺垫层材料与伺服辨识记录。",
+      "material_hypothesis": "先用刚面和等效摩擦。",
+      "unresolved": "夹具摩擦、指腹局部压陷、驱动滞后、两手不同步。"
+    },
+    {
+      "name": "中空软管",
+      "classification": "3D deformable(tet)",
+      "state": "45 个轴向环、每环内外壁各 20 点，1800 自由节点和 5280 四面体。跟踪两道截面绕数、外鼓、压扁、缩短和滑移。",
+      "standardization": "冷却管属标准产品类别，无具体料号与批次。",
+      "geometry_evidence": "有完整环形截面、轴向间距和网格，缺编织层与公差图。",
+      "material_hypothesis": "原演示均匀弹性体，E=0.45 MPa、ν=0.39、ρ=1100 kg/m³。未确认胶料或增强层。",
+      "unresolved": "径向与轴向刚度差、表面润湿、残余应变和粘弹性。"
+    },
+    {
+      "name": "双倒刺与止挡",
+      "classification": "纯刚体",
+      "state": "两峰距鼻端 12.5、25.5 mm，峰径 21.9、22.9 mm。止挡距鼻端 38 mm。记录管口最差周向间距和两峰支承。",
+      "standardization": "形态参考热管理接头，无实物零件号。",
+      "geometry_evidence": "有带内孔的旋转体轮廓，无峰端圆角、涂层与制造尺寸报告。",
+      "material_hypothesis": "硬质接头暂作刚体。",
+      "unresolved": "表面粗糙、摩擦、圆角与实际过盈。"
+    },
+    {
+      "name": "窄托板",
+      "classification": "纯刚体",
+      "state": "托板靠重力承载，记录管底法向、切向阻力和夹面净空。",
+      "standardization": "工位专用。",
+      "geometry_evidence": "有盒体尺寸，缺现场平面度测量。",
+      "material_hypothesis": "先用硬表面。",
+      "unresolved": "托板摩擦、润滑、柔顺与倾斜。"
+    }
+  ],
+  "physics": {
+    "behavior": "夹持压力通过 V 形面产生轴向摩擦推力。管口受倒刺挤压而扩径，过盈、接触摩擦和弹性回复共同决定过峰与保持。前夹点靠后时，可用行程可能消耗在跨度压缩、弯曲和爪内滑移上。",
+    "proposed_model": "在 VBD 中用中空四面体保留双壁和两端环面。两臂行进轨迹驱动夹具中心，四个移动副按当前开度减 F/k 设置 PD 目标，保留阻尼。夹具、托板、接头三对摩擦独立。用完整内壁三角形与倒刺截面求交后测绕数。",
+    "omissions": "不模拟找正、管内流体、压力、卡箍、泄漏、长期蠕变或破坏。若实物有增强层，均匀橡胶只能作为初筛。轻回拉后的几何保持无法推出额定抗拔或密封性。"
+  },
+  "stages": [
+    {
+      "phase": "导入后夹持",
+      "window_s": [
+        0,
+        0.32
+      ],
+      "command": "从已对准姿态合拢，两手逐步切入力控。",
+      "interaction_force": "每指横向闭合指令 7 N，斜面产生法向压力，托板提供支撑。",
+      "expected_response": "以真实接触反力确认四指有抓持，管口不能预置在止挡。",
+      "readout": "逐指测横向反力和开度。7 N 不等于单个斜面的法向力，也不等于轴向推力。"
+    },
+    {
+      "phase": "同步推进",
+      "window_s": [
+        0.32,
+        1.38
+      ],
+      "command": "两中心沿 +X 前进 38 mm。",
+      "interaction_force": "四指对管的轴向摩擦推力，倒刺与托板反力，前跨受压。",
+      "expected_response": "依次越过两峰，区分管身缩短、弯曲和爪内滑移。",
+      "readout": "取四指所受 X 反力的负和。材料标记相对前爪的偏移从推进起点归零。"
+    },
+    {
+      "phase": "保压靠挡",
+      "window_s": [
+        1.38,
+        1.53
+      ],
+      "command": "保持手位置和夹力。",
+      "interaction_force": "止挡承压与管体弹性回复，静摩擦重新分配。",
+      "expected_response": "整周最落后的材料点也应接近挡面。",
+      "readout": "推进窗 0.32–1.53 s，取 g(t)=38 mm−minᵢ xᵢ，i 遍历管口内外环。"
+    },
+    {
+      "phase": "轻回拉",
+      "window_s": [
+        1.53,
+        1.7
+      ],
+      "command": "两夹具反向 1.5 mm。",
+      "interaction_force": "轴向剪力反向，倒刺后坡与过盈阻碍回拔。",
+      "expected_response": "区分管口真正退回、管身伸长和指面滑移。",
+      "readout": "同时量实际夹具退量、平均管口退量与保持力，使用同一时间基准。"
+    },
+    {
+      "phase": "打开、撤离与保持",
+      "window_s": [
+        1.82,
+        2.75
+      ],
+      "command": "1.82 s 起开爪，2.08–2.38 s 上撤，后续不触管。",
+      "interaction_force": "指面力衰减，剩余来自内应力、重力、托板和倒刺。",
+      "expected_response": "双峰仍被包住，止挡最大间隙须持续合格。",
+      "readout": "2.38–2.75 s 对全部截面求最差值，同时量夹爪残力、重叠和体积比。"
+    }
+  ],
+  "calibration": [
+    {
+      "parameter": "管径、壁厚、倒刺峰径与装配偏角",
+      "unit": "m，deg",
+      "prior_source": "通止规、轮廓仪及管口全周扫描。",
+      "response": "越峰位移、止挡余量和偏侧翻唇。",
+      "video_constraint": "外轮廓能看管口与夹点，遮挡内壁需要截面或透明替代件。",
+      "additional_test": "量实际过盈，改变初始偏角与导入量，复拍管口全周。",
+      "reject_if": "入口对齐或公差误差已经大于目标间隙，仍靠 μ 调到终点。"
+    },
+    {
+      "parameter": "环向刚度、轴向压缩刚度、弯曲与滞回",
+      "unit": "Pa，N/m，N·m²",
+      "prior_source": "同管样扩环、压短、横向压扁和弯曲试验。",
+      "response": "过峰推力、材料标记缩短、弯曲和撤后恢复。",
+      "video_constraint": "标记可分离缩短与滑移，单一端部图像不能分离径向和轴向本构。",
+      "additional_test": "两档自由长度、两档加载速度。留一根未用过的管作外部确认。",
+      "reject_if": "同一 E 无法同时给出扩环和压短响应，或参数随夹点变化。"
+    },
+    {
+      "parameter": "三对摩擦 μ接头、μ爪、μ托板",
+      "unit": "1",
+      "prior_source": "先验统一 0.48。候选值通过独立抽拉与简化装配验证。",
+      "response": "止挡间隙、峰值推力、滑移量和前跨最大侧弯。",
+      "video_constraint": "可见材料标记能约束滑移，需测力才可解释阻力。",
+      "additional_test": "先在托板拖管，再单独夹样抽拉，再做单峰套装。近夹点选参数，锁定后用远夹点和半步检验。",
+      "reject_if": "只让间隙达标而推力、滑移或弯曲超出分辨门槛。不同工况偷偷更换接头摩擦。"
+    },
+    {
+      "parameter": "夹具增益、夹持力及同步误差",
+      "unit": "N/m，N，s",
+      "prior_source": "空载阶跃和带测力块夹持。",
+      "response": "各指侧力、行程损失与两侧相位差。",
+      "video_constraint": "仅能看开度、位移与相对相位，不能将命令力当作实测力。",
+      "additional_test": "在多档力命令下分别测指力与夹板变形，再保持 7 N 复测两处夹点。",
+      "reject_if": "用八面位姿回放宣称维持恒力，或侧向力合格却手臂轴向跟踪不足。"
+    }
+  ],
+  "channels": [
+    {
+      "key": "gap_max_m",
+      "label": "管口最差止挡间隙",
+      "unit": "m",
+      "instrument": "多视角或轮廓测头",
+      "proposed_min_hz": 240,
+      "definition": "止挡坐标减最落后管口材料点的 x，轴向为 +X。"
+    },
+    {
+      "key": "axial_N",
+      "label": "四指轴向推进力",
+      "unit": "N",
+      "instrument": "腕部或夹具测力",
+      "proposed_min_hz": 2000,
+      "definition": "夹具对管 +X 方向合力，去除自重与夹具惯性。"
+    },
+    {
+      "key": "min_grip_N",
+      "label": "最弱指侧向夹力",
+      "unit": "N",
+      "instrument": "四路指力",
+      "proposed_min_hz": 1000,
+      "definition": "四根手指所受横向压缩反力的最小值，另存各路。"
+    },
+    {
+      "key": "slip_m",
+      "label": "前爪内材料滑移",
+      "unit": "m",
+      "instrument": "管身标记与夹爪编码",
+      "proposed_min_hz": 240,
+      "definition": "同一材料截面 x 减前爪 x，再减推进起点的差值。"
+    },
+    {
+      "key": "bow_m",
+      "label": "前跨最大侧弯",
+      "unit": "m",
+      "instrument": "同步双目",
+      "proposed_min_hz": 240,
+      "definition": "前跨材料中心线对管口与前夹点中心连线的最大垂距。"
+    },
+    {
+      "key": "shortening_m",
+      "label": "前跨中心线缩短",
+      "unit": "m",
+      "instrument": "材料标记",
+      "proposed_min_hz": 240,
+      "definition": "推进起点的前跨弧长减当前同段材料的弧长。"
+    }
+  ],
+  "acceptance": {
+    "task": "推进窗内最小整周止挡间隙 ≤1.5 mm，松爪保持窗最大值 ≤2 mm。两倒刺截面内壁绕数均为一圈且最小径向裕量 >−0.55 mm，撤爪后残力 <0.02 N。比较任务还需同参复现近端到位、远端未到位的差别。",
+    "physics": {
+      "verification": "逐步测 det(F)>0.2、内外壁全表面与止挡几何。接头/托板抽样重叠各 <0.6 mm、指面 <1 mm，夹具无触板。固定激励扫时间步、表面密度、皮层和每体容量。截面求交无有效闭环按失败，不能记为零间隙。",
+      "validation": "同时留出夹点与夹力。对比实测四指反力、轴向双峰和功、回拉、滑移、压短、侧弯及最差口缘。先过无穿透和力平衡，再比较近远两工况。仅有公开仿真时称为目标转移测试。",
+      "uncertainty_quantification": "传播管径与倒刺过盈、材料、夹持偏置、三对摩擦和同步误差的联合分布。输出夹点距离–到位率曲线及其不确定带，另报两工况在重复采样下的误分类。只给两个夹点时不假设中间存在单一临界值。",
+      "dynamics": "分开统计轴向推力和横向夹力。前爪行程应能由管口进给、前段投影缩短与有符号滑移解释。重力、支承与接触合力对应自由管体动量。双峰的峰值、冲量和位移都要比较。"
+    },
+    "anti_cheat": [
+      {
+        "path": "把管口或管壁绑定到手，松爪后吸附止挡。",
+        "check": "只允许夹具驱动，管体全部自由。夹面摩擦为零和低夹持力对照应破坏推进。"
+      },
+      {
+        "path": "只看最靠前的一点或只查越过第二峰。",
+        "check": "取最落后口缘，检查整段自由保持和两峰独立截面的绕数、径向余量及无穿透。"
+      },
+      {
+        "path": "回放手指位置冒充恒力，或为远端换另一材料。",
+        "check": "记录每指实际横向力和增益。除前夹点外，材料、摩擦、推动、支承与初态配置必须同源。"
+      }
+    ],
+    "calibration": "热管理产品装配说明可核对通过倒刺并贴近止挡的工序逻辑。公差、允许夹力、峰值推力和额定抗拔需具体料号与台架。演示 2 mm 门槛不能直接作为产品放行标准。",
+    "mechanisms": {
+      "success": "近夹点缩短受压跨度，较多行程转化为管口推进，越过两峰后由过盈及摩擦保持。",
+      "failure": "远夹点可能主要压短和弯曲，夹具仍走足行程却未靠挡。摩擦过高、夹持不足或管口翻唇也会造成相似末态。",
+      "counterfactual": "保持同样的行程、夹力和物性，仅改变夹点，再移除爪摩擦。若远端同样成功，先检查管身刚度、滑移与近端参数转移。"
+    },
+    "rl": {
+      "observation": "腕力、指力、两手位姿、可见口缘和管身标记。",
+      "action": "夹点选择、前后手相对速度、横向夹力、暂停与再抓。",
+      "reward_constraints": "奖励完整越峰、靠挡和松爪保持。限制过力、过度压扁、翻唇、穿透及过多重试。",
+      "evaluation": "与固定 53 mm、148 mm 和轴力反馈控制比较。留出中间夹点、不同管批次与表面状态，记录到位率、推力、误判和重试代价。",
+      "status": "未训练或验证策略"
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "适配层",
+      "target": "四个移动副和分材料接触",
+      "change": "把电机命令、实际侧向力、轴向推力和滑移分成独立信号。使用位置到闭合力的连续切换，接头、托板与夹具分配独立摩擦。",
+      "regression": "保持窗口检查 4 路响应和关节脱轴，电机目标不写管体位姿。换夹点不得再调参。"
+    },
+    {
+      "layer": "配置",
+      "target": "全表面接触、倒刺轮廓与内壁网格",
+      "change": "对双壁朝向、峰尖和根部局部加密。用解析母线作为独立距离参考，几何间隙和碰撞皮层分离。",
+      "regression": "单峰压入和反向拉拔均检查穿透、力峰、最差间隙和体积。顶点模式若看似到位但穿透应拒绝。"
+    },
+    {
+      "layer": "有条件改内核",
+      "target": "四面体增强方向与面接触",
+      "change": "若双工况仍无法同参拟合，先做试片辨识。有增强层证据才加环向/轴向纤维能与粘弹耗散。若接触力受离散支配，按真实面积加权内壁接触并加局部步进。",
+      "regression": "拉伸、套环、压短和两夹点盲测共同验证。回归中必须复核径向反力、双峰位置、滑移和前跨弓高。"
+    }
+  ],
+  "probes": [
+    {
+      "key": "08",
+      "engine": "SolverVBD",
+      "study": "",
+      "config_path": "bench/protocols/08.json",
+      "sha256": "b91e7a96460abe4dc6c710f5cf8638d58a58f8c7c412ec16215453837cf5c1ec",
+      "source": "09c621d:tasks/dual-franka-coolant-hose/{hose.py,measure.py,evidence/{near,far}.npz}, geometry and FK jaws only",
+      "representation": "Replay the eight jaw poses (FK at 240 Hz), independent of deformable response. All 1800 hose vertices free, 5280 tets. Both barbs, full inner and outer walls, gravity, deck, 4 mm initial engagement. No prescribed push on the hose.",
+      "nominal": {
+        "steps_per_s": 480,
+        "duration_s": 2.75,
+        "iterations": 24,
+        "E_Pa": 450000,
+        "nu": 0.39,
+        "rho_kg_m3": 1100,
+        "mu": 0.48,
+        "eps_m_s": 0.001,
+        "radius_m": 0.0001,
+        "gap_m": 0.0009,
+        "contact_ke_N_m": 3000,
+        "contact_kd_Ns_m": 0.05,
+        "tet_damping": 0,
+        "mesh_sectors": 80,
+        "full_surface": true,
+        "mode": "near",
+        "jaws": true,
+        "capacity": 32768,
+        "jaw_mu": 0.48,
+        "deck_mu": 0.48
+      },
+      "variants": [
+        "nominal",
+        "far",
+        "half",
+        "far_half",
+        "no_jaws",
+        "no_friction",
+        "vertices",
+        "iter",
+        "repeat",
+        "dry_fit",
+        "low_fit"
+      ],
+      "windows_s": {
+        "push": [
+          0.32,
+          1.53
+        ],
+        "pull": [
+          1.53,
+          1.7
+        ],
+        "hold": [
+          2.38,
+          2.75
+        ]
+      },
+      "hypothesis": [
+        "Effective mu is set independently for jaw, deck and fitting via VBD geometric mean. Gap, artificial contact radius and contact penalty are probe choices.",
+        "Kinematic pose playback does not maintain a prescribed normal force. Actual clamp reaction must be reported separately."
+      ],
+      "not_tested": [
+        "force-regulated gripping",
+        "dynamics of the two arms",
+        "leakage and pressure",
+        "wear"
+      ],
+      "negative": "no_jaws must not seat. Far is a contrasting input with a known legacy outcome, not a prescribed failure.",
+      "sensitivity": "Provisional: both jaw locations give unchanged seating class, no inversion, release gap change <=0.5 mm and peak push change <=15% upon halving the time step.",
+      "metrics_code": "bench/metrics_scene08.py",
+      "criteria": [
+        {
+          "id": "08-R01",
+          "group": "protocol",
+          "metric": "jaw_deck_clearance_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08.json#/rules/0",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。"
+          }
+        },
+        {
+          "id": "08-R02",
+          "group": "behavior",
+          "metric": "best_push_gap_m",
+          "op": "<=",
+          "threshold": 0.0015,
+          "original_op": "<=",
+          "original_threshold": 0.0015,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08.json#/rules/1",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。"
+          }
+        },
+        {
+          "id": "08-R03",
+          "group": "behavior",
+          "metric": "hold_max_gap_m",
+          "op": "<=",
+          "threshold": 0.002,
+          "original_op": "<=",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08.json#/rules/2",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。"
+          }
+        },
+        {
+          "id": "08-R04",
+          "group": "behavior",
+          "metric": "barbs_held",
+          "op": "==",
+          "threshold": 2,
+          "original_op": "==",
+          "original_threshold": 2,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08.json#/rules/3",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。"
+          }
+        },
+        {
+          "id": "08-R05",
+          "group": "behavior",
+          "metric": "crest_margin_m",
+          "op": ">=",
+          "threshold": -0.0005499999999999999,
+          "original_op": ">",
+          "original_threshold": -0.00055,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08.json#/rules/4",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。"
+          }
+        },
+        {
+          "id": "08-R06",
+          "group": "behavior",
+          "metric": "free_jaw_N",
+          "op": "<=",
+          "threshold": 0.019999999999999997,
+          "original_op": "<",
+          "original_threshold": 0.02,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08.json#/rules/5",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。"
+          }
+        },
+        {
+          "id": "08-R07",
+          "group": "numerical_guard",
+          "metric": "J_min",
+          "op": ">=",
+          "threshold": 0.20000000000000004,
+          "original_op": ">",
+          "original_threshold": 0.2,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08.json#/rules/6",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。"
+          }
+        },
+        {
+          "id": "08-R08",
+          "group": "numerical_guard",
+          "metric": "fit_overlap_m",
+          "op": "<=",
+          "threshold": 0.0005999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.0006,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08.json#/rules/7",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。"
+          }
+        },
+        {
+          "id": "08-R09",
+          "group": "numerical_guard",
+          "metric": "floor_overlap_m",
+          "op": "<=",
+          "threshold": 0.0005999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.0006,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08.json#/rules/8",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。"
+          }
+        },
+        {
+          "id": "08-R10",
+          "group": "numerical_guard",
+          "metric": "pad_overlap_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08.json#/rules/9",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。"
+          }
+        },
+        {
+          "id": "08-R11",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08.json#/rules/10",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "08j",
+      "engine": "SolverVBD",
+      "study": "",
+      "config_path": "bench/protocols/08j.json",
+      "sha256": "30bb258e695f790261332cf2b7bbb186b7bc2be3dd67c94beda11b393563d322",
+      "source": "09c621d:tasks/dual-franka-coolant-hose/{hose.py,measure.py,evidence/{near,far}.npz}, geometry and FK jaws only",
+      "representation": "Two programmed XYZ carriages. Four independently dynamic lateral prismatic fingers with two tilted pads each. Position drives blend into 7 N per finger via live q minus F/k with damping. No archived tool, actuator response or hose motion.",
+      "nominal": {
+        "steps_per_s": 1920,
+        "duration_s": 2.75,
+        "iterations": 48,
+        "E_Pa": 450000,
+        "nu": 0.39,
+        "rho_kg_m3": 1100,
+        "mu": 0.48,
+        "eps_m_s": 0.001,
+        "radius_m": 0.0001,
+        "gap_m": 0.0009,
+        "contact_ke_N_m": 3000,
+        "contact_kd_Ns_m": 0.05,
+        "tet_damping": 0,
+        "mesh_sectors": 80,
+        "full_surface": true,
+        "mode": "near",
+        "jaws": true,
+        "capacity": 32768,
+        "jaw_mu": 0.48,
+        "deck_mu": 0.48,
+        "carrier_k": 1000000.0,
+        "carrier_ka": 100.0,
+        "kp_N_m": 2700.0,
+        "kd_Ns_m": 6.0,
+        "pinch_N": 7.0,
+        "finger_mass_kg": 0.018
+      },
+      "variants": [
+        "nominal",
+        "far",
+        "low",
+        "high",
+        "gripless",
+        "half",
+        "no_friction",
+        "repeat",
+        "fit16-near",
+        "fit16-far",
+        "fit24-near",
+        "fit24-far",
+        "fit32-near",
+        "fit32-far",
+        "fit40-near",
+        "fit40-far",
+        "fit56-near",
+        "fit56-far"
+      ],
+      "windows_s": {
+        "push": [
+          0.32,
+          1.53
+        ],
+        "pull": [
+          1.53,
+          1.7
+        ],
+        "hold": [
+          2.38,
+          2.75
+        ]
+      },
+      "hypothesis": [
+        "Effective mu is set independently for jaw, deck and fitting via VBD geometric mean. Gap, artificial contact radius and contact penalty are probe choices.",
+        "Carriage pose from hose.references, live finger drive from run.py:215, each finger mass 18 g from an engineering prior. No arm joint torque or wrist compliance."
+      ],
+      "not_tested": [
+        "full 18-dof robotic mechanism",
+        "fluid pressure and leak",
+        "unknown braid law"
+      ],
+      "negative": "With jaw friction zero the near case should not reach the stop. Classify far failure relative to the task goal even though it is the published comparison.",
+      "sensitivity": "Provisional: both jaw locations give unchanged seating class, no inversion, release gap change <=0.5 mm and peak push change <=15% upon halving the time step.",
+      "metrics_code": "bench/metrics_scene08j.py",
+      "criteria": [
+        {
+          "id": "08j-R01",
+          "group": "protocol",
+          "metric": "jaw_deck_clearance_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/0",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R02",
+          "group": "behavior",
+          "metric": "best_push_gap_m",
+          "op": "<=",
+          "threshold": 0.0015,
+          "original_op": "<=",
+          "original_threshold": 0.0015,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/1",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R03",
+          "group": "behavior",
+          "metric": "hold_max_gap_m",
+          "op": "<=",
+          "threshold": 0.002,
+          "original_op": "<=",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/2",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R04",
+          "group": "behavior",
+          "metric": "barbs_held",
+          "op": "==",
+          "threshold": 2,
+          "original_op": "==",
+          "original_threshold": 2,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/3",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R05",
+          "group": "behavior",
+          "metric": "crest_margin_m",
+          "op": ">=",
+          "threshold": -0.0005499999999999999,
+          "original_op": ">",
+          "original_threshold": -0.00055,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/4",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R06",
+          "group": "behavior",
+          "metric": "free_jaw_N",
+          "op": "<=",
+          "threshold": 0.019999999999999997,
+          "original_op": "<",
+          "original_threshold": 0.02,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/5",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R07",
+          "group": "numerical_guard",
+          "metric": "J_min",
+          "op": ">=",
+          "threshold": 0.20000000000000004,
+          "original_op": ">",
+          "original_threshold": 0.2,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/6",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R08",
+          "group": "numerical_guard",
+          "metric": "fit_overlap_m",
+          "op": "<=",
+          "threshold": 0.0005999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.0006,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/7",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R09",
+          "group": "numerical_guard",
+          "metric": "floor_overlap_m",
+          "op": "<=",
+          "threshold": 0.0005999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.0006,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/8",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R10",
+          "group": "numerical_guard",
+          "metric": "pad_overlap_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/9",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R11",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/10",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R12",
+          "group": "numerical_guard",
+          "metric": "hold_force_error_over_weight",
+          "op": "<=",
+          "threshold": 0.1,
+          "original_op": "<=",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/11",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R13",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/12",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R14",
+          "group": "numerical_guard",
+          "metric": "max_servo_axis_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/13",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R15",
+          "group": "numerical_guard",
+          "metric": "max_jaw_angular_error_deg",
+          "op": "<=",
+          "threshold": 0.9999999999999999,
+          "original_op": "<",
+          "original_threshold": 1.0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/14",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R16",
+          "group": "protocol",
+          "metric": "min_opening_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0.0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/15",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-R17",
+          "group": "protocol",
+          "metric": "grip_relative_error",
+          "op": "<=",
+          "threshold": 0.14999999999999997,
+          "original_op": "<",
+          "original_threshold": 0.15,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j.json#/rules/16",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "08",
+      "engine": "SolverVBD",
+      "study": "-refine",
+      "config_path": "bench/protocols/08-refine.json",
+      "sha256": "7b6c6e526f354a4d922a90616e4fbe73ecdacae34fb6e342748cf931354e844f",
+      "source": "09c621d:tasks/dual-franka-coolant-hose/{hose.py,measure.py,evidence/{near,far}.npz}, geometry and FK jaws only",
+      "representation": "Replay the eight jaw poses (FK at 240 Hz), independent of deformable response. All 1800 hose vertices free, 5280 tets. Both barbs, full inner and outer walls, gravity, deck, 4 mm initial engagement. No prescribed push on the hose.",
+      "nominal": {
+        "steps_per_s": 480,
+        "duration_s": 2.75,
+        "iterations": 24,
+        "E_Pa": 450000,
+        "nu": 0.39,
+        "rho_kg_m3": 1100,
+        "mu": 0.48,
+        "eps_m_s": 0.001,
+        "radius_m": 0.0001,
+        "gap_m": 0.0009,
+        "contact_ke_N_m": 3000,
+        "contact_kd_Ns_m": 0.05,
+        "tet_damping": 0,
+        "mesh_sectors": 80,
+        "full_surface": true,
+        "mode": "near",
+        "jaws": true,
+        "capacity": 32768,
+        "jaw_mu": 0.48,
+        "deck_mu": 0.48
+      },
+      "variants": [
+        "nominal",
+        "hz960-i48",
+        "hz1920-i24",
+        "hz1920-i48",
+        "hz3840-i24",
+        "hz3840-i48",
+        "hz1920-far",
+        "hz3840-far",
+        "hz1920-nojaw",
+        "hz1920-vtx"
+      ],
+      "windows_s": {
+        "push": [
+          0.32,
+          1.53
+        ],
+        "pull": [
+          1.53,
+          1.7
+        ],
+        "hold": [
+          2.38,
+          2.75
+        ]
+      },
+      "hypothesis": [
+        "Effective mu is set independently for jaw, deck and fitting via VBD geometric mean. Gap, artificial contact radius and contact penalty are probe choices.",
+        "Kinematic pose playback does not maintain a prescribed normal force. Actual clamp reaction must be reported separately."
+      ],
+      "not_tested": [
+        "force-regulated gripping",
+        "dynamics of the two arms",
+        "leakage and pressure",
+        "wear"
+      ],
+      "negative": "no_jaws must not seat. Far is a contrasting input with a known legacy outcome, not a prescribed failure.",
+      "sensitivity": "Provisional: both jaw locations give unchanged seating class, no inversion, release gap change <=0.5 mm and peak push change <=15% upon halving the time step.",
+      "metrics_code": "bench/metrics_scene08.py",
+      "criteria": [
+        {
+          "id": "08-refine-R01",
+          "group": "protocol",
+          "metric": "jaw_deck_clearance_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08-refine.json#/rules/0",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "08-refine-R02",
+          "group": "behavior",
+          "metric": "best_push_gap_m",
+          "op": "<=",
+          "threshold": 0.0015,
+          "original_op": "<=",
+          "original_threshold": 0.0015,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08-refine.json#/rules/1",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "08-refine-R03",
+          "group": "behavior",
+          "metric": "hold_max_gap_m",
+          "op": "<=",
+          "threshold": 0.002,
+          "original_op": "<=",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08-refine.json#/rules/2",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "08-refine-R04",
+          "group": "behavior",
+          "metric": "barbs_held",
+          "op": "==",
+          "threshold": 2,
+          "original_op": "==",
+          "original_threshold": 2,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08-refine.json#/rules/3",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "08-refine-R05",
+          "group": "behavior",
+          "metric": "crest_margin_m",
+          "op": ">=",
+          "threshold": -0.0005499999999999999,
+          "original_op": ">",
+          "original_threshold": -0.00055,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08-refine.json#/rules/4",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "08-refine-R06",
+          "group": "behavior",
+          "metric": "free_jaw_N",
+          "op": "<=",
+          "threshold": 0.019999999999999997,
+          "original_op": "<",
+          "original_threshold": 0.02,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08-refine.json#/rules/5",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "08-refine-R07",
+          "group": "numerical_guard",
+          "metric": "J_min",
+          "op": ">=",
+          "threshold": 0.20000000000000004,
+          "original_op": ">",
+          "original_threshold": 0.2,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08-refine.json#/rules/6",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "08-refine-R08",
+          "group": "numerical_guard",
+          "metric": "fit_overlap_m",
+          "op": "<=",
+          "threshold": 0.0005999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.0006,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08-refine.json#/rules/7",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "08-refine-R09",
+          "group": "numerical_guard",
+          "metric": "floor_overlap_m",
+          "op": "<=",
+          "threshold": 0.0005999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.0006,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08-refine.json#/rules/8",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "08-refine-R10",
+          "group": "numerical_guard",
+          "metric": "pad_overlap_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08-refine.json#/rules/9",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "08-refine-R11",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08-refine.json#/rules/10",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        },
+        {
+          "id": "08-refine-R12",
+          "group": "numerical_guard",
+          "metric": "hold_force_error_over_weight",
+          "op": "<=",
+          "threshold": 0.1,
+          "original_op": "<=",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08-refine.json#/rules/11",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "08j",
+      "engine": "SolverVBD",
+      "study": "-transfer",
+      "config_path": "bench/protocols/08j-transfer.json",
+      "sha256": "9a06ab1a9753f46c137ce68bbbb16bec7b6540bd8ebd1244c1253d67a09e10ce",
+      "source": "09c621d:tasks/dual-franka-coolant-hose/{hose.py,measure.py,evidence/{near,far}.npz}, geometry and FK jaws only",
+      "representation": "Two programmed XYZ carriages. Four independently dynamic lateral prismatic fingers with two tilted pads each. Position drives blend into 7 N per finger via live q minus F/k with damping. No archived tool, actuator response or hose motion.",
+      "nominal": {
+        "steps_per_s": 3840,
+        "duration_s": 2.75,
+        "iterations": 48,
+        "E_Pa": 450000,
+        "nu": 0.39,
+        "rho_kg_m3": 1100,
+        "mu": 0.24,
+        "eps_m_s": 0.001,
+        "radius_m": 0.0001,
+        "gap_m": 0.0009,
+        "contact_ke_N_m": 3000,
+        "contact_kd_Ns_m": 0.05,
+        "tet_damping": 0,
+        "mesh_sectors": 80,
+        "full_surface": true,
+        "mode": "near",
+        "jaws": true,
+        "capacity": 32768,
+        "jaw_mu": 0.48,
+        "deck_mu": 0.48,
+        "carrier_k": 1000000.0,
+        "carrier_ka": 100.0,
+        "kp_N_m": 2700.0,
+        "kd_Ns_m": 6.0,
+        "pinch_N": 7.0,
+        "finger_mass_kg": 0.018
+      },
+      "variants": [
+        "nominal",
+        "far",
+        "near-rpt",
+        "near-fine",
+        "far-fine",
+        "weak-near",
+        "strong-near",
+        "jawless-near",
+        "low-jaw-mu",
+        "high-jaw-mu",
+        "mid-iter",
+        "high-iter",
+        "skin-50",
+        "skin-150"
+      ],
+      "windows_s": {
+        "push": [
+          0.32,
+          1.53
+        ],
+        "pull": [
+          1.53,
+          1.7
+        ],
+        "hold": [
+          2.38,
+          2.75
+        ]
+      },
+      "hypothesis": [
+        "Effective mu is set independently for jaw, deck and fitting via VBD geometric mean. Gap, artificial contact radius and contact penalty are probe choices.",
+        "Carriage pose from hose.references, live finger drive from run.py:215, each finger mass 18 g from an engineering prior. No arm joint torque or wrist compliance."
+      ],
+      "not_tested": [
+        "full 18-dof robotic mechanism",
+        "fluid pressure and leak",
+        "unknown braid law"
+      ],
+      "negative": "With jaw friction zero the near case should not reach the stop. Classify far failure relative to the task goal even though it is the published comparison.",
+      "sensitivity": "Provisional: both jaw locations give unchanged seating class, no inversion, release gap change <=0.5 mm and peak push change <=15% upon halving the time step.",
+      "metrics_code": "bench/metrics_scene08j.py",
+      "criteria": [
+        {
+          "id": "08j-transfer-R01",
+          "group": "protocol",
+          "metric": "jaw_deck_clearance_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/0",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R02",
+          "group": "behavior",
+          "metric": "best_push_gap_m",
+          "op": "<=",
+          "threshold": 0.0015,
+          "original_op": "<=",
+          "original_threshold": 0.0015,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/1",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R03",
+          "group": "behavior",
+          "metric": "hold_max_gap_m",
+          "op": "<=",
+          "threshold": 0.002,
+          "original_op": "<=",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/2",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R04",
+          "group": "behavior",
+          "metric": "barbs_held",
+          "op": "==",
+          "threshold": 2,
+          "original_op": "==",
+          "original_threshold": 2,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/3",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R05",
+          "group": "behavior",
+          "metric": "crest_margin_m",
+          "op": ">=",
+          "threshold": -0.0005499999999999999,
+          "original_op": ">",
+          "original_threshold": -0.00055,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/4",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R06",
+          "group": "behavior",
+          "metric": "free_jaw_N",
+          "op": "<=",
+          "threshold": 0.019999999999999997,
+          "original_op": "<",
+          "original_threshold": 0.02,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/5",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R07",
+          "group": "numerical_guard",
+          "metric": "J_min",
+          "op": ">=",
+          "threshold": 0.20000000000000004,
+          "original_op": ">",
+          "original_threshold": 0.2,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/6",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R08",
+          "group": "numerical_guard",
+          "metric": "fit_overlap_m",
+          "op": "<=",
+          "threshold": 0.0005999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.0006,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/7",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R09",
+          "group": "numerical_guard",
+          "metric": "floor_overlap_m",
+          "op": "<=",
+          "threshold": 0.0005999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.0006,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/8",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R10",
+          "group": "numerical_guard",
+          "metric": "pad_overlap_m",
+          "op": "<=",
+          "threshold": 0.0009999999999999998,
+          "original_op": "<",
+          "original_threshold": 0.001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/9",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R11",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/10",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R12",
+          "group": "numerical_guard",
+          "metric": "hold_force_error_over_weight",
+          "op": "<=",
+          "threshold": 0.1,
+          "original_op": "<=",
+          "original_threshold": 0.1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/11",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R13",
+          "group": "numerical_guard",
+          "metric": "list_overflow",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/12",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R14",
+          "group": "numerical_guard",
+          "metric": "max_servo_axis_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/13",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R15",
+          "group": "numerical_guard",
+          "metric": "max_jaw_angular_error_deg",
+          "op": "<=",
+          "threshold": 0.9999999999999999,
+          "original_op": "<",
+          "original_threshold": 1.0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/14",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R16",
+          "group": "protocol",
+          "metric": "min_opening_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0.0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/15",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        },
+        {
+          "id": "08j-transfer-R17",
+          "group": "protocol",
+          "metric": "grip_relative_error",
+          "op": "<=",
+          "threshold": 0.14999999999999997,
+          "original_op": "<",
+          "original_threshold": 0.15,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/08j-transfer.json#/rules/16",
+            "scope": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。"
+          }
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "time_base": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+    "coordinates": "局部工装基准和正方向见阶段、读数与对应实现。长度、质量、力和时间默认 m、kg、N、s，带 deg 或 mm 时按显式单位。刚体四元数 xyzw。",
+    "force_convention": "每路力先明确施加方和受力方。接触对按同一观测边合成。位置命令、关节目标、接触反力与推断量分列，零时刻没有接触积分。",
+    "rule_scope": "每份台架只按自身 criteria 判分。original_op 保留严格开区间，op 对浮点数使用相邻可表示边界，未知阈值一律待定。负对照按主任务判失败可能是正确结果。完整任务以 acceptance 另验。",
+    "parameter_policy": "来源程序和初态是演示先验，碰撞皮层、间距、罚刚度、迭代和扫参网格均为试验设计。未经实物测量不得改写为实测参数。模型缺陷与传感器误差不得由调参相互抵消。",
+    "calibration_policy": "先几何与单位、质量和工具，再静态、本构与接触，最后速率和耦合。只在拟合集上选参数，按整件与工况分组留出，冻结参数后再确认。缺实物证据时只能给出计算检验或同源参照误差。",
+    "measurement_policy": "channels 是建议采购或采集的信号和起步采样率。接触峰值先做带宽试验，记录实际采样、校准和同步误差。缺测填空并标记，绝不补零。单一接触统计量不可替代完整任务。"
+  },
+  "references": [
+    {
+      "title": "Parker 热管理软管装配图，第 5 页",
+      "url": "https://www.parker.com/content/dam/Parker-com/Literature/Hose-Products-Division/Websphere-Supporting-Literature/FCG_HPD-Thermal-Management-Hoses-Bulletin.pdf#page=5",
+      "scope": "用于核对过倒刺后推至止挡的工序。本文的夹点、间隙和推力没有产品认证含义。"
+    },
+    {
+      "title": "Franka Research 3 操作手册，关节扭矩传感器",
+      "url": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+      "scope": "说明关节扭矩传感和标定背景。不能从关节读数直接获得多接触点独立反力。"
+    },
+    {
+      "title": "原案例说明与实现",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-coolant-hose",
+      "scope": "该版本正好九项。这里的数字和模型属于原仿真。"
+    },
+    {
+      "title": "hose.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-coolant-hose/hose.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "run.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-coolant-hose/run.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "measure.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-coolant-hose/measure.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "clearance.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-coolant-hose/clearance.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "README.md",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-coolant-hose/README.md",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "evidence/assembly.json",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-coolant-hose/evidence/assembly.json",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "Newton v1.9.0 正式版",
+      "url": "https://github.com/newton-physics/newton/releases/tag/v1.9.0",
+      "scope": "代码、安装版本和设备运行采用同一正式标签。"
+    },
+    {
+      "title": "VBD 求解器说明",
+      "url": "https://github.com/newton-physics/newton/blob/56dd2bfd51de05685693de631222687bfb5676ea/docs/solvers/vbd.rst",
+      "scope": "刚体、杆、三角壳、四面体和接触的能力及边界。"
+    },
+    {
+      "title": "求解器观测接口",
+      "url": "https://github.com/newton-physics/newton/blob/56dd2bfd51de05685693de631222687bfb5676ea/docs/concepts/solver_observables.rst",
+      "scope": "接触力方向、行号布局和残差量纲。"
+    }
+  ],
+  "evidence_path": "cases/C08/evidence.json",
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0
+  }
+}

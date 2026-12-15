@@ -1,0 +1,227 @@
+{
+  "id": "08j",
+  "rev": 3,
+  "kind": "mechanism_controller",
+  "source": "09c621d:tasks/dual-franka-coolant-hose/{hose.py,measure.py,evidence/{near,far}.npz}, geometry and FK jaws only",
+  "motion": "Two programmed XYZ carriages. Four independently dynamic lateral prismatic fingers with two tilted pads each. Position drives blend into 7 N per finger via live q minus F/k with damping. No archived tool, actuator response or hose motion.",
+  "nominal": {
+    "steps_per_s": 1920,
+    "duration_s": 2.75,
+    "iterations": 48,
+    "E_Pa": 450000,
+    "nu": 0.39,
+    "rho_kg_m3": 1100,
+    "mu": 0.48,
+    "eps_m_s": 0.001,
+    "radius_m": 0.0001,
+    "gap_m": 0.0009,
+    "contact_ke_N_m": 3000,
+    "contact_kd_Ns_m": 0.05,
+    "tet_damping": 0,
+    "mesh_sectors": 80,
+    "full_surface": true,
+    "mode": "near",
+    "jaws": true,
+    "capacity": 32768,
+    "jaw_mu": 0.48,
+    "deck_mu": 0.48,
+    "carrier_k": 1000000.0,
+    "carrier_ka": 100.0,
+    "kp_N_m": 2700.0,
+    "kd_Ns_m": 6.0,
+    "pinch_N": 7.0,
+    "finger_mass_kg": 0.018
+  },
+  "design_assumptions": [
+    "Effective mu is set independently for jaw, deck and fitting via VBD geometric mean. Gap, artificial contact radius and contact penalty are probe choices.",
+    "Carriage pose from hose.references, live finger drive from run.py:215, each finger mass 18 g from an engineering prior. No arm joint torque or wrist compliance."
+  ],
+  "variations": {
+    "far": {
+      "mode": "far"
+    },
+    "low": {
+      "pinch_N": 4.0
+    },
+    "high": {
+      "pinch_N": 10.0
+    },
+    "gripless": {
+      "jaw_mu": 0.0
+    },
+    "half": {
+      "steps_per_s": 3840
+    },
+    "no_friction": {
+      "mu": 0.0
+    },
+    "repeat": {},
+    "fit16-near": {
+      "mu": 0.16,
+      "mode": "near"
+    },
+    "fit16-far": {
+      "mu": 0.16,
+      "mode": "far"
+    },
+    "fit24-near": {
+      "mu": 0.24,
+      "mode": "near"
+    },
+    "fit24-far": {
+      "mu": 0.24,
+      "mode": "far"
+    },
+    "fit32-near": {
+      "mu": 0.32,
+      "mode": "near"
+    },
+    "fit32-far": {
+      "mu": 0.32,
+      "mode": "far"
+    },
+    "fit40-near": {
+      "mu": 0.4,
+      "mode": "near"
+    },
+    "fit40-far": {
+      "mu": 0.4,
+      "mode": "far"
+    },
+    "fit56-near": {
+      "mu": 0.56,
+      "mode": "near"
+    },
+    "fit56-far": {
+      "mu": 0.56,
+      "mode": "far"
+    }
+  },
+  "windows_s": {
+    "push": [
+      0.32,
+      1.53
+    ],
+    "pull": [
+      1.53,
+      1.7
+    ],
+    "hold": [
+      2.38,
+      2.75
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "jaw_deck_clearance_m",
+      ">",
+      0
+    ],
+    [
+      "behavior",
+      "best_push_gap_m",
+      "<=",
+      0.0015
+    ],
+    [
+      "behavior",
+      "hold_max_gap_m",
+      "<=",
+      0.002
+    ],
+    [
+      "behavior",
+      "barbs_held",
+      "==",
+      2
+    ],
+    [
+      "behavior",
+      "crest_margin_m",
+      ">",
+      -0.00055
+    ],
+    [
+      "behavior",
+      "free_jaw_N",
+      "<",
+      0.02
+    ],
+    [
+      "numerical_guard",
+      "J_min",
+      ">",
+      0.2
+    ],
+    [
+      "numerical_guard",
+      "fit_overlap_m",
+      "<",
+      0.0006
+    ],
+    [
+      "numerical_guard",
+      "floor_overlap_m",
+      "<",
+      0.0006
+    ],
+    [
+      "numerical_guard",
+      "pad_overlap_m",
+      "<",
+      0.001
+    ],
+    [
+      "numerical_guard",
+      "capacity_hit",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "hold_force_error_over_weight",
+      "<=",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "list_overflow",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "max_servo_axis_error_m",
+      "<",
+      0.0001
+    ],
+    [
+      "numerical_guard",
+      "max_jaw_angular_error_deg",
+      "<",
+      1.0
+    ],
+    [
+      "protocol",
+      "min_opening_m",
+      ">",
+      0.0
+    ],
+    [
+      "protocol",
+      "grip_relative_error",
+      "<",
+      0.15
+    ]
+  ],
+  "rule_source": "原 measure.py 的推进、保持、倒刺截面绕数、体积比及穿透判据。另检查容量。压力反馈和臂运动学不在该探针内。未包住倒刺时绕数失败，截面余量为空。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 滑指自由度加查最大脱轴 0.1 mm、姿态误差 1°、正开度以及四指在 0.4–1.38 s 期间横向力中位数相对命令偏差 15%，均为工程筛查界。",
+  "sensitivity_screen": "Provisional: both jaw locations give unchanged seating class, no inversion, release gap change <=0.5 mm and peak push change <=15% upon halving the time step.",
+  "negative": "With jaw friction zero the near case should not reach the stop. Classify far failure relative to the task goal even though it is the published comparison.",
+  "not_tested": [
+    "full 18-dof robotic mechanism",
+    "fluid pressure and leak",
+    "unknown braid law"
+  ],
+  "followup": "Condition on 53 mm near run, compare 148 mm without tuning grip, material or controls to that mode. Compare measured lateral grip to nominal force, do not put the input into the reaction column."
+}

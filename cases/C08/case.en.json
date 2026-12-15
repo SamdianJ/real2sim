@@ -1,0 +1,435 @@
+{
+  "id": "C08",
+  "source_id": "MNT-08",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "monolithic-nine",
+  "scenario": "dual-franka-coolant-hose",
+  "title": "Fitting a coolant hose over two barbs",
+  "task": {
+    "description": "Two FR3 arms hold a hollow coolant hose already guided 4 mm onto the nose. Apply the same stroke with the front gripper 53 mm or 148 mm from the mouth. Cross both barbs, retract lightly, release and withdraw. Check whether the full rim stays close to the stop.",
+    "initial": "The hose is 230 mm long with 20 mm bore and 28 mm outer diameter. It starts 4 mm onto the fitting with about 1° of yaw, supported by a plate. Rear grip distance is 192 mm. Change only the front grip.",
+    "boundary": "The fitting and support are fixed along an insertion axis of +X. The hose is free. Compare replay of 8 rigid faces with a force-control approximation using 4 sliding fingers. Command 7 N per finger. Measure actual lateral force, fitting reaction and axial thrust separately."
+  },
+  "entities": [
+    {
+      "id": "ent-01",
+      "class": "articulated",
+      "name": "Two FR3 arms and wrist mounts",
+      "state": "Joint angles and rates, tool poses, aperture and measured drive and external loads.",
+      "standardization": "Production arms with station-specific tooling.",
+      "geometry_evidence": "FR3 assets or kinematics exist. Calibration and fit tolerances are missing.",
+      "material_hypothesis": "Rigid links. Check pads and coatings.",
+      "unresolved": "Wrist compliance, payload, bandwidth and pad friction."
+    },
+    {
+      "id": "ent-02",
+      "class": "articulated",
+      "name": "Four fingers and eight inclined faces",
+      "state": "One slide per finger. Record opening, lateral force, axial resultant and material slip.",
+      "standardization": "Commercial hands with custom V faces.",
+      "geometry_evidence": "Offsets, boxes and grip locations exist. Missing pad and servo characterization.",
+      "material_hypothesis": "Rigid faces with effective friction.",
+      "unresolved": "Friction, indentation, drive lag and synchronization."
+    },
+    {
+      "id": "ent-03",
+      "class": "tet_3d",
+      "name": "Hollow hose",
+      "state": "45 axial rings with 20 points on each wall per ring, 1800 free nodes and 5280 tetrahedra. Track winding at both crests, bulge, flattening, shortening and slip.",
+      "standardization": "Standard product category without part or lot ID.",
+      "geometry_evidence": "Annular section, axial spacing and mesh are known. No braid or tolerance drawings.",
+      "material_hypothesis": "Homogeneous demo elastomer with E=0.45 MPa, ν=0.39 and ρ=1100 kg/m³. Compound and reinforcement unconfirmed.",
+      "unresolved": "Radial and axial stiffness differences, wetting, residual strain and viscoelasticity."
+    },
+    {
+      "id": "ent-04",
+      "class": "rigid",
+      "name": "Twin barbs and stop",
+      "state": "Peaks lie 12.5 and 25.5 mm from the nose with diameters 21.9 and 22.9 mm. Stop at 38 mm. Record worst rim gap and both supports.",
+      "standardization": "Thermal-management fitting shape, no part number.",
+      "geometry_evidence": "Bored revolved profile. No tip radii, coating or inspection report.",
+      "material_hypothesis": "Approximate the hard fitting as rigid.",
+      "unresolved": "Finish, friction, radii and actual interference."
+    },
+    {
+      "id": "ent-05",
+      "class": "rigid",
+      "name": "Narrow support",
+      "state": "Gravity loads the plate. Record normal support, tangential resistance and jaw clearance.",
+      "standardization": "Station-specific fixture.",
+      "geometry_evidence": "Box dimensions exist. Flatness is unmeasured.",
+      "material_hypothesis": "Start with a hard surface.",
+      "unresolved": "Friction, lubrication, compliance and tilt."
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-01",
+      "window_s": [
+        0,
+        0.32
+      ],
+      "phase": "Grip after lead-in",
+      "command": "Close around the aligned hose and transition gradually to force control.",
+      "interaction_force": "Each lateral closing command is 7 N. Inclined faces generate normals and the plate supports weight.",
+      "expected_response": "Verify four actual reactions. The rim starts clear of the stop.",
+      "readout": "Measure opening and lateral force individually. Distinguish 7 N per finger from face normal and axial thrust."
+    },
+    {
+      "id": "stage-02",
+      "window_s": [
+        0.32,
+        1.38
+      ],
+      "phase": "Advance together",
+      "command": "Move both centers 38 mm along +X.",
+      "interaction_force": "Friction from four fingers drives the hose against fitting and plate reactions. The front span compresses.",
+      "expected_response": "Cross both crests in order. Separate shortening, bending and jaw slip.",
+      "readout": "Negate the sum of X reactions on the fingers. Zero front marker offset relative to the jaw at stroke start."
+    },
+    {
+      "id": "stage-03",
+      "window_s": [
+        1.38,
+        1.53
+      ],
+      "phase": "Hold against stop",
+      "command": "Maintain pose and grip.",
+      "interaction_force": "Stop pressure, recovery and static friction redistribute.",
+      "expected_response": "The lagging edge must also approach the stop.",
+      "readout": "During 0.32–1.53 s compute g(t)=38 mm−minᵢ xᵢ over both mouth rings."
+    },
+    {
+      "id": "stage-04",
+      "window_s": [
+        1.53,
+        1.7
+      ],
+      "phase": "Light pullback",
+      "command": "Reverse both grippers 1.5 mm.",
+      "interaction_force": "Reversed shear acts against barb backs and interference.",
+      "expected_response": "Separate true mouth retreat from hose extension and jaw slip.",
+      "readout": "Measure actual jaw retreat, mean rim retreat and holding force on a common clock."
+    },
+    {
+      "id": "stage-05",
+      "window_s": [
+        1.82,
+        2.75
+      ],
+      "phase": "Open, retreat and hold",
+      "command": "Open at 1.82 s. Lift away over 2.08–2.38 s, then remain clear.",
+      "interaction_force": "Finger forces decay, leaving internal stress, weight, support and barb reactions.",
+      "expected_response": "Both crests stay enclosed with the maximum stop gap within tolerance throughout.",
+      "readout": "Inspect worst sections over 2.38–2.75 s along with residual grip, penetration and volume ratio."
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-01",
+      "unit": "m, deg",
+      "parameter": "Hose dimensions, wall thickness, crest diameters and misalignment",
+      "prior_source": "Gauges, profilometry and a circumferential scan.",
+      "response": "Travel at crest passage, stop margin and one-sided lip folding.",
+      "video_constraint": "The outline shows mouth and grips. Hidden walls require sections or a transparent surrogate.",
+      "additional_test": "Measure interference and vary initial angle and lead-in. Reimage the entire rim.",
+      "reject_if": "Tuning μ to hit an endpoint when alignment or tolerance error exceeds the required gap."
+    },
+    {
+      "id": "cal-02",
+      "unit": "Pa, N/m, N·m²",
+      "parameter": "Hoop stiffness, axial compression, bending and hysteresis",
+      "prior_source": "Expansion, shortening, flattening and bending tests on the same hose.",
+      "response": "Crest thrust, marker shortening, bow and recovery after release.",
+      "video_constraint": "Markers separate shortening from slip. A single end view cannot separate radial and axial laws.",
+      "additional_test": "Test two free lengths and two rates. Hold an unused hose out for external validation.",
+      "reject_if": "One E fails to explain expansion and shortening or parameters change with grip location."
+    },
+    {
+      "id": "cal-03",
+      "unit": "1",
+      "parameter": "Fitting, jaw and plate friction",
+      "prior_source": "Start at 0.48 for each. Verify candidates with independent pulls and simplified assembly.",
+      "response": "Stop gap, peak thrust, slip and maximum front-span bow.",
+      "video_constraint": "Material markers constrain slip. Loads are needed for resistance.",
+      "additional_test": "Drag on plate, pull through jaws and insert over one barb. Fit near, freeze and test far and at half step.",
+      "reject_if": "Gap passes but thrust, slip or bow exceed resolution limits, or fitting friction changes between cases."
+    },
+    {
+      "id": "cal-04",
+      "unit": "N/m, N, s",
+      "parameter": "Drive gain, grip force and synchronization",
+      "prior_source": "Unloaded steps and an instrumented grip block.",
+      "response": "Lateral forces, lost travel and phase offset.",
+      "video_constraint": "Video shows aperture, displacement and phase. Commands alone give no measured load.",
+      "additional_test": "Measure finger force and plate deflection at several commands. Retest both locations at 7 N.",
+      "reject_if": "Replaying eight face poses as constant force or meeting lateral load while missing axial motion."
+    }
+  ],
+  "physics": {
+    "behavior": "V-shaped pads convert pinch into axial friction. The rim expands over the crests. Interference, friction and elastic recovery control passage and retention. With a distant grip the span can consume travel through compression, bowing and slip.",
+    "proposed_model": "Use VBD hollow tetrahedra with both walls and annular ends. Arm paths drive fixture centers. Set each sliding joint PD target to the current opening minus F/k, retaining damping. Separate grip, plate and fitting friction. Intersect the inner-wall triangles with each crest section before computing winding.",
+    "omissions": "Initial alignment, internal fluid, pressure, clamps, leakage, long-term creep and damage are excluded. Reinforced hose needs more than homogeneous rubber for prediction. Light retraction and geometric retention cannot establish rated pull-out strength or sealing."
+  },
+  "acceptance": {
+    "task": "Minimum full-rim stop gap during advance ≤1.5 mm and maximum during the released hold ≤2 mm. Each crest section must have winding one and minimum radial margin >−0.55 mm. Residual grip <0.02 N. With parameters fixed, reproduce near seating and far failure.",
+    "physics": {
+      "verification": "Check det(F)>0.2, both wall surfaces and stop geometry every step. Require sampled fitting and plate overlap each <0.6 mm, jaw overlap <1 mm and no jaw–plate contact. Sweep step, surface density, skin and capacity. Missing closed section loops fail.",
+      "validation": "Hold out grip location and force together. Compare four reactions, two axial peaks and work, pullback, slip, shortening, bow and worst edge. Check penetration and force balance before transfer. The current comparison uses simulation targets only.",
+      "uncertainty_quantification": "Propagate dimensions, interference, material, grip bias, three frictions and timing together. Report seating probability versus grip distance with uncertainty bands and misclassification under repeats. Two locations cannot establish a single transition.",
+      "dynamics": "Separate thrust from pinch. Resolve front travel into rim advance, projected shortening and signed slip. Balance gravity, support and contacts with free-hose momentum. Compare peak heights, impulse and displacement at both crests."
+    },
+    "anti_cheat": [
+      {
+        "path": "Bind hose to the hand or attract the released rim to the stop.",
+        "check": "Only grippers are driven. Keep every hose node free. Zero grip friction and low grip controls should impair advance."
+      },
+      {
+        "path": "Inspect only the leading edge or the second crest.",
+        "check": "Score the lagging edge, entire free hold, winding at each crest, radial margins and penetration."
+      },
+      {
+        "path": "Present prescribed finger poses as force control or change the material for the far grip.",
+        "check": "Record actual loads and gains. Hold material, friction, support, advance and initial state fixed except for the front grip."
+      }
+    ],
+    "calibration": "Thermal assembly guides can check the intended passage and seating sequence. Tolerances, grip limits, thrust and rated retention require a specific part and rig. The 2 mm gate applies to this demonstration.",
+    "mechanisms": {
+      "success": "A near grip shortens the compressed span and directs more stroke into advance. Interference and friction retain the hose beyond both crests.",
+      "failure": "A distant grip may compress and bow the hose while the hands finish their stroke. Excess friction, weak grip or folded lips can give a similar endpoint.",
+      "counterfactual": "Change only grip location at equal stroke, force and material, then remove jaw friction. If the far case succeeds, inspect stiffness, slip and transfer from near."
+    },
+    "rl": {
+      "observation": "Wrist and finger forces, hand poses, visible rim and hose markers.",
+      "action": "Choose grip location, relative hand speed, lateral force, pause and regrasp.",
+      "reward_constraints": "Reward full passage, seating and released retention. Limit load, flattening, lip folding, penetration and retries.",
+      "evaluation": "Compare fixed 53 mm, 148 mm and axial feedback baselines. Hold out intermediate grips, hose lots and finishes. Track seating, force, false decisions and retry cost.",
+      "status": "No policy trained or evaluated."
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "Adapter",
+      "target": "Four prismatic joints and material-pair contact",
+      "change": "Separate motor command, lateral reaction, thrust and slip. Blend position into closing force. Set independent fitting, plate and jaw friction.",
+      "regression": "Check 4 responses and off-axis error during holds. Motor targets cannot overwrite hose pose. Freeze parameters across grips."
+    },
+    {
+      "layer": "Configuration",
+      "target": "Surface contact, barb profile and inner mesh",
+      "change": "Refine both wall orientations, crest tips and roots. Check distances against the analytical profile. Separate geometric gap and collision skin.",
+      "regression": "Check penetration, peaks, worst gap and volume for one-barb advance and pullback. Reject vertex-only seating with penetration."
+    },
+    {
+      "layer": "Conditional kernel work",
+      "target": "Directional reinforcement and surface integration",
+      "change": "If one fit fails both cases, characterize coupons first. Add hoop and axial fibers and viscoelasticity only with evidence of reinforcement. For discretization-dominated force, use area-weighted inner-wall contact and local substeps.",
+      "regression": "Validate tension, ring expansion, compression and blind tests at both grips. Recheck radial force, crest positions, slip and front bow."
+    }
+  ],
+  "channels": [
+    {
+      "key": "gap_max_m",
+      "label": "Worst stop gap",
+      "unit": "m",
+      "instrument": "Multiview imaging or profilometer",
+      "proposed_min_hz": 240,
+      "definition": "Stop coordinate minus x of the rearmost rim point along +X."
+    },
+    {
+      "key": "axial_N",
+      "label": "Axial thrust",
+      "unit": "N",
+      "instrument": "Wrist or gripper load cells",
+      "proposed_min_hz": 2000,
+      "definition": "Gripper-on-hose resultant along +X corrected for weight and tool inertia."
+    },
+    {
+      "key": "min_grip_N",
+      "label": "Weakest lateral grip",
+      "unit": "N",
+      "instrument": "Four finger load cells",
+      "proposed_min_hz": 1000,
+      "definition": "Minimum lateral compressive reaction across four fingers. Store each separately."
+    },
+    {
+      "key": "slip_m",
+      "label": "Front grip slip",
+      "unit": "m",
+      "instrument": "Hose markers and jaw encoder",
+      "proposed_min_hz": 240,
+      "definition": "Material x minus front jaw x relative to the difference at stroke start."
+    },
+    {
+      "key": "bow_m",
+      "label": "Maximum front bow",
+      "unit": "m",
+      "instrument": "Synchronized stereo",
+      "proposed_min_hz": 240,
+      "definition": "Largest normal distance from the span centerline to the line from mouth to front grip center."
+    },
+    {
+      "key": "shortening_m",
+      "label": "Front-span shortening",
+      "unit": "m",
+      "instrument": "Material markers",
+      "proposed_min_hz": 240,
+      "definition": "Initial arc length minus current arc length of the same material interval."
+    }
+  ],
+  "protocols": [
+    {
+      "id": "08",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/08.json",
+      "sha256": "b91e7a96460abe4dc6c710f5cf8638d58a58f8c7c412ec16215453837cf5c1ec"
+    },
+    {
+      "id": "08j",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/08j.json",
+      "sha256": "30bb258e695f790261332cf2b7bbb186b7bc2be3dd67c94beda11b393563d322"
+    },
+    {
+      "id": "08-refine",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/08-refine.json",
+      "sha256": "7b6c6e526f354a4d922a90616e4fbe73ecdacae34fb6e342748cf931354e844f"
+    },
+    {
+      "id": "08j-transfer",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/08j-transfer.json",
+      "sha256": "9a06ab1a9753f46c137ce68bbbb16bec7b6540bd8ebd1244c1253d67a09e10ce"
+    }
+  ],
+  "decision": {
+    "priority": "targeted_validation",
+    "native": "VBD tetrahedra and four sliding fingers distinguish near seating from far failure.",
+    "blocker": "The two classes agree, but quantitative transfer is rejected.",
+    "witness": "The far grip gives a worst gap of 2.99 mm versus 4.89 mm in the archive, with low thrust as well.",
+    "first_test": "Measure three interface pulls and hold out a grip distance"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 40
+  },
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C08.mp4",
+    "sha256": "639b6537b1795b1941c906e4060504a64420991007bbdeb7dc4745076a5f22c9",
+    "duration_s": 7.0,
+    "fps": 24.0,
+    "release_item": 9,
+    "clock": "evidence/video/C08-clock.csv",
+    "thumbnail": "evidence/video/C08.jpg",
+    "clock_scope": "Windows use source simulation seconds. Gaps and overlaps are intentional. Each rig starts a separate clock. Use the frame map for slow motion and edits.",
+    "projection_scope": "Middle cutaway. Match material points on the same visible half of the tube, comparing each grip against its own source."
+  },
+  "evidence": [
+    {
+      "id": "mono-inputs",
+      "kind": "simulation_source",
+      "href": "evidence/monolithic/C08.json",
+      "label": "Source artifact manifest",
+      "note": "Original simulation file names and SHA-256 hashes."
+    },
+    {
+      "id": "mono-task",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-coolant-hose",
+      "label": "Source task and trajectories",
+      "note": "Access to the source repository is required."
+    },
+    {
+      "id": "newton-runs",
+      "kind": "simulation_result",
+      "href": "evidence/newton/C08.json",
+      "label": "Newton trial records",
+      "note": "Includes controls and repeats scored under local rules."
+    },
+    {
+      "id": "newton-source",
+      "kind": "code",
+      "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+      "label": "Newton release source",
+      "note": "Pinned upstream baseline."
+    },
+    {
+      "id": "projection",
+      "kind": "simulation_result",
+      "href": "evidence/projection/C08.json",
+      "label": "Frame-by-frame projection",
+      "note": "Middle cutaway. Match material points on the same visible half of the tube, comparing each grip against its own source."
+    },
+    {
+      "id": "method-1",
+      "kind": "method_reference",
+      "href": "https://www.parker.com/content/dam/Parker-com/Literature/Hose-Products-Division/Websphere-Supporting-Literature/FCG_HPD-Thermal-Management-Hoses-Bulletin.pdf#page=5",
+      "label": "Parker thermal management hose assembly, p. 5",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "method-2",
+      "kind": "method_reference",
+      "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+      "label": "Franka Research 3 operating manual",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "transfer",
+      "kind": "simulation_result",
+      "href": "evidence/newton/08-transfer.json",
+      "label": "Near-to-far quantitative transfer",
+      "note": "A holdout check between simulations."
+    },
+    {
+      "id": "mono-film",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-coolant-hose/media/dual-franka-coolant-hose.mp4",
+      "label": "Original video location",
+      "note": "Source access is restricted. A byte-identical video is included here."
+    }
+  ],
+  "engines": [
+    {
+      "id": "monolithic",
+      "engine": "Newton Monolithic",
+      "version": "d50ead9b",
+      "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+      "status": "source_task",
+      "components": [
+        "Monolithic"
+      ],
+      "evidence_ids": [
+        "mono-task",
+        "mono-inputs",
+        "mono-film"
+      ],
+      "scope": "Published reference process and its original scoring conventions.",
+      "result": "Both cover the two crests. Near and far gaps are 0.402 and 4.894 mm with peak forces of 11.46 and 11.21 N. The far grip misses the stop.",
+      "local_changes": "Dedicated Monolithic fork of Newton."
+    },
+    {
+      "id": "vbd",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverVBD"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source",
+        "transfer"
+      ],
+      "scope": "Hollow tetrahedral hose and four sliding fingers. Fit the near grip and freeze fitting friction at 0.24 for the far grip.",
+      "result": "VBD tetrahedra and four sliding fingers distinguish near seating from far failure.",
+      "local_changes": "Set slider targets from current position minus F/k. Grip and plate friction are both 0.48. Near and far peaks are 9.47 and 9.36 N at 1,920 Hz."
+    }
+  ]
+}

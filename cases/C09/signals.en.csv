@@ -1,0 +1,10 @@
+﻿key,label,unit,instrument,proposed_min_hz,definition
+min_depth_m,Minimum insertion depth,m,Calibrated close-up or multiview transparent fixture,240,Minimum entrance-relative depth across 11 front points. Negative before entry.
+skew_m,Leading-edge skew,m,Bilateral close-ups,240,Maximum minus minimum depth at the same instant.
+lid_angle_deg,Latch angle,deg,Angular markers or encoder,500,Closed zero. Positive toward open.
+tip_grip_N,Weaker left pinch,N,Two fingertip force sensors,1000,Smaller Z compressive reaction on the two left-hand pads.
+index_lid_N,Right index press,N,Fingertip and latch-base sensors,2000,Norm of finger–latch resultant only. Exclude cable and table contacts.
+lid_sheet_z_N,Bar holding reaction,N,Bar load sensor or calibrated base reaction,2000,Cable-on-latch reaction along +Z. Exclude right-hand and hinge forces.
+left_x_m,Actual left pad coordinate,m,Fingertip kinematics and markers,500,Mean X of both pad centers. Save wrist X separately.
+left_pair_x_N,Combined axial reaction on left pads,N,Two force sensors resolved along the fixture axis,2000,Signed resultant along +X on both pads across all contacts. Audit pad–socket and pad–latch components separately.
+mean_depth_m,Mean leading-edge depth,m,Calibrated multiview fixture or displacement probe,240,Average depth of 11 points. Difference from pull onset at matched actual pad travel. Minimum depth is a separate gate.

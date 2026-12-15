@@ -1,0 +1,434 @@
+{
+  "id": "C06",
+  "source_id": "MNT-06",
+  "version": "1.0.0",
+  "language": "zh",
+  "batch": "monolithic-nine",
+  "scenario": "dual-franka-cloth-drape",
+  "title": "碳纤维布曲面铺放",
+  "task": {
+    "description": "两台机械臂从已夹住同一张干碳纤维布开始，用同步下放和中心先搭、左右顺次放料两种方法覆盖球冠。松爪撤离后同时比较局部接触时序、悬空、滑移和褶皱。两种工艺的优劣由测量决定。",
+    "initial": "384 × 184 mm 干布水平放置，起始高度 510 mm，两臂夹持中心位于 X=±182 mm。两条工艺使用同一片初态、材料坐标、重力和终点。所有材料点有质量。",
+    "boundary": "末端沿解析指令运动，球冠和底座固定。首轮给四面开度，追加试验只给夹具中心与电机目标，四个滑指可受力退让。松爪后不写布片状态。原版无布自接触，若出现折返重叠，需补上自接触再验。"
+  },
+  "entities": [
+    {
+      "id": "ent-01",
+      "class": "articulated",
+      "name": "两台 FR3 与宽夹具",
+      "state": "关节角、速度、末端位姿及夹具开度，若带测力再记驱动与外力。",
+      "standardization": "量产机械臂，末端工装以现场装配为准。",
+      "geometry_evidence": "原案例使用 FR3 资产或运动学，缺本工位的校准外参和装配公差。",
+      "material_hypothesis": "连杆按刚体，指垫材质与涂层待核。",
+      "unresolved": "腕部柔顺、载荷、伺服带宽、指面摩擦。"
+    },
+    {
+      "id": "ent-02",
+      "class": "rigid",
+      "name": "四个宽夹面",
+      "state": "每片 128 × 34 × 6 mm，记录开度、法向夹力、有效接触长度和边缘滑移。",
+      "standardization": "专用夹板。",
+      "geometry_evidence": "run.py 有局部偏置、指面半尺寸和控制增益。无现场平行度与软垫压缩图。",
+      "material_hypothesis": "先用硬板，真实指面可能覆弹性层。",
+      "unresolved": "有效间隙、柔顺、压痕、方向性摩擦及手腕跟踪。"
+    },
+    {
+      "id": "ent-03",
+      "class": "shell_2d",
+      "name": "单层干碳纤维布",
+      "state": "325 个材料节点、576 个三角形，存经纬方向、面内应变、剪切角、曲率和静止面积。",
+      "standardization": "干织物为商品类别，无布卷批次或组织检验单。",
+      "geometry_evidence": "平片尺寸和三角网格有记录，外观 2/2 斜纹不证明求解器有纱线。",
+      "material_hypothesis": "面密度 240 g/m²，厚度 0.50 mm。原演示膜参数 110、75 N/m，等效各向同性。",
+      "unresolved": "经纬拉伸、偏轴剪切锁止、非对称弯曲、纱束滑移和含湿率。"
+    },
+    {
+      "id": "ent-04",
+      "class": "rigid",
+      "name": "球冠与平底板",
+      "state": "球半径 190 mm，球心 z=215 mm，板面 z=260 mm，露出高度 145 mm。",
+      "standardization": "解析工装。",
+      "geometry_evidence": "有几何与基准面，缺实物扫描、粗糙度和平整度。",
+      "material_hypothesis": "刚性模面，原演示摩擦 0.60。",
+      "unresolved": "模具涂层、边缘倒角和局部摩擦差异。"
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-01",
+      "window_s": [
+        0,
+        0.35
+      ],
+      "phase": "预夹与静置",
+      "command": "两臂保持，夹面预闭合。",
+      "interaction_force": "四片法向压紧，面内摩擦承担布自重并阻止边缘滑出。",
+      "expected_response": "实测夹力和边界偏移稳定，各点仍自由。",
+      "readout": "沿 Z 给上、下夹面反力取相反正号，每时刻取四面较弱值。记录 0.15–2.35 s 的最小及中位。"
+    },
+    {
+      "id": "stage-02",
+      "window_s": [
+        0.35,
+        1.18
+      ],
+      "phase": "开始落料",
+      "command": "同步组保持间距下行。顺序组两侧各内收 19 mm、下移 76 mm。",
+      "interaction_force": "重力使中区下垂，首次接触后球冠提供法向支撑。",
+      "expected_response": "中区接触先后和悬空幅度可分辨。",
+      "readout": "以材料坐标划区，区内近面面积 ≥20% 持续三个 24 Hz 样本才确认，回报首样本。"
+    },
+    {
+      "id": "stage-03",
+      "window_s": [
+        1.18,
+        2.35
+      ],
+      "phase": "向两侧展开",
+      "command": "顺序组左侧先外放下降，右侧在 1.76 s 后跟进。同步组继续同速下放。",
+      "interaction_force": "两边张力、切向摩擦、剪切力和模面支撑重分配。",
+      "expected_response": "对照左右区域起触时间与滑移，相同终点仍可有不同褶皱。",
+      "readout": "跟踪中、左、右区近面比例、剪切角与边缘材料点。"
+    },
+    {
+      "id": "stage-04",
+      "window_s": [
+        2.4,
+        3.28
+      ],
+      "phase": "松爪与撤离",
+      "command": "2.40 s 张开，2.78 s 外退并抬升。",
+      "interaction_force": "夹力衰减为零，布边可短时擦碰夹具。",
+      "expected_response": "排除吸附、拖拽和被夹具带走。",
+      "readout": "每片接触合力和几何脱离量须同时合格。"
+    },
+    {
+      "id": "stage-05",
+      "window_s": [
+        3.28,
+        4.25
+      ],
+      "phase": "自由贴合",
+      "command": "两夹具停在远处。",
+      "interaction_force": "重力、曲面支反力、弯曲回复和摩擦决定余形。",
+      "expected_response": "比较全片与分区面积、平均正间隙和褶皱。",
+      "readout": "每个三角形三个重心坐标积分点，按初始面积加权，扣除半布厚后取绝对间隙 ≤2 mm。"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-01",
+      "unit": "kg/m², m, deg",
+      "parameter": "面密度、厚度、参考标架",
+      "prior_source": "裁片称量、低压测厚、经纬标线。",
+      "response": "静态下垂、初始贴合位置、支撑总重量。",
+      "video_constraint": "标尺可约束平面尺寸及经纬方向。近景纹理可能只是渲染。",
+      "additional_test": "拍空模、称整片并测多点厚度，布面布置不易滑动的标点。",
+      "reject_if": "由纹理猜测本构，或将布的中面直接贴到模面造成半厚度偏差。"
+    },
+    {
+      "id": "cal-02",
+      "unit": "N/m, N/m–rad",
+      "parameter": "经纬膜刚度与剪切曲线",
+      "prior_source": "经纬条带与画框剪切或偏轴拉伸。",
+      "response": "材料网格角、局部主伸长和折皱起点。",
+      "video_constraint": "双目可约束材料点，单视轮廓不区分剪切和滑动。",
+      "additional_test": "0°、90° 拉伸与 ±45° 偏轴试验，跨锁止区加测卸载回线。",
+      "reject_if": "仅用最终面积拟合全部膜参数，或交换经纬方向仍用同一曲线却预测错误。"
+    },
+    {
+      "id": "cal-03",
+      "unit": "N·m, N",
+      "parameter": "弯曲刚度 D 与离散边系数",
+      "prior_source": "悬臂垂弯或纯弯试验。旧 α、β 仅作数量级参照。",
+      "response": "折弯半径、搭接前下垂和最终正间隙。",
+      "video_constraint": "标定侧视能约束折线轮廓及长波褶皱，背面需补视角。",
+      "additional_test": "两方向、两自由长度和双网格复测。VBD 边刚度初值按 D/对偶高度估算，再做试片反演。",
+      "reject_if": "只把旧 N·m 数值填入 N 字段，或通过调大穿透得到高贴合率。"
+    },
+    {
+      "id": "cal-04",
+      "unit": "1, N/m",
+      "parameter": "夹面与模面摩擦、夹具增益",
+      "prior_source": "夹条抽拔、斜面滑移和夹爪力–开度曲线。",
+      "response": "较弱夹面的夹力、边缘材料滑移、区域落料顺序。",
+      "video_constraint": "像素轨迹可约束滑移和起触，不能确定夹力。",
+      "additional_test": "分别换夹力和模面处理。用同步组定参，锁住参数预测顺序组与另一夹力。",
+      "reject_if": "面积相近但夹力不符，夹爪互穿，撤走后仍有约束或必须换参数才能转移。"
+    }
+  ],
+  "physics": {
+    "behavior": "双曲率要求织物在面内剪切、弯曲和滑移之间重新分配余长。夹持摩擦决定布边是否送进。接触摩擦与弯曲能决定松爪后悬空和褶皱的位置。",
+    "proposed_model": "先用 VBD 三角膜、二面角弯曲和全表面接触，在每个阶段测指面反力、材料点位移与模面间距。对织物预测，使用材料经纬标架，分开拟合拉伸、剪切与弯曲。大折叠须启用布自接触。",
+    "omissions": "首轮不含纱线级滑移、层间剥离、树脂、真空、压实和固化。贴合指距表面在 2 mm 内，不能解释为压力足够、无褶皱或制品质量合格。"
+  },
+  "acceptance": {
+    "task": "两种工艺都从已持布开始并完成释放。按中、左、右区确认落料时序，撤离后无夹面接触。原任务给比较量，不要求顺序组终态面积更大。试算另设两组近面率 ≥55%、释放反力 <0.01 N、夹具余距 >10 mm。",
+    "physics": {
+      "verification": "检查平片面积和重量、弯曲试片、面内剪切、端部滑移、积分点和模面有向距离。半步、加迭代、细网格、换对角线分别做。XY 投影面积变负只能提示绕折，需在三维核实局部法向、自交及三角形退化。",
+      "validation": "先核对夹持实测力与时间，再比较两种工艺的区间起触、终态间隙图、材料点三维误差和褶皱谱。用未见过的布料方向、曲率或内收量做确认。只有渲染视频时，按分区事件与投影轮廓比较。",
+      "uncertainty_quantification": "从布样批次联合抽取面密度、厚度、经纬刚度、剪切锁止角和两类摩擦。成对使用同一批次比较面积差和区域时差。另改变 2 mm 阈值和扫描偏置，若排序易翻转则不下工艺优劣结论。",
+      "dynamics": "检查四面压力与布边滑移的对应，松开后每片夹具反力趋零。末段用布片动量变化和模面支反力对重力闭合，避免仅靠静止末帧。统计退爪后最大速度与残余振动。"
+    },
+    "anti_cheat": [
+      {
+        "path": "钉住布边或给模具表面吸附。",
+        "check": "全粒子质量为正，逐步审计外力。撤夹面或置零夹持摩擦后，检查边缘是否仍被强制带走。"
+      },
+      {
+        "path": "拉伸网格、删除悬空片或只计可见点提高覆盖。",
+        "check": "固定初始面积和全三角形清单，正间隙与穿透同时报。"
+      },
+      {
+        "path": "用某组终态面积替代过程控制，或同一轨迹换两个标签。",
+        "check": "锁定相同材料和初态，核对指令差异、各区首触和实际夹力。"
+      }
+    ],
+    "calibration": "复材成形工程师可复核试片取向、剪切锁止和允许褶皱。织物剪切试验文献支持激励设计，不能代替这卷布的参数。没有实物时只做同源参考的几何转移。",
+    "mechanisms": {
+      "success": "夹持足够且给料有余量，中区先承重，再由两侧释放剪切和悬空。",
+      "failure": "夹力不足会提前掉布，过大张力会架桥，面内剪切锁止或模面摩擦过大使局部打褶。",
+      "counterfactual": "去夹面对照可能靠重力落在模具上，却不应通过持布与落料顺序要求。增加弯曲刚度应改变悬空与接触分布。"
+    },
+    "rl": {
+      "observation": "两侧腕力、夹距、可见布边和稀疏高度图。",
+      "action": "内收量、左右相位、放料速度、夹力与松爪时刻。",
+      "reward_constraints": "要求有效夹持后完整释放，综合间隙、褶皱、纱线角和节拍。严重穿透、过伸与掉布一票否决。",
+      "evaluation": "比较同步、顺序、等张力三种基线。留出模具曲率、布向及摩擦，按同批次成对测贴合、皱折和失夹率。",
+      "status": "未训练或验证策略"
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "配置",
+      "target": "VBD cloth、全表面接触与夹具滑指",
+      "change": "分别设置布–夹面、布–模面摩擦。先用有质量的滑指和电机目标替代理想夹距。开度目标可有预紧，实际开度不得互穿。",
+      "regression": "比较四面弱侧夹力、边缘滑移、两组首触与自由段平衡。不允许只靠更硬的惩罚接触拟合面积。"
+    },
+    {
+      "layer": "适配层",
+      "target": "材料坐标、网格尺度与几何量测",
+      "change": "几何内保存经纬方向、静止面积和边对偶高度。把 D 转成网格相关边系数。输出剪切角、拉伸比、间隙图与皱褶高度。",
+      "regression": "加密网格并换三角形对角线，按同一布样的弯垂和剪切曲线验证。"
+    },
+    {
+      "layer": "有条件改内核",
+      "target": "膜能与弯曲能或评估 SolverStyle3D",
+      "change": "若经纬与偏轴试验显示方向性，先验证原生材料选项和耦合范围，再为 VBD 增加正交各向异性膜能、非线性剪切锁止与方向弯曲。保留单元能量及一致导数。",
+      "regression": "经纬互换、纯剪、等距圆柱弯曲、旋转网格与双折叠试验。材料参数固定时两种落料方式均需解释。"
+    }
+  ],
+  "channels": [
+    {
+      "key": "middle",
+      "label": "中区近面率",
+      "unit": "1",
+      "instrument": "双目或结构光",
+      "proposed_min_hz": 60,
+      "definition": "按标定材料点回算原面积。中区 |X|<45 mm 且 |Y|<46 mm。"
+    },
+    {
+      "key": "left",
+      "label": "左区近面率",
+      "unit": "1",
+      "instrument": "双目或结构光",
+      "proposed_min_hz": 60,
+      "definition": "原始 X 在 −140 至 −76 mm，且 |Y|<46 mm。"
+    },
+    {
+      "key": "right",
+      "label": "右区近面率",
+      "unit": "1",
+      "instrument": "双目或结构光",
+      "proposed_min_hz": 60,
+      "definition": "原始 X 在 76 至 140 mm，且 |Y|<46 mm。"
+    },
+    {
+      "key": "all",
+      "label": "全片近面率",
+      "unit": "1",
+      "instrument": "实测模面与布面点云",
+      "proposed_min_hz": 60,
+      "definition": "使用未变形面积作分母，不可只统计可见区或拉伸后的投影面积。"
+    },
+    {
+      "key": "gap_m",
+      "label": "平均正间隙",
+      "unit": "m",
+      "instrument": "双面扫描或双目",
+      "proposed_min_hz": 60,
+      "definition": "模面距离扣半厚度再取正部，按静止面积加权。穿透另计。"
+    },
+    {
+      "key": "opposing_min_N",
+      "label": "最弱夹面反力",
+      "unit": "N",
+      "instrument": "四路薄型测力",
+      "proposed_min_hz": 1000,
+      "definition": "四面向外法向力中的最小值，不能由双指合力替代。"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "06",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/06.json",
+      "sha256": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f"
+    },
+    {
+      "id": "06j",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/06j.json",
+      "sha256": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2"
+    },
+    {
+      "id": "06-refine",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/06-refine.json",
+      "sha256": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e"
+    }
+  ],
+  "decision": {
+    "priority": "early_migration",
+    "native": "VBD 三角壳配滑指，可比较两种铺放时序。",
+    "blocker": "终态近面率会奖励掉布，夹力改善后时序仍有误差。",
+    "witness": "留出夹力 RMSE 从 3.00 降到 0.075 N，近面率峰差仍约 15 个百分点。",
+    "first_test": "抽拔、悬垂与偏轴剪切"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 40
+  },
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C06.mp4",
+    "sha256": "ee7f794e1a26ab7983e951b7f62ca70a6c97f82cba717782528a2220f9a73106",
+    "duration_s": 10.08,
+    "fps": 24.0,
+    "release_item": 7,
+    "clock": "evidence/video/C06-clock.csv",
+    "thumbnail": "evidence/video/C06.jpg",
+    "clock_scope": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+    "projection_scope": "下方两种铺放动作分别投影全部 325 个布点。去掉夹具摩擦与直接放置对比。"
+  },
+  "evidence": [
+    {
+      "id": "mono-inputs",
+      "kind": "simulation_source",
+      "href": "evidence/monolithic/C06.json",
+      "label": "原案例资产清单",
+      "note": "原始仿真文件名与 SHA-256。"
+    },
+    {
+      "id": "mono-task",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape",
+      "label": "原任务与轨迹",
+      "note": "需要原仓库读取权限。"
+    },
+    {
+      "id": "newton-runs",
+      "kind": "simulation_result",
+      "href": "evidence/newton/C06.json",
+      "label": "Newton 逐次试验",
+      "note": "包括反例和重复，按各自局部协议判分。"
+    },
+    {
+      "id": "newton-source",
+      "kind": "code",
+      "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+      "label": "Newton 正式版源代码",
+      "note": "冻结的上游基线。"
+    },
+    {
+      "id": "projection",
+      "kind": "simulation_result",
+      "href": "evidence/projection/C06.json",
+      "label": "逐帧投影数据",
+      "note": "下方两种铺放动作分别投影全部 325 个布点。去掉夹具摩擦与直接放置对比。"
+    },
+    {
+      "id": "method-1",
+      "kind": "method_reference",
+      "href": "https://doi.org/10.1016/j.compositesa.2003.09.001",
+      "label": "Sharma、Sutcliffe 与 Chang，干织物铺放材料表征",
+      "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+    },
+    {
+      "id": "method-2",
+      "kind": "method_reference",
+      "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+      "label": "Franka Research 3 操作手册，关节扭矩传感器",
+      "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+    },
+    {
+      "id": "mj-runs",
+      "kind": "simulation_result",
+      "href": "evidence/mujoco/C06.json",
+      "label": "独立 MuJoCo 运行与对照",
+      "note": "4.0.1 的既有存档，参考 9589fcc。与 Newton 运行分列。"
+    },
+    {
+      "id": "mono-film",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape/media/dual-franka-cloth-drape.mp4",
+      "label": "成片上游位置",
+      "note": "原仓库需权限。本站提供逐字节相同的成片。"
+    }
+  ],
+  "engines": [
+    {
+      "id": "monolithic",
+      "engine": "Newton Monolithic",
+      "version": "d50ead9b",
+      "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+      "status": "source_task",
+      "components": [
+        "Monolithic"
+      ],
+      "evidence_ids": [
+        "mono-task",
+        "mono-inputs",
+        "mono-film"
+      ],
+      "scope": "原发布工序及其自身的验收口径。",
+      "result": "距模面 2 mm 内的面积占比，直接下放 69.97%，中心先落 69.04%。弱侧持布力中位 1.048、1.057 N。",
+      "local_changes": "Newton 的 Monolithic 专用分支。"
+    },
+    {
+      "id": "vbd",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverVBD"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "325 个自由节点、576 个三角形。比较规定夹距和四滑指退让。",
+      "result": "VBD 三角壳配滑指，可比较两种铺放时序。",
+      "local_changes": "增加四个有质量的滑指，按目标驱动，测弱侧力和释放。绝对贴合尚未确认。"
+    },
+    {
+      "id": "mujoco",
+      "engine": "MuJoCo",
+      "version": "4.0.1",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "MuJoCo flex 2D"
+      ],
+      "evidence_ids": [
+        "mj-runs"
+      ],
+      "scope": "325 节点、576 片的弹性壳，比较两种铺法。",
+      "result": "近面率 75.23% 和 73.73%，半步为 79.92% 和 77.60%。步长影响大于工序差。",
+      "local_changes": "夹面摩擦持布，以静止面积加权。"
+    }
+  ]
+}

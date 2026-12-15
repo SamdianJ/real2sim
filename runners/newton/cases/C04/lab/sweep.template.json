@@ -1,0 +1,47 @@
+{
+  "case_id": "MNT-04",
+  "protocol": "04-grid",
+  "base_variant": "n54-hz2304-i40",
+  "purpose": "使用两个独立标定的柱腰半间距。必须复核变更后的实际柱面。",
+  "candidates": [
+    {
+      "label": "P1",
+      "parameters": {
+        "EI_Nm2": 0.00052
+      }
+    },
+    {
+      "label": "P2",
+      "parameters": {
+        "EI_Nm2": 0.00065
+      }
+    },
+    {
+      "label": "P3",
+      "parameters": {
+        "EI_Nm2": 0.00078
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "label": "narrow",
+      "split": "fit",
+      "inputs": {
+        "waist_m": 0.018
+      }
+    },
+    {
+      "label": "wide",
+      "split": "holdout",
+      "inputs": {
+        "waist_m": 0.019
+      }
+    }
+  ],
+  "signals": [
+    "load_1_N",
+    "load_2_N",
+    "load_3_N"
+  ]
+}

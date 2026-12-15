@@ -1,0 +1,399 @@
+{
+  "id": "C07",
+  "source_id": "MNT-07",
+  "version": "1.0.0",
+  "language": "zh",
+  "batch": "monolithic-nine",
+  "scenario": "franka-oring-install",
+  "title": "O 形圈装入外槽",
+  "task": {
+    "description": "从 O 形圈已套在导向端的状态开始，用空心推套把自由胶圈沿锥面扩张，越过轴肩后让它回缩至外槽。推套完全离开后，整周都要留在槽内。装好后是否密封需要另外的试验。",
+    "initial": "自然尺寸圆环在重力下放在导向锥上，既不锁定节点也不绑定槽。原网格按 48 个材料截面组织，每截面 10 个周边点和 1 个中心点。",
+    "boundary": "活塞轴固定，重力沿 −Z。VBD 台架只给推套的六维位姿，时间戳取原 360 Hz FK。轴与推套互碰被过滤，行程中必须独立核查最小径向净空。原 9 关节机器人驱动未在这个台架重建。"
+  },
+  "entities": [
+    {
+      "id": "ent-01",
+      "class": "articulated",
+      "name": "一台 FR3 与推套转接件",
+      "state": "关节角、速度、末端位姿及夹具开度，若带测力再记驱动与外力。",
+      "standardization": "量产机械臂，末端工装以现场装配为准。",
+      "geometry_evidence": "原案例使用 FR3 资产或运动学，缺本工位的校准外参和装配公差。",
+      "material_hypothesis": "连杆按刚体，指垫材质与涂层待核。",
+      "unresolved": "腕部柔顺、载荷、伺服带宽、指面摩擦。"
+    },
+    {
+      "id": "ent-02",
+      "class": "tet_3d",
+      "name": "自由 O 形圈",
+      "state": "内径 40 mm、截径 8 mm，528 个自由点、1440 个四面体。存材料截面、周长、局部变形梯度和滚转。",
+      "standardization": "O 形圈为标准件类别，未确认规格代号和胶料。",
+      "geometry_evidence": "geometry.py 提供尺寸和网格。缺公差、硬度报告与批次。",
+      "material_hypothesis": "弹性体，原演示 E=0.22 MPa、ν=0.40、ρ=1100 kg/m³。不能据颜色判定 NBR、EPDM 等配方。",
+      "unresolved": "超弹性、近不可压缩性、粘弹性、永久变形和湿润状态。"
+    },
+    {
+      "id": "ent-03",
+      "class": "rigid",
+      "name": "导向锥、活塞轴和外槽",
+      "state": "轴肩直径 51 mm，槽底直径 41.6 mm，槽宽 11 mm。记录各截面上下槽沿余量。",
+      "standardization": "定制轴系。",
+      "geometry_evidence": "有旋转截面轮廓及离散网格。无实物倒角与粗糙度图。",
+      "material_hypothesis": "金属或硬质轴可视为刚体。",
+      "unresolved": "槽沿圆角、镀层、表面处理和装配润滑。"
+    },
+    {
+      "id": "ent-04",
+      "class": "rigid",
+      "name": "空心推套",
+      "state": "内半径 26.45 mm，测轴向位移、倾斜、偏心、工具反力和撤离净空。",
+      "standardization": "专用工装。",
+      "geometry_evidence": "有完整环面几何与位姿，特写剖切仅供观看。缺现场装配公差。",
+      "material_hypothesis": "原演示按铝质筒壁计惯量。",
+      "unresolved": "端部倒角、实际摩擦、腕部柔顺与工具偏心。"
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-01",
+      "window_s": [
+        0,
+        0.25
+      ],
+      "phase": "对中与接近",
+      "command": "保持轴线对中，推套接近自由环。",
+      "interaction_force": "重力与锥面支撑，推套反力应接近零。",
+      "expected_response": "不得初始吸附或沿槽方向强推。",
+      "readout": "测初始截面、偏心、推套内孔对轴的净空下界。"
+    },
+    {
+      "id": "stage-02",
+      "window_s": [
+        0.25,
+        1.35
+      ],
+      "phase": "沿锥面扩径",
+      "command": "沿 −Z 下压，按接触事件分开扩径与越肩。",
+      "interaction_force": "推套轴向力、胶圈环向拉力、锥面法向及两处摩擦。",
+      "expected_response": "周长先增大，推力随行程起伏。",
+      "readout": "推套受胶圈反力向上为正，记录原始峰、10 ms 平均峰、对应位移和冲量。"
+    },
+    {
+      "id": "stage-03",
+      "window_s": [
+        0.25,
+        1.48
+      ],
+      "phase": "越肩、回缩与短暂停留",
+      "command": "在下压窗口内，由周长峰与最后一个未入槽截面共同定位事件，随后暂停。",
+      "interaction_force": "径向弹性恢复、槽底支承和槽沿摩擦。",
+      "expected_response": "确认没有单侧挂肩和反弹出槽。",
+      "readout": "逐材料截面保存 z 极值和内缘半径。最后一次未全部达标后的下一帧才算持续入槽。"
+    },
+    {
+      "id": "stage-04",
+      "window_s": [
+        1.48,
+        2.12
+      ],
+      "phase": "撤套",
+      "command": "推套向上退回。",
+      "interaction_force": "轴向推力衰减，接触粘连可能拖起胶圈。",
+      "expected_response": "圈与套分离，不能随动。",
+      "readout": "同时读取套圈间距和残余轴向力。"
+    },
+    {
+      "id": "stage-05",
+      "window_s": [
+        2.12,
+        3.0
+      ],
+      "phase": "自由保持",
+      "command": "工具在远端停留。",
+      "interaction_force": "自重、槽底反力和弹性预紧。",
+      "expected_response": "连续 48/48 截面合格且无明显漂移。",
+      "readout": "给出最差截面的上下裕量与时间。保留几何临界样本，不把截面平均当全周合格。"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-01",
+      "unit": "m, rad",
+      "parameter": "自由内径、截径、槽沿及偏心",
+      "prior_source": "多方位光学轮廓和轴套同轴度。",
+      "response": "接触起点、最大扩径、最后入槽扇区与余量。",
+      "video_constraint": "有标尺可约束正面直径。单个剖切视图看不到背侧挂肩。",
+      "additional_test": "环自由状态转位扫描，量轴肩与槽宽，做已知微偏心试装。",
+      "reject_if": "几何误差与剩余裕量同量级，或靠加大碰撞皮层补偿尺寸。"
+    },
+    {
+      "id": "cal-02",
+      "unit": "Pa, s",
+      "parameter": "剪切模量、体积模量与损耗",
+      "prior_source": "同批胶料拉伸、压缩及松弛。原 E 与 ν 是算例先验。",
+      "response": "扩径的力–行程曲线、回缩速度、停留后力衰减与体积变化。",
+      "video_constraint": "可估外径与变形时序，不足以同时识别体积刚度和摩擦。",
+      "additional_test": "先无摩擦近似扩环，再做径向压缩和多个速率的保持卸载。近不可压缩区域单测体积效应。",
+      "reject_if": "仅调 E 就拟合单次峰值，卸载或另一伸长率失真，或出现局部体积翻转。"
+    },
+    {
+      "id": "cal-03",
+      "unit": "1, N·m",
+      "parameter": "锥面、推套摩擦与滚转阻力",
+      "prior_source": "分别做胶圈在轴材料与套材料上的拖动。",
+      "response": "粘滑起点、推力峰、环面标线翻转和退套拖带。",
+      "video_constraint": "带标记可区别滑动与滚动。无受力无法辨识摩擦系数。",
+      "additional_test": "固定胶料，交叉改变速度和表面处理。拍环上色条，同时测轴向力。",
+      "reject_if": "用一种摩擦解释所有表面，反向测试不一致，或颜色条显示扭结而只匹配外径。"
+    }
+  ],
+  "physics": {
+    "behavior": "推套与外圈接触，轴向压力经导向锥转化为环向拉伸和径向支撑。越肩后储能释放，胶圈回缩并可能滚转、粘滑或单侧挂肩。最后依靠真实槽形与接触保持。",
+    "proposed_model": "优先用稳定超弹性四面体和全表面接触。用独立旋转截面核验套、轴的物理边界。分开登记实际截面半径和碰撞采样半径，后者不参与几何验收。",
+    "omissions": "单一 E 与 ν 不能完整描述橡胶大应变、滚转阻力、速率依赖或长期压缩变形。未解密封腔内压、泄漏和损伤。仅有 48 截面判据时，两截面之间仍需连续表面复查。"
+  },
+  "acceptance": {
+    "task": "周长伸长峰 >5%，回缩量 >3 个百分点。撤具保持窗内每个截面 z 范围在 140.5–151.5 mm 且最小半径 <25 mm。推力峰 >0.05 N，撤开后套圈间距 >10 mm、残余力 <0.01 N、中心漂移 <0.5 mm。不能以入槽代替密封性能。",
+    "physics": {
+      "verification": "检测每步 det(F)>0.2、抽样穿透 <0.55 mm、轴套保守净空 >0。做环拉伸、自由释放和单面接触基准。分开收敛时间步、迭代、胶圈网格、轴套周向分辨率和人工接触半径。48/48 不代表几何或载荷已收敛。",
+      "validation": "用多视角周长曲线、实测轴力–行程、退套后的整周通止规与扭转标线核验。留出一档速度及偏心。无整周实测时只比较渲染事件，不能确认背侧或密封。",
+      "uncertainty_quantification": "从同批尺寸、摩擦、胶料拟合区间和装配偏心抽样。分别输出最差扇区的上下裕量分布、挂肩率和峰值推力。若数值皮层或测量误差足以翻转裕量符号，则列为临界未知。",
+      "dynamics": "记录推套输入功、轴反力、变形能变化与滑移耗散。对越肩峰同时比较原始峰、10 ms 均值及冲量。撤套后按质量与质心速度校核力平衡，峰值必须先匹配传感器带宽。"
+    },
+    "anti_cheat": [
+      {
+        "path": "把环绑定槽底或套筒，越肩时重置半径。",
+        "check": "全节点质量为正，逐子步检查状态连续性。无推套对照不应自己到位。"
+      },
+      {
+        "path": "只看平均直径、只截正面或仅判最后一帧。",
+        "check": "连续逐扇区判下沿、上沿及径向，并查全表面和被遮挡区。"
+      },
+      {
+        "path": "放大接触半径来推动入槽或过滤真实矛盾接触。",
+        "check": "同一物理外形独立测穿透，扫碰撞半径，检查推套和轴的真实径向净空。"
+      }
+    ],
+    "calibration": "密封工程师可用实际胶料数据、槽尺寸、公差和安装规程复核。Parker 手册只提供选型与安装背景，不能证明演示材料、推力或额定密封性。",
+    "mechanisms": {
+      "success": "先扩径储能，最后一段越肩后回缩，撤具时整周被几何捕获。",
+      "failure": "高摩擦或偏心可能单侧挂肩，材料过软会卷边，退套粘连会带出，过粗接触可能数值穿透或虚假入槽。",
+      "counterfactual": "取消下压应无工具推力且不能捕获。改变网格皮层而保持实体尺寸，可判断是否依赖数值边界。"
+    },
+    "rl": {
+      "observation": "推套高度、腕力、可见周向标记与偏心估计。",
+      "action": "轴向速度、限力、暂停、微量对中和回撤重试。",
+      "reward_constraints": "以撤套后全周达标为终奖，限制峰力、穿透、反复冲击和永久扭转。不可直接读取隐藏截面作为部署观测。",
+      "evaluation": "与固定行程、力阈值停机比较。按胶料批次、润滑和偏心留出，记录假到位率、重试成功率、峰力和过载。",
+      "status": "未训练或验证策略"
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "配置",
+      "target": "VBD 四面体与全表面采样",
+      "change": "保留实体环与真实槽形。把物理半径、搜索间距、接触偏置和穿透罚刚度四项拆开。先测静态环与轴套净空。",
+      "regression": "无驱动不能入槽。碰撞半径减半与时间步减半后，最差扇区下沿和载荷需在约定误差内。"
+    },
+    {
+      "layer": "适配层",
+      "target": "轴对称轮廓与分区接触输出",
+      "change": "用解析母线或高质量有符号距离场核验槽口，输出每个扇区的接触点、方向、冲量与滚转标记。对快速跨肩启用局部加密和拒绝重试。",
+      "regression": "沿轴匀速越过单个圆角，比对几何距离和接触投影。转动周向网格相位不应改变捕获类别。"
+    },
+    {
+      "layer": "有条件改内核",
+      "target": "tet 本构、抗翻转和接触积分",
+      "change": "若小步长仍受采样半径支配，为面接触引入按面积归一的积分与连续扫掠。若实测近不可压缩且出现体积锁死，再评估混合位移–压力或体积稳定化。只在卸载曲线要求时加粘弹内变量。",
+      "regression": "单元客观性、单轴和受限压缩、变形梯度、整圈体积及接触功测试。对比两套体网格的扩径和压装力。"
+    }
+  ],
+  "channels": [
+    {
+      "key": "sleeve_height_m",
+      "label": "推套高度",
+      "unit": "m",
+      "instrument": "TCP 标定与编码器",
+      "proposed_min_hz": 500,
+      "definition": "轴工装坐标中推套下端的 z。同步存工具倾角。"
+    },
+    {
+      "key": "push_N",
+      "label": "轴向反力",
+      "unit": "N",
+      "instrument": "六维力台",
+      "proposed_min_hz": 2000,
+      "definition": "胶圈对套的 +Z 反力，去皮并扣工具的重力和惯性。"
+    },
+    {
+      "key": "stretch",
+      "label": "中心周长应变",
+      "unit": "1",
+      "instrument": "双目或多视角标点",
+      "proposed_min_hz": 240,
+      "definition": "分材料截面连线求周长，再除初始周长减一。"
+    },
+    {
+      "key": "sections",
+      "label": "持续到位截面数",
+      "unit": "count",
+      "instrument": "全周成像或分度扫描",
+      "proposed_min_hz": 240,
+      "definition": "每截面的最低点、最高点和最小内半径联合判定，遮挡项不得当作到位。"
+    },
+    {
+      "key": "lower_margin_m",
+      "label": "最小下槽沿裕量",
+      "unit": "m",
+      "instrument": "全周量规或三维扫描",
+      "proposed_min_hz": 240,
+      "definition": "全部截面最低点相对下槽沿的最小有符号高度。"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "07",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/07.json",
+      "sha256": "26372f9a184b36ab1d99d3e0409f4703e513a3d98bb082190bf43b09d7c8f84f"
+    },
+    {
+      "id": "07m",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/07m.json",
+      "sha256": "93353ec94e7937b5b46579b917a324756cdcd64415e31f7ec903f3843397c189"
+    },
+    {
+      "id": "07-refine",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/07-refine.json",
+      "sha256": "ddf45343630f4de4bf3b33f7e7c5225b219404dbe30a225ab935ea783933c667"
+    },
+    {
+      "id": "07-stage3",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/07-stage3.json",
+      "sha256": "69c1e5310d0a9b5fcbc313744f573bd5c6d97d07b64378ff4d7b39db0a04ae69"
+    }
+  ],
+  "decision": {
+    "priority": "targeted_validation",
+    "native": "VBD 四面体在若干细步下可实现全周入槽。",
+    "blocker": "截面数与下沿余量不稳定，不能推断密封性。",
+    "witness": "同为 48/48，步长减半使下沿余量由 0.023 变为 1.389 mm。",
+    "first_test": "带周向标记的推套力和位移"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 56
+  },
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C07.mp4",
+    "sha256": "243aed9ef3a9f88287488c461bde9eb5e6606d7b1db91aa5d70a2aa4608323f9",
+    "duration_s": 10.6,
+    "fps": 30.0,
+    "release_item": 8,
+    "clock": "evidence/video/C07-clock.csv",
+    "thumbnail": "evidence/video/C07.jpg",
+    "clock_scope": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+    "projection_scope": "左侧装配近景。每截面 10 个表面点，不含中点。没有用单侧镜头替代整周入槽判定。"
+  },
+  "evidence": [
+    {
+      "id": "mono-inputs",
+      "kind": "simulation_source",
+      "href": "evidence/monolithic/C07.json",
+      "label": "原案例资产清单",
+      "note": "原始仿真文件名与 SHA-256。"
+    },
+    {
+      "id": "mono-task",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-oring-install",
+      "label": "原任务与轨迹",
+      "note": "需要原仓库读取权限。"
+    },
+    {
+      "id": "newton-runs",
+      "kind": "simulation_result",
+      "href": "evidence/newton/C07.json",
+      "label": "Newton 逐次试验",
+      "note": "包括反例和重复，按各自局部协议判分。"
+    },
+    {
+      "id": "newton-source",
+      "kind": "code",
+      "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+      "label": "Newton 正式版源代码",
+      "note": "冻结的上游基线。"
+    },
+    {
+      "id": "projection",
+      "kind": "simulation_result",
+      "href": "evidence/projection/C07.json",
+      "label": "逐帧投影数据",
+      "note": "左侧装配近景。每截面 10 个表面点，不含中点。没有用单侧镜头替代整周入槽判定。"
+    },
+    {
+      "id": "method-1",
+      "kind": "method_reference",
+      "href": "https://www.parker.com/content/dam/Parker-com/Literature/O-Ring-Division-Literature/ORD-5700.pdf#page=53",
+      "label": "Parker O-Ring Handbook ORD 5700",
+      "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+    },
+    {
+      "id": "method-2",
+      "kind": "method_reference",
+      "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+      "label": "Franka Research 3 操作手册，关节扭矩传感器",
+      "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+    },
+    {
+      "id": "mono-film",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-oring-install/media/franka-oring-install.mp4",
+      "label": "成片上游位置",
+      "note": "原仓库需权限。本站提供逐字节相同的成片。"
+    }
+  ],
+  "engines": [
+    {
+      "id": "monolithic",
+      "engine": "Newton Monolithic",
+      "version": "d50ead9b",
+      "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+      "status": "source_task",
+      "components": [
+        "Monolithic"
+      ],
+      "evidence_ids": [
+        "mono-task",
+        "mono-inputs",
+        "mono-film"
+      ],
+      "scope": "原发布工序及其自身的验收口径。",
+      "result": "周长峰值伸长 20.18%，终态 2.59%。1.061 s 全周入槽，推力峰 5.075 N。",
+      "local_changes": "Newton 的 Monolithic 专用分支。"
+    },
+    {
+      "id": "vbd",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverVBD"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "自由四面体胶圈、固定轴和运动推套。按 48 个材料截面看全周捕获。",
+      "result": "VBD 四面体在若干细步下可实现全周入槽。",
+      "local_changes": "独立核对槽缘、碰撞皮层、体网格和逐截面裕量。未模拟密封。"
+    }
+  ]
+}

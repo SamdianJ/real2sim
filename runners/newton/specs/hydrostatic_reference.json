@@ -1,0 +1,15 @@
+{
+  "purpose": "C02 动壁单独对照。仅作理想静水与环向节点径向合力的偏差诊断。不得替代已冻结的判分或实物压力验证。",
+  "scope": "后验机制排查。已经见过支承、越界、液面及一组环向读数。没有实物静水数据。",
+  "unloaded_long": {"start_s": 0.6, "split_s": 0.7, "end_s": 0.8},
+  "unloaded_short": {"start_s": 0.32, "split_s": 0.36, "end_s": 0.4},
+  "groups": ["stock", "mask", "locate", "both-mask"],
+  "long_conditions": ["02d-nominal","02d-press","02d-half","02d-press-half","02d-unscaled-quarter","02d-unscaled-press-quarter"],
+  "also": ["grid-gate/stock/02c-half","grid-mask/both-mask/02c-half","recent/runs/02d","recent/runs/02d-b"],
+  "method": "按实际保留的水点质量和配置密度确定体积。重建时间平均湿壁，以水平面切分三角形。按线性形函数积分静水表压，保留平底封盖。径向投影在每个顶点按本地坐标定义，再在每个环上求和。使用液体回收的反力，不含外部施压和夹具反力。",
+  "primary": "自由环 1..10 的时间平均径向载荷，与理想静水同一几何下的各环合力比较。误差为各环差的绝对值之和除以各环参考力绝对值之和。竖向支承误差独列。",
+  "sensitivity": "另报前后半窗、静止初始网格、径向内移 0.35 mm 并抬底 0.35 mm 的理想边界。均为敏感性假设，不代表真实湿面。无阈值，不计通过。",
+  "gravity_m_s2": 9.81,
+  "rings": 14, "sectors": 24,
+  "pressure_reference": "https://ocw.mit.edu/courses/2-019-design-of-ocean-systems-spring-2011/f0cc4e483a7d4b78760f9b0908f51c44_MIT2_019S11_HydStr1.pdf#page=13"
+}

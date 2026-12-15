@@ -1,0 +1,190 @@
+{
+  "case": "C06",
+  "id": "06-refine",
+  "source_sha256": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e",
+  "solver": "SolverVBD",
+  "representation": "Only the two pairs of wide pads are driven. All cloth particles have mass. Normal constraint from pad geometry, no fixed vertices or position correction. Analytic plate and cap.",
+  "nominal": {
+    "steps_per_s": 576,
+    "duration_s": 4.25,
+    "iterations": 16,
+    "mode": "direct",
+    "drive": "command",
+    "open_gap_m": 0.03,
+    "closed_gap_m": 0.0004,
+    "density_kg_m2": 0.24,
+    "thick_m": 0.0005,
+    "tri_ke_N_m": 110,
+    "tri_ka_N_m": 75,
+    "edge_ke_N": 0.00065,
+    "tri_kd": 0.0,
+    "edge_kd": 0.0,
+    "mu": 0.6,
+    "jaw_mu": 0.6,
+    "eps_m_s": 0.008,
+    "gap_m": 0.001,
+    "contact_ke_N_m": 1150,
+    "contact_kd_Ns_m": 0.025,
+    "full_surface": true,
+    "jaws": true,
+    "capacity": 8192
+  },
+  "variants": [
+    "nominal",
+    "direct-hz576-k0.00065",
+    "direct-hz576-k0.0013",
+    "direct-hz576-k0.0026",
+    "progressive-hz576-k0.00065",
+    "progressive-hz576-k0.0013",
+    "progressive-hz576-k0.0026",
+    "direct-hz1152-k0.00065",
+    "direct-hz1152-k0.0013",
+    "direct-hz1152-k0.0026",
+    "progressive-hz1152-k0.00065",
+    "progressive-hz1152-k0.0013",
+    "progressive-hz1152-k0.0026",
+    "direct-hz2304-k0.00065",
+    "direct-hz2304-k0.0013",
+    "direct-hz2304-k0.0026",
+    "progressive-hz2304-k0.00065",
+    "progressive-hz2304-k0.0013",
+    "progressive-hz2304-k0.0026"
+  ],
+  "windows_s": {
+    "hold": [
+      0.15,
+      2.35
+    ],
+    "release": [
+      2.4,
+      2.78
+    ],
+    "withdraw": [
+      2.78,
+      3.28
+    ],
+    "free": [
+      3.28,
+      4.25
+    ]
+  },
+  "rules": [
+    {
+      "id": "06-refine-R01",
+      "group": "protocol",
+      "metric": "min_pad_gap_m",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "06-refine-R02",
+      "group": "behavior",
+      "metric": "min_opposing_jaw_N",
+      "original_op": ">",
+      "original_threshold": 0.02,
+      "op": ">=",
+      "threshold": 0.020000000000000004
+    },
+    {
+      "id": "06-refine-R03",
+      "group": "behavior",
+      "metric": "min_edge_retained",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "06-refine-R04",
+      "group": "behavior",
+      "metric": "middle_confirmed",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "06-refine-R05",
+      "group": "behavior",
+      "metric": "near_end",
+      "original_op": ">=",
+      "original_threshold": 0.55,
+      "op": ">=",
+      "threshold": 0.55
+    },
+    {
+      "id": "06-refine-R06",
+      "group": "behavior",
+      "metric": "release_force_N",
+      "original_op": "<",
+      "original_threshold": 0.01,
+      "op": "<=",
+      "threshold": 0.009999999999999998
+    },
+    {
+      "id": "06-refine-R07",
+      "group": "behavior",
+      "metric": "release_clearance_m",
+      "original_op": ">",
+      "original_threshold": 0.01,
+      "op": ">=",
+      "threshold": 0.010000000000000002
+    },
+    {
+      "id": "06-refine-R08",
+      "group": "numerical_guard",
+      "metric": "min_signed_area_ratio",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "06-refine-R09",
+      "group": "numerical_guard",
+      "metric": "tool_overlap_m",
+      "original_op": "<",
+      "original_threshold": 0.00055,
+      "op": "<=",
+      "threshold": 0.0005499999999999999
+    },
+    {
+      "id": "06-refine-R10",
+      "group": "numerical_guard",
+      "metric": "last_max_speed_m_s",
+      "original_op": "<",
+      "original_threshold": 0.05,
+      "op": "<=",
+      "threshold": 0.049999999999999996
+    },
+    {
+      "id": "06-refine-R11",
+      "group": "numerical_guard",
+      "metric": "outside_platen",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "06-refine-R12",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "06-refine-R13",
+      "group": "numerical_guard",
+      "metric": "hold_force_error_over_weight",
+      "original_op": "<=",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.1
+    }
+  ]
+}

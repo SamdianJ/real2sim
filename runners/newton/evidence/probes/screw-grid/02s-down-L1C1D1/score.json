@@ -1,0 +1,207 @@
+{
+  "id": "02s",
+  "variant": "down-L1C1D1",
+  "real_validation": "inconclusive",
+  "rl_validation": "not_tested",
+  "source_kind": "simulation",
+  "evidence_level": "provisional_requirements",
+  "hashes": {
+    "run": "e5edd2c08838e57810ea7f043b507f3a6f9046903b5a0f4bd70433bdb534e5d8",
+    "case": "12fb84b88b4b1c96ca14d2b90f6b07e2fd37593dbeac713636a49bddef8f6d07",
+    "scorer": "e52f5481c363bee83b6f595b1a8f81dab27fee2b9f7db7c40f22017b96f714a7",
+    "metric_code": "d8b9db2717d31071a8d46a3b5fcb0c3faa661bb0314156c5ca2f59cf7c043c3b",
+    "raw": "56949441f647aa5ba2263f9700f9e1e7037255353546393a2f8142ba05b7b816",
+    "trace": "ccfb431f21518d53bb21d976ce8d8ce5683a03711535f0d75f5f32f6fe076441"
+  },
+  "metrics": {
+    "correct_drive": 1,
+    "regrip_max_Nm": 0.0,
+    "regrip_slip_deg": 8.91401441549533e-09,
+    "open_min_deg": 270.0000008716122,
+    "open_max_deg": 270.00008141635055,
+    "open_lift_error_m": 1.0828345022980725e-05,
+    "open_lift_m": 0.0044891718756042,
+    "close_max_deg": 9.362159394726949e-08,
+    "close_lift_m": -1.303632986382486e-13,
+    "brace_max_deg": 1.3025180058844894,
+    "left_opposes_fraction": 1.0,
+    "stroke_count": 4,
+    "stroke_deg": [
+      132.64409162253628,
+      137.34984489653849,
+      133.06648064892428,
+      136.91347740767222
+    ],
+    "peak_overtravel_deg": 0.08111918457622189,
+    "algorithm_lead_error_m": 1.0831559799317736e-05,
+    "lead_residual_m": 1.0831559799317736e-05,
+    "state_projection_error": 2.3803370119424017e-07,
+    "transfer_imbalance_Nm": 4.496379679176654e-11,
+    "angular_impulse_rel": 1.56140714801982e-09,
+    "axial_impulse_rel": 1.3829762066560515e-10,
+    "thread_peak_Nm": 0.04192289539875872,
+    "right_peak_Nm": 0.03771980600613029,
+    "left_peak_Nm": 0.03693720430340901,
+    "coupling_torque_Nm": 0.001909859317102744,
+    "max_equality_work_J": 1.1441550721745537e-05,
+    "friction_work_J": -0.2844280337874368,
+    "ext_work_J": 0.2844614680560884,
+    "limit_work_J": -1.697027564113768e-05,
+    "max_work_defect_J": 1.5210051743985709e-05,
+    "stop_peak_Nm": 0.019439121385127874,
+    "movement_deg": 270.07655358190215,
+    "warnings": 0
+  },
+  "rules": [
+    {
+      "group": "protocol",
+      "metric": "correct_drive",
+      "value": 1,
+      "op": "==",
+      "threshold": 1,
+      "result": "pass"
+    },
+    {
+      "group": "protocol",
+      "metric": "regrip_max_Nm",
+      "value": 0.0,
+      "op": "<",
+      "threshold": 1e-05,
+      "result": "pass"
+    },
+    {
+      "group": "behavior",
+      "metric": "open_min_deg",
+      "value": 270.0000008716122,
+      "op": ">",
+      "threshold": 268.0,
+      "result": "pass"
+    },
+    {
+      "group": "behavior",
+      "metric": "open_max_deg",
+      "value": 270.00008141635055,
+      "op": "<",
+      "threshold": 272.0,
+      "result": "pass"
+    },
+    {
+      "group": "behavior",
+      "metric": "open_lift_error_m",
+      "value": 1.0828345022980725e-05,
+      "op": "<",
+      "threshold": 5e-05,
+      "result": "pass"
+    },
+    {
+      "group": "behavior",
+      "metric": "close_max_deg",
+      "value": 9.362159394726949e-08,
+      "op": "<",
+      "threshold": 2.0,
+      "result": "pass"
+    },
+    {
+      "group": "behavior",
+      "metric": "lead_residual_m",
+      "value": 1.0831559799317736e-05,
+      "op": "<",
+      "threshold": 5e-05,
+      "result": "pass"
+    },
+    {
+      "group": "behavior",
+      "metric": "brace_max_deg",
+      "value": 1.3025180058844894,
+      "op": "<",
+      "threshold": 5.0,
+      "result": "pass"
+    },
+    {
+      "group": "behavior",
+      "metric": "left_opposes_fraction",
+      "value": 1.0,
+      "op": ">",
+      "threshold": 0.95,
+      "result": "pass"
+    },
+    {
+      "group": "behavior",
+      "metric": "stroke_count",
+      "value": 4,
+      "op": "==",
+      "threshold": 4,
+      "result": "pass"
+    },
+    {
+      "group": "behavior",
+      "metric": "regrip_slip_deg",
+      "value": 8.91401441549533e-09,
+      "op": "<",
+      "threshold": 1.0,
+      "result": "pass"
+    },
+    {
+      "group": "numerical_guard",
+      "metric": "algorithm_lead_error_m",
+      "value": 1.0831559799317736e-05,
+      "op": "<",
+      "threshold": 5e-05,
+      "result": "pass"
+    },
+    {
+      "group": "numerical_guard",
+      "metric": "axial_impulse_rel",
+      "value": 1.3829762066560515e-10,
+      "op": "<",
+      "threshold": 0.001,
+      "result": "pass"
+    },
+    {
+      "group": "numerical_guard",
+      "metric": "angular_impulse_rel",
+      "value": 1.56140714801982e-09,
+      "op": "<",
+      "threshold": 0.001,
+      "result": "pass"
+    },
+    {
+      "group": "numerical_guard",
+      "metric": "transfer_imbalance_Nm",
+      "value": 4.496379679176654e-11,
+      "op": "<",
+      "threshold": 1e-05,
+      "result": "pass"
+    },
+    {
+      "group": "numerical_guard",
+      "metric": "peak_overtravel_deg",
+      "value": 0.08111918457622189,
+      "op": "<",
+      "threshold": 0.5,
+      "result": "pass"
+    },
+    {
+      "group": "numerical_guard",
+      "metric": "state_projection_error",
+      "value": 2.3803370119424017e-07,
+      "op": "<",
+      "threshold": 1e-05,
+      "result": "pass"
+    },
+    {
+      "group": "numerical_guard",
+      "metric": "warnings",
+      "value": 0,
+      "op": "==",
+      "threshold": 0,
+      "result": "pass"
+    }
+  ],
+  "groups": {
+    "protocol": "pass",
+    "behavior": "pass",
+    "numerical_guard": "pass"
+  },
+  "verdict": "pass"
+}

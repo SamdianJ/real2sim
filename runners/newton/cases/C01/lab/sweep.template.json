@@ -1,0 +1,47 @@
+{
+  "case_id": "MNT-01",
+  "protocol": "01c-area",
+  "base_variant": "nominal",
+  "purpose": "只核面积法拉头对横载的敏感性。先过硬体交叠审计，不能把越齿当闭合。",
+  "candidates": [
+    {
+      "label": "P1",
+      "parameters": {
+        "mu": 0.06
+      }
+    },
+    {
+      "label": "P2",
+      "parameters": {
+        "mu": 0.08
+      }
+    },
+    {
+      "label": "P3",
+      "parameters": {
+        "mu": 0.1
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "label": "light",
+      "split": "fit",
+      "inputs": {
+        "proof_N": 0.02
+      }
+    },
+    {
+      "label": "loaded",
+      "split": "holdout",
+      "inputs": {
+        "proof_N": 0.03308208
+      }
+    }
+  ],
+  "signals": [
+    "pull_N",
+    "sites",
+    "slider_m"
+  ]
+}

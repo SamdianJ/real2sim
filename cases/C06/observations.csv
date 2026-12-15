@@ -1,0 +1,7 @@
+﻿trial_id,specimen_id,condition,split,source_kind,signal,unit,time_s,value,sigma,valid,instrument_id,calibration_ref,sync_uncertainty_s
+,,,,,middle,1,,,,,,,
+,,,,,left,1,,,,,,,
+,,,,,right,1,,,,,,,
+,,,,,all,1,,,,,,,
+,,,,,gap_m,m,,,,,,,
+,,,,,opposing_min_N,N,,,,,,,

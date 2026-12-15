@@ -1,0 +1,126 @@
+{
+  "description": "同一批 05v 记录上的事后检测阈值敏感性。正值表示张开早于受力。独立时钟和带宽误差未计入。无新增仿真，不改变原协议与规则。",
+  "forces_N": [
+    0.0001,
+    0.001,
+    0.01,
+    0.05
+  ],
+  "angles_deg": [
+    0.25,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    20.0,
+    45.0
+  ],
+  "script_sha256": "091534ed7cb00eccf97879d3570a0b6ef8b2b45efb8fcfb31ddc3ffef677a371",
+  "count": 196,
+  "series_sha256": "21eac26544ef15d922b547425bb4369167724a66377838532e52ccac3c34cde6",
+  "table_sha256": "d81095afa27f31bc9e55732c876e0be4e688cddad95606c55a715b1dd46687b9",
+  "conditions": [
+    {
+      "trial": "clip-rise/05v-original",
+      "trace_sha": "d09361f3185212e1dee740123ddd90e1635d18d9d260a8f5fe56fcb1d2faa6d9",
+      "score_sha": "55abeae22ace6fff2701e1e587fb8a3979c7b7aa350d7517379e1f8ea1b7e724",
+      "time_step_s": 0.00010416666666666667,
+      "first_load_s": 0.0008333333333,
+      "first_open_s": 0.0190625,
+      "earliest_positive_force_s": 0.0008333333333,
+      "range_ms": [
+        -46.2499999967,
+        -16.4583333367
+      ],
+      "compared": 28,
+      "first_max_angle_100ms_deg": 91.90428272
+    },
+    {
+      "trial": "clip-rise/05v-coarse",
+      "trace_sha": "2254d813304fa3a8b3d35bdc2165077f6c508a636709fffb081657b84ec3b13e",
+      "score_sha": "8c6ff03639e7559215e5df3f6a0597b9435dd3f7e4d77fed272c6e376c7c44ee",
+      "time_step_s": 0.00020833333333333335,
+      "first_load_s": 0.2102083333,
+      "first_open_s": 0.03145833333,
+      "earliest_positive_force_s": 0.2102083333,
+      "range_ms": [
+        155.62499997,
+        181.04166662999998
+      ],
+      "compared": 28,
+      "first_max_angle_100ms_deg": 91.76365851
+    },
+    {
+      "trial": "clip-rise/05v-nominal",
+      "trace_sha": "75cd4449a2ab40dfe8d7d26a8522722812c3bc46e2ce6c53464bda527a5c4d41",
+      "score_sha": "4df2aad37fd8fa3dfab35a8ef4519320aeb0d2003326b3796f71009c5c03e312",
+      "time_step_s": 0.00010416666666666667,
+      "first_load_s": 0.1072916667,
+      "first_open_s": 0.03135416667,
+      "earliest_positive_force_s": 0.1072916667,
+      "range_ms": [
+        52.60416669999999,
+        78.22916667
+      ],
+      "compared": 28,
+      "first_max_angle_100ms_deg": 91.86239418
+    },
+    {
+      "trial": "clip-rise/05v-half",
+      "trace_sha": "07eb281d35d555d649474c4c5c95533262f9cd77b77556ee57a064c97d842537",
+      "score_sha": "925aa8c8d69856199cd392a4fdd7f4b45f36a7e841bc6ac317e8732a9e13c6c8",
+      "time_step_s": 5.208333333333334e-05,
+      "first_load_s": 0.1043229167,
+      "first_open_s": 0.03119791667,
+      "earliest_positive_force_s": 0.1043229167,
+      "range_ms": [
+        49.53125003,
+        75.05208332999999
+      ],
+      "compared": 28,
+      "first_max_angle_100ms_deg": 91.89680058
+    },
+    {
+      "trial": "clip-rise/05v-slow",
+      "trace_sha": "34d104c7a4144e6a925f7d5d0f70ab138992f3c3b95a0a4635d483056db519b0",
+      "score_sha": "c4b0e85b7e4cd929d3d14840e424d7e291659596dec117957cfdeccc68ff383c",
+      "time_step_s": 0.00010416666666666667,
+      "first_load_s": 0.2116666667,
+      "first_open_s": 0.03135416667,
+      "earliest_positive_force_s": 0.2116666667,
+      "range_ms": [
+        156.9791667,
+        182.39583337000002
+      ],
+      "compared": 28,
+      "first_max_angle_100ms_deg": 91.86239418
+    },
+    {
+      "trial": "clip-rise/05v-no-press",
+      "trace_sha": "ea4084feb28ea78d83efb3fb85aae4177b8a417d918d6df687b12ed62b900ce0",
+      "score_sha": "78be8c3b064b7a2f9811994a9a1129b801db7d8e8096fd370aec270ae7bc9a24",
+      "time_step_s": 0.00010416666666666667,
+      "first_load_s": null,
+      "first_open_s": 0.03135416667,
+      "earliest_positive_force_s": null,
+      "range_ms": null,
+      "compared": 0,
+      "first_max_angle_100ms_deg": 91.86239418
+    },
+    {
+      "trial": "clip-rise/05v-no-spring",
+      "trace_sha": "b1ce749cc20bab22d55b825d4d0c09bae00228520b2cd4e88d1ede96d8e82fe0",
+      "score_sha": "cbf1dc7d275a3eb7210493144843344d83125e835cd7e2d71a9a5901df3e3385",
+      "time_step_s": 0.00010416666666666667,
+      "first_load_s": 0.1064583333,
+      "first_open_s": 0.03135416667,
+      "earliest_positive_force_s": 0.1064583333,
+      "range_ms": [
+        51.874999970000005,
+        78.22916667
+      ],
+      "compared": 28,
+      "first_max_angle_100ms_deg": 91.96426617
+    }
+  ]
+}

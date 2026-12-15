@@ -1,0 +1,4255 @@
+[
+  {
+    "id": "C01",
+    "source_id": "MNT-01",
+    "version": "1.0.0",
+    "language": "zh",
+    "batch": "monolithic-nine",
+    "scenario": "bag-bottle",
+    "title": "旅行包开合与放瓶",
+    "task": {
+      "description": "FR3 先捏住旅行包竖式拉片，沿双圆肩把全部齿位解开，再换抓包口提耳。打开后从架上提起样品瓶，让它完整穿过包口，松爪落稳。最后合上包边、反向拉链并释放，撤手后齿肩持续承载，瓶留在包内。",
+      "initial": "包底固定在台面，包边关闭，样品瓶立于架上。正式场景有 103 颗齿和 51 个交错啮合位，行程 224.67 mm。发布案例与独立 13 位机构台架各有独立时钟和尺寸。",
+      "boundary": "正式基准采用双 R25 mm 圆肩和 0.82 倍五金，袋口一侧可绕轴展开。单 R25 弯、扭转 20° 的台架有 13+14 齿。双肩台架保留 51+52 齿，分别从公开初态和无硬齿相交的替代装配出发，固定包边，用限力驱动和被动端点止挡。两种台架均不加重力，软支承代替整包。静态重启只用一个已扣合初态，不能证明进齿。"
+    },
+    "entities": [
+      {
+        "id": "ent-01",
+        "class": "articulated",
+        "name": "一台 FR3 与夹持工具",
+        "state": "关节角、速度、末端位姿及夹具开度，若带测力再记驱动与外力。",
+        "standardization": "量产机械臂，末端工装以现场装配为准。",
+        "geometry_evidence": "原案例使用 FR3 资产或运动学，缺本工位的校准外参和装配公差。",
+        "material_hypothesis": "连杆按刚体，指垫材质与涂层待核。",
+        "unresolved": "腕部柔顺、载荷、伺服带宽、指面摩擦。"
+      },
+      {
+        "id": "ent-02",
+        "class": "rigid",
+        "name": "拉头、竖式拉片与止口",
+        "state": "沿缝弧长、空间姿态、拉片受力、止口误差及 Y 槽内各齿接触。",
+        "standardization": "有独立设计，未给商品型号。",
+        "geometry_evidence": "有五件式拉头几何、轨道解析标架与展示资产。缺实物配合公差。",
+        "material_hypothesis": "金属或工程塑料均可能，先作刚体。",
+        "unresolved": "拉片活动间隙、内壁粗糙、铸造倒角和磨损。"
+      },
+      {
+        "id": "ent-03",
+        "class": "rigid",
+        "name": "两列错位链齿",
+        "state": "独立刚体位姿与相邻倒扣搭接、接触反力和打开顺序。",
+        "standardization": "非公开料号的自定义齿模。",
+        "geometry_evidence": "有 STL 与闭合三角面。局部台架齿距 4.6 mm，旅行包按 41/50 缩放为约 3.772 mm。",
+        "material_hypothesis": "可假设注塑或金属硬齿，需实物确认。",
+        "unresolved": "小齿弹性、倒扣公差、局部破坏和永久变形。"
+      },
+      {
+        "id": "ent-04",
+        "class": "deformable_1d",
+        "name": "两侧织带、缝线与根部",
+        "state": "沿弧长跟踪齿根偏移、根部转角、张力和端部约束。",
+        "standardization": "缝制结构。",
+        "geometry_evidence": "台架有离散弹性支承和相邻齿根关系，缺真实织带截面。",
+        "material_hypothesis": "纺织带等效为沿缝顺应支承。",
+        "unresolved": "缝合松弛、伸缩各向异性、扭转和摩擦。"
+      },
+      {
+        "id": "ent-05",
+        "class": "articulated",
+        "name": "包口活动边与提耳",
+        "state": "开口角、角速度、提耳夹力与开合力矩。",
+        "standardization": "工位等效机构。",
+        "geometry_evidence": "有转轴和约 19° 开度目标。真实包不一定存在离散铰链。",
+        "material_hypothesis": "原方案为带扭矩和止挡的等效硬边。",
+        "unresolved": "包边屈曲、拉链对开口的抵抗力与回位迟滞。"
+      },
+      {
+        "id": "ent-06",
+        "class": "shell_2d",
+        "name": "包身和内衬",
+        "state": "随缝口运动的曲面、口沿间距、瓶与内衬间隙及接触。",
+        "standardization": "定制软包。",
+        "geometry_evidence": "有蒙皮、几何检查面及简化内衬，未提供裁片、层合与车缝图。",
+        "material_hypothesis": "可按织物壳扩展。原视觉蒙皮不等于已求解完整布料。",
+        "unresolved": "厚衬局部压缩、褶皱、自接触、袋底摩擦。"
+      },
+      {
+        "id": "ent-07",
+        "class": "rigid",
+        "name": "样品瓶、搁架和包底",
+        "state": "瓶高 26 mm，最大外径 10.8 mm，质量 4 g。记录质心、倾角、双指夹力和架/底两路支反力。",
+        "standardization": "示例瓶与工装，非已核实标准件。",
+        "geometry_evidence": "fixture.py 有回转轮廓、架位和放置目标。无真实物料图。",
+        "material_hypothesis": "按封闭刚体，玻璃或塑料无法由渲染确定。",
+        "unresolved": "摩擦、质量分布、瓶内晃动和落底缓冲。"
+      }
+    ],
+    "stages": [
+      {
+        "id": "stage-01",
+        "window_s": [
+          0,
+          4.32
+        ],
+        "phase": "抓片并开链",
+        "command": "双面夹拉片，沿弧线带载移动到对端。",
+        "interaction_force": "夹爪法向压紧，切向拉力受摩擦限幅，导槽分离两列齿，带根提供回复。",
+        "expected_response": "逐位 51→0，开口大幅展开前必须解完。",
+        "readout": "分开记录两垫较小压紧力与沿轨牵引力。量每齿解锁时刻、累计带载行程和相对滑移。"
+      },
+      {
+        "id": "stage-02",
+        "window_s": [
+          4.32,
+          6.98
+        ],
+        "phase": "换抓并展开包边",
+        "command": "松拉片、越肩、夹提耳，6.172–6.648 s 展开。",
+        "interaction_force": "提耳切向力经力臂形成开口力矩，与角阻尼、缝带拉力及止挡平衡。",
+        "expected_response": "包边开到约 19° 后撤爪，齿尖全长分开。",
+        "readout": "量提耳两侧压力、开度和最小内齿间隙，查手掌与包面的净空。"
+      },
+      {
+        "id": "stage-03",
+        "window_s": [
+          6.98,
+          8.632
+        ],
+        "phase": "抓瓶、抬升、转移",
+        "command": "靠近架上瓶，7.684 s 起夹瓶，提起并移到开口上方。",
+        "interaction_force": "重力约 0.03924 N，指面压紧和摩擦抗滑，瓶架反力消失。",
+        "expected_response": "脱架、抬升并保持相对指位。",
+        "readout": "分离夹持法向力、竖向传力和架支承，不把命令当实际力。"
+      },
+      {
+        "id": "stage-04",
+        "window_s": [
+          8.632,
+          9.744
+        ],
+        "phase": "穿口、释放与落底",
+        "command": "下送、开爪、退出。",
+        "interaction_force": "瓶可能碰到内衬或口沿。卸载后包底承担重量。",
+        "expected_response": "瓶的顶底全部穿越开口，齿仍解开，最终直立且自由。",
+        "readout": "每个穿口样本查最小表面间距，记录开爪力归零、底反力与沉降。"
+      },
+      {
+        "id": "stage-05",
+        "window_s": [
+          9.744,
+          12.616
+        ],
+        "phase": "合拢包边并回抓",
+        "command": "再次夹提耳，反向合边，换抓拉片。",
+        "interaction_force": "提耳夹力和闭合力矩克服带根反力及内衬阻力。",
+        "expected_response": "两齿列重新对准，瓶没有被提离或夹在齿间。",
+        "readout": "检查夹持窗口、包边角、手与袋面、瓶与袋面净空。"
+      },
+      {
+        "id": "stage-06",
+        "window_s": [
+          12.616,
+          17.257
+        ],
+        "phase": "带载复链与撤手",
+        "command": "拉头反向经过两肩，16.768 s 后松片并撤离。",
+        "interaction_force": "切向牵引克服导槽摩擦和齿形干涉。拉头离开后横拉由齿肩承担。",
+        "expected_response": "逐位 0→51，夹力归零后全部保持，瓶仍由包底支撑。",
+        "readout": "正式场景末 0.1 s 查 51 位。局部试片另在每齿 0.06 N 见证外载下查 13 位，时钟不能混用。"
+      }
+    ],
+    "calibration": [
+      {
+        "id": "cal-01",
+        "unit": "m, rad",
+        "parameter": "齿距、齿肩倒扣和槽间隙",
+        "prior_source": "显微轮廓、装配间隙及现有 STL。",
+        "response": "首个卡滞齿、进齿先后、过肩姿态与松手保持。",
+        "video_constraint": "常规视频可跟踪拉头位置和开口长度，无法稳定判断亚毫米倒扣。",
+        "additional_test": "直段和 R25 弯段分别做单齿、三齿、13 位试片，保留实齿与削平肩对照。",
+        "reject_if": "网格或边距稍变就改变齿序，依靠重叠或透穿完成进齿，或削平后依旧能承载。"
+      },
+      {
+        "id": "cal-02",
+        "unit": "N/m, N·m/rad, N·s/m",
+        "parameter": "带根横向/转动刚度与耗散",
+        "prior_source": "拆下拉头后，对齿根施加已知横载和扭矩。",
+        "response": "带根位移、自由回复和局部法向错位。",
+        "video_constraint": "通过齿根标点可估变化，但外载未知时不能区分软支承和低拉力。",
+        "additional_test": "独立拉伸织带、扭弯带根。沿不同弧长位置重复，再装回拉头。",
+        "reject_if": "用刚度把齿直接拽进锁位，或更换拉速后同一支承失效。"
+      },
+      {
+        "id": "cal-03",
+        "unit": "1, N/m",
+        "parameter": "导槽摩擦、牵引顺应和手指摩擦",
+        "prior_source": "夹片抽拉、空拉头往复与加载拉合曲线。",
+        "response": "沿轨拉力、速度跌落、指片相对滑移、每个齿距作功。",
+        "video_constraint": "标尺可给位移和停滞时刻。可见的闭链长度不能替代力。",
+        "additional_test": "改变法向夹力、方向、速度和横向预张力，用拉力计、姿态和逐齿近摄同步记录。",
+        "reject_if": "只匹配平均行程，峰力或卡齿位置不符，或指片夹力为零仍有持续牵引。"
+      },
+      {
+        "id": "cal-04",
+        "unit": "N·m, 1, N/m",
+        "parameter": "包边力矩、瓶夹持摩擦和内衬刚度",
+        "prior_source": "空包开合、已知质量悬吊与底部压陷试验。",
+        "response": "开度、掉瓶边界、穿口间隙、底部支承和残余速度。",
+        "video_constraint": "开口轮廓和外露瓶身可见，底部受力与遮挡后的穿透未知。",
+        "additional_test": "分开做开合边、不同瓶重抓放、不同偏置过口和秤盘落底试验。",
+        "reject_if": "瓶未穿口即跳进包内，释放后仍跟手，或支反力无法解释瓶重。"
+      }
+    ],
+    "physics": {
+      "behavior": "夹持摩擦与顺应牵引驱动拉头穿过弯肩。Y 槽必须让两排齿依次分流或汇合，倒扣承担离开拉头后的横向载荷。换抓时包边受到带根反力。瓶在重力下由指腹摩擦提起，经口沿后转由包底支撑。",
+      "proposed_model": "保留三维倒扣、弹性齿根和自由拉头，按几何与载荷识别每个齿位。原演示用对向压缩量和限幅力矩近似抓取，包边为等效转动副，内衬采用简化接触。新台架先把进齿、静态保持和反向解齿分开，整包再接可测量夹具与瓶。",
+      "omissions": "已测试双肩全长开合。核心试验省略完整 FR3、织带连续面、开口与内衬动力学和全程换抓。齿肩细部弹塑性、车缝与纱线损伤需要额外试片。若采用离散啮合状态机，不能据它证明真实倒扣力。"
+    },
+    "acceptance": {
+      "task": "整包按原 18 项验收。两方向带载行程各 >98%，止口误差 ≤1 mm，51→0→51 顺序正确，提耳夹力 >0.08 N，提瓶 >90 mm 且搬运时弱侧 >0.1 N，穿口余量 >0.4 mm。末段瓶底支承在 0.85–1.15 倍自重之间，瓶位、速度、撤手与机器人净空也要通过。",
+      "physics": {
+        "verification": "先验倒扣截面和单齿法向，再做直段、过弯、带载反向与整包。静态重启只验证保持。对每步查深穿透、齿根跳变、接触容量、两侧反力与动量。步长、接触点密度和距离场精度分开变化。",
+        "validation": "同批实齿与削平齿肩的拉合、横向破开及往复力–位移独立确认，再验证放瓶。用同步夹力、角度、齿位、瓶位与秤盘数据。缺实测时只能以原渲染作时序和遮挡外的外观参考。",
+        "uncertainty_quantification": "联合采样齿距误差累积、肩高、槽宽、局部摩擦和带根刚度。按整条拉链统计首次卡滞位置、全行程完成率与最弱齿承载分布，齿位共享制造批次，不能把 51 齿当 51 次独立试验。",
+        "dynamics": "每个齿距对切向拉力积分，核对拉头输入功、齿根储能和摩擦。拉头退出后单独量齿肩抗横拉，不能把尚在压齿的拉头支承算进去。放瓶另查竖直冲量和最终底力。"
+      },
+      "anti_cheat": [
+        {
+          "path": "按拉头弧长直接切换锁定布尔值、焊齿或把视觉齿吸到轨道。",
+          "check": "按实际齿姿重新测搭接。拉头离开后施加同一横载，削平齿肩或取消齿间接触应失去保持。"
+        },
+        {
+          "path": "只用已锁住姿态起算，宣称完成开合。",
+          "check": "初始、进齿、退出、加载、反向和释放分别判分。静态重启严禁计入连续进齿。"
+        },
+        {
+          "path": "夹具离开后瓶仍绑定，或隐藏蒙皮穿插。",
+          "check": "看实际弱侧夹力、瓶的连续穿口路径、落底力和最后运动。独立检查手掌、连杆、手指、瓶与包面。"
+        }
+      ],
+      "calibration": "拉链工程师可检查齿肩几何、横向强度与往复阻力，箱包师可复核支承和工艺。厂家测试方法仅用于设计独立试验。0.06 N 是小试片载荷，不是产品合格拉力。",
+      "mechanisms": {
+        "success": "拉头有序分流或汇合，倒扣独立承载，包边打开后提供真实瓶体通道。",
+        "failure": "槽口卡住、相邻跳齿、织带过紧、削平肩卸载即散、掉瓶或内衬夹瓶都会破坏任务。",
+        "counterfactual": "同一加载姿态撤去齿肩或齿间接触，比较横拉保持。另从全开状态试进齿，不得用第一项的成功抵消第二项失败。"
+      },
+      "rl": {
+        "observation": "腕力、滑块视觉位姿、可见链缝、夹距和瓶位，隐藏啮合真值只供裁判。",
+        "action": "控制沿缝速度、姿态和夹力，检测卡滞时允许小幅回退再对齐。",
+        "reward_constraints": "全过程按开链、夹瓶、放稳和复链分段奖励。跳齿、过力、穿口失败和依赖隐藏锁扣不计成功。",
+        "evaluation": "先和带力阈值退让的轨迹控制器比较。留出肩半径、齿距和横载，报告卡齿恢复率、落瓶失败率和整包成功率。快速近似策略必须回到显式齿模型和实物复核。",
+        "status": "未训练或验证策略"
+      }
+    },
+    "solver_plan": [
+      {
+        "layer": "配置",
+        "target": "倒扣齿网格与 VBD 接触",
+        "change": "先校验装配时全部硬件的正净距及接触双边距。保留非凸肩和真实 Y 槽，分别控制距离场精度、接触减缩和根部顺应。先用单齿、纯滑道、静态重启辨别卡滞和保持缺口。",
+        "regression": "初始无锁时能连续入齿，退出后齿独立承载，反向能完全打开，削平肩对照不保持。"
+      },
+      {
+        "layer": "适配层",
+        "target": "分接触对测力与局部子步",
+        "change": "建立拉头–齿、齿–齿和带根三路力记录。以接近速度和有效间隙触发局部细分，分开统计导槽做功和齿肩承载。缩小问题至首先卡住的几对。",
+        "regression": "在直段及弯肩改变拉速和起始相位，首卡位置、合力与积分功不随无关采样翻转。"
+      },
+      {
+        "layer": "有条件改内核",
+        "target": "非凸刚体窄相与接触求解",
+        "change": "若证实由接触点丢失、法向突变或重复计力引起，按真实表面面积积分带符号间隙，维护稳定的局部接触特征和摩擦历史。对高速越肩加入连续扫掠及拒绝步重试。",
+        "regression": "单齿离散加密时合力收敛、两侧冲量相反，穿过倒扣必须受阻。13 位曲线台架通过后再扩到双肩 51 位与整包。"
+      },
+      {
+        "layer": "适配层",
+        "target": "完整工序与训练近似",
+        "change": "显式验证通过后，用试片标定的力–位移滞回及失效界构建快速模型。内衬、包边、反复换抓与瓶单独校验，保持可随时替换为显式齿。",
+        "regression": "快速模型和显式模型在留出横载、斜拉和卡齿样本中比较失败边界。近似模型不能自证齿形正确。"
+      }
+    ],
+    "channels": [
+      {
+        "key": "slider_m",
+        "label": "拉头弧长",
+        "unit": "m",
+        "instrument": "沿缝标定双目或编码器",
+        "proposed_min_hz": 500,
+        "definition": "按轨道中心线投影并保留方向，正式包与试片各自标定零位。"
+      },
+      {
+        "key": "pull_N",
+        "label": "切向牵引",
+        "unit": "N",
+        "instrument": "带姿态的六维拉力计",
+        "proposed_min_hz": 2000,
+        "definition": "拉片受力投影至局部切线，弧长增大为正，去除被动端部止挡。台架取拉头等效外驱力，与实测比较时须校正拉片本身的惯性。另存总力模与指面法向力。"
+      },
+      {
+        "key": "sites",
+        "label": "实际啮合位数",
+        "unit": "count",
+        "instrument": "齿肩近摄或断层复核",
+        "proposed_min_hz": 500,
+        "definition": "逐齿验证两邻齿肩的搭接，正式包 51 位，局部试片 13 位。不可见部分留缺测。"
+      },
+      {
+        "key": "opening_deg",
+        "label": "包口转角",
+        "unit": "deg",
+        "instrument": "提耳标记与测角",
+        "proposed_min_hz": 240,
+        "definition": "开口边相对包底的等效角度。"
+      },
+      {
+        "key": "vial_bottom_z_m",
+        "label": "瓶底高度",
+        "unit": "m",
+        "instrument": "多视角标志",
+        "proposed_min_hz": 240,
+        "definition": "按瓶姿态恢复瓶底中心，不能只看瓶盖。"
+      },
+      {
+        "key": "floor_N",
+        "label": "包底支承",
+        "unit": "N",
+        "instrument": "独立薄型力台",
+        "proposed_min_hz": 1000,
+        "definition": "扣空包重量，向上为正，与搁架信号分离。"
+      }
+    ],
+    "protocols": [
+      {
+        "id": "01",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/01.json",
+        "sha256": "b2232bc6637ceb92f370488342192d95b55cccf5019f69ecd6a7e81e0befe681"
+      },
+      {
+        "id": "01a",
+        "solver": "SolverVBD + local area adapter",
+        "href": "evidence/protocols/01a.json",
+        "sha256": "1f376ed572c2ad0cda4e0665cba6f46e43382a6b668fdce0d5b99730940bd920"
+      },
+      {
+        "id": "01b",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/01b.json",
+        "sha256": "b9fed76133860b8d3cc18053a8560c52df5410f2ebf64fd08e7cca7b341714d1"
+      },
+      {
+        "id": "01c",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/01c.json",
+        "sha256": "3f9b1799d8d7110db5c08610c04185875116a5f7605fbc2e48516f1c9cbe96a9"
+      },
+      {
+        "id": "01-grid",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/01-grid.json",
+        "sha256": "d3193f391c53abaa9ebf099eed17793bb993736ed652c12561d1776453206894"
+      },
+      {
+        "id": "01-hold",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/01-hold.json",
+        "sha256": "498e61a2b23b425ab62962fbae8ea9aa0771cc4a948c31192d3c108e677ee4a2"
+      },
+      {
+        "id": "01a-capacity",
+        "solver": "SolverVBD + local area adapter",
+        "href": "evidence/protocols/01a-capacity.json",
+        "sha256": "507cd2853327cab6e7898f213a2a1b84b7feb1b1e367859e0056e4046409771d"
+      },
+      {
+        "id": "01a-hold",
+        "solver": "SolverVBD + local area adapter",
+        "href": "evidence/protocols/01a-hold.json",
+        "sha256": "d61f241b49fa233c64a4dc0dcc45a68bac9ca087ad93b82028f9c175525c15f6"
+      },
+      {
+        "id": "01b-area",
+        "solver": "SolverVBD + local area adapter",
+        "href": "evidence/protocols/01b-area.json",
+        "sha256": "068466fe6f755dc4201f5841d3a03bac4121e5d6b3b2c8e6e0c87fce1ed028f2"
+      },
+      {
+        "id": "01c-area",
+        "solver": "SolverVBD + local area adapter",
+        "href": "evidence/protocols/01c-area.json",
+        "sha256": "de660bd8cc181ec6948f6aeaf625a75a888d2add3947b6cc88c8cf6e02db6789"
+      }
+    ],
+    "decision": {
+      "priority": "split_and_integrate",
+      "native": "VBD 能保持已扣的 13 位试片。官方接触未完成双肩开合。",
+      "blocker": "硬齿相交，未接入翻盖、放瓶和换抓。",
+      "witness": "本地改版 51→0→51，半步仍出现约 12% 单齿体积相交。",
+      "first_test": "单齿压入与带载往复拉链"
+    },
+    "status": {
+      "physical_validation": "inconclusive",
+      "rl": "not_tested",
+      "real_samples": 0,
+      "simulation_trials": 75
+    },
+    "video": {
+      "kind": "archived_simulation",
+      "source": "evidence/video/C01.mp4",
+      "sha256": "b5cc2bcd967bc48bcca9649dad0d2aeaed1add854ae2ff203dca3f9182099a94",
+      "duration_s": 20.2,
+      "fps": 24.0,
+      "release_item": 1,
+      "clock": "evidence/video/C01-clock.csv",
+      "thumbnail": "evidence/video/C01.jpg",
+      "clock_scope": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+      "projection_scope": "只比双肩开、关行程的 103 个硬齿中心。回程按起动点平移时钟。拉头、翻盖和放瓶不在此误差内。"
+    },
+    "evidence": [
+      {
+        "id": "mono-inputs",
+        "kind": "simulation_source",
+        "href": "evidence/monolithic/C01.json",
+        "label": "原案例资产清单",
+        "note": "原始仿真文件名与 SHA-256。"
+      },
+      {
+        "id": "mono-task",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/bag-bottle",
+        "label": "原任务与轨迹",
+        "note": "需要原仓库读取权限。"
+      },
+      {
+        "id": "newton-runs",
+        "kind": "simulation_result",
+        "href": "evidence/newton/C01.json",
+        "label": "Newton 逐次试验",
+        "note": "包括反例和重复，按各自局部协议判分。"
+      },
+      {
+        "id": "newton-source",
+        "kind": "code",
+        "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+        "label": "Newton 正式版源代码",
+        "note": "冻结的上游基线。"
+      },
+      {
+        "id": "projection",
+        "kind": "simulation_result",
+        "href": "evidence/projection/C01.json",
+        "label": "逐帧投影数据",
+        "note": "只比双肩开、关行程的 103 个硬齿中心。回程按起动点平移时钟。拉头、翻盖和放瓶不在此误差内。"
+      },
+      {
+        "id": "method-1",
+        "kind": "method_reference",
+        "href": "https://ykkamericas.com/sustainability/governance/product-testing-methods/",
+        "label": "YKK 产品测试方法",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "method-2",
+        "kind": "method_reference",
+        "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+        "label": "Franka Research 3 操作手册，关节扭矩传感器",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "audit-initial",
+        "kind": "simulation_result",
+        "href": "evidence/newton/seating.json",
+        "label": "初态装配",
+        "note": "闭合硬件网格的几何复核。"
+      },
+      {
+        "id": "audit-stock",
+        "kind": "simulation_result",
+        "href": "evidence/newton/hard-zipper-seated--01c-nominal.json",
+        "label": "原生重排",
+        "note": "闭合硬件网格的几何复核。"
+      },
+      {
+        "id": "audit-area",
+        "kind": "simulation_result",
+        "href": "evidence/newton/hard-zipper-seated-area--01c-nominal.json",
+        "label": "面积版",
+        "note": "闭合硬件网格的几何复核。"
+      },
+      {
+        "id": "audit-half",
+        "kind": "simulation_result",
+        "href": "evidence/newton/hard-zipper-seated-area--01c-half.json",
+        "label": "面积版半步",
+        "note": "闭合硬件网格的几何复核。"
+      },
+      {
+        "id": "mj-runs",
+        "kind": "simulation_result",
+        "href": "evidence/mujoco/C01.json",
+        "label": "独立 MuJoCo 运行与对照",
+        "note": "4.0.1 的既有存档，参考 9589fcc。与 Newton 运行分列。"
+      },
+      {
+        "id": "mono-film",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/demos/zipper/bag-bottle.mp4",
+        "label": "成片上游位置",
+        "note": "原仓库需权限。本站提供逐字节相同的成片。"
+      },
+      {
+        "id": "contact-impl",
+        "kind": "code",
+        "href": "runners/newton/bench/area_contact.py",
+        "label": "VBD 接触行适配器",
+        "note": "直接写入面积加权的接触刚度。仅限局部试验。"
+      },
+      {
+        "id": "seating-impl",
+        "kind": "code",
+        "href": "runners/newton/scripts/fit_seam.py",
+        "label": "初始装配拟合",
+        "note": "拟合正净距初态。脚本会重写输入，复跑时直接使用已冻结的 01c。"
+      }
+    ],
+    "engines": [
+      {
+        "id": "monolithic",
+        "engine": "Newton Monolithic",
+        "version": "026f3881",
+        "revision": "026f388102eba1cf5712d1b68f148724f94a9391",
+        "status": "source_task",
+        "components": [
+          "Monolithic"
+        ],
+        "evidence_ids": [
+          "mono-task",
+          "mono-inputs",
+          "mono-film"
+        ],
+        "scope": "原发布工序及其自身的验收口径。",
+        "result": "51 个锁位，双向带载行程各 224.67 mm，包边峰值 19.01°，瓶底力 0.03924 N。",
+        "local_changes": "Newton 的 Monolithic 专用分支。"
+      },
+      {
+        "id": "vbd",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+        "status": "tested_subtask",
+        "components": [
+          "SolverVBD"
+        ],
+        "evidence_ids": [
+          "newton-runs",
+          "newton-source"
+        ],
+        "scope": "13 位弯轨和 103 齿双肩机构，固定包边并限力牵引。",
+        "result": "VBD 能保持已扣的 13 位试片。官方接触未完成双肩开合。",
+        "local_changes": "按装配版本分开统计原初态和重排初态。原生接触在重排后仅 51→45→40，峰值相交 44.07%。"
+      },
+      {
+        "id": "vbd-area",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+        "status": "diagnostic",
+        "components": [
+          "SolverVBD",
+          "AreaSolver"
+        ],
+        "evidence_ids": [
+          "newton-runs",
+          "newton-source",
+          "audit-initial",
+          "audit-stock",
+          "audit-area",
+          "audit-half",
+          "contact-impl",
+          "seating-impl"
+        ],
+        "scope": "双肩 103 齿独立台架。初态重排将 102 对相交降到 0。",
+        "result": "1 和 0.5 ms 下均 51→0→51，但最大相交仍占单齿体积的 13.66% 和 12.23%。拒绝物理通过。",
+        "local_changes": "本地 AreaSolver 以双向三点面积积分覆盖接触行刚度 kᵢ = 0.5 K Aᵢ gᵢ。搜索间隙从 0.12 到 0.20 mm，阻尼从 0.08 到 0 N·s/m。改进不能仅归因于积分。"
+      },
+      {
+        "id": "mujoco",
+        "engine": "MuJoCo",
+        "version": "4.0.1",
+        "revision": null,
+        "status": "tested_task",
+        "components": [
+          "Rigid contact",
+          "friction"
+        ],
+        "evidence_ids": [
+          "mj-runs"
+        ],
+        "scope": "基准用阶段逻辑，另有 contact 与 friction 两种接触拉链和独立试片。",
+        "result": "friction 变体行程 224.67 mm，回锁 51 位。该模型简化齿形，实物拉力待标定。",
+        "local_changes": "用接触和摩擦直接牵引拉片，拉片与拉头固连。"
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "source_id": "MNT-02",
+    "version": "1.0.0",
+    "language": "zh",
+    "batch": "monolithic-nine",
+    "scenario": "cola-pour-bimanual",
+    "title": "双手开盖倒半瓶与复盖",
+    "task": {
+      "description": "左手抓起薄壁瓶并按压再松劲，右手换握两次把盖旋开并带离。左手根据实际出液决定回正时机，让杯内和瓶内各约一半。右手重新对准并拧紧，放回瓶子、两手释放。要求握住、变形、扭矩、流量和落杯量相互一致。",
+      "initial": "瓶立在台面，等效螺旋副处于啮合。初液量 294.351624 mL，原算例 3973 个等质量粒子，间距 4.2 mm。杯中心 x=211 mm，内半径 55 mm。瓶体基座和瓶颈相对瓶架固定，侧壁可变形。",
+      "boundary": "原任务计时 28 s。夹瓶试验在瓶架坐标内固定 96 个颈底边界点，给四指位置及静水压。倒液试验另从静止的开口瓶开始，0.5 s 后按几何过口比例反馈倾倒，最长允许倒液 12 s。另在同轴台架检验啮合期的开合，独立在 0.4 s、0.8 s 短窗检验流固耦合。各段独立起算，不能拼接成整机结果。"
+    },
+    "entities": [
+      {
+        "id": "ent-01",
+        "class": "articulated",
+        "name": "左右 Allegro 灵巧手与腕座",
+        "state": "关节角、角速度、腕姿、指尖中心、夹距与触点。",
+        "standardization": "手为商品件，左右版本与指垫批次待核。",
+        "geometry_evidence": "原案例带手部运动学资产或末端记录，缺现场指垫顺应性和装配误差。",
+        "material_hypothesis": "连杆可视为刚体，接触层按等效软垫拟合。",
+        "unresolved": "指腹形貌、驱动力矩上限、回差和指尖位置偏置。"
+      },
+      {
+        "id": "ent-02",
+        "class": "rigid",
+        "name": "瓶底、颈环和承力骨架",
+        "state": "六维瓶姿、底面高度、液体质量及合质心随出流变化。",
+        "standardization": "通用饮料瓶外形，未给厂家及料号。",
+        "geometry_evidence": "有半径–高度母线和 172 mm 瓶口高度，缺原厂壁厚分布和惯量测量。",
+        "material_hypothesis": "底与颈在局部加厚区先视作刚体。",
+        "unresolved": "瓶底局部柔性、惯量、瓶轴偏心和底面摩擦。"
+      },
+      {
+        "id": "ent-03",
+        "class": "shell_2d",
+        "name": "侧壁薄壳",
+        "state": "336 点、624 片，颈底随载体，记录四指凹陷、回弹、面积、朝向与流固反力。",
+        "standardization": "曲面为演示生成，无模具图。",
+        "geometry_evidence": "有初始网格及边界掩码，缺实测筋条、残余应力和吹塑厚度图。",
+        "material_hypothesis": "按类似 PET 的参数起步，E=1.4 GPa、ν=0.36、厚 0.7 mm 为演示假设。",
+        "unresolved": "取向、屈曲、黏弹恢复、塑性凹陷与密闭气压。"
+      },
+      {
+        "id": "ent-04",
+        "class": "articulated",
+        "name": "瓶盖及等效螺旋副",
+        "state": "跟踪相对角、轴向升程、啮合、自由盖位姿和螺旋反扭矩。",
+        "standardization": "旋盖为标准件类别，参数未对应到具体牙型。",
+        "geometry_evidence": "原模型为旋转–轴移约束，270° 换 4.5 mm 升程，导程 6 mm/转，无真实螺纹图。",
+        "material_hypothesis": "先作硬盖与等效摩擦副。",
+        "unresolved": "防盗环、密封垫、错牙、牙面弹性和脱扣力。"
+      },
+      {
+        "id": "ent-05",
+        "class": "fluid",
+        "name": "瓶内及流出液体",
+        "state": "总质量、速度、自由液面、过口通量、杯中/瓶内/其他三份库存。",
+        "standardization": "演示为单相液体。",
+        "geometry_evidence": "有等质量粒子初态和容器母线，无真实配方或流变数据。",
+        "material_hypothesis": "原参考密度 1030 kg/m³。液体黏度、润湿及表面张力需实测。",
+        "unresolved": "气液置换、间歇咕噜流、气泡、泡沫和液滴破碎。"
+      },
+      {
+        "id": "ent-06",
+        "class": "rigid",
+        "name": "玻璃杯及工作台",
+        "state": "杯口几何、杯内质量、桌面及杯底反力。",
+        "standardization": "透明杯外观示意。",
+        "geometry_evidence": "有演示内腔和杯高，缺计量检定及内壁厚度图。",
+        "material_hypothesis": "硬质杯与台面。",
+        "unresolved": "润湿挂壁、杯口倒角、秤的动态滤波。"
+      }
+    ],
+    "stages": [
+      {
+        "id": "stage-01",
+        "window_s": [
+          0,
+          1.4
+        ],
+        "phase": "左手抓持与抬瓶",
+        "command": "左手四垫接触瓶身下半部并抬离台面。",
+        "interaction_force": "法向夹力、向上摩擦、瓶与液重、台面反力卸载。",
+        "expected_response": "瓶底脱台，无隐藏固定支承。",
+        "readout": "分指记录接触法向力、底面高度、台面载荷和瓶身偏航。"
+      },
+      {
+        "id": "stage-02",
+        "window_s": [
+          1.4,
+          3.68
+        ],
+        "phase": "挤压与回松",
+        "command": "加深压指，随后退回较轻夹持。",
+        "interaction_force": "四指压力与薄壳膜力、弯曲和内部压力平衡。",
+        "expected_response": "各指凹陷增大，再回到轻握附近，无提前漏液。",
+        "readout": "取 1.2–1.4 s、2.1–2.9 s 与 3.66–4.4 s 的四路凹陷及法向力中位数。"
+      },
+      {
+        "id": "stage-03",
+        "window_s": [
+          3.68,
+          8.56
+        ],
+        "phase": "右手换握旋开",
+        "command": "右手夹盖，分段施加相对旋转，换握时卸载。",
+        "interaction_force": "右手扭矩受指垫法向与摩擦预算约束，螺纹对盖和颈施加等反向扭矩，左手抗扭。",
+        "expected_response": "相对转角达到约 270°，升程约 4.5 mm，瓶底仍离桌。",
+        "readout": "查相对转角–升程而非世界角。螺纹反扭矩绝对值 >0.015 N·m 的区间量左手反向比例。"
+      },
+      {
+        "id": "stage-04",
+        "window_s": [
+          8.56,
+          10.76
+        ],
+        "phase": "脱盖并移瓶到杯前",
+        "command": "盖到行程端后向上取走，右手持盖避开瓶口，左手将瓶移向杯。",
+        "interaction_force": "右手指摩擦托住自由盖，螺纹扭矩退出，左手承担瓶液重量。",
+        "expected_response": "盖真正脱离且与瓶颈保持空间间隙。",
+        "readout": "查自由盖三指接触、盖位姿、瓶口与右手的最近距离。"
+      },
+      {
+        "id": "stage-05",
+        "window_s": [
+          10.76,
+          18.36
+        ],
+        "phase": "倾倒和提前回正",
+        "command": "倾角渐增。按累计过口与估计尾流触发回正，不能使用固定的原视频结束时间。",
+        "interaction_force": "液重、壁面冲量、自由面流动、液柱对杯的冲击与腕部反力矩。",
+        "expected_response": "过口量与入杯量具有时延，尾流停止后盘点。",
+        "readout": "逐粒子跟踪移动瓶口穿越与最终几何归属。真实试验用瓶、杯、接液盘三路称重并做延迟校准。"
+      },
+      {
+        "id": "stage-06",
+        "window_s": [
+          18.36,
+          25.4
+        ],
+        "phase": "回位、对准和旋紧",
+        "command": "左手回位，右手在脱离态找正，满足几何条件再反向换握旋合。",
+        "interaction_force": "轴向预压、旋入阻力、止端扭矩与左手反扭矩。",
+        "expected_response": "无自由盖瞬移、隔空吸合或无接触复位。",
+        "readout": "量同轴偏差、倾角、螺旋导程、反向扭矩与盖座高度。故意偏置时必须拒绝重入。"
+      },
+      {
+        "id": "stage-07",
+        "window_s": [
+          25.4,
+          28.0
+        ],
+        "phase": "释放与盘点",
+        "command": "先松盖，再放瓶和撤手。",
+        "interaction_force": "台面重新受载，手指反力趋零，液面衰减。",
+        "expected_response": "盖回座，瓶直立，三份终态液量闭合。",
+        "readout": "单独核算仍在空中的、挂壁的和落在杯外的物质，不能命中触发阈值后删掉余滴。"
+      }
+    ],
+    "calibration": [
+      {
+        "id": "cal-01",
+        "unit": "m, N/m, N·m",
+        "parameter": "壁厚、膜刚度、弯曲和指面法向顺应",
+        "prior_source": "先扫描壁厚，再做空瓶多点压入和卸载。",
+        "response": "四路凹陷、法向力、回复时间和加载回线。",
+        "video_constraint": "轮廓、近景和标点可给形变，E 与接触刚度能产生近似相同凹陷。",
+        "additional_test": "带力计的压头做多位置、多深度、两速度和保压，比较空瓶与已知液位。",
+        "reject_if": "只拟合凹陷就给出唯一模量，或同一形变对应的力与传感器不符。"
+      },
+      {
+        "id": "cal-02",
+        "unit": "m/rev, N·m, 1",
+        "parameter": "导程、静启扭矩、旋转阻力和指面摩擦",
+        "prior_source": "瓶盖相位标记、启闭扭矩台和指垫抽拉。",
+        "response": "相对角与升程、换握暂停、开启峰及回座峰。",
+        "video_constraint": "瓶颈与盖都做标记才可量相对转角，手部遮挡时不能读牙面载荷。",
+        "additional_test": "固定瓶做双向扭矩–角度，再解放瓶体测左右手反扭矩。做浅压、偏心和低夹力失败件。",
+        "reject_if": "左手不抗扭仍自动旋开，或相位/偏心不合仍能重入。"
+      },
+      {
+        "id": "cal-03",
+        "unit": "kg, kg/m³, Pa·s",
+        "parameter": "初始质量、密度、等效流动参数与挂壁损失",
+        "prior_source": "称量空瓶、满瓶和量杯。物性需独立量测。",
+        "response": "不同倾角、液位下的开始出液时刻、流量曲线、入杯量和余滴。",
+        "video_constraint": "有标尺和容器内形才可估液面体积。单一液柱图像不能给出速度分布或质量。",
+        "additional_test": "先静置核查支反力和液面，再做恒角平台与两档倾速。改变接杯偏移，单独测洒出。",
+        "reject_if": "液面大幅塌陷，液体未从瓶口出来就进杯，靠位置回填止漏，或只在一种分辨率下流量合理。"
+      },
+      {
+        "id": "cal-04",
+        "unit": "s, N·s",
+        "parameter": "反馈提前量、液体反力与控制延迟",
+        "prior_source": "同步瓶口、秤和手腕六维力，时间偏置单独校准。",
+        "response": "回正触发、余流、手腕转矩和挤压时的压力变化。",
+        "video_constraint": "视频可估起止相位和倾角。回正时刻相同无法证明控制器使用反馈。",
+        "additional_test": "改变初始液量、瓶口半径和接杯位置做留出测试。切断液体回写，比较壳响应和总动量。",
+        "reject_if": "从已知片长查表停流，把体积恢复时间当物理黏度，或仅有数组回写相等却无动量闭合。"
+      }
+    ],
+    "physics": {
+      "behavior": "手指夹紧产生局部壳屈曲与压痕，内部压力反馈分摊夹力。旋盖时右手扭矩经螺旋副传给悬空瓶，左手以摩擦抗扭。倾倒时重力、惯性、壁面反力与液面共同决定流量和在途液量。回正后仍有余滴。",
+      "proposed_model": "保留三类可单测模块。VBD 薄壳处理局部夹压，等效螺旋副处理双向扭矩、脱离和重入，ImplicitMPM 处理移动容器内的液体。完整集成需让液体冲量回写到相同壁面及自由瓶架，同时避免重复计算液重。原演示是 Monolithic 壳加外部 Warp PBF 和等效抓取/旋盖逻辑。",
+      "omissions": "静水压不是运动流体，刚壁倒液没有指压改变容积或悬空抓持。参考片液面经重建，不能由液柱外观测量质量。首轮不解封盖气压、碳酸泡沫、防盗环断裂、真实错牙和残余凹陷。"
+    },
+    "acceptance": {
+      "task": "完整工序按原 29 项核验。抓持、悬空抗扭、换握、相对升程、脱盖隔离、回正和复盖均须发生。杯内与瓶内各为初量 48%–52%，其余 <1%，不得提前漏液。手与桌杯、异物、双手之间的净距和释放另查。",
+      "physics": {
+        "verification": "分级查空瓶受压、静水柱重量、单相体积与液面、刚瓶倾倒、运动壳双向交换、螺旋功和完整工序。逐步比较出入库存、冲量对、接触投影、有限性、边界误差与网格/粒子同步加密。刚壁台架通过不放行全系统。",
+        "validation": "同一实物做称重、扭矩、四路夹力和液面同步试验。留出初始液位、倾速和握持强度，核对开始过口、秤曲线、余流及复盖。无实拍时只按相位、轮廓和原仿真量比对。",
+        "uncertainty_quantification": "分别建物理不确定度与数值敏感性。前者含初液量、口径、润湿、夹力与传感延迟，后者含粒距、体素、壁厚代理、恢复时间和耦合滞后。对三份质量比联合采样，报告同时达窗概率和超倒尾部风险。",
+        "dynamics": "验证两手相反的扭矩、轴向导程和盖脱离后的零螺纹力。对液体核算外部重力和壁面冲量与动量差，对壳体检查同一冲量反向施加。静水压和动态液体反力不能重复加载，单独列修正与夹持支承。"
+      },
+      "anti_cheat": [
+        {
+          "path": "用原录制触发时刻或目标比例直接分配粒子。",
+          "check": "改变液位与速度，要求触发来自实时过口测量。用世界坐标独立重建三份库存，不读取区域标签给成功分。"
+        },
+        {
+          "path": "删掉洒出粒子、直接拉回瓶内、用液面网格挡住穿壁。",
+          "check": "查逐粒子身份、移动瓶口交点、位置修正量、终态质量和冲量闭合。偏杯对照即使出了半瓶也必须失败。"
+        },
+        {
+          "path": "盖固定在手里，靠隐藏支架抗扭或按时间吸回螺纹。",
+          "check": "自由盖持有要有真实力。查瓶底净距及台面反力、右手卸载换握、相对角、螺旋反扭矩，偏心重入应失败。"
+        }
+      ],
+      "calibration": "包装工程师可用匹配的盖扭矩试验核对启闭曲线，计量人员可用称重法核查液量。原始演示 49.53% 和峰值扭矩只作实现对照，无法代替特定瓶盖与饮料的实测。",
+      "mechanisms": {
+        "success": "夹持足以承重抗扭，螺旋副按相对角释放。液量反馈提前回正，让在途液体进入杯中。重入对准后才可复盖。",
+        "failure": "夹力不足时瓶随盖转，过紧会使壁屈曲。液面塌陷、回正过晚、接杯偏置或错牙分别导致欠倒、洒出或复盖失败。",
+        "counterfactual": "去掉额外挤压、移开接杯、禁止倾倒、去除液体反馈或减少左手抗扭，针对各子机理做负对照。"
+      },
+      "rl": {
+        "observation": "两手触觉、瓶盖相对姿态、液面/杯秤和可用腕力，不给将来余滴或粒子真值。",
+        "action": "双手夹持、换握、倾角速度、提前回正与重入动作。",
+        "reward_constraints": "奖励有效开盖、净入杯量与复盖。过挤、早漏、手部互穿和杯外损失独立惩罚。不得把到达固定时间当成功。",
+        "evaluation": "对比固定倾倒时长、流量反馈控制器和分阶段策略。留出瓶口、液量、湿滑和延迟。先过守恒与留出流量，再检验低成本模型训练策略在双向模型和实机的迁移。",
+        "status": "未训练或验证策略"
+      }
+    },
+    "solver_plan": [
+      {
+        "layer": "适配层",
+        "target": "瓶架、手指和等效螺旋副",
+        "change": "设置啮合、脱离、重入三个物理状态。啮合时 z=z₀+Lθ/(2π)，把轴向载荷经 L/(2π) 换成广义力矩，计算相对惯量、摩擦与端止挡。盖/瓶受力成对输出，脱离时保留速度连续。",
+        "regression": "空载导程、反向启闭、限力打滑、悬空抗扭、偏心拒入和释放重力均要测。无需首先建全牙接触。"
+      },
+      {
+        "layer": "配置",
+        "target": "SolverImplicitMPM 与 VBD 独立试片",
+        "change": "先验静置液面、重量和自由出流。固定内腔，分别改外壁数值厚度、粒距、体素、迭代与恢复参数。控制器只读当下过口率并单独追踪落杯量。",
+        "regression": "无倾倒、偏杯、底部开孔都应被正确判别。同步细化粒子和网格，比较流量时序与最终库存。"
+      },
+      {
+        "layer": "适配层",
+        "target": "实验性 SolverCoupledProxy 与界面审计",
+        "change": "先复用官方 VBD–MPM 代理耦合。由一致的壁面位置和速度送入流体，接触冲量按实际权重回写壳体和固定颈底支承。记录同一时间步的角动量及一拍滞后，必要时子循环。",
+        "regression": "静止封液、运动壁和挤压放松分别验证。禁用回写时运动差异可见，开启后净冲量误差和穿壁都须收敛。"
+      },
+      {
+        "layer": "有条件改内核",
+        "target": "双面薄壁表示和耦合时间积分",
+        "change": "若现有代理在薄壁与窄颈漏液，补有向双面三角形边界、孔口守恒通量和壁面冲量映射。先复用原生同窗迭代和松弛，若实测仍有界面滞后或能量增益，再补完整状态回滚、界面功与迭代拒绝。",
+        "regression": "网格与时间细化时质量、流量、压力反馈和界面功稳定，落杯结果不能依赖投影回填。"
+      }
+    ],
+    "channels": [
+      {
+        "key": "dent_m",
+        "label": "指垫局部凹陷",
+        "unit": "m",
+        "instrument": "四路同步位移或多视角",
+        "proposed_min_hz": 400,
+        "definition": "相对于未加载瓶架坐标测径向压痕。四指独立保存，接口样表可按指复制。"
+      },
+      {
+        "key": "pad_N",
+        "label": "指垫法向力",
+        "unit": "N",
+        "instrument": "四路指尖测力",
+        "proposed_min_hz": 1000,
+        "definition": "压缩为正，逐指报告，与同指凹陷配对。"
+      },
+      {
+        "key": "pad_radial_N",
+        "label": "指垫径向载荷",
+        "unit": "N",
+        "instrument": "四路指面矢量力计与瓶架标记",
+        "proposed_min_hz": 1000,
+        "definition": "指垫所受合力投影到从瓶轴指向球心的水平径向，向外为正。与合力模、各接触点局部法向力之和分开。"
+      },
+      {
+        "key": "wall_max_m",
+        "label": "壳体最大位移",
+        "unit": "m",
+        "instrument": "同步多视角散斑跟踪",
+        "proposed_min_hz": 400,
+        "definition": "同一瓶架系，排除固定边界，取相对未变形状态的三维位移最大值。固定位置的单探头不足以替代。"
+      },
+      {
+        "key": "liquid_support_N",
+        "label": "液体所受竖直壁力",
+        "unit": "N",
+        "instrument": "容器六维力台与空瓶配对试验",
+        "proposed_min_hz": 1000,
+        "definition": "壁面对液体施力，向上为正。扣空瓶惯性与夹具竖向分力，动壁需做修正。台架采用流体侧冲量除步长。"
+      },
+      {
+        "key": "cap_deg",
+        "label": "瓶盖相对转角",
+        "unit": "deg",
+        "instrument": "盖、颈相位标记或编码器",
+        "proposed_min_hz": 240,
+        "definition": "盖绕瓶轴相对瓶颈的累计角，开启为正。"
+      },
+      {
+        "key": "cap_lift_m",
+        "label": "瓶盖升程",
+        "unit": "m",
+        "instrument": "轴向编码器或双视角",
+        "proposed_min_hz": 240,
+        "definition": "啮合态下相对瓶颈沿瓶轴测量。"
+      },
+      {
+        "key": "thread_Nm",
+        "label": "螺旋反扭矩",
+        "unit": "N·m",
+        "instrument": "盖扭矩计与瓶架反力计",
+        "proposed_min_hz": 2000,
+        "definition": "沿瓶轴，约定开盖时盖作用于瓶为正。"
+      },
+      {
+        "key": "tilt_deg",
+        "label": "瓶体倾角",
+        "unit": "deg",
+        "instrument": "姿态标记或 IMU",
+        "proposed_min_hz": 240,
+        "definition": "瓶轴与铅垂正向夹角。"
+      },
+      {
+        "key": "cup_fraction",
+        "label": "杯内累计质量比",
+        "unit": "1",
+        "instrument": "经动态校验的杯秤",
+        "proposed_min_hz": 100,
+        "definition": "杯内净质量除初始液体质量，冲击时另存原始载荷。"
+      },
+      {
+        "key": "retained_fraction",
+        "label": "瓶内剩余质量比",
+        "unit": "1",
+        "instrument": "瓶秤及回正停稳复称",
+        "proposed_min_hz": 100,
+        "definition": "静态复称优先。运动段由传感器融合估计时标出质量不确定度。"
+      },
+      {
+        "key": "spill_fraction",
+        "label": "杯外损失质量比",
+        "unit": "1",
+        "instrument": "接液盘与终态复称",
+        "proposed_min_hz": 100,
+        "definition": "可区分飞行、挂壁和落盘时分别记录，终态再做总量核对。"
+      }
+    ],
+    "protocols": [
+      {
+        "id": "02",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/02.json",
+        "sha256": "4c0696a9b4ea713b2f027ebe02dc2ec6db09762c500404c7e2ee49fb0bedbe72"
+      },
+      {
+        "id": "02c",
+        "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+        "href": "evidence/protocols/02c.json",
+        "sha256": "ef752aeb0dfca1884a6d362a252318739bb874bac0886b38adf6ecd31d867e77"
+      },
+      {
+        "id": "02d",
+        "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+        "href": "evidence/protocols/02d.json",
+        "sha256": "c7b69fb1e5f9af384d71870300b45898fb909db63d5befc6c11232896df95751"
+      },
+      {
+        "id": "02e",
+        "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+        "href": "evidence/protocols/02e.json",
+        "sha256": "aed4d473f63c144fc5adb4bcceec9999e5ddf563c3d6a09b154e88ee5e9580ad"
+      },
+      {
+        "id": "02r",
+        "solver": "SolverImplicitMPM",
+        "href": "evidence/protocols/02r.json",
+        "sha256": "41797e419006626dfe683cc4a6a55aee7eea2d807d1f733dabf97c5e6a28fa3f"
+      },
+      {
+        "id": "02s",
+        "solver": "SolverMuJoCo CPU",
+        "href": "evidence/protocols/02s.json",
+        "sha256": "3b7ab05a87860eb2ec9b192598fdb029c6bd2aa019bb0450b7c16cf1a963189b"
+      },
+      {
+        "id": "02w",
+        "solver": "SolverImplicitMPM",
+        "href": "evidence/protocols/02w.json",
+        "sha256": "0dbc965e3598c892d9ced83850073a0e8e31f3398889017fac86c40db2f929ea"
+      },
+      {
+        "id": "02d-mass",
+        "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+        "href": "evidence/protocols/02d-mass.json",
+        "sha256": "a37c632deb55f63284a38af599805afcf8d7e91c828120dfa1d77a31d377e234"
+      },
+      {
+        "id": "02s-grid",
+        "solver": "SolverMuJoCo CPU",
+        "href": "evidence/protocols/02s-grid.json",
+        "sha256": "12fb84b88b4b1c96ca14d2b90f6b07e2fd37593dbeac713636a49bddef8f6d07"
+      },
+      {
+        "id": "02s-stop",
+        "solver": "SolverMuJoCo CPU",
+        "href": "evidence/protocols/02s-stop.json",
+        "sha256": "cfdd8fd9d2fe013718d26d3eac2e301fd396a9c59cc9ecb47cee70993f31ef31"
+      },
+      {
+        "id": "02w-pack",
+        "solver": "SolverImplicitMPM",
+        "href": "evidence/protocols/02w-pack.json",
+        "sha256": "393f975520b9c26ba7214982005e586c55fdb1f0fc278ea0296d079c4eee28e0"
+      },
+      {
+        "id": "02w-pour",
+        "solver": "SolverImplicitMPM",
+        "href": "evidence/protocols/02w-pour.json",
+        "sha256": "02e10c8cfdec796ff5bc655e077f8ba08eac00435e4d3ba6e05a535e171f8669"
+      }
+    ],
+    "decision": {
+      "priority": "split_and_integrate",
+      "native": "VBD 可压壳，MuJoCo 可验证啮合，MPM 在规定刚瓶轨迹下能倒约一半。",
+      "blocker": "盖脱离重入、换握和可变形带液倾倒尚未联调。",
+      "witness": "静置与两侧各压 1 N，半步后分别有 15 和 18 粒径向越界。",
+      "first_test": "空瓶与定量加液的同步压入"
+    },
+    "status": {
+      "physical_validation": "inconclusive",
+      "rl": "not_tested",
+      "real_samples": 0,
+      "simulation_trials": 201
+    },
+    "video": {
+      "kind": "archived_simulation",
+      "source": "evidence/video/C02.mp4",
+      "sha256": "1cc8ccc92725ca464c6bb14b1b36a448f6ea7cf50616a2f85c9ea74d84b898e8",
+      "duration_s": 28.04,
+      "fps": 25.0,
+      "release_item": 2,
+      "clock": "evidence/video/C02-clock.csv",
+      "thumbnail": "evidence/video/C02.jpg",
+      "clock_scope": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+      "projection_scope": "原片 1.32 至 3.68 s 挤压近景中的活动瓶壁节点。两组共用原瓶体变换，只检验局部变形。"
+    },
+    "evidence": [
+      {
+        "id": "mono-inputs",
+        "kind": "simulation_source",
+        "href": "evidence/monolithic/C02.json",
+        "label": "原案例资产清单",
+        "note": "原始仿真文件名与 SHA-256。"
+      },
+      {
+        "id": "mono-task",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/cola-pour-bimanual",
+        "label": "原任务与轨迹",
+        "note": "需要原仓库读取权限。"
+      },
+      {
+        "id": "newton-runs",
+        "kind": "simulation_result",
+        "href": "evidence/newton/C02.json",
+        "label": "Newton 逐次试验",
+        "note": "包括反例和重复，按各自局部协议判分。"
+      },
+      {
+        "id": "newton-source",
+        "kind": "code",
+        "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+        "label": "Newton 正式版源代码",
+        "note": "冻结的上游基线。"
+      },
+      {
+        "id": "projection",
+        "kind": "simulation_result",
+        "href": "evidence/projection/C02.json",
+        "label": "逐帧投影数据",
+        "note": "原片 1.32 至 3.68 s 挤压近景中的活动瓶壁节点。两组共用原瓶体变换，只检验局部变形。"
+      },
+      {
+        "id": "method-1",
+        "kind": "method_reference",
+        "href": "https://store.astm.org/d2063_d2063m-24.html",
+        "label": "ASTM D2063/D2063M-24",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "method-2",
+        "kind": "method_reference",
+        "href": "https://doi.org/10.6028/NIST.IR.7383-2019",
+        "label": "NISTIR 7383，2019 年版",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "coupling",
+        "kind": "simulation_result",
+        "href": "evidence/newton/coupling-diagnostics.csv",
+        "label": "额外 52 次耦合诊断",
+        "note": "独立于 597 次正式版统计。"
+      },
+      {
+        "id": "hydrostatic",
+        "kind": "simulation_result",
+        "href": "evidence/newton/hydrostatic.csv",
+        "label": "静水载荷复核",
+        "note": "解析对照，无实物数据。"
+      },
+      {
+        "id": "mj-runs",
+        "kind": "simulation_result",
+        "href": "evidence/mujoco/C02.json",
+        "label": "独立 MuJoCo 运行与对照",
+        "note": "4.0.1 的既有存档，参考 9589fcc。与 Newton 运行分列。"
+      },
+      {
+        "id": "mono-film",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/demos/pour/cola-pour-glass.mp4",
+        "label": "成片上游位置",
+        "note": "原仓库需权限。本站提供逐字节相同的成片。"
+      }
+    ],
+    "engines": [
+      {
+        "id": "monolithic",
+        "engine": "Newton Monolithic",
+        "version": "026f3881",
+        "revision": "026f388102eba1cf5712d1b68f148724f94a9391",
+        "status": "source_task",
+        "components": [
+          "Monolithic",
+          "Warp PBF"
+        ],
+        "evidence_ids": [
+          "mono-task",
+          "mono-inputs",
+          "mono-film"
+        ],
+        "scope": "原发布工序及其自身的验收口径。",
+        "result": "3,973 粒中 1,968 粒入杯，2,005 粒留瓶，入杯 145.81 mL（49.53%），无外溢。",
+        "local_changes": "Newton 的 Monolithic 专用分支。 另接 Warp PBF。"
+      },
+      {
+        "id": "vbd",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+        "status": "tested_subtask",
+        "components": [
+          "SolverVBD"
+        ],
+        "evidence_ids": [
+          "newton-runs",
+          "newton-source"
+        ],
+        "scope": "四指压入薄壁瓶，336 点、624 面，带静水压对照。",
+        "result": "压入深度可比，四路反力偏高。",
+        "local_changes": "四路凹陷与径向载荷分开采集。接触刚度加倍与模量减半两组压痕差仅 0.00143 mm，力却相差近两倍。"
+      },
+      {
+        "id": "screw",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+        "status": "tested_subtask",
+        "components": [
+          "SolverMuJoCo CPU",
+          "mujoco-core 4.1.0"
+        ],
+        "evidence_ids": [
+          "newton-runs",
+          "newton-source"
+        ],
+        "scope": "89 次啮合期同轴旋盖试验，未覆盖自由脱盖和重入。",
+        "result": "相对开启 270.06°、升程约 4.490 mm。去掉左手抗扭后相对角近零。",
+        "local_changes": "三自由度、标量关节等式及有限止挡。"
+      },
+      {
+        "id": "mpm",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+        "status": "tested_subtask",
+        "components": [
+          "SolverImplicitMPM"
+        ],
+        "evidence_ids": [
+          "newton-runs",
+          "newton-source"
+        ],
+        "scope": "47 次静液和刚壁倒液试验。",
+        "result": "14 s 窗中体积恢复时间为 0.025 s 和关闭恢复时入杯 50.14% 和 50.06%，触发回正却差约 3 s。",
+        "local_changes": "按过口通量反馈，另行按空间归属盘点。"
+      },
+      {
+        "id": "coupled",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+        "status": "diagnostic",
+        "components": [
+          "SolverCoupledProxy",
+          "SolverVBD",
+          "SolverImplicitMPM"
+        ],
+        "evidence_ids": [
+          "newton-runs",
+          "newton-source",
+          "coupling",
+          "hydrostatic"
+        ],
+        "scope": "54 次实验性动壁耦合试验。",
+        "result": "0.8 s 窗和 1.25 ms 步长，静置和双侧各压 1 N 出现 15 和 18 粒径向越界。",
+        "local_changes": "另做定位与体素筛选诊断。0.625 ms 只筛定位时无越界，静水分区力仍差 23.50%。"
+      },
+      {
+        "id": "mujoco",
+        "engine": "MuJoCo",
+        "version": "4.0.1",
+        "revision": null,
+        "status": "tested_task",
+        "components": [
+          "MuJoCo CPU",
+          "Warp PBF"
+        ],
+        "evidence_ids": [
+          "mj-runs"
+        ],
+        "scope": "等效抓持与旋盖，Warp 独立计算液体。",
+        "result": "1,977 / 3,973 粒入杯（146.47 mL），称重增量仅 0.668 N，理论 2.974 N。",
+        "local_changes": "手部理想约束和外部粒子回写。关闭指垫仍可抬瓶开盖。"
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "source_id": "MNT-03",
+    "version": "1.0.0",
+    "language": "zh",
+    "batch": "monolithic-nine",
+    "scenario": "gantry-service-loop",
+    "title": "滑台随行电缆",
+    "task": {
+      "description": "让滑台带着一根两端已夹紧、预弯成 U 形的随行电缆完成一次 580 mm 往返。电缆应随动展开、回程复位，全程不刮台面。要检查换向时的最低点和余振，不能只看终态。",
+      "initial": "两条 245 mm 直段接 R190 mm 半圆，顶端 z=720 mm，平面 y=−90 mm，初速为零。全长按弧长约 1.087 m。起始形状作为预弯参考形状，前 0.6 s 在重力下沉降。",
+      "boundary": "左端固定，右端只作 X 向平移，端部方向和扭角夹紧。基准各锁住约 30.19 mm。自由段承受重力，台面仅作几何净距基准。若可能碰台，需要启用真实碰撞。"
+    },
+    "entities": [
+      {
+        "id": "ent-01",
+        "class": "articulated",
+        "name": "滑台、导轨与固定端座",
+        "state": "滑台位移 x、速度、加速度和两端夹持姿态。用一个移动副表示导轨。",
+        "standardization": "直线模组可采购，具体型号未知。",
+        "geometry_evidence": "给出解析运动律和起点，缺实体导轨、编码器和端座图。",
+        "material_hypothesis": "金属底座可视为刚体。",
+        "unresolved": "背隙、跟踪误差、轴向驱动力和夹具刚度。"
+      },
+      {
+        "id": "ent-02",
+        "class": "deformable_1d",
+        "name": "预弯护套电缆",
+        "state": "中心线、局部材料标架、轴向应变、曲率与扭角。直径 18 mm。",
+        "standardization": "只知截面尺寸，未给电缆料号。",
+        "geometry_evidence": "run.py 给出弧线、36 段基准和夹点。无导体绞合截面图。",
+        "material_hypothesis": "可猜测多芯线束及聚合物护套。用 0.16 kg/m、EA=1200 N、EI=0.006 N·m²、GJ=0.003 N·m² 作演示先验。",
+        "unresolved": "预弯记忆、剪切柔度、弯扭耦合与循环滞回。"
+      },
+      {
+        "id": "ent-03",
+        "class": "rigid",
+        "name": "台面与边缘障碍物",
+        "state": "基准面 z=45 mm，记录上下表面法向与安全间隙。",
+        "standardization": "演示几何。",
+        "geometry_evidence": "有高度和渲染尺寸，无现场障碍物测绘。",
+        "material_hypothesis": "刚性台面，净空工况对材料不敏感。",
+        "unresolved": "现场凸起、槽轨及相机外参。"
+      }
+    ],
+    "stages": [
+      {
+        "id": "stage-01",
+        "window_s": [
+          0,
+          0.6
+        ],
+        "phase": "静置下垂",
+        "command": "两端不动，释放自由段。",
+        "interaction_force": "分布自重沿 −Z，端座提供剪力和夹持弯矩。",
+        "expected_response": "形成重力预载，记录首次下冲。",
+        "readout": "逐步记录外表面最低点。端座六维传感器应能闭合重量与惯性收支。"
+      },
+      {
+        "id": "stage-02",
+        "window_s": [
+          0.6,
+          2.65
+        ],
+        "phase": "向右展开",
+        "command": "五次平滑曲线平移 580 mm，保持夹端方向。",
+        "interaction_force": "驱动在 X 向做功，端部传递轴力、剪力和弯矩。",
+        "expected_response": "U 底抬升，弧长和局部接缝受限。",
+        "readout": "编码器与全长标志点同步。无端座反力记录时，不能从轨迹宣称驱动负载。"
+      },
+      {
+        "id": "stage-03",
+        "window_s": [
+          2.65,
+          3.25
+        ],
+        "phase": "远端停顿",
+        "command": "停在最大行程。",
+        "interaction_force": "端部静力平衡叠加未消退的弹性振动。",
+        "expected_response": "比较最低点时刻、二次峰和稳定偏移。",
+        "readout": "同时测位移包络和端座力峰值。"
+      },
+      {
+        "id": "stage-04",
+        "window_s": [
+          3.25,
+          5.3
+        ],
+        "phase": "回程",
+        "command": "按同一时间尺度反向收回。",
+        "interaction_force": "驱动力方向变化，弹性回复与惯性叠加。",
+        "expected_response": "依次检查下冲、曲率半径及局部过伸。",
+        "readout": "在相同滑台坐标比较去程和回程的高度与力。"
+      },
+      {
+        "id": "stage-05",
+        "window_s": [
+          5.3,
+          6.0
+        ],
+        "phase": "回零后保持",
+        "command": "端点停止驱动，继续采样。",
+        "interaction_force": "夹持端反力与重力平衡，剩余振动衰减。",
+        "expected_response": "检查残振和静态复位误差。",
+        "readout": "用 5.5–6 s 峰峰值和 5.8–6 s 相对初始稳定段的偏移，区别瞬态与永久变形。"
+      }
+    ],
+    "calibration": [
+      {
+        "id": "cal-01",
+        "unit": "kg/m, 1/m",
+        "parameter": "线密度与参考曲率",
+        "prior_source": "称长称重和卸载后的中心线。原值是演示先验。",
+        "response": "初始下垂、离台最小值和回零形状。",
+        "video_constraint": "经标尺校正的侧视可提取面内曲线，不能给出质量或残余弯矩。",
+        "additional_test": "分离夹具称重，松夹拍自由形状。交换安装方向并复测。",
+        "reject_if": "不同时长静置出现持久漂移，或初始预弯随装配改变却仍强制一套参考曲率。"
+      },
+      {
+        "id": "cal-02",
+        "unit": "N·m², N·m/rad",
+        "parameter": "等效 EI 与夹持角刚度",
+        "prior_source": "弯曲力矩–曲率试验与端座转角标记。",
+        "response": "多跨长下垂、弯曲区宽度和驱动力。",
+        "video_constraint": "若只有重力下的轮廓，弯曲主导时主要约束 EI/线密度。",
+        "additional_test": "相同弯矩换两种自由长度，再做端座局部微转。记录全程加载与卸载。",
+        "reject_if": "刚度只在一个跨长成立，夹端旋转被误当杆弯曲，或 EI 与线密度同时任意缩放仍拟合。"
+      },
+      {
+        "id": "cal-03",
+        "unit": "N, N, N·m²",
+        "parameter": "EA、kGA 与 GJ",
+        "prior_source": "轴拉、横剪与扭转台架，kGA=EA 仅为初猜。",
+        "response": "局部轴伸、端力与材料条纹转角。",
+        "video_constraint": "面内视频基本不约束扭转，曲线长度变化易被透视污染。",
+        "additional_test": "做短标距拉伸和扭矩–转角试验，布置不对称色带及第二视角。",
+        "reject_if": "把连续节点位移当扭转，或用提高 EA 掩盖接缝求解误差。"
+      },
+      {
+        "id": "cal-04",
+        "unit": "s⁻¹, N/m",
+        "parameter": "弯曲耗散与底座柔顺",
+        "prior_source": "多速度衰减包络和端力相位。",
+        "response": "停止后的模态频率、振幅衰减、反向回线。",
+        "video_constraint": "足够高帧率可约束低阶频率及衰减，24 fps 未必捕获短暂撞击。",
+        "additional_test": "两档速度和一次小幅释放，另留一次偏载往返做盲测。",
+        "reject_if": "减小时间步后拟合阻尼显著变化，或峰值合理而相位及回零漂移超量测误差。"
+      }
+    ],
+    "physics": {
+      "behavior": "重力使预弯段下沉，移动夹端改变两腿间距和弯曲能。换向时惯性、弯曲、剪切、轴伸和阻尼决定最低点滞后与残振。",
+      "proposed_model": "用 Newton Rod 的胶囊段和弹性 ROD 关节描述中心线与截面，保留参考曲率。用实测位姿回放边界，另用带传感器的柔性端座测试反力。自由段不写位置。",
+      "omissions": "首轮不解绞合芯线间摩擦、塑性、热漂移、护套磨损或弯曲寿命。只量几何净空，不外推到碰撞。单根往返也不能推出拖链额定寿命。"
+    },
+    "acceptance": {
+      "task": "基准行程 0.58 m，端点误差和行程误差各不超过 10 µm，最低点起伏 >80 mm，全程净空 >0 且重建轴向应变 <2%。这是原脚本的数值任务门槛，实机精度另按标定误差和现场安全净空制定。",
+      "physics": {
+        "verification": "用直杆静拉 ΔL=FL/EA 和小挠度悬臂试验验证量纲。对往返工况，固定夹长再做网格加密，同时检查端点、接缝跳量、重建应变和子步极值。帧间误差单列。",
+        "validation": "同一相机和驱动时钟下比较留出速度的全长轮廓、端力、最低点时序与换向相位。只有渲染参考时只给同采样高度偏差和动态特征差。",
+        "uncertainty_quantification": "夹长、初始弧度、线密度、EI 和相机外参从重复测量联合采样。对每个样本先求全程净空最小值，再报告分位数、低于现场界限的比例和数值偏差。不可把相邻帧当独立样本。",
+        "dynamics": "端座合力加自由段重量应等于自由段动量变化率。比较驱动功、重力势能、弯曲能和停机后余振。当前理想夹紧台架没有实测驱动负载。"
+      },
+      "anti_cheat": [
+        {
+          "path": "按时间直接画 U 底或给中段加导向。",
+          "check": "仅准写两端状态。停机、变速、反向扰动下逐点重算中心线和反应滞后。"
+        },
+        {
+          "path": "把台面移低，缩线径，或只挑整帧量净空。",
+          "check": "校验基准面与半径输入哈希，每个子步求实体外沿距离。"
+        },
+        {
+          "path": "以夹具随网格缩短抵消 EI 偏差。",
+          "check": "固定夹持材料区间，在网格和时间步检查通过前冻结材料参数。"
+        }
+      ],
+      "calibration": "可请线缆应用工程师复核允许动态弯曲半径、端接长度和额定载荷。按实际型号数据表验证，未知型号时只比较运动。参考厂商资料仅指明需查哪些规格。",
+      "mechanisms": {
+        "success": "可用余长与回复力匹配驱动，最低点越过换向仍保有裕量。",
+        "failure": "过软或预弯错误引起下垂，过硬或余长不足使端力过大。高加速度可短时触台。",
+        "counterfactual": "禁止行程后，电缆只能重力沉降，不能仍完成 580 mm 起伏任务。换一档速度检查有无不合理的相位锁死。"
+      },
+      "rl": {
+        "observation": "编码器、端力与可见材料点，遮挡用掩码。",
+        "action": "受速度、加速度、行程约束的滑台速度或时间标度。",
+        "reward_constraints": "同时要求完成往返且满足净空，惩罚最大曲率、峰值驱动力、残振和拖延。停在原位不给完成分。",
+        "evaluation": "与固定五次轨迹和限加速度规划比较。在未参与标定的线长、速度、预弯和端座柔度上比较节拍与最差净空。固定轨迹回放没有策略学习证据。",
+        "status": "未训练或验证策略"
+      }
+    },
+    "solver_plan": [
+      {
+        "layer": "配置",
+        "target": "ModelBuilder.add_rod / SolverVBD",
+        "change": "按 SI 输入 EA、kGA、EI、GJ 与实际总质量。在两端施加位姿边界并保留预弯，不预先再除以段长。",
+        "regression": "静拉和小挠度弯曲先过关，锁住同一材料区间，细化后最低点不漂移。"
+      },
+      {
+        "layer": "适配层",
+        "target": "夹具标架、弧长重采样与测力",
+        "change": "把夹持长度、预弯零位和参考扭角写入夹具数据。用显式端部测力关节或独立平衡残差测载荷，分离被驱动段质量。",
+        "regression": "零重力静止时无虚假端力。同一夹持长度下比较全时序，禁止只对齐峰峰值。"
+      },
+      {
+        "layer": "有条件改内核",
+        "target": "VBD 的 ROD 关节局部能量和残差输出",
+        "change": "若留出速度出现稳定滞回且数值耗散已收敛，再加入按材料坐标的分轴弯曲阻尼或有界内变量。输出轴、剪、弯、扭分量和耗散功。",
+        "regression": "静态刚度保持，纯弯扭试片的能量不凭空增加，循环试验能用同一组参数解释。"
+      }
+    ],
+    "channels": [
+      {
+        "key": "carriage_x_m",
+        "label": "滑台坐标",
+        "unit": "m",
+        "instrument": "编码器",
+        "proposed_min_hz": 240,
+        "definition": "工作坐标系，右为正。与两端实测夹持标架一起记录。"
+      },
+      {
+        "key": "lowest_m",
+        "label": "护套最低点",
+        "unit": "m",
+        "instrument": "同步双目与标尺",
+        "proposed_min_hz": 240,
+        "definition": "全中心线最低 z 减外半径。保持遮挡标签，按相机时刻采样。"
+      },
+      {
+        "key": "clearance_m",
+        "label": "最小净空",
+        "unit": "m",
+        "instrument": "双目与基准面测量",
+        "proposed_min_hz": 240,
+        "definition": "全外表面到实测台面或凸起物的最小有符号距离。"
+      },
+      {
+        "key": "joint_pair_z_N",
+        "label": "双端竖向合力",
+        "unit": "N",
+        "instrument": "两端力台与高频加速度计",
+        "proposed_min_hz": 1000,
+        "definition": "两夹持段施加给自由线段的竖向合力，向上为正。需扣夹具与夹住段自重及惯性。仿真按自由段动量差分，静稳窗口均值优先，瞬时峰值受位姿量化影响。"
+      },
+      {
+        "key": "anchor_x_N",
+        "label": "移动端轴力",
+        "unit": "N",
+        "instrument": "去皮后端座力传感器",
+        "proposed_min_hz": 1000,
+        "definition": "夹座对自由电缆的 X 力，扣除传感器至夹座的惯性。"
+      }
+    ],
+    "protocols": [
+      {
+        "id": "03",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/03.json",
+        "sha256": "8937b54e803a921bcb60a3158b2458e9483da54e284b84061ec62be1c1cb9c66"
+      },
+      {
+        "id": "03b",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/03b.json",
+        "sha256": "001af2658b61152bbbeadee763459a5b8dbb8c7585d8c817e65885379b66db1e"
+      },
+      {
+        "id": "03-grid",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/03-grid.json",
+        "sha256": "abe53d544b2fedbdf4d23c1024ce01e8c346483b7aab81cbcf83820dd7ee44e2"
+      },
+      {
+        "id": "03-stage3",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/03-stage3.json",
+        "sha256": "c26b266023b19cbea36802cae727aeeda7aa9ddbd680b1962a5a83089725f661"
+      }
+    ],
+    "decision": {
+      "priority": "early_migration",
+      "native": "VBD 杆可做行程、最低点和净空筛查。",
+      "blocker": "同一路径不能确定绝对刚度或扭转。",
+      "witness": "质量与刚度同比缩放，路径基本不变，合力约 0.81 至 3.23 N。",
+      "first_test": "称重、悬臂与扭转"
+    },
+    "status": {
+      "physical_validation": "inconclusive",
+      "rl": "not_tested",
+      "real_samples": 0,
+      "simulation_trials": 54
+    },
+    "video": {
+      "kind": "archived_simulation",
+      "source": "evidence/video/C03.mp4",
+      "sha256": "2c57f02c12e0ce2500a2c8ead1c79746169dd24557323c8028a99b833fa5353d",
+      "duration_s": 6.0,
+      "fps": 24.0,
+      "release_item": 4,
+      "clock": "evidence/video/C03-clock.csv",
+      "thumbnail": "evidence/video/C03.jpg",
+      "clock_scope": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+      "projection_scope": "主镜头。按初始材料弧长对应到原 37 个线心采样点，包含两端。另给去掉滑台动作的反例。"
+    },
+    "evidence": [
+      {
+        "id": "mono-inputs",
+        "kind": "simulation_source",
+        "href": "evidence/monolithic/C03.json",
+        "label": "原案例资产清单",
+        "note": "原始仿真文件名与 SHA-256。"
+      },
+      {
+        "id": "mono-task",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/gantry-service-loop",
+        "label": "原任务与轨迹",
+        "note": "需要原仓库读取权限。"
+      },
+      {
+        "id": "newton-runs",
+        "kind": "simulation_result",
+        "href": "evidence/newton/C03.json",
+        "label": "Newton 逐次试验",
+        "note": "包括反例和重复，按各自局部协议判分。"
+      },
+      {
+        "id": "newton-source",
+        "kind": "code",
+        "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+        "label": "Newton 正式版源代码",
+        "note": "冻结的上游基线。"
+      },
+      {
+        "id": "projection",
+        "kind": "simulation_result",
+        "href": "evidence/projection/C03.json",
+        "label": "逐帧投影数据",
+        "note": "主镜头。按初始材料弧长对应到原 37 个线心采样点，包含两端。另给去掉滑台动作的反例。"
+      },
+      {
+        "id": "method-1",
+        "kind": "method_reference",
+        "href": "https://www.igus.com/_wpck/pdf/US_en/TechTalk-How-To-Select-The-Bend-Radius-Of-A-Cable-Carrier.pdf#page=2",
+        "label": "igus 电缆弯曲半径选用说明",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "mj-runs",
+        "kind": "simulation_result",
+        "href": "evidence/mujoco/C03.json",
+        "label": "独立 MuJoCo 运行与对照",
+        "note": "4.0.1 的既有存档，参考 9589fcc。与 Newton 运行分列。"
+      },
+      {
+        "id": "mono-film",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/gantry-service-loop/media/service-loop.mp4",
+        "label": "成片上游位置",
+        "note": "原仓库需权限。本站提供逐字节相同的成片。"
+      }
+    ],
+    "engines": [
+      {
+        "id": "monolithic",
+        "engine": "Newton Monolithic",
+        "version": "d50ead9b",
+        "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+        "status": "source_task",
+        "components": [
+          "Monolithic"
+        ],
+        "evidence_ids": [
+          "mono-task",
+          "mono-inputs",
+          "mono-film"
+        ],
+        "scope": "原发布工序及其自身的验收口径。",
+        "result": "行程 580 mm，最低点起伏 291.71 mm。全步净空 211.592 mm，24 Hz 重算 211.862 mm。",
+        "local_changes": "Newton 的 Monolithic 专用分支。"
+      },
+      {
+        "id": "vbd",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+        "status": "tested_subtask",
+        "components": [
+          "SolverVBD"
+        ],
+        "evidence_ids": [
+          "newton-runs",
+          "newton-source"
+        ],
+        "scope": "预弯杆仅驱动两端，测全程净空和回程余振。",
+        "result": "VBD 杆可做行程、最低点和净空筛查。",
+        "local_changes": "固定夹持物质长度，按弧长重采样。由动量推断双端合力，尚无实测端力。"
+      },
+      {
+        "id": "mujoco",
+        "engine": "MuJoCo",
+        "version": "4.0.1",
+        "revision": null,
+        "status": "tested_task",
+        "components": [
+          "MuJoCo flex 1D"
+        ],
+        "evidence_ids": [
+          "mj-runs"
+        ],
+        "scope": "36 段弹性杆随滑台往返。",
+        "result": "行程 580.1 mm，最低点起伏 277.5 mm，最小净空 208.7 mm。",
+        "local_changes": "边长约束与弯曲弹性共同控制线形。"
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "source_id": "MNT-04",
+    "version": "1.0.0",
+    "language": "zh",
+    "batch": "monolithic-nine",
+    "scenario": "dual-franka-wire-routing",
+    "title": "双臂绕三柱布线",
+    "task": {
+      "description": "两台 FR3 已经各握住一端。左手供线，右手依次从第一柱上方、第二柱下方和第三柱上方绕过，最后左手收紧余量。在双手继续持线时，三柱必须同时持续受载。",
+      "initial": "直径 12 mm 的 735 mm 线段在立板前，端头预先夹紧。立板面内为 XZ，中心面 y=−66 mm。初始端点取自首个 FK 控制样本，内部等距直线布置。",
+      "boundary": "只把双手拉线头位置作为驱动。球关节允许自由转角，关闭线缆自接触且独立检查自交。柱肩固定，基准摩擦为零。终止时不松手，不能据此给出松手留形结论。"
+    },
+    "entities": [
+      {
+        "id": "ent-01",
+        "class": "articulated",
+        "name": "两台 FR3 与端头夹具",
+        "state": "关节角、速度、末端位姿及夹具开度，若带测力再记驱动与外力。",
+        "standardization": "量产机械臂，末端工装以现场装配为准。",
+        "geometry_evidence": "原案例使用 FR3 资产或运动学，缺本工位的校准外参和装配公差。",
+        "material_hypothesis": "连杆按刚体，指垫材质与涂层待核。",
+        "unresolved": "腕部柔顺、载荷、伺服带宽、指面摩擦。"
+      },
+      {
+        "id": "ent-02",
+        "class": "deformable_1d",
+        "name": "柔性圆缆与护套",
+        "state": "材料中心线、扭角、轴伸、张力与沿材质移动的柱接触点。",
+        "standardization": "无料号，按圆截面线缆建模。",
+        "geometry_evidence": "route.py、run.py 和端点记录给出长度、半径及驱动，无导体与绞层图纸。",
+        "material_hypothesis": "原等效线密度 0.085 kg/m，EA=350 N，EI=0.00065 N·m²，GJ=0.0005 N·m²。非实测。",
+        "unresolved": "弯曲各向异性、芯线摩擦、端头转角、屈曲与塑性。"
+      },
+      {
+        "id": "ent-03",
+        "class": "rigid",
+        "name": "两端转接头",
+        "state": "两端拉力、方向和相对夹爪滑移。",
+        "standardization": "演示专用，端头规格未定。",
+        "geometry_evidence": "有两条 288 Hz 端点轨迹。没有接头夹紧长度和刚度图。",
+        "material_hypothesis": "近似刚性端头，夹持层待测。",
+        "unresolved": "是否传递端矩、摩擦锥和防拔结构。"
+      },
+      {
+        "id": "ent-04",
+        "class": "rigid",
+        "name": "立式底板及三根双肩导向柱",
+        "state": "各柱两侧球肩接触点、法向和三向反力。",
+        "standardization": "双肩工装属自定义几何。",
+        "geometry_evidence": "球半径 39 mm，两球心沿 Y 偏离中面 ±18 mm。柱中心 X 为 −145、0、145 mm，Z 为 659、609、659 mm。无公差图。",
+        "material_hypothesis": "光滑硬柱为基准假设，镀层或软包未知。",
+        "unresolved": "粗糙度、槽底倒角、偏心、摩擦和支架柔度。"
+      }
+    ],
+    "stages": [
+      {
+        "id": "stage-01",
+        "window_s": [
+          0,
+          1.5
+        ],
+        "phase": "供线预定位",
+        "command": "左端预留长度，右端靠近第一柱。",
+        "interaction_force": "两端牵引、重力和弯曲内力。",
+        "expected_response": "初弧形成，不能预置中间 S 形。",
+        "readout": "端头坐标与材料点轨迹，端头传感器另采张力。"
+      },
+      {
+        "id": "stage-02",
+        "window_s": [
+          1.5,
+          2.8
+        ],
+        "phase": "上绕第一柱",
+        "command": "右端跨过第一柱，左端同步放线。",
+        "interaction_force": "柱 1 给线的法向支承和端头牵引。",
+        "expected_response": "首次有效柱载发生于 1 号。",
+        "readout": "逐步监测 ‖F肩A+F肩B‖ 首过 0.05 N 的时刻，力方向规定为线对柱。"
+      },
+      {
+        "id": "stage-03",
+        "window_s": [
+          2.8,
+          4.0
+        ],
+        "phase": "下绕第二柱",
+        "command": "控制两端余量使线从柱 2 下方通过。",
+        "interaction_force": "反向法向支承和弯曲回复力，若有摩擦则测切向分量。",
+        "expected_response": "出现第二个受载事件，不从槽肩上方跳脱。",
+        "readout": "测柱 2 载荷、局部弧长和过柱符号，检查出平面漂移。"
+      },
+      {
+        "id": "stage-04",
+        "window_s": [
+          4.0,
+          5.3
+        ],
+        "phase": "上绕第三柱",
+        "command": "右端绕过第三柱，左端跟进。",
+        "interaction_force": "柱 3 反力与各跨张力重新分配。",
+        "expected_response": "过柱拓扑成为上、下、上。",
+        "readout": "送线长度、三柱载荷与遮挡后的材料点对应。"
+      },
+      {
+        "id": "stage-05",
+        "window_s": [
+          5.3,
+          7.0
+        ],
+        "phase": "收余量并持载",
+        "command": "收回松弛量，两端继续保持。",
+        "interaction_force": "端头张力平衡三柱支承和自重。",
+        "expected_response": "末 0.5 s 三柱同时加载，运动趋稳。",
+        "readout": "检查每柱窗口最小、均值和波动，另查端头与柱反力矢量收支。阶段区间用于读图，事件由实际载荷触发。"
+      }
+    ],
+    "calibration": [
+      {
+        "id": "cal-01",
+        "unit": "m, N/m",
+        "parameter": "有效自由长度和端部顺应",
+        "prior_source": "接头夹持基准及拉伸试验。",
+        "response": "三次首次受载时间、终态柱载和端力。",
+        "video_constraint": "可看端头轨迹和跨中弧高。隐藏的夹持长度误差容易伪装成轴向刚度偏差。",
+        "additional_test": "测夹具零位，以两种余长重新收紧，端头和柱底同步测力。",
+        "reject_if": "只调整长度就能匹配一根柱，另外两根柱的偏差仍有方向性。"
+      },
+      {
+        "id": "cal-02",
+        "unit": "N, N·m²",
+        "parameter": "轴向 EA 和弯曲 EI",
+        "prior_source": "直拉与三点弯试片。",
+        "response": "不同收线量下的张力增量、跨中挠度及过柱曲率。",
+        "video_constraint": "经校正可约束弧形和接触顺序，直杆轴伸通常分辨率不足。",
+        "additional_test": "先离线拉伸、弯曲，再固定摩擦做多档收紧力。",
+        "reject_if": "力高度依赖离散段数，或换余长后需更改 EI 才能通过。"
+      },
+      {
+        "id": "cal-03",
+        "unit": "1, N·m/rad",
+        "parameter": "槽面摩擦及扭转约束",
+        "prior_source": "独立单柱牵引、带色条扭转试验。基准无摩擦。",
+        "response": "正反拖动的端张力差、绕柱滑移、卸载滞回。",
+        "video_constraint": "表面标记可分辨材料滑移与几何绕行，单视角无法反演接触压力。",
+        "additional_test": "改变包角、速度和牵引方向，同时测两端张力和柱底六维力。",
+        "reject_if": "未达临界滑动就用张力比反推唯一摩擦系数，或把三维脱槽当作面内滑移。"
+      }
+    ],
+    "physics": {
+      "behavior": "供线量决定松弛和张力。线材弯曲、重力及柱肩法向力共同决定过柱路径。真实槽面若有摩擦，收线方向会改变两侧张力，静摩擦还会产生路径依赖。",
+      "proposed_model": "VBD 杆配双球肩和端部球铰。内部杆段三维自由，逐子步累加同一柱两球肩上的矢量反力后取模，同时量过柱侧别、偏面量与留载。需研究夹持时，另建显式转接头和有顺应性的夹爪。",
+      "omissions": "本轮不评价抓取建立、失握、整臂动力学及松手留形。关闭自碰撞只适用于无交叉工况。摩擦、扭矩传递和绕到板后方会改变张力分配。"
+    },
+    "acceptance": {
+      "task": "三柱首次受载须严格按 1→2→3 排列，末 6.5–7 s 每根柱每步 >0.05 N。路线保持上、下、上，端点误差 <0.1 mm、出平面 <2 mm、柱穿透 <3 mm、重建应变 <5%，远离的材料段互不穿越。",
+      "physics": {
+        "verification": "核验直杆拉伸和无摩擦单柱对称反力。对每个柱合并两侧矢量。把投影段间距检查分为原始索引版、按静止弧长排除近邻版。记录段间隙和内段折叠，不能用增大跳过范围掩盖真实自交。",
+        "validation": "留出没有参与调参的一种余量与牵引方向。对齐端部命令，比较三个首触时间、每柱持力、过柱侧别、跨中位置和横向脱槽。没有实测力时仅能比较旧仿真的载荷记录。",
+        "uncertainty_quantification": "联动采样自由长度、柱中心偏差、端部柔度、EA 与槽摩擦，输出三柱同时持载的联合概率和最小持力的低分位。标记出平面误差和视角不确定度，另报段数造成的系统性偏差。",
+        "dynamics": "低摩擦、忽略弯刚度且两端张力近相等时，转向角 Δθ 对应支承量约 2T sin(Δθ/2)，只作单柱校核。完整工况用端力、柱载、重力与总动量检查。有双肩抵消时，切忌把法向力模长直接相加。"
+      },
+      "anti_cheat": [
+        {
+          "path": "分别挑三个不同时刻的载荷峰。",
+          "check": "要求末段同一时间轴、每个子步同时超过门槛。"
+        },
+        {
+          "path": "钉住中间节点、直接赋柱载或让线缆绕到板后。",
+          "check": "白名单只含两端，清除所有柱后应无柱载，检查偏面量和路径绕向。"
+        },
+        {
+          "path": "把两球的相抵接触力或相邻胶囊相交当作有效证据。",
+          "check": "逐柱先矢量合成，再与静止弧长筛选后的精确投影段距、应变和实体几何联合判定。"
+        }
+      ],
+      "calibration": "工装工程师可核对槽形、中心距和公差。布线工艺人员定义允许拉力和弯曲半径。柱底测力和端头标定可替代视频力条，缺少实物记录时不给绝对张力背书。",
+      "mechanisms": {
+        "success": "供线足够形成绕向，收线张力经三个偏转点传递，末段同时持载。",
+        "failure": "供线不足导致臂端过载或跨柱，余量过多使中柱卸载，偏面使线越肩，过度静摩擦使张力隔断。",
+        "counterfactual": "移除柱几何应出现零柱载。反转尾段收线并保留端头约束，检查松弛后是否掉载。"
+      },
+      "rl": {
+        "observation": "可见端位姿、分段线形、三根柱位置及硬件可用的端力。",
+        "action": "双端速度、供线增量和受限收紧力。",
+        "reward_constraints": "按过柱顺序给稀疏进度，持续同时持载才完成。超力、穿透和错侧为失败条件，过大张力不增加奖励。",
+        "evaluation": "对比固定供线表和基于弧长的控制器。留出柱间距、摩擦、余长与初始偏面，报告正确绕向率、最小持载和端力峰值。",
+        "status": "未训练或验证策略"
+      }
+    },
+    "solver_plan": [
+      {
+        "layer": "配置",
+        "target": "Rod、双球肩碰撞和端部球铰",
+        "change": "保留双球肩真实反力，关节柔度固定后细化杆。把自由长度误差与拉伸刚度分开记录。",
+        "regression": "无柱、单柱及三柱测试逐步加入。只有两种离散下同时维持受力顺序、量级和侧别才能回归。"
+      },
+      {
+        "layer": "适配层",
+        "target": "弧长与接触观测",
+        "change": "为胶囊登记 [s0,s1]。最短静止材料间距达到一根线径才纳入非局部间距检查。短程折叠另查曲率、局部应变和方向反转。采集分柱接触合力以及端部反力。",
+        "regression": "在相同平直线段做 36、72、144 段离散，均不报自交，再人工引入一个远端交叉，应全部检出。"
+      },
+      {
+        "layer": "有条件改内核",
+        "target": "杆与导向柱的接触分配、摩擦历史",
+        "change": "若材料和细分均经核验后，接触力随分段边界跳变，按弧长合并同一物理触斑并保存切向历史。进入交叉任务前只排除材料近邻，激活远段自接触。",
+        "regression": "缓慢拖过一段接缝，比较积分冲量和张力最大跳变。正反牵引须反向耗散，不得重复计力。"
+      }
+    ],
+    "channels": [
+      {
+        "key": "feed_m",
+        "label": "左端放线量",
+        "unit": "m",
+        "instrument": "端部编码与材料标记",
+        "proposed_min_hz": 240,
+        "definition": "以实体转接头为基准，朝工件供线为正。"
+      },
+      {
+        "key": "left_terminal_x_m",
+        "label": "左端头水平位置",
+        "unit": "m",
+        "instrument": "接头中心标记与双目",
+        "proposed_min_hz": 240,
+        "definition": "左侧转接头球心的实际世界 X 坐标，向右为正。用于核实工装边界。不能用单一 X 位移当作放线量。"
+      },
+      {
+        "key": "load_1_N",
+        "label": "第一柱合载",
+        "unit": "N",
+        "instrument": "柱底测力台",
+        "proposed_min_hz": 1000,
+        "definition": "柱 1 双肩合力的范数，扣除静态偏置。"
+      },
+      {
+        "key": "load_2_N",
+        "label": "第二柱合载",
+        "unit": "N",
+        "instrument": "柱底测力台",
+        "proposed_min_hz": 1000,
+        "definition": "柱 2 双肩合力的范数，扣除静态偏置。"
+      },
+      {
+        "key": "load_3_N",
+        "label": "第三柱合载",
+        "unit": "N",
+        "instrument": "柱底测力台",
+        "proposed_min_hz": 1000,
+        "definition": "柱 3 双肩合力的范数，扣除静态偏置。"
+      },
+      {
+        "key": "out_of_plane_m",
+        "label": "最大偏面量",
+        "unit": "m",
+        "instrument": "同步双目",
+        "proposed_min_hz": 240,
+        "definition": "中心线到 y=−66 mm 平面的最大绝对距离。"
+      }
+    ],
+    "protocols": [
+      {
+        "id": "04",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/04.json",
+        "sha256": "92122a8a5425d5cc3ee6adecf3a6324bbdcdb3c214b583966efa27e5c2a821fa"
+      },
+      {
+        "id": "04-grid",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/04-grid.json",
+        "sha256": "77943162dad5530c2b4011bb0213c421149e13a7674103bdf27c7ab69a035c6a"
+      },
+      {
+        "id": "04-stage3",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/04-stage3.json",
+        "sha256": "9c04da4a0d38d94393063bce5885b27490955d5f751711f6a8bfde6c6dcbb4e2"
+      }
+    ],
+    "decision": {
+      "priority": "early_migration",
+      "native": "VBD 杆可复现绕柱顺序与持载。只给定线头边界。",
+      "blocker": "分段会改变反力与自交判定，未解全臂抓取。",
+      "witness": "中柱保持力从 36 段的 7.45 N 到 72 段的 5.47 N，旧档 5.09 N。",
+      "first_test": "单柱绕回与三柱独立测力"
+    },
+    "status": {
+      "physical_validation": "inconclusive",
+      "rl": "not_tested",
+      "real_samples": 0,
+      "simulation_trials": 37
+    },
+    "video": {
+      "kind": "archived_simulation",
+      "source": "evidence/video/C04.mp4",
+      "sha256": "26e4720a657862b4e62069e1bb6e44b4f714c50a9c551a260373e767082a012a",
+      "duration_s": 7.0,
+      "fps": 24.0,
+      "release_item": 5,
+      "clock": "evidence/video/C04-clock.csv",
+      "thumbnail": "evidence/video/C04.jpg",
+      "clock_scope": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+      "projection_scope": "左侧主镜头。端点之间按静止材料坐标取 37 个线心点。负对照关闭柱接触，夹点运动保留。"
+    },
+    "evidence": [
+      {
+        "id": "mono-inputs",
+        "kind": "simulation_source",
+        "href": "evidence/monolithic/C04.json",
+        "label": "原案例资产清单",
+        "note": "原始仿真文件名与 SHA-256。"
+      },
+      {
+        "id": "mono-task",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-wire-routing",
+        "label": "原任务与轨迹",
+        "note": "需要原仓库读取权限。"
+      },
+      {
+        "id": "newton-runs",
+        "kind": "simulation_result",
+        "href": "evidence/newton/C04.json",
+        "label": "Newton 逐次试验",
+        "note": "包括反例和重复，按各自局部协议判分。"
+      },
+      {
+        "id": "newton-source",
+        "kind": "code",
+        "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+        "label": "Newton 正式版源代码",
+        "note": "冻结的上游基线。"
+      },
+      {
+        "id": "projection",
+        "kind": "simulation_result",
+        "href": "evidence/projection/C04.json",
+        "label": "逐帧投影数据",
+        "note": "左侧主镜头。端点之间按静止材料坐标取 37 个线心点。负对照关闭柱接触，夹点运动保留。"
+      },
+      {
+        "id": "method-1",
+        "kind": "method_reference",
+        "href": "https://www.igus.com/_wpck/pdf/US_en/TechTalk-How-To-Select-The-Bend-Radius-Of-A-Cable-Carrier.pdf#page=2",
+        "label": "igus 电缆弯曲半径选用说明",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "method-2",
+        "kind": "method_reference",
+        "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+        "label": "Franka Research 3 操作手册，关节扭矩传感器",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "mj-runs",
+        "kind": "simulation_result",
+        "href": "evidence/mujoco/C04.json",
+        "label": "独立 MuJoCo 运行与对照",
+        "note": "4.0.1 的既有存档，参考 9589fcc。与 Newton 运行分列。"
+      },
+      {
+        "id": "mono-film",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-wire-routing/media/dual-franka-routing.mp4",
+        "label": "成片上游位置",
+        "note": "原仓库需权限。本站提供逐字节相同的成片。"
+      }
+    ],
+    "engines": [
+      {
+        "id": "monolithic",
+        "engine": "Newton Monolithic",
+        "version": "d50ead9b",
+        "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+        "status": "source_task",
+        "components": [
+          "Monolithic"
+        ],
+        "evidence_ids": [
+          "mono-task",
+          "mono-inputs",
+          "mono-film"
+        ],
+        "scope": "原发布工序及其自身的验收口径。",
+        "result": "首次受载 1.705、3.101、4.351 s。末 0.5 s 三柱平均合力 4.554、5.086、4.513 N，两端仍持线。",
+        "local_changes": "Newton 的 Monolithic 专用分支。"
+      },
+      {
+        "id": "vbd",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+        "status": "tested_subtask",
+        "components": [
+          "SolverVBD"
+        ],
+        "evidence_ids": [
+          "newton-runs",
+          "newton-source"
+        ],
+        "scope": "弹性杆、双球肩和球铰端头。基准无摩擦，独立测三柱矢量合力。",
+        "result": "VBD 杆可复现绕柱顺序与持载。只给定线头边界。",
+        "local_changes": "按材料弧长复核非邻接段和分柱合力，保留原索引判分。"
+      },
+      {
+        "id": "mujoco",
+        "engine": "MuJoCo",
+        "version": "4.0.1",
+        "revision": null,
+        "status": "tested_task",
+        "components": [
+          "MuJoCo flex 1D"
+        ],
+        "evidence_ids": [
+          "mj-runs"
+        ],
+        "scope": "36 段弹性杆和三柱接触。",
+        "result": "在 1.58、3.13、4.48 s 受载。验证中偏面 15.37 mm，超过 2 mm。",
+        "local_changes": "两端理想夹持，分开记录接触法向模长之和与矢量合力。"
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "source_id": "MNT-05",
+    "version": "1.0.0",
+    "language": "zh",
+    "batch": "monolithic-nine",
+    "scenario": "franka-cable-clip",
+    "title": "长线缆压入双瓣卡扣",
+    "task": {
+      "description": "用双齿压头把整板长线缆中间拱起的一段压过双瓣卡扣。由线缆接触力撑开两瓣，护套整体通过后卡瓣复位。撤走压头，线仍留在卡槽里，两端插头和远处走线保持约束。",
+      "initial": "沿原任务板把 5 段曲线拼成单根材料线，保留两个插头和四个固定导向件。静态 CAD 走线 790.08 mm，抬高工作段后的压装初态 796.06 mm。首帧双瓣近闭合。按首帧重构，压头最近处尚余 0.19 mm，远端导线夹却已有 5 对穿透。新增等长走线对照保留参考曲率，只在 t=0 调整远端 15 个材料点。",
+      "boundary": "两端各固定两个材料点。目标卡扣 CableHolder001_01 两瓣独立转动，指向零位的被动回位驱动与软限位同时生效。线受重力，弹片重力补偿。对照中压头可见但关掉压头接触，线仍保留对工装的碰撞。"
+    },
+    "entities": [
+      {
+        "id": "ent-01",
+        "class": "articulated",
+        "name": "一台 FR3 与腕部转接座",
+        "state": "关节角、速度、末端位姿及夹具开度，若带测力再记驱动与外力。",
+        "standardization": "量产机械臂，末端工装以现场装配为准。",
+        "geometry_evidence": "原案例使用 FR3 资产或运动学，缺本工位的校准外参和装配公差。",
+        "material_hypothesis": "连杆按刚体，指垫材质与涂层待核。",
+        "unresolved": "腕部柔顺、载荷、伺服带宽、指面摩擦。"
+      },
+      {
+        "id": "ent-02",
+        "class": "rigid",
+        "name": "双齿压头",
+        "state": "压头高度、速度、左右接触力及偏心。",
+        "standardization": "定制工具。",
+        "geometry_evidence": "有两块碰撞盒与 TCP 参考，中心间隔 24 mm。缺实物加工与偏心公差。",
+        "material_hypothesis": "硬质压头，涂层及边缘圆角未知。",
+        "unresolved": "两齿载荷差、软垫压缩与装夹歪斜。"
+      },
+      {
+        "id": "ent-03",
+        "class": "deformable_1d",
+        "name": "护套长线与两端固定段",
+        "state": "整条 70 节点、69 段，直径 7.07 mm。记录材料走线、弯曲、轴伸和接缝跳量。",
+        "standardization": "装配路径有来源，具体护套型号未给。",
+        "geometry_evidence": "USD 有原装配曲线，wire_path.py 给出工作段。无芯线截面图。",
+        "material_hypothesis": "等效线密度 0.05 kg/m、EA=100 N、EI=GJ=0.0013 N·m² 为演示值。",
+        "unresolved": "护套压扁、预张力、端部扭转及局部屈曲。"
+      },
+      {
+        "id": "ent-04",
+        "class": "articulated",
+        "name": "双瓣回位机构",
+        "state": "两铰链角、角速度、力矩与瞬时瓣口。每瓣约 5 g，限位 ±90°。",
+        "standardization": "来自 Genesis 任务板的原装配资产，现场型号未知。",
+        "geometry_evidence": "有 USD 几何、铰轴和加速度驱动参数，缺力矩曲线和实测惯量。",
+        "material_hypothesis": "可用刚瓣加扭簧表示。若为一体注塑柔性片，需要测试弯曲柔顺。",
+        "unresolved": "预紧、空行程、轴摩擦、碰撞止挡和疲劳。"
+      },
+      {
+        "id": "ent-05",
+        "class": "rigid",
+        "name": "底座、固定导向件、两端插头",
+        "state": "底部间隙、固定出线姿态和导向件反力。",
+        "standardization": "有数字装配件名，不能据此认定为计量基准件。",
+        "geometry_evidence": "USD 保留几何，台架从装配提取 109 个凸体，另建板面及压头。",
+        "material_hypothesis": "刚性工装，饰面未知。",
+        "unresolved": "导向件变形、插头松动、底板翘曲。"
+      }
+    ],
+    "stages": [
+      {
+        "id": "stage-01",
+        "window_s": [
+          0,
+          0.15
+        ],
+        "phase": "接触与起开",
+        "command": "压头由接触前位置下行并减速。",
+        "interaction_force": "两齿对护套的向下法向力，经线传到两瓣产生相反的开口力矩。",
+        "expected_response": "压头加载应早于有效起开。须与只受重力对照分开。",
+        "readout": "合载首次 >1 mN、两瓣角及材料点位移。1 mN 为本台架事件阈值。"
+      },
+      {
+        "id": "stage-02",
+        "window_s": [
+          0.15,
+          0.46
+        ],
+        "phase": "过喉与压入",
+        "command": "继续向下直至最低点。",
+        "interaction_force": "压头反力、两唇法向力、回位弹簧矩、限位碰撞与线内力。",
+        "expected_response": "分别识别线心过口和护套上缘完全通过，防止把局部穿入当作入槽。",
+        "readout": "量瞬时两唇间距、过口分数、护套最高点和最小底隙。若提前过口，保留原时间。"
+      },
+      {
+        "id": "stage-03",
+        "window_s": [
+          0.46,
+          1.5
+        ],
+        "phase": "保压与回闭",
+        "command": "保持工具高度。",
+        "interaction_force": "回位矩与铰链阻尼使瓣口收窄，线对底部可产生支反力。",
+        "expected_response": "检查双瓣都回到接近零位，留足挡止。",
+        "readout": "角度–时间、工具力–位移、护套对闭合口的几何余量。"
+      },
+      {
+        "id": "stage-04",
+        "window_s": [
+          1.5,
+          2.22
+        ],
+        "phase": "撤具",
+        "command": "压头上撤约 103 mm。",
+        "interaction_force": "工具压力消失，护套回复力转由导向件、端头和卡口承担。",
+        "expected_response": "无粘连或随工具抬起，两个远端支点仍自由。",
+        "readout": "由压头最后接触反力识别撤具时刻，另查几何分离。"
+      },
+      {
+        "id": "stage-05",
+        "window_s": [
+          2.22,
+          2.85
+        ],
+        "phase": "自由留槽",
+        "command": "保持压头远离。",
+        "interaction_force": "只有重力、内力、端座与卡扣被动约束。",
+        "expected_response": "最后 0.25 s 两瓣关闭，护套连续位于唇下。",
+        "readout": "记录每步留槽、底隙和回弹。用户可另加规定拔脱力，原任务只有撤具。"
+      }
+    ],
+    "calibration": [
+      {
+        "id": "cal-01",
+        "unit": "N·m/rad, N·m·s/rad, N·m",
+        "parameter": "各瓣 kθ、cθ、预紧与止挡",
+        "prior_source": "原驱动 50 s⁻² 和 14.14 s⁻¹ 乘轴上惯量作先验。",
+        "response": "开瓣峰值、自由回位时间、接触止挡反弹。",
+        "video_constraint": "可辨转角和近零位回归，角度不能独立给出惯量与扭簧刚度。",
+        "additional_test": "拆除线缆，对单瓣做已知力臂慢推和两个起始角无驱释放。独立称重或测惯量。",
+        "reject_if": "单位误当 N·m/rad，或空载回位无阻尼而在夹线时靠增大接触耗散拟合。"
+      },
+      {
+        "id": "cal-02",
+        "unit": "m, N·m², N",
+        "parameter": "线缆自由长度、EI 和预张力",
+        "prior_source": "两端夹持基准、裸线弯曲试验。",
+        "response": "无压头时的下垂、起开门槛和压入力曲线。",
+        "video_constraint": "可看拱高和远端移动，不能由拱高反推唯一预张力。",
+        "additional_test": "先静置，再让压头分级加载。改变初始拱高和端间距，记录力与线形。",
+        "reject_if": "压头缺席仍可完全入槽，或只能靠锁死中间材料点保持拱高。"
+      },
+      {
+        "id": "cal-03",
+        "unit": "m, 1",
+        "parameter": "有效线径、唇口间隙和摩擦",
+        "prior_source": "塞规、影像量测及拉拔试片。",
+        "response": "过喉时刻、最大开角、回弹和拔脱力。",
+        "video_constraint": "近景能估口宽，遮挡期间需双视角或同步触发。",
+        "additional_test": "多档线径与偏心压装，慢速压入再回拉，单独测护套压缩。",
+        "reject_if": "穿透替代开口、封口后穿出、或底部间隙小于测量分辨率却报告确定正间隙。"
+      }
+    ],
+    "physics": {
+      "behavior": "压头把外力传入线缆，护套与瓣唇的接触力矩超过回位矩后开口。护套擦过喉部，回位机构关闭。撤具时弯曲释放与反向挡止竞争，可能弹出。",
+      "proposed_model": "同一个 VBD 系统求解整链、两转动副和凸体接触。首轮只给压头的高度律，压装力来自接触。原加速度驱动按轴上等效惯量折算成扭矩刚度和阻尼，转换值要跟空载试验核验。",
+      "omissions": "不模拟接头拔出、臂电流环、护套破坏或循环寿命。基准线–卡扣无摩擦，工装对工装过滤，需独立证明压头不撞底座或卡瓣。接触主导变成护套压扁时，局部改成壳或实体。"
+    },
+    "acceptance": {
+      "task": "必须出现加载、开口、线心过喉、护套完全越口、脱离、连续留槽。过口时有效宽度至少为线径的 95%，最终两瓣在 ±2° 内，工具上撤 >80 mm，脱离后留槽 >0.5 s。单列底座正净距和软限位检查。",
+      "physics": {
+        "verification": "用直线段对方盒、斜切棱和穿入凸体测试距离核。逐子步查线段到凸体距离、夹端误差、两侧回位、压头净距及峰值限位。对照步长减半与限位刚度变化，纳米级正负值列作未分辨，同时保留严格门槛判分。",
+        "validation": "对留出拱高或线径，比较接触先后、过口时刻、最大开角、压头峰值与功、回位和拔脱。只有视频时可评事件与角度，底部支承和工具反力待测。",
+        "uncertainty_quantification": "联动采样有效直径、预弯、唇口间距、两瓣预紧与压头偏心。分开统计不开口、单边卡滞、过口未闭、底隙不足与回弹。给出接近零间隙的测量不确定区间。",
+        "dynamics": "压头功应能解释杆和回位弹簧储能、势能变化、摩擦及限位耗散。空载角频率取决于 kθ/I，工具力需扣工具惯性。对离散尖峰同时报告冲量和采样带宽。"
+      },
+      "anti_cheat": [
+        {
+          "path": "直接给铰链角或隐藏固定点。",
+          "check": "只给工具轨迹。关掉回位矩应破坏可靠回闭，检查两处原辅助节点真实运动。"
+        },
+        {
+          "path": "线心一闪过口便计成功。",
+          "check": "在唇间验证宽度和穿越位置，接着检查整个护套上缘与完整自由保持窗口。"
+        },
+        {
+          "path": "允许压头穿过卡瓣，或靠接触深穿塞入。",
+          "check": "用独立 CAD 距离测压头、底座及卡瓣，单列所有过滤对。若自己撑开或完全落槽，不计作主动压装。"
+        }
+      ],
+      "calibration": "卡扣设计者可核实材料、预紧、最大工作角和寿命曲线。空载力矩–角度及回位测量优于仅按视频调 cθ。未拿到实物时用卡扣近景和旧轨迹逐事件比较。",
+      "mechanisms": {
+        "success": "工具施力使护套推开双瓣，完全越口后两瓣被动回闭并在撤具时挡住回弹。",
+        "failure": "预紧过大导致不入槽，预紧不足时重力就能开瓣，偏心导致单边卡滞，回位过慢会脱槽。",
+        "counterfactual": "无压头或关闭压头接触时不应完整入槽。无回位簧时不能照常合口。允许重力引起短时开瓣，必须记录它对主动因果判断的影响。"
+      },
+      "rl": {
+        "observation": "局部线形、工具位姿、腕力和可见开角。",
+        "action": "压头位置、横向微调、推进速度和限力退让。",
+        "reward_constraints": "奖励实质过口和撤具保持。禁止借助穿透、锁死远端或高冲击，未撤具不得完成。",
+        "evaluation": "与定行程、限力压装两种基线比。盲测线径、偏心、预紧和初始拱高，统计峰力、卡滞恢复、误锁及成功率。",
+        "status": "未训练或验证策略"
+      }
+    },
+    "solver_plan": [
+      {
+        "layer": "适配层",
+        "target": "装配初值与无应力形状",
+        "change": "先查整条线的每段胶囊与全部凸件、压头、板面。只允许在仿真前做装配求解，固定原端头、压装区和每段长度，以最小位移和曲率变化绕开远端导线夹。保存无应力参考，不使用稳态答案回填。",
+        "regression": "首帧全域净距非负。比对原起点、等长预变形、改参考形状和停压头。首 10 ms 的远端尖峰不得用于拟合卡簧。"
+      },
+      {
+        "layer": "配置",
+        "target": "Rod 与 revolute 回位驱动",
+        "change": "保留完整走线、重力和两个独立铰链。加速度增益换算使用 I轴=I质心+m d²。先测无压头下垂和单瓣回位，再合并压装。",
+        "regression": "禁压与无簧对照均触发预期失败。对照实测角度和工具载荷，不用 90° 截断状态。"
+      },
+      {
+        "layer": "适配层",
+        "target": "双齿压头与限位接触",
+        "change": "将双齿分力、底座载荷和开口力矩独立输出。用实测行程驱动柔性滑台或 FR3，恢复压头对工装碰撞。把限位止挡形状和轴摩擦做成参数。",
+        "regression": "在负、零、正偏心下检查工具净距、完全过口、回闭及压头冲量。"
+      },
+      {
+        "layer": "有条件改内核",
+        "target": "VBD 活动限位和杆–凸体接触",
+        "change": "若步长收敛后仍过冲，用单边限位约束或局部隐式限位替代软弹簧过冲。连续过口会漏检时加扫掠距离触发局部细分。若试片显示压扁，再引入截面柔度。",
+        "regression": "单瓣撞止挡时不增加净能量。细分时间和凸体后通过时刻、角峰及底隙的结论稳定，严禁夹角硬裁剪。"
+      }
+    ],
+    "channels": [
+      {
+        "key": "tool_z_m",
+        "label": "压头高度",
+        "unit": "m",
+        "instrument": "编码器或标志点",
+        "proposed_min_hz": 500,
+        "definition": "在卡扣局部坐标系，向上为正。"
+      },
+      {
+        "key": "tool_N",
+        "label": "压头反力",
+        "unit": "N",
+        "instrument": "双齿测力计",
+        "proposed_min_hz": 2000,
+        "definition": "两齿接触反力向量之和的模，另存轴向与左右分配。2 kHz 仅作工序时程起点。启动冲击须先校验频响并以更高频率预采。"
+      },
+      {
+        "key": "angle1_deg",
+        "label": "第一瓣角度",
+        "unit": "deg",
+        "instrument": "铰轴编码器或高速近摄",
+        "proposed_min_hz": 500,
+        "definition": "绕局部 X 轴，带符号，以闭合为零。"
+      },
+      {
+        "key": "angle2_deg",
+        "label": "第二瓣角度",
+        "unit": "deg",
+        "instrument": "铰轴编码器或高速近摄",
+        "proposed_min_hz": 500,
+        "definition": "同一坐标约定，通常与第一瓣异号。"
+      },
+      {
+        "key": "throat_m",
+        "label": "瓣唇有效距离",
+        "unit": "m",
+        "instrument": "标定近摄与 CAD",
+        "proposed_min_hz": 500,
+        "definition": "在工作截面上求两条实际瓣唇的最近距离。"
+      }
+    ],
+    "protocols": [
+      {
+        "id": "05",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/05.json",
+        "sha256": "42b96c8f803793247b123695262bbd687bc1c05812df02fc3a65388e2ffa20b6"
+      },
+      {
+        "id": "05p",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/05p.json",
+        "sha256": "99f0338b2587bc02c1055d435f1e38fdf97ea668e22278085dd5fa09630c890b"
+      },
+      {
+        "id": "05v",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/05v.json",
+        "sha256": "6dca83c6423721507460ac69f33fae5f5545494dc77d7ab73763f2d2a0cbd1d4"
+      },
+      {
+        "id": "05-stage3",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/05-stage3.json",
+        "sha256": "b00f3c56ad5f24a79ca2083940a6bb4abccb16f6b99acdf23d6c2a5b0b90d04c"
+      },
+      {
+        "id": "05p-band",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/05p-band.json",
+        "sha256": "15081fb607d5f061191fd580c5df3fbad75680514c7b5e02c4ee2ecb563cac81"
+      },
+      {
+        "id": "05p-rest",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/05p-rest.json",
+        "sha256": "e88c9c5c6fe079959c68dd368ba90e616af94744cfc918392488c33f239e36d6"
+      }
+    ],
+    "decision": {
+      "priority": "targeted_validation",
+      "native": "VBD 杆和铰链能形成顶开、越喉、回闭。",
+      "blocker": "越喉后末底隙、触底状态和峰角对参考曲率敏感。",
+      "witness": "重排远端线形后，导件合力峰从 74.98 降至 1.90 N。",
+      "first_test": "自由线形与无缆双瓣扭矩回线"
+    },
+    "status": {
+      "physical_validation": "inconclusive",
+      "rl": "not_tested",
+      "real_samples": 0,
+      "simulation_trials": 63
+    },
+    "video": {
+      "kind": "archived_simulation",
+      "source": "evidence/video/C05.mp4",
+      "sha256": "90bd5ef92f1254fe4d7582b1a51779c1a0d32eaea62e50c9f7a6b69d807eb361",
+      "duration_s": 5.23,
+      "fps": 30.0,
+      "release_item": 6,
+      "clock": "evidence/video/C05-clock.csv",
+      "thumbnail": "evidence/video/C05.jpg",
+      "clock_scope": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+      "projection_scope": "右下卡扣近景。只统计视野内的线心点，远端装配及限位问题另判。未用局部最优对齐。"
+    },
+    "evidence": [
+      {
+        "id": "mono-inputs",
+        "kind": "simulation_source",
+        "href": "evidence/monolithic/C05.json",
+        "label": "原案例资产清单",
+        "note": "原始仿真文件名与 SHA-256。"
+      },
+      {
+        "id": "mono-task",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-cable-clip",
+        "label": "原任务与轨迹",
+        "note": "需要原仓库读取权限。"
+      },
+      {
+        "id": "newton-runs",
+        "kind": "simulation_result",
+        "href": "evidence/newton/C05.json",
+        "label": "Newton 逐次试验",
+        "note": "包括反例和重复，按各自局部协议判分。"
+      },
+      {
+        "id": "newton-source",
+        "kind": "code",
+        "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+        "label": "Newton 正式版源代码",
+        "note": "冻结的上游基线。"
+      },
+      {
+        "id": "projection",
+        "kind": "simulation_result",
+        "href": "evidence/projection/C05.json",
+        "label": "逐帧投影数据",
+        "note": "右下卡扣近景。只统计视野内的线心点，远端装配及限位问题另判。未用局部最优对齐。"
+      },
+      {
+        "id": "method-1",
+        "kind": "method_reference",
+        "href": "https://www.guden.com/notes/spring-hinge-torque",
+        "label": "Guden 弹簧铰链力矩说明",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "method-2",
+        "kind": "method_reference",
+        "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+        "label": "Franka Research 3 操作手册，关节扭矩传感器",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "mj-runs",
+        "kind": "simulation_result",
+        "href": "evidence/mujoco/C05.json",
+        "label": "独立 MuJoCo 运行与对照",
+        "note": "4.0.1 的既有存档，参考 9589fcc。与 Newton 运行分列。"
+      },
+      {
+        "id": "mono-film",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-cable-clip/media/franka-cable-clip.mp4",
+        "label": "成片上游位置",
+        "note": "原仓库需权限。本站提供逐字节相同的成片。"
+      }
+    ],
+    "engines": [
+      {
+        "id": "monolithic",
+        "engine": "Newton Monolithic",
+        "version": "d50ead9b",
+        "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+        "status": "source_task",
+        "components": [
+          "Monolithic"
+        ],
+        "evidence_ids": [
+          "mono-task",
+          "mono-inputs",
+          "mono-film"
+        ],
+        "scope": "原发布工序及其自身的验收口径。",
+        "result": "线长 796.06 mm。双瓣峰角 91.46°、90.93°。护套约 0.458 s 全过喉，撤压头后仍留槽。",
+        "local_changes": "Newton 的 Monolithic 专用分支。"
+      },
+      {
+        "id": "vbd",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+        "status": "tested_subtask",
+        "components": [
+          "SolverVBD"
+        ],
+        "evidence_ids": [
+          "newton-runs",
+          "newton-source"
+        ],
+        "scope": "69 段杆、109 个凸体和两枚独立铰链，重放压头高度。",
+        "result": "VBD 杆和铰链能形成顶开、越喉、回闭。",
+        "local_changes": "在初始时刻重排等长线段，再单独改参考曲率。起步冲击和底隙独立检查。"
+      },
+      {
+        "id": "mujoco",
+        "engine": "MuJoCo",
+        "version": "4.0.1",
+        "revision": null,
+        "status": "tested_task",
+        "components": [
+          "MuJoCo flex 1D",
+          "hinge"
+        ],
+        "evidence_ids": [
+          "mj-runs"
+        ],
+        "scope": "70 节点整线和双瓣回位。",
+        "result": "峰角 66.6°、67.5°，撤具留槽。远端初始重叠 3.45 mm。",
+        "local_changes": "双瓣由接触推开，含独立抽拔对照。"
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "source_id": "MNT-06",
+    "version": "1.0.0",
+    "language": "zh",
+    "batch": "monolithic-nine",
+    "scenario": "dual-franka-cloth-drape",
+    "title": "碳纤维布曲面铺放",
+    "task": {
+      "description": "两台机械臂从已夹住同一张干碳纤维布开始，用同步下放和中心先搭、左右顺次放料两种方法覆盖球冠。松爪撤离后同时比较局部接触时序、悬空、滑移和褶皱。两种工艺的优劣由测量决定。",
+      "initial": "384 × 184 mm 干布水平放置，起始高度 510 mm，两臂夹持中心位于 X=±182 mm。两条工艺使用同一片初态、材料坐标、重力和终点。所有材料点有质量。",
+      "boundary": "末端沿解析指令运动，球冠和底座固定。首轮给四面开度，追加试验只给夹具中心与电机目标，四个滑指可受力退让。松爪后不写布片状态。原版无布自接触，若出现折返重叠，需补上自接触再验。"
+    },
+    "entities": [
+      {
+        "id": "ent-01",
+        "class": "articulated",
+        "name": "两台 FR3 与宽夹具",
+        "state": "关节角、速度、末端位姿及夹具开度，若带测力再记驱动与外力。",
+        "standardization": "量产机械臂，末端工装以现场装配为准。",
+        "geometry_evidence": "原案例使用 FR3 资产或运动学，缺本工位的校准外参和装配公差。",
+        "material_hypothesis": "连杆按刚体，指垫材质与涂层待核。",
+        "unresolved": "腕部柔顺、载荷、伺服带宽、指面摩擦。"
+      },
+      {
+        "id": "ent-02",
+        "class": "rigid",
+        "name": "四个宽夹面",
+        "state": "每片 128 × 34 × 6 mm，记录开度、法向夹力、有效接触长度和边缘滑移。",
+        "standardization": "专用夹板。",
+        "geometry_evidence": "run.py 有局部偏置、指面半尺寸和控制增益。无现场平行度与软垫压缩图。",
+        "material_hypothesis": "先用硬板，真实指面可能覆弹性层。",
+        "unresolved": "有效间隙、柔顺、压痕、方向性摩擦及手腕跟踪。"
+      },
+      {
+        "id": "ent-03",
+        "class": "shell_2d",
+        "name": "单层干碳纤维布",
+        "state": "325 个材料节点、576 个三角形，存经纬方向、面内应变、剪切角、曲率和静止面积。",
+        "standardization": "干织物为商品类别，无布卷批次或组织检验单。",
+        "geometry_evidence": "平片尺寸和三角网格有记录，外观 2/2 斜纹不证明求解器有纱线。",
+        "material_hypothesis": "面密度 240 g/m²，厚度 0.50 mm。原演示膜参数 110、75 N/m，等效各向同性。",
+        "unresolved": "经纬拉伸、偏轴剪切锁止、非对称弯曲、纱束滑移和含湿率。"
+      },
+      {
+        "id": "ent-04",
+        "class": "rigid",
+        "name": "球冠与平底板",
+        "state": "球半径 190 mm，球心 z=215 mm，板面 z=260 mm，露出高度 145 mm。",
+        "standardization": "解析工装。",
+        "geometry_evidence": "有几何与基准面，缺实物扫描、粗糙度和平整度。",
+        "material_hypothesis": "刚性模面，原演示摩擦 0.60。",
+        "unresolved": "模具涂层、边缘倒角和局部摩擦差异。"
+      }
+    ],
+    "stages": [
+      {
+        "id": "stage-01",
+        "window_s": [
+          0,
+          0.35
+        ],
+        "phase": "预夹与静置",
+        "command": "两臂保持，夹面预闭合。",
+        "interaction_force": "四片法向压紧，面内摩擦承担布自重并阻止边缘滑出。",
+        "expected_response": "实测夹力和边界偏移稳定，各点仍自由。",
+        "readout": "沿 Z 给上、下夹面反力取相反正号，每时刻取四面较弱值。记录 0.15–2.35 s 的最小及中位。"
+      },
+      {
+        "id": "stage-02",
+        "window_s": [
+          0.35,
+          1.18
+        ],
+        "phase": "开始落料",
+        "command": "同步组保持间距下行。顺序组两侧各内收 19 mm、下移 76 mm。",
+        "interaction_force": "重力使中区下垂，首次接触后球冠提供法向支撑。",
+        "expected_response": "中区接触先后和悬空幅度可分辨。",
+        "readout": "以材料坐标划区，区内近面面积 ≥20% 持续三个 24 Hz 样本才确认，回报首样本。"
+      },
+      {
+        "id": "stage-03",
+        "window_s": [
+          1.18,
+          2.35
+        ],
+        "phase": "向两侧展开",
+        "command": "顺序组左侧先外放下降，右侧在 1.76 s 后跟进。同步组继续同速下放。",
+        "interaction_force": "两边张力、切向摩擦、剪切力和模面支撑重分配。",
+        "expected_response": "对照左右区域起触时间与滑移，相同终点仍可有不同褶皱。",
+        "readout": "跟踪中、左、右区近面比例、剪切角与边缘材料点。"
+      },
+      {
+        "id": "stage-04",
+        "window_s": [
+          2.4,
+          3.28
+        ],
+        "phase": "松爪与撤离",
+        "command": "2.40 s 张开，2.78 s 外退并抬升。",
+        "interaction_force": "夹力衰减为零，布边可短时擦碰夹具。",
+        "expected_response": "排除吸附、拖拽和被夹具带走。",
+        "readout": "每片接触合力和几何脱离量须同时合格。"
+      },
+      {
+        "id": "stage-05",
+        "window_s": [
+          3.28,
+          4.25
+        ],
+        "phase": "自由贴合",
+        "command": "两夹具停在远处。",
+        "interaction_force": "重力、曲面支反力、弯曲回复和摩擦决定余形。",
+        "expected_response": "比较全片与分区面积、平均正间隙和褶皱。",
+        "readout": "每个三角形三个重心坐标积分点，按初始面积加权，扣除半布厚后取绝对间隙 ≤2 mm。"
+      }
+    ],
+    "calibration": [
+      {
+        "id": "cal-01",
+        "unit": "kg/m², m, deg",
+        "parameter": "面密度、厚度、参考标架",
+        "prior_source": "裁片称量、低压测厚、经纬标线。",
+        "response": "静态下垂、初始贴合位置、支撑总重量。",
+        "video_constraint": "标尺可约束平面尺寸及经纬方向。近景纹理可能只是渲染。",
+        "additional_test": "拍空模、称整片并测多点厚度，布面布置不易滑动的标点。",
+        "reject_if": "由纹理猜测本构，或将布的中面直接贴到模面造成半厚度偏差。"
+      },
+      {
+        "id": "cal-02",
+        "unit": "N/m, N/m–rad",
+        "parameter": "经纬膜刚度与剪切曲线",
+        "prior_source": "经纬条带与画框剪切或偏轴拉伸。",
+        "response": "材料网格角、局部主伸长和折皱起点。",
+        "video_constraint": "双目可约束材料点，单视轮廓不区分剪切和滑动。",
+        "additional_test": "0°、90° 拉伸与 ±45° 偏轴试验，跨锁止区加测卸载回线。",
+        "reject_if": "仅用最终面积拟合全部膜参数，或交换经纬方向仍用同一曲线却预测错误。"
+      },
+      {
+        "id": "cal-03",
+        "unit": "N·m, N",
+        "parameter": "弯曲刚度 D 与离散边系数",
+        "prior_source": "悬臂垂弯或纯弯试验。旧 α、β 仅作数量级参照。",
+        "response": "折弯半径、搭接前下垂和最终正间隙。",
+        "video_constraint": "标定侧视能约束折线轮廓及长波褶皱，背面需补视角。",
+        "additional_test": "两方向、两自由长度和双网格复测。VBD 边刚度初值按 D/对偶高度估算，再做试片反演。",
+        "reject_if": "只把旧 N·m 数值填入 N 字段，或通过调大穿透得到高贴合率。"
+      },
+      {
+        "id": "cal-04",
+        "unit": "1, N/m",
+        "parameter": "夹面与模面摩擦、夹具增益",
+        "prior_source": "夹条抽拔、斜面滑移和夹爪力–开度曲线。",
+        "response": "较弱夹面的夹力、边缘材料滑移、区域落料顺序。",
+        "video_constraint": "像素轨迹可约束滑移和起触，不能确定夹力。",
+        "additional_test": "分别换夹力和模面处理。用同步组定参，锁住参数预测顺序组与另一夹力。",
+        "reject_if": "面积相近但夹力不符，夹爪互穿，撤走后仍有约束或必须换参数才能转移。"
+      }
+    ],
+    "physics": {
+      "behavior": "双曲率要求织物在面内剪切、弯曲和滑移之间重新分配余长。夹持摩擦决定布边是否送进。接触摩擦与弯曲能决定松爪后悬空和褶皱的位置。",
+      "proposed_model": "先用 VBD 三角膜、二面角弯曲和全表面接触，在每个阶段测指面反力、材料点位移与模面间距。对织物预测，使用材料经纬标架，分开拟合拉伸、剪切与弯曲。大折叠须启用布自接触。",
+      "omissions": "首轮不含纱线级滑移、层间剥离、树脂、真空、压实和固化。贴合指距表面在 2 mm 内，不能解释为压力足够、无褶皱或制品质量合格。"
+    },
+    "acceptance": {
+      "task": "两种工艺都从已持布开始并完成释放。按中、左、右区确认落料时序，撤离后无夹面接触。原任务给比较量，不要求顺序组终态面积更大。试算另设两组近面率 ≥55%、释放反力 <0.01 N、夹具余距 >10 mm。",
+      "physics": {
+        "verification": "检查平片面积和重量、弯曲试片、面内剪切、端部滑移、积分点和模面有向距离。半步、加迭代、细网格、换对角线分别做。XY 投影面积变负只能提示绕折，需在三维核实局部法向、自交及三角形退化。",
+        "validation": "先核对夹持实测力与时间，再比较两种工艺的区间起触、终态间隙图、材料点三维误差和褶皱谱。用未见过的布料方向、曲率或内收量做确认。只有渲染视频时，按分区事件与投影轮廓比较。",
+        "uncertainty_quantification": "从布样批次联合抽取面密度、厚度、经纬刚度、剪切锁止角和两类摩擦。成对使用同一批次比较面积差和区域时差。另改变 2 mm 阈值和扫描偏置，若排序易翻转则不下工艺优劣结论。",
+        "dynamics": "检查四面压力与布边滑移的对应，松开后每片夹具反力趋零。末段用布片动量变化和模面支反力对重力闭合，避免仅靠静止末帧。统计退爪后最大速度与残余振动。"
+      },
+      "anti_cheat": [
+        {
+          "path": "钉住布边或给模具表面吸附。",
+          "check": "全粒子质量为正，逐步审计外力。撤夹面或置零夹持摩擦后，检查边缘是否仍被强制带走。"
+        },
+        {
+          "path": "拉伸网格、删除悬空片或只计可见点提高覆盖。",
+          "check": "固定初始面积和全三角形清单，正间隙与穿透同时报。"
+        },
+        {
+          "path": "用某组终态面积替代过程控制，或同一轨迹换两个标签。",
+          "check": "锁定相同材料和初态，核对指令差异、各区首触和实际夹力。"
+        }
+      ],
+      "calibration": "复材成形工程师可复核试片取向、剪切锁止和允许褶皱。织物剪切试验文献支持激励设计，不能代替这卷布的参数。没有实物时只做同源参考的几何转移。",
+      "mechanisms": {
+        "success": "夹持足够且给料有余量，中区先承重，再由两侧释放剪切和悬空。",
+        "failure": "夹力不足会提前掉布，过大张力会架桥，面内剪切锁止或模面摩擦过大使局部打褶。",
+        "counterfactual": "去夹面对照可能靠重力落在模具上，却不应通过持布与落料顺序要求。增加弯曲刚度应改变悬空与接触分布。"
+      },
+      "rl": {
+        "observation": "两侧腕力、夹距、可见布边和稀疏高度图。",
+        "action": "内收量、左右相位、放料速度、夹力与松爪时刻。",
+        "reward_constraints": "要求有效夹持后完整释放，综合间隙、褶皱、纱线角和节拍。严重穿透、过伸与掉布一票否决。",
+        "evaluation": "比较同步、顺序、等张力三种基线。留出模具曲率、布向及摩擦，按同批次成对测贴合、皱折和失夹率。",
+        "status": "未训练或验证策略"
+      }
+    },
+    "solver_plan": [
+      {
+        "layer": "配置",
+        "target": "VBD cloth、全表面接触与夹具滑指",
+        "change": "分别设置布–夹面、布–模面摩擦。先用有质量的滑指和电机目标替代理想夹距。开度目标可有预紧，实际开度不得互穿。",
+        "regression": "比较四面弱侧夹力、边缘滑移、两组首触与自由段平衡。不允许只靠更硬的惩罚接触拟合面积。"
+      },
+      {
+        "layer": "适配层",
+        "target": "材料坐标、网格尺度与几何量测",
+        "change": "几何内保存经纬方向、静止面积和边对偶高度。把 D 转成网格相关边系数。输出剪切角、拉伸比、间隙图与皱褶高度。",
+        "regression": "加密网格并换三角形对角线，按同一布样的弯垂和剪切曲线验证。"
+      },
+      {
+        "layer": "有条件改内核",
+        "target": "膜能与弯曲能或评估 SolverStyle3D",
+        "change": "若经纬与偏轴试验显示方向性，先验证原生材料选项和耦合范围，再为 VBD 增加正交各向异性膜能、非线性剪切锁止与方向弯曲。保留单元能量及一致导数。",
+        "regression": "经纬互换、纯剪、等距圆柱弯曲、旋转网格与双折叠试验。材料参数固定时两种落料方式均需解释。"
+      }
+    ],
+    "channels": [
+      {
+        "key": "middle",
+        "label": "中区近面率",
+        "unit": "1",
+        "instrument": "双目或结构光",
+        "proposed_min_hz": 60,
+        "definition": "按标定材料点回算原面积。中区 |X|<45 mm 且 |Y|<46 mm。"
+      },
+      {
+        "key": "left",
+        "label": "左区近面率",
+        "unit": "1",
+        "instrument": "双目或结构光",
+        "proposed_min_hz": 60,
+        "definition": "原始 X 在 −140 至 −76 mm，且 |Y|<46 mm。"
+      },
+      {
+        "key": "right",
+        "label": "右区近面率",
+        "unit": "1",
+        "instrument": "双目或结构光",
+        "proposed_min_hz": 60,
+        "definition": "原始 X 在 76 至 140 mm，且 |Y|<46 mm。"
+      },
+      {
+        "key": "all",
+        "label": "全片近面率",
+        "unit": "1",
+        "instrument": "实测模面与布面点云",
+        "proposed_min_hz": 60,
+        "definition": "使用未变形面积作分母，不可只统计可见区或拉伸后的投影面积。"
+      },
+      {
+        "key": "gap_m",
+        "label": "平均正间隙",
+        "unit": "m",
+        "instrument": "双面扫描或双目",
+        "proposed_min_hz": 60,
+        "definition": "模面距离扣半厚度再取正部，按静止面积加权。穿透另计。"
+      },
+      {
+        "key": "opposing_min_N",
+        "label": "最弱夹面反力",
+        "unit": "N",
+        "instrument": "四路薄型测力",
+        "proposed_min_hz": 1000,
+        "definition": "四面向外法向力中的最小值，不能由双指合力替代。"
+      }
+    ],
+    "protocols": [
+      {
+        "id": "06",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/06.json",
+        "sha256": "d4abc60e1e58e1508f37d7162714a9bfc8aa4c09072bb6f77a242c4764746b6f"
+      },
+      {
+        "id": "06j",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/06j.json",
+        "sha256": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2"
+      },
+      {
+        "id": "06-refine",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/06-refine.json",
+        "sha256": "5ec946c103bd86baffd7849178c4418f9dde347d405b7e9bd574604c8db2704e"
+      }
+    ],
+    "decision": {
+      "priority": "early_migration",
+      "native": "VBD 三角壳配滑指，可比较两种铺放时序。",
+      "blocker": "终态近面率会奖励掉布，夹力改善后时序仍有误差。",
+      "witness": "留出夹力 RMSE 从 3.00 降到 0.075 N，近面率峰差仍约 15 个百分点。",
+      "first_test": "抽拔、悬垂与偏轴剪切"
+    },
+    "status": {
+      "physical_validation": "inconclusive",
+      "rl": "not_tested",
+      "real_samples": 0,
+      "simulation_trials": 40
+    },
+    "video": {
+      "kind": "archived_simulation",
+      "source": "evidence/video/C06.mp4",
+      "sha256": "ee7f794e1a26ab7983e951b7f62ca70a6c97f82cba717782528a2220f9a73106",
+      "duration_s": 10.08,
+      "fps": 24.0,
+      "release_item": 7,
+      "clock": "evidence/video/C06-clock.csv",
+      "thumbnail": "evidence/video/C06.jpg",
+      "clock_scope": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+      "projection_scope": "下方两种铺放动作分别投影全部 325 个布点。去掉夹具摩擦与直接放置对比。"
+    },
+    "evidence": [
+      {
+        "id": "mono-inputs",
+        "kind": "simulation_source",
+        "href": "evidence/monolithic/C06.json",
+        "label": "原案例资产清单",
+        "note": "原始仿真文件名与 SHA-256。"
+      },
+      {
+        "id": "mono-task",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape",
+        "label": "原任务与轨迹",
+        "note": "需要原仓库读取权限。"
+      },
+      {
+        "id": "newton-runs",
+        "kind": "simulation_result",
+        "href": "evidence/newton/C06.json",
+        "label": "Newton 逐次试验",
+        "note": "包括反例和重复，按各自局部协议判分。"
+      },
+      {
+        "id": "newton-source",
+        "kind": "code",
+        "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+        "label": "Newton 正式版源代码",
+        "note": "冻结的上游基线。"
+      },
+      {
+        "id": "projection",
+        "kind": "simulation_result",
+        "href": "evidence/projection/C06.json",
+        "label": "逐帧投影数据",
+        "note": "下方两种铺放动作分别投影全部 325 个布点。去掉夹具摩擦与直接放置对比。"
+      },
+      {
+        "id": "method-1",
+        "kind": "method_reference",
+        "href": "https://doi.org/10.1016/j.compositesa.2003.09.001",
+        "label": "Sharma、Sutcliffe 与 Chang，干织物铺放材料表征",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "method-2",
+        "kind": "method_reference",
+        "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+        "label": "Franka Research 3 操作手册，关节扭矩传感器",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "mj-runs",
+        "kind": "simulation_result",
+        "href": "evidence/mujoco/C06.json",
+        "label": "独立 MuJoCo 运行与对照",
+        "note": "4.0.1 的既有存档，参考 9589fcc。与 Newton 运行分列。"
+      },
+      {
+        "id": "mono-film",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-cloth-drape/media/dual-franka-cloth-drape.mp4",
+        "label": "成片上游位置",
+        "note": "原仓库需权限。本站提供逐字节相同的成片。"
+      }
+    ],
+    "engines": [
+      {
+        "id": "monolithic",
+        "engine": "Newton Monolithic",
+        "version": "d50ead9b",
+        "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+        "status": "source_task",
+        "components": [
+          "Monolithic"
+        ],
+        "evidence_ids": [
+          "mono-task",
+          "mono-inputs",
+          "mono-film"
+        ],
+        "scope": "原发布工序及其自身的验收口径。",
+        "result": "距模面 2 mm 内的面积占比，直接下放 69.97%，中心先落 69.04%。弱侧持布力中位 1.048、1.057 N。",
+        "local_changes": "Newton 的 Monolithic 专用分支。"
+      },
+      {
+        "id": "vbd",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+        "status": "tested_subtask",
+        "components": [
+          "SolverVBD"
+        ],
+        "evidence_ids": [
+          "newton-runs",
+          "newton-source"
+        ],
+        "scope": "325 个自由节点、576 个三角形。比较规定夹距和四滑指退让。",
+        "result": "VBD 三角壳配滑指，可比较两种铺放时序。",
+        "local_changes": "增加四个有质量的滑指，按目标驱动，测弱侧力和释放。绝对贴合尚未确认。"
+      },
+      {
+        "id": "mujoco",
+        "engine": "MuJoCo",
+        "version": "4.0.1",
+        "revision": null,
+        "status": "tested_task",
+        "components": [
+          "MuJoCo flex 2D"
+        ],
+        "evidence_ids": [
+          "mj-runs"
+        ],
+        "scope": "325 节点、576 片的弹性壳，比较两种铺法。",
+        "result": "近面率 75.23% 和 73.73%，半步为 79.92% 和 77.60%。步长影响大于工序差。",
+        "local_changes": "夹面摩擦持布，以静止面积加权。"
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "source_id": "MNT-07",
+    "version": "1.0.0",
+    "language": "zh",
+    "batch": "monolithic-nine",
+    "scenario": "franka-oring-install",
+    "title": "O 形圈装入外槽",
+    "task": {
+      "description": "从 O 形圈已套在导向端的状态开始，用空心推套把自由胶圈沿锥面扩张，越过轴肩后让它回缩至外槽。推套完全离开后，整周都要留在槽内。装好后是否密封需要另外的试验。",
+      "initial": "自然尺寸圆环在重力下放在导向锥上，既不锁定节点也不绑定槽。原网格按 48 个材料截面组织，每截面 10 个周边点和 1 个中心点。",
+      "boundary": "活塞轴固定，重力沿 −Z。VBD 台架只给推套的六维位姿，时间戳取原 360 Hz FK。轴与推套互碰被过滤，行程中必须独立核查最小径向净空。原 9 关节机器人驱动未在这个台架重建。"
+    },
+    "entities": [
+      {
+        "id": "ent-01",
+        "class": "articulated",
+        "name": "一台 FR3 与推套转接件",
+        "state": "关节角、速度、末端位姿及夹具开度，若带测力再记驱动与外力。",
+        "standardization": "量产机械臂，末端工装以现场装配为准。",
+        "geometry_evidence": "原案例使用 FR3 资产或运动学，缺本工位的校准外参和装配公差。",
+        "material_hypothesis": "连杆按刚体，指垫材质与涂层待核。",
+        "unresolved": "腕部柔顺、载荷、伺服带宽、指面摩擦。"
+      },
+      {
+        "id": "ent-02",
+        "class": "tet_3d",
+        "name": "自由 O 形圈",
+        "state": "内径 40 mm、截径 8 mm，528 个自由点、1440 个四面体。存材料截面、周长、局部变形梯度和滚转。",
+        "standardization": "O 形圈为标准件类别，未确认规格代号和胶料。",
+        "geometry_evidence": "geometry.py 提供尺寸和网格。缺公差、硬度报告与批次。",
+        "material_hypothesis": "弹性体，原演示 E=0.22 MPa、ν=0.40、ρ=1100 kg/m³。不能据颜色判定 NBR、EPDM 等配方。",
+        "unresolved": "超弹性、近不可压缩性、粘弹性、永久变形和湿润状态。"
+      },
+      {
+        "id": "ent-03",
+        "class": "rigid",
+        "name": "导向锥、活塞轴和外槽",
+        "state": "轴肩直径 51 mm，槽底直径 41.6 mm，槽宽 11 mm。记录各截面上下槽沿余量。",
+        "standardization": "定制轴系。",
+        "geometry_evidence": "有旋转截面轮廓及离散网格。无实物倒角与粗糙度图。",
+        "material_hypothesis": "金属或硬质轴可视为刚体。",
+        "unresolved": "槽沿圆角、镀层、表面处理和装配润滑。"
+      },
+      {
+        "id": "ent-04",
+        "class": "rigid",
+        "name": "空心推套",
+        "state": "内半径 26.45 mm，测轴向位移、倾斜、偏心、工具反力和撤离净空。",
+        "standardization": "专用工装。",
+        "geometry_evidence": "有完整环面几何与位姿，特写剖切仅供观看。缺现场装配公差。",
+        "material_hypothesis": "原演示按铝质筒壁计惯量。",
+        "unresolved": "端部倒角、实际摩擦、腕部柔顺与工具偏心。"
+      }
+    ],
+    "stages": [
+      {
+        "id": "stage-01",
+        "window_s": [
+          0,
+          0.25
+        ],
+        "phase": "对中与接近",
+        "command": "保持轴线对中，推套接近自由环。",
+        "interaction_force": "重力与锥面支撑，推套反力应接近零。",
+        "expected_response": "不得初始吸附或沿槽方向强推。",
+        "readout": "测初始截面、偏心、推套内孔对轴的净空下界。"
+      },
+      {
+        "id": "stage-02",
+        "window_s": [
+          0.25,
+          1.35
+        ],
+        "phase": "沿锥面扩径",
+        "command": "沿 −Z 下压，按接触事件分开扩径与越肩。",
+        "interaction_force": "推套轴向力、胶圈环向拉力、锥面法向及两处摩擦。",
+        "expected_response": "周长先增大，推力随行程起伏。",
+        "readout": "推套受胶圈反力向上为正，记录原始峰、10 ms 平均峰、对应位移和冲量。"
+      },
+      {
+        "id": "stage-03",
+        "window_s": [
+          0.25,
+          1.48
+        ],
+        "phase": "越肩、回缩与短暂停留",
+        "command": "在下压窗口内，由周长峰与最后一个未入槽截面共同定位事件，随后暂停。",
+        "interaction_force": "径向弹性恢复、槽底支承和槽沿摩擦。",
+        "expected_response": "确认没有单侧挂肩和反弹出槽。",
+        "readout": "逐材料截面保存 z 极值和内缘半径。最后一次未全部达标后的下一帧才算持续入槽。"
+      },
+      {
+        "id": "stage-04",
+        "window_s": [
+          1.48,
+          2.12
+        ],
+        "phase": "撤套",
+        "command": "推套向上退回。",
+        "interaction_force": "轴向推力衰减，接触粘连可能拖起胶圈。",
+        "expected_response": "圈与套分离，不能随动。",
+        "readout": "同时读取套圈间距和残余轴向力。"
+      },
+      {
+        "id": "stage-05",
+        "window_s": [
+          2.12,
+          3.0
+        ],
+        "phase": "自由保持",
+        "command": "工具在远端停留。",
+        "interaction_force": "自重、槽底反力和弹性预紧。",
+        "expected_response": "连续 48/48 截面合格且无明显漂移。",
+        "readout": "给出最差截面的上下裕量与时间。保留几何临界样本，不把截面平均当全周合格。"
+      }
+    ],
+    "calibration": [
+      {
+        "id": "cal-01",
+        "unit": "m, rad",
+        "parameter": "自由内径、截径、槽沿及偏心",
+        "prior_source": "多方位光学轮廓和轴套同轴度。",
+        "response": "接触起点、最大扩径、最后入槽扇区与余量。",
+        "video_constraint": "有标尺可约束正面直径。单个剖切视图看不到背侧挂肩。",
+        "additional_test": "环自由状态转位扫描，量轴肩与槽宽，做已知微偏心试装。",
+        "reject_if": "几何误差与剩余裕量同量级，或靠加大碰撞皮层补偿尺寸。"
+      },
+      {
+        "id": "cal-02",
+        "unit": "Pa, s",
+        "parameter": "剪切模量、体积模量与损耗",
+        "prior_source": "同批胶料拉伸、压缩及松弛。原 E 与 ν 是算例先验。",
+        "response": "扩径的力–行程曲线、回缩速度、停留后力衰减与体积变化。",
+        "video_constraint": "可估外径与变形时序，不足以同时识别体积刚度和摩擦。",
+        "additional_test": "先无摩擦近似扩环，再做径向压缩和多个速率的保持卸载。近不可压缩区域单测体积效应。",
+        "reject_if": "仅调 E 就拟合单次峰值，卸载或另一伸长率失真，或出现局部体积翻转。"
+      },
+      {
+        "id": "cal-03",
+        "unit": "1, N·m",
+        "parameter": "锥面、推套摩擦与滚转阻力",
+        "prior_source": "分别做胶圈在轴材料与套材料上的拖动。",
+        "response": "粘滑起点、推力峰、环面标线翻转和退套拖带。",
+        "video_constraint": "带标记可区别滑动与滚动。无受力无法辨识摩擦系数。",
+        "additional_test": "固定胶料，交叉改变速度和表面处理。拍环上色条，同时测轴向力。",
+        "reject_if": "用一种摩擦解释所有表面，反向测试不一致，或颜色条显示扭结而只匹配外径。"
+      }
+    ],
+    "physics": {
+      "behavior": "推套与外圈接触，轴向压力经导向锥转化为环向拉伸和径向支撑。越肩后储能释放，胶圈回缩并可能滚转、粘滑或单侧挂肩。最后依靠真实槽形与接触保持。",
+      "proposed_model": "优先用稳定超弹性四面体和全表面接触。用独立旋转截面核验套、轴的物理边界。分开登记实际截面半径和碰撞采样半径，后者不参与几何验收。",
+      "omissions": "单一 E 与 ν 不能完整描述橡胶大应变、滚转阻力、速率依赖或长期压缩变形。未解密封腔内压、泄漏和损伤。仅有 48 截面判据时，两截面之间仍需连续表面复查。"
+    },
+    "acceptance": {
+      "task": "周长伸长峰 >5%，回缩量 >3 个百分点。撤具保持窗内每个截面 z 范围在 140.5–151.5 mm 且最小半径 <25 mm。推力峰 >0.05 N，撤开后套圈间距 >10 mm、残余力 <0.01 N、中心漂移 <0.5 mm。不能以入槽代替密封性能。",
+      "physics": {
+        "verification": "检测每步 det(F)>0.2、抽样穿透 <0.55 mm、轴套保守净空 >0。做环拉伸、自由释放和单面接触基准。分开收敛时间步、迭代、胶圈网格、轴套周向分辨率和人工接触半径。48/48 不代表几何或载荷已收敛。",
+        "validation": "用多视角周长曲线、实测轴力–行程、退套后的整周通止规与扭转标线核验。留出一档速度及偏心。无整周实测时只比较渲染事件，不能确认背侧或密封。",
+        "uncertainty_quantification": "从同批尺寸、摩擦、胶料拟合区间和装配偏心抽样。分别输出最差扇区的上下裕量分布、挂肩率和峰值推力。若数值皮层或测量误差足以翻转裕量符号，则列为临界未知。",
+        "dynamics": "记录推套输入功、轴反力、变形能变化与滑移耗散。对越肩峰同时比较原始峰、10 ms 均值及冲量。撤套后按质量与质心速度校核力平衡，峰值必须先匹配传感器带宽。"
+      },
+      "anti_cheat": [
+        {
+          "path": "把环绑定槽底或套筒，越肩时重置半径。",
+          "check": "全节点质量为正，逐子步检查状态连续性。无推套对照不应自己到位。"
+        },
+        {
+          "path": "只看平均直径、只截正面或仅判最后一帧。",
+          "check": "连续逐扇区判下沿、上沿及径向，并查全表面和被遮挡区。"
+        },
+        {
+          "path": "放大接触半径来推动入槽或过滤真实矛盾接触。",
+          "check": "同一物理外形独立测穿透，扫碰撞半径，检查推套和轴的真实径向净空。"
+        }
+      ],
+      "calibration": "密封工程师可用实际胶料数据、槽尺寸、公差和安装规程复核。Parker 手册只提供选型与安装背景，不能证明演示材料、推力或额定密封性。",
+      "mechanisms": {
+        "success": "先扩径储能，最后一段越肩后回缩，撤具时整周被几何捕获。",
+        "failure": "高摩擦或偏心可能单侧挂肩，材料过软会卷边，退套粘连会带出，过粗接触可能数值穿透或虚假入槽。",
+        "counterfactual": "取消下压应无工具推力且不能捕获。改变网格皮层而保持实体尺寸，可判断是否依赖数值边界。"
+      },
+      "rl": {
+        "observation": "推套高度、腕力、可见周向标记与偏心估计。",
+        "action": "轴向速度、限力、暂停、微量对中和回撤重试。",
+        "reward_constraints": "以撤套后全周达标为终奖，限制峰力、穿透、反复冲击和永久扭转。不可直接读取隐藏截面作为部署观测。",
+        "evaluation": "与固定行程、力阈值停机比较。按胶料批次、润滑和偏心留出，记录假到位率、重试成功率、峰力和过载。",
+        "status": "未训练或验证策略"
+      }
+    },
+    "solver_plan": [
+      {
+        "layer": "配置",
+        "target": "VBD 四面体与全表面采样",
+        "change": "保留实体环与真实槽形。把物理半径、搜索间距、接触偏置和穿透罚刚度四项拆开。先测静态环与轴套净空。",
+        "regression": "无驱动不能入槽。碰撞半径减半与时间步减半后，最差扇区下沿和载荷需在约定误差内。"
+      },
+      {
+        "layer": "适配层",
+        "target": "轴对称轮廓与分区接触输出",
+        "change": "用解析母线或高质量有符号距离场核验槽口，输出每个扇区的接触点、方向、冲量与滚转标记。对快速跨肩启用局部加密和拒绝重试。",
+        "regression": "沿轴匀速越过单个圆角，比对几何距离和接触投影。转动周向网格相位不应改变捕获类别。"
+      },
+      {
+        "layer": "有条件改内核",
+        "target": "tet 本构、抗翻转和接触积分",
+        "change": "若小步长仍受采样半径支配，为面接触引入按面积归一的积分与连续扫掠。若实测近不可压缩且出现体积锁死，再评估混合位移–压力或体积稳定化。只在卸载曲线要求时加粘弹内变量。",
+        "regression": "单元客观性、单轴和受限压缩、变形梯度、整圈体积及接触功测试。对比两套体网格的扩径和压装力。"
+      }
+    ],
+    "channels": [
+      {
+        "key": "sleeve_height_m",
+        "label": "推套高度",
+        "unit": "m",
+        "instrument": "TCP 标定与编码器",
+        "proposed_min_hz": 500,
+        "definition": "轴工装坐标中推套下端的 z。同步存工具倾角。"
+      },
+      {
+        "key": "push_N",
+        "label": "轴向反力",
+        "unit": "N",
+        "instrument": "六维力台",
+        "proposed_min_hz": 2000,
+        "definition": "胶圈对套的 +Z 反力，去皮并扣工具的重力和惯性。"
+      },
+      {
+        "key": "stretch",
+        "label": "中心周长应变",
+        "unit": "1",
+        "instrument": "双目或多视角标点",
+        "proposed_min_hz": 240,
+        "definition": "分材料截面连线求周长，再除初始周长减一。"
+      },
+      {
+        "key": "sections",
+        "label": "持续到位截面数",
+        "unit": "count",
+        "instrument": "全周成像或分度扫描",
+        "proposed_min_hz": 240,
+        "definition": "每截面的最低点、最高点和最小内半径联合判定，遮挡项不得当作到位。"
+      },
+      {
+        "key": "lower_margin_m",
+        "label": "最小下槽沿裕量",
+        "unit": "m",
+        "instrument": "全周量规或三维扫描",
+        "proposed_min_hz": 240,
+        "definition": "全部截面最低点相对下槽沿的最小有符号高度。"
+      }
+    ],
+    "protocols": [
+      {
+        "id": "07",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/07.json",
+        "sha256": "26372f9a184b36ab1d99d3e0409f4703e513a3d98bb082190bf43b09d7c8f84f"
+      },
+      {
+        "id": "07m",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/07m.json",
+        "sha256": "93353ec94e7937b5b46579b917a324756cdcd64415e31f7ec903f3843397c189"
+      },
+      {
+        "id": "07-refine",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/07-refine.json",
+        "sha256": "ddf45343630f4de4bf3b33f7e7c5225b219404dbe30a225ab935ea783933c667"
+      },
+      {
+        "id": "07-stage3",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/07-stage3.json",
+        "sha256": "69c1e5310d0a9b5fcbc313744f573bd5c6d97d07b64378ff4d7b39db0a04ae69"
+      }
+    ],
+    "decision": {
+      "priority": "targeted_validation",
+      "native": "VBD 四面体在若干细步下可实现全周入槽。",
+      "blocker": "截面数与下沿余量不稳定，不能推断密封性。",
+      "witness": "同为 48/48，步长减半使下沿余量由 0.023 变为 1.389 mm。",
+      "first_test": "带周向标记的推套力和位移"
+    },
+    "status": {
+      "physical_validation": "inconclusive",
+      "rl": "not_tested",
+      "real_samples": 0,
+      "simulation_trials": 56
+    },
+    "video": {
+      "kind": "archived_simulation",
+      "source": "evidence/video/C07.mp4",
+      "sha256": "243aed9ef3a9f88287488c461bde9eb5e6606d7b1db91aa5d70a2aa4608323f9",
+      "duration_s": 10.6,
+      "fps": 30.0,
+      "release_item": 8,
+      "clock": "evidence/video/C07-clock.csv",
+      "thumbnail": "evidence/video/C07.jpg",
+      "clock_scope": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+      "projection_scope": "左侧装配近景。每截面 10 个表面点，不含中点。没有用单侧镜头替代整周入槽判定。"
+    },
+    "evidence": [
+      {
+        "id": "mono-inputs",
+        "kind": "simulation_source",
+        "href": "evidence/monolithic/C07.json",
+        "label": "原案例资产清单",
+        "note": "原始仿真文件名与 SHA-256。"
+      },
+      {
+        "id": "mono-task",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-oring-install",
+        "label": "原任务与轨迹",
+        "note": "需要原仓库读取权限。"
+      },
+      {
+        "id": "newton-runs",
+        "kind": "simulation_result",
+        "href": "evidence/newton/C07.json",
+        "label": "Newton 逐次试验",
+        "note": "包括反例和重复，按各自局部协议判分。"
+      },
+      {
+        "id": "newton-source",
+        "kind": "code",
+        "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+        "label": "Newton 正式版源代码",
+        "note": "冻结的上游基线。"
+      },
+      {
+        "id": "projection",
+        "kind": "simulation_result",
+        "href": "evidence/projection/C07.json",
+        "label": "逐帧投影数据",
+        "note": "左侧装配近景。每截面 10 个表面点，不含中点。没有用单侧镜头替代整周入槽判定。"
+      },
+      {
+        "id": "method-1",
+        "kind": "method_reference",
+        "href": "https://www.parker.com/content/dam/Parker-com/Literature/O-Ring-Division-Literature/ORD-5700.pdf#page=53",
+        "label": "Parker O-Ring Handbook ORD 5700",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "method-2",
+        "kind": "method_reference",
+        "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+        "label": "Franka Research 3 操作手册，关节扭矩传感器",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "mono-film",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-oring-install/media/franka-oring-install.mp4",
+        "label": "成片上游位置",
+        "note": "原仓库需权限。本站提供逐字节相同的成片。"
+      }
+    ],
+    "engines": [
+      {
+        "id": "monolithic",
+        "engine": "Newton Monolithic",
+        "version": "d50ead9b",
+        "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+        "status": "source_task",
+        "components": [
+          "Monolithic"
+        ],
+        "evidence_ids": [
+          "mono-task",
+          "mono-inputs",
+          "mono-film"
+        ],
+        "scope": "原发布工序及其自身的验收口径。",
+        "result": "周长峰值伸长 20.18%，终态 2.59%。1.061 s 全周入槽，推力峰 5.075 N。",
+        "local_changes": "Newton 的 Monolithic 专用分支。"
+      },
+      {
+        "id": "vbd",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+        "status": "tested_subtask",
+        "components": [
+          "SolverVBD"
+        ],
+        "evidence_ids": [
+          "newton-runs",
+          "newton-source"
+        ],
+        "scope": "自由四面体胶圈、固定轴和运动推套。按 48 个材料截面看全周捕获。",
+        "result": "VBD 四面体在若干细步下可实现全周入槽。",
+        "local_changes": "独立核对槽缘、碰撞皮层、体网格和逐截面裕量。未模拟密封。"
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "source_id": "MNT-08",
+    "version": "1.0.0",
+    "language": "zh",
+    "batch": "monolithic-nine",
+    "scenario": "dual-franka-coolant-hose",
+    "title": "冷却软管套双倒刺",
+    "task": {
+      "description": "两台 FR3 扶住已套上导向鼻端 4 mm 的空心冷却软管。在同一推进行程下，比较前夹爪距管口 53 mm 与 148 mm 两种夹法。越过双倒刺后轻拉、松手、撤爪，确认整圈管口是否仍抵近止挡。",
+      "initial": "软管长 230 mm、内径 20 mm、外径 28 mm。管口已导入 4 mm，初始管轴相对接头约有 1° 水平偏角，托板承重。后夹点距管口 192 mm。两工况只改变前夹点。",
+      "boundary": "接头与托板固定，接头轴向 +X。管体全自由。比较 8 片刚性指面位姿回放和 4 个横向滑指的力控近似。夹持指令是每指 7 N，侧向实际力、接头反力和轴向推力分别记录。"
+    },
+    "entities": [
+      {
+        "id": "ent-01",
+        "class": "articulated",
+        "name": "两台 FR3 与夹具腕座",
+        "state": "关节角、速度、末端位姿及夹具开度，若带测力再记驱动与外力。",
+        "standardization": "量产机械臂，末端工装以现场装配为准。",
+        "geometry_evidence": "原案例使用 FR3 资产或运动学，缺本工位的校准外参和装配公差。",
+        "material_hypothesis": "连杆按刚体，指垫材质与涂层待核。",
+        "unresolved": "腕部柔顺、载荷、伺服带宽、指面摩擦。"
+      },
+      {
+        "id": "ent-02",
+        "class": "articulated",
+        "name": "双手四指与八片斜夹面",
+        "state": "每指沿一个移动副开合，存开度、横向力、轴向合力与夹点材料滑移。",
+        "standardization": "手为商品部件，V 形面为专用工装。",
+        "geometry_evidence": "有偏置、局部盒形和夹持位置，缺垫层材料与伺服辨识记录。",
+        "material_hypothesis": "先用刚面和等效摩擦。",
+        "unresolved": "夹具摩擦、指腹局部压陷、驱动滞后、两手不同步。"
+      },
+      {
+        "id": "ent-03",
+        "class": "tet_3d",
+        "name": "中空软管",
+        "state": "45 个轴向环、每环内外壁各 20 点，1800 自由节点和 5280 四面体。跟踪两道截面绕数、外鼓、压扁、缩短和滑移。",
+        "standardization": "冷却管属标准产品类别，无具体料号与批次。",
+        "geometry_evidence": "有完整环形截面、轴向间距和网格，缺编织层与公差图。",
+        "material_hypothesis": "原演示均匀弹性体，E=0.45 MPa、ν=0.39、ρ=1100 kg/m³。未确认胶料或增强层。",
+        "unresolved": "径向与轴向刚度差、表面润湿、残余应变和粘弹性。"
+      },
+      {
+        "id": "ent-04",
+        "class": "rigid",
+        "name": "双倒刺与止挡",
+        "state": "两峰距鼻端 12.5、25.5 mm，峰径 21.9、22.9 mm。止挡距鼻端 38 mm。记录管口最差周向间距和两峰支承。",
+        "standardization": "形态参考热管理接头，无实物零件号。",
+        "geometry_evidence": "有带内孔的旋转体轮廓，无峰端圆角、涂层与制造尺寸报告。",
+        "material_hypothesis": "硬质接头暂作刚体。",
+        "unresolved": "表面粗糙、摩擦、圆角与实际过盈。"
+      },
+      {
+        "id": "ent-05",
+        "class": "rigid",
+        "name": "窄托板",
+        "state": "托板靠重力承载，记录管底法向、切向阻力和夹面净空。",
+        "standardization": "工位专用。",
+        "geometry_evidence": "有盒体尺寸，缺现场平面度测量。",
+        "material_hypothesis": "先用硬表面。",
+        "unresolved": "托板摩擦、润滑、柔顺与倾斜。"
+      }
+    ],
+    "stages": [
+      {
+        "id": "stage-01",
+        "window_s": [
+          0,
+          0.32
+        ],
+        "phase": "导入后夹持",
+        "command": "从已对准姿态合拢，两手逐步切入力控。",
+        "interaction_force": "每指横向闭合指令 7 N，斜面产生法向压力，托板提供支撑。",
+        "expected_response": "以真实接触反力确认四指有抓持，管口不能预置在止挡。",
+        "readout": "逐指测横向反力和开度。7 N 不等于单个斜面的法向力，也不等于轴向推力。"
+      },
+      {
+        "id": "stage-02",
+        "window_s": [
+          0.32,
+          1.38
+        ],
+        "phase": "同步推进",
+        "command": "两中心沿 +X 前进 38 mm。",
+        "interaction_force": "四指对管的轴向摩擦推力，倒刺与托板反力，前跨受压。",
+        "expected_response": "依次越过两峰，区分管身缩短、弯曲和爪内滑移。",
+        "readout": "取四指所受 X 反力的负和。材料标记相对前爪的偏移从推进起点归零。"
+      },
+      {
+        "id": "stage-03",
+        "window_s": [
+          1.38,
+          1.53
+        ],
+        "phase": "保压靠挡",
+        "command": "保持手位置和夹力。",
+        "interaction_force": "止挡承压与管体弹性回复，静摩擦重新分配。",
+        "expected_response": "整周最落后的材料点也应接近挡面。",
+        "readout": "推进窗 0.32–1.53 s，取 g(t)=38 mm−minᵢ xᵢ，i 遍历管口内外环。"
+      },
+      {
+        "id": "stage-04",
+        "window_s": [
+          1.53,
+          1.7
+        ],
+        "phase": "轻回拉",
+        "command": "两夹具反向 1.5 mm。",
+        "interaction_force": "轴向剪力反向，倒刺后坡与过盈阻碍回拔。",
+        "expected_response": "区分管口真正退回、管身伸长和指面滑移。",
+        "readout": "同时量实际夹具退量、平均管口退量与保持力，使用同一时间基准。"
+      },
+      {
+        "id": "stage-05",
+        "window_s": [
+          1.82,
+          2.75
+        ],
+        "phase": "打开、撤离与保持",
+        "command": "1.82 s 起开爪，2.08–2.38 s 上撤，后续不触管。",
+        "interaction_force": "指面力衰减，剩余来自内应力、重力、托板和倒刺。",
+        "expected_response": "双峰仍被包住，止挡最大间隙须持续合格。",
+        "readout": "2.38–2.75 s 对全部截面求最差值，同时量夹爪残力、重叠和体积比。"
+      }
+    ],
+    "calibration": [
+      {
+        "id": "cal-01",
+        "unit": "m, deg",
+        "parameter": "管径、壁厚、倒刺峰径与装配偏角",
+        "prior_source": "通止规、轮廓仪及管口全周扫描。",
+        "response": "越峰位移、止挡余量和偏侧翻唇。",
+        "video_constraint": "外轮廓能看管口与夹点，遮挡内壁需要截面或透明替代件。",
+        "additional_test": "量实际过盈，改变初始偏角与导入量，复拍管口全周。",
+        "reject_if": "入口对齐或公差误差已经大于目标间隙，仍靠 μ 调到终点。"
+      },
+      {
+        "id": "cal-02",
+        "unit": "Pa, N/m, N·m²",
+        "parameter": "环向刚度、轴向压缩刚度、弯曲与滞回",
+        "prior_source": "同管样扩环、压短、横向压扁和弯曲试验。",
+        "response": "过峰推力、材料标记缩短、弯曲和撤后恢复。",
+        "video_constraint": "标记可分离缩短与滑移，单一端部图像不能分离径向和轴向本构。",
+        "additional_test": "两档自由长度、两档加载速度。留一根未用过的管作外部确认。",
+        "reject_if": "同一 E 无法同时给出扩环和压短响应，或参数随夹点变化。"
+      },
+      {
+        "id": "cal-03",
+        "unit": "1",
+        "parameter": "三对摩擦 μ接头、μ爪、μ托板",
+        "prior_source": "先验统一 0.48。候选值通过独立抽拉与简化装配验证。",
+        "response": "止挡间隙、峰值推力、滑移量和前跨最大侧弯。",
+        "video_constraint": "可见材料标记能约束滑移，需测力才可解释阻力。",
+        "additional_test": "先在托板拖管，再单独夹样抽拉，再做单峰套装。近夹点选参数，锁定后用远夹点和半步检验。",
+        "reject_if": "只让间隙达标而推力、滑移或弯曲超出分辨门槛。不同工况偷偷更换接头摩擦。"
+      },
+      {
+        "id": "cal-04",
+        "unit": "N/m, N, s",
+        "parameter": "夹具增益、夹持力及同步误差",
+        "prior_source": "空载阶跃和带测力块夹持。",
+        "response": "各指侧力、行程损失与两侧相位差。",
+        "video_constraint": "仅能看开度、位移与相对相位，不能将命令力当作实测力。",
+        "additional_test": "在多档力命令下分别测指力与夹板变形，再保持 7 N 复测两处夹点。",
+        "reject_if": "用八面位姿回放宣称维持恒力，或侧向力合格却手臂轴向跟踪不足。"
+      }
+    ],
+    "physics": {
+      "behavior": "夹持压力通过 V 形面产生轴向摩擦推力。管口受倒刺挤压而扩径，过盈、接触摩擦和弹性回复共同决定过峰与保持。前夹点靠后时，可用行程可能消耗在跨度压缩、弯曲和爪内滑移上。",
+      "proposed_model": "在 VBD 中用中空四面体保留双壁和两端环面。两臂行进轨迹驱动夹具中心，四个移动副按当前开度减 F/k 设置 PD 目标，保留阻尼。夹具、托板、接头三对摩擦独立。用完整内壁三角形与倒刺截面求交后测绕数。",
+      "omissions": "不模拟找正、管内流体、压力、卡箍、泄漏、长期蠕变或破坏。若实物有增强层，均匀橡胶只能作为初筛。轻回拉后的几何保持无法推出额定抗拔或密封性。"
+    },
+    "acceptance": {
+      "task": "推进窗内最小整周止挡间隙 ≤1.5 mm，松爪保持窗最大值 ≤2 mm。两倒刺截面内壁绕数均为一圈且最小径向裕量 >−0.55 mm，撤爪后残力 <0.02 N。比较任务还需同参复现近端到位、远端未到位的差别。",
+      "physics": {
+        "verification": "逐步测 det(F)>0.2、内外壁全表面与止挡几何。接头/托板抽样重叠各 <0.6 mm、指面 <1 mm，夹具无触板。固定激励扫时间步、表面密度、皮层和每体容量。截面求交无有效闭环按失败，不能记为零间隙。",
+        "validation": "同时留出夹点与夹力。对比实测四指反力、轴向双峰和功、回拉、滑移、压短、侧弯及最差口缘。先过无穿透和力平衡，再比较近远两工况。仅有公开仿真时称为目标转移测试。",
+        "uncertainty_quantification": "传播管径与倒刺过盈、材料、夹持偏置、三对摩擦和同步误差的联合分布。输出夹点距离–到位率曲线及其不确定带，另报两工况在重复采样下的误分类。只给两个夹点时不假设中间存在单一临界值。",
+        "dynamics": "分开统计轴向推力和横向夹力。前爪行程应能由管口进给、前段投影缩短与有符号滑移解释。重力、支承与接触合力对应自由管体动量。双峰的峰值、冲量和位移都要比较。"
+      },
+      "anti_cheat": [
+        {
+          "path": "把管口或管壁绑定到手，松爪后吸附止挡。",
+          "check": "只允许夹具驱动，管体全部自由。夹面摩擦为零和低夹持力对照应破坏推进。"
+        },
+        {
+          "path": "只看最靠前的一点或只查越过第二峰。",
+          "check": "取最落后口缘，检查整段自由保持和两峰独立截面的绕数、径向余量及无穿透。"
+        },
+        {
+          "path": "回放手指位置冒充恒力，或为远端换另一材料。",
+          "check": "记录每指实际横向力和增益。除前夹点外，材料、摩擦、推动、支承与初态配置必须同源。"
+        }
+      ],
+      "calibration": "热管理产品装配说明可核对通过倒刺并贴近止挡的工序逻辑。公差、允许夹力、峰值推力和额定抗拔需具体料号与台架。演示 2 mm 门槛不能直接作为产品放行标准。",
+      "mechanisms": {
+        "success": "近夹点缩短受压跨度，较多行程转化为管口推进，越过两峰后由过盈及摩擦保持。",
+        "failure": "远夹点可能主要压短和弯曲，夹具仍走足行程却未靠挡。摩擦过高、夹持不足或管口翻唇也会造成相似末态。",
+        "counterfactual": "保持同样的行程、夹力和物性，仅改变夹点，再移除爪摩擦。若远端同样成功，先检查管身刚度、滑移与近端参数转移。"
+      },
+      "rl": {
+        "observation": "腕力、指力、两手位姿、可见口缘和管身标记。",
+        "action": "夹点选择、前后手相对速度、横向夹力、暂停与再抓。",
+        "reward_constraints": "奖励完整越峰、靠挡和松爪保持。限制过力、过度压扁、翻唇、穿透及过多重试。",
+        "evaluation": "与固定 53 mm、148 mm 和轴力反馈控制比较。留出中间夹点、不同管批次与表面状态，记录到位率、推力、误判和重试代价。",
+        "status": "未训练或验证策略"
+      }
+    },
+    "solver_plan": [
+      {
+        "layer": "适配层",
+        "target": "四个移动副和分材料接触",
+        "change": "把电机命令、实际侧向力、轴向推力和滑移分成独立信号。使用位置到闭合力的连续切换，接头、托板与夹具分配独立摩擦。",
+        "regression": "保持窗口检查 4 路响应和关节脱轴，电机目标不写管体位姿。换夹点不得再调参。"
+      },
+      {
+        "layer": "配置",
+        "target": "全表面接触、倒刺轮廓与内壁网格",
+        "change": "对双壁朝向、峰尖和根部局部加密。用解析母线作为独立距离参考，几何间隙和碰撞皮层分离。",
+        "regression": "单峰压入和反向拉拔均检查穿透、力峰、最差间隙和体积。顶点模式若看似到位但穿透应拒绝。"
+      },
+      {
+        "layer": "有条件改内核",
+        "target": "四面体增强方向与面接触",
+        "change": "若双工况仍无法同参拟合，先做试片辨识。有增强层证据才加环向/轴向纤维能与粘弹耗散。若接触力受离散支配，按真实面积加权内壁接触并加局部步进。",
+        "regression": "拉伸、套环、压短和两夹点盲测共同验证。回归中必须复核径向反力、双峰位置、滑移和前跨弓高。"
+      }
+    ],
+    "channels": [
+      {
+        "key": "gap_max_m",
+        "label": "管口最差止挡间隙",
+        "unit": "m",
+        "instrument": "多视角或轮廓测头",
+        "proposed_min_hz": 240,
+        "definition": "止挡坐标减最落后管口材料点的 x，轴向为 +X。"
+      },
+      {
+        "key": "axial_N",
+        "label": "四指轴向推进力",
+        "unit": "N",
+        "instrument": "腕部或夹具测力",
+        "proposed_min_hz": 2000,
+        "definition": "夹具对管 +X 方向合力，去除自重与夹具惯性。"
+      },
+      {
+        "key": "min_grip_N",
+        "label": "最弱指侧向夹力",
+        "unit": "N",
+        "instrument": "四路指力",
+        "proposed_min_hz": 1000,
+        "definition": "四根手指所受横向压缩反力的最小值，另存各路。"
+      },
+      {
+        "key": "slip_m",
+        "label": "前爪内材料滑移",
+        "unit": "m",
+        "instrument": "管身标记与夹爪编码",
+        "proposed_min_hz": 240,
+        "definition": "同一材料截面 x 减前爪 x，再减推进起点的差值。"
+      },
+      {
+        "key": "bow_m",
+        "label": "前跨最大侧弯",
+        "unit": "m",
+        "instrument": "同步双目",
+        "proposed_min_hz": 240,
+        "definition": "前跨材料中心线对管口与前夹点中心连线的最大垂距。"
+      },
+      {
+        "key": "shortening_m",
+        "label": "前跨中心线缩短",
+        "unit": "m",
+        "instrument": "材料标记",
+        "proposed_min_hz": 240,
+        "definition": "推进起点的前跨弧长减当前同段材料的弧长。"
+      }
+    ],
+    "protocols": [
+      {
+        "id": "08",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/08.json",
+        "sha256": "b91e7a96460abe4dc6c710f5cf8638d58a58f8c7c412ec16215453837cf5c1ec"
+      },
+      {
+        "id": "08j",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/08j.json",
+        "sha256": "30bb258e695f790261332cf2b7bbb186b7bc2be3dd67c94beda11b393563d322"
+      },
+      {
+        "id": "08-refine",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/08-refine.json",
+        "sha256": "7b6c6e526f354a4d922a90616e4fbe73ecdacae34fb6e342748cf931354e844f"
+      },
+      {
+        "id": "08j-transfer",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/08j-transfer.json",
+        "sha256": "9a06ab1a9753f46c137ce68bbbb16bec7b6540bd8ebd1244c1253d67a09e10ce"
+      }
+    ],
+    "decision": {
+      "priority": "targeted_validation",
+      "native": "VBD 四面体与四滑指可分辨近夹到位和远夹不到位。",
+      "blocker": "到位类别相符，定量迁移被拒绝。",
+      "witness": "远夹最差间隙 2.99 mm，旧档 4.89 mm，推力也偏低。",
+      "first_test": "三界面抽拔与夹距留出"
+    },
+    "status": {
+      "physical_validation": "inconclusive",
+      "rl": "not_tested",
+      "real_samples": 0,
+      "simulation_trials": 40
+    },
+    "video": {
+      "kind": "archived_simulation",
+      "source": "evidence/video/C08.mp4",
+      "sha256": "639b6537b1795b1941c906e4060504a64420991007bbdeb7dc4745076a5f22c9",
+      "duration_s": 7.0,
+      "fps": 24.0,
+      "release_item": 9,
+      "clock": "evidence/video/C08-clock.csv",
+      "thumbnail": "evidence/video/C08.jpg",
+      "clock_scope": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+      "projection_scope": "中间剖开细节视图。选与画面使用相同半侧的管壁材料点，近远两组分别对照各自原片。"
+    },
+    "evidence": [
+      {
+        "id": "mono-inputs",
+        "kind": "simulation_source",
+        "href": "evidence/monolithic/C08.json",
+        "label": "原案例资产清单",
+        "note": "原始仿真文件名与 SHA-256。"
+      },
+      {
+        "id": "mono-task",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-coolant-hose",
+        "label": "原任务与轨迹",
+        "note": "需要原仓库读取权限。"
+      },
+      {
+        "id": "newton-runs",
+        "kind": "simulation_result",
+        "href": "evidence/newton/C08.json",
+        "label": "Newton 逐次试验",
+        "note": "包括反例和重复，按各自局部协议判分。"
+      },
+      {
+        "id": "newton-source",
+        "kind": "code",
+        "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+        "label": "Newton 正式版源代码",
+        "note": "冻结的上游基线。"
+      },
+      {
+        "id": "projection",
+        "kind": "simulation_result",
+        "href": "evidence/projection/C08.json",
+        "label": "逐帧投影数据",
+        "note": "中间剖开细节视图。选与画面使用相同半侧的管壁材料点，近远两组分别对照各自原片。"
+      },
+      {
+        "id": "method-1",
+        "kind": "method_reference",
+        "href": "https://www.parker.com/content/dam/Parker-com/Literature/Hose-Products-Division/Websphere-Supporting-Literature/FCG_HPD-Thermal-Management-Hoses-Bulletin.pdf#page=5",
+        "label": "Parker 热管理软管装配图，第 5 页",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "method-2",
+        "kind": "method_reference",
+        "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+        "label": "Franka Research 3 操作手册，关节扭矩传感器",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "transfer",
+        "kind": "simulation_result",
+        "href": "evidence/newton/08-transfer.json",
+        "label": "近远夹点定量迁移",
+        "note": "仿真之间的留出检查。"
+      },
+      {
+        "id": "mono-film",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-coolant-hose/media/dual-franka-coolant-hose.mp4",
+        "label": "成片上游位置",
+        "note": "原仓库需权限。本站提供逐字节相同的成片。"
+      }
+    ],
+    "engines": [
+      {
+        "id": "monolithic",
+        "engine": "Newton Monolithic",
+        "version": "d50ead9b",
+        "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+        "status": "source_task",
+        "components": [
+          "Monolithic"
+        ],
+        "evidence_ids": [
+          "mono-task",
+          "mono-inputs",
+          "mono-film"
+        ],
+        "scope": "原发布工序及其自身的验收口径。",
+        "result": "两组均包住双峰。近远端保持窗最差间隙 0.402、4.894 mm，峰值推力 11.46、11.21 N，远端不到位。",
+        "local_changes": "Newton 的 Monolithic 专用分支。"
+      },
+      {
+        "id": "vbd",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+        "status": "tested_subtask",
+        "components": [
+          "SolverVBD"
+        ],
+        "evidence_ids": [
+          "newton-runs",
+          "newton-source",
+          "transfer"
+        ],
+        "scope": "中空四面体和四滑指。近夹选参后固定接头摩擦 0.24，检查远夹。",
+        "result": "VBD 四面体与四滑指可分辨近夹到位和远夹不到位。",
+        "local_changes": "滑指由实际位置减 F/k 构造目标，指面和托板摩擦均为 0.48。1,920 Hz 下近远推力 9.47、9.36 N。"
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "source_id": "MNT-09",
+    "version": "1.0.0",
+    "language": "zh",
+    "batch": "monolithic-nine",
+    "scenario": "dual-allegro-ffc-insertion",
+    "title": "柔性排线插装与合盖",
+    "task": {
+      "description": "左手捏住软排线补强段并水平送入插座，右手食指压下翻盖并离开。左手轻回拉检验保持，再松开撤手。必须区分插得深、翻盖真的锁住和触点电气导通三个不同问题。",
+      "initial": "73 × 28 × 0.30 mm 排线平放在有拇指窗口的托台上，前缘距入口 5.50 mm。翻盖接近 55° 打开。上、下夹持指和右食指按同一工位基准对准。",
+      "boundary": "基准台架给三个指尖中心轨迹，前缘全部自由。翻盖有质量和铰链，只按实际角度计算双稳转矩。压盖与开盖对照共用左手轨迹。原完整工序由 14 个动态自由度和排线耦合，首轮未重建全部手指。"
+    },
+    "entities": [
+      {
+        "id": "ent-01",
+        "class": "articulated",
+        "name": "左右 Allegro 灵巧手与腕座",
+        "state": "关节角、角速度、腕姿、指尖中心、夹距与触点。",
+        "standardization": "手为商品件，左右版本与指垫批次待核。",
+        "geometry_evidence": "原案例带手部运动学资产或末端记录，缺现场指垫顺应性和装配误差。",
+        "material_hypothesis": "连杆可视为刚体，接触层按等效软垫拟合。",
+        "unresolved": "指腹形貌、驱动力矩上限、回差和指尖位置偏置。"
+      },
+      {
+        "id": "ent-02",
+        "class": "shell_2d",
+        "name": "排线与补强区",
+        "state": "275 个自由节点、480 个三角形，前缘横向 11 点。记录每点插深、歪斜、弯折及材料滑移。",
+        "standardization": "外观参考 28 路、1 mm 节距 FFC，未确认规格。",
+        "geometry_evidence": "有初始平片和补强分区。前端 42.5 mm 加强膜刚度，蓝色外观膜只占 13 mm。缺叠层制造图。",
+        "material_hypothesis": "可能是绝缘薄膜、铜箔、胶层与补强片。演示只把补强区膜刚度乘 1.65。",
+        "unresolved": "真实弯曲中性轴、永久折痕、分层和铜迹方向性。"
+      },
+      {
+        "id": "ent-03",
+        "class": "articulated",
+        "name": "带定位机构的翻盖",
+        "state": "铰链角、角速率、双稳力矩、指–盖和盖–排线的独立反力。",
+        "standardization": "参考 FH12 水平插入工序的等效结构。",
+        "geometry_evidence": "有轴位、盒体、惯量和定位函数。没有匹配料号的实测扭矩–角度图。",
+        "material_hypothesis": "塑料或复合压条可先作刚体。",
+        "unresolved": "卡点弹性、迟滞、轴承摩擦和端子耦合。"
+      },
+      {
+        "id": "ent-04",
+        "class": "rigid",
+        "name": "托台、连接器座、导壁及后挡",
+        "state": "入口位于 x=−2.5 mm，后挡有效深度 8.60 mm。记录侧向偏移和底面高度。",
+        "standardization": "PCB 与夹具为演示工装。",
+        "geometry_evidence": "有八件碰撞盒、开口和座体位置，缺实物装配公差。",
+        "material_hypothesis": "刚性支承，端子和焊脚外观未参与接触。",
+        "unresolved": "导角、底面摩擦、触点弹簧力和 PCB 挠曲。"
+      },
+      {
+        "id": "ent-05",
+        "class": "deformable_1d",
+        "name": "金属端子簧片，电接触扩展",
+        "state": "各端子挠度、法向力与接触行程。基础台架未激活。",
+        "standardization": "需真实连接器的端子结构和规格。",
+        "geometry_evidence": "演示仅画出导体和端子外观，无弹簧截面或镀层参数。",
+        "material_hypothesis": "可先按测得的等效力–行程曲线作梁。",
+        "unresolved": "电阻、污染、镀层磨耗和单端子屈服。"
+      }
+    ],
+    "stages": [
+      {
+        "id": "stage-01",
+        "window_s": [
+          0,
+          0.34
+        ],
+        "phase": "夹紧",
+        "command": "左手拇指从窗口托起，食指对压。",
+        "interaction_force": "上下对向压缩力和托台支承，静摩擦防滑。",
+        "expected_response": "两指分离距离合理，排线没有固定节点。",
+        "readout": "最弱对向法向反力与实际指垫净距，不能只读腕座位置。"
+      },
+      {
+        "id": "stage-02",
+        "window_s": [
+          0.34,
+          1.08
+        ],
+        "phase": "水平送料",
+        "command": "左手沿 +X 前进并维持抓取。",
+        "interaction_force": "指垫切向牵引、支承面摩擦、入口导壁侧力。",
+        "expected_response": "前缘全部越过入口，合盖前量全宽最浅插深。",
+        "readout": "1.08 s 取 minᵢ(xᵢ+2.5 mm)，i 为前缘 11 点。记录打滑和弓起。"
+      },
+      {
+        "id": "stage-03",
+        "window_s": [
+          1.09,
+          1.75
+        ],
+        "phase": "压盖并先撤右手",
+        "command": "右手食指压条，左手继续持线。",
+        "interaction_force": "指–盖法向力形成闭合矩，定位回复矩过中点换向，盖对排线产生夹压力。",
+        "expected_response": "先压后合，撤右手仍能维持夹紧。",
+        "readout": "用铰角、压指接触力与压条所受排线反力分通道核查，量全宽最大歪斜。"
+      },
+      {
+        "id": "stage-04",
+        "window_s": [
+          1.86,
+          2.08
+        ],
+        "phase": "左手轻回拉",
+        "command": "两组施加相同回拉命令，另存实际腕位移和指尖位移。",
+        "interaction_force": "左手回拉切向力与压条保持摩擦相抗。",
+        "expected_response": "合盖组回退量应显著小于开盖组。",
+        "readout": "取 11 点前缘平均深度变化。比较执行位移差，不能把不同输入行程误作保持力。"
+      },
+      {
+        "id": "stage-05",
+        "window_s": [
+          2.08,
+          2.95
+        ],
+        "phase": "松手后保持",
+        "command": "左手开指退开，2.56 s 起计自由保持。",
+        "interaction_force": "工具力降为零，双稳机构与座体承担静态夹力。",
+        "expected_response": "翻盖保持闭合、前缘全宽在位，开盖对照应保持张开且无压条夹力。",
+        "readout": "记录最小插深、最大绝对角、最小盖–排线反力、指尖残力和每点轴向漂移。"
+      }
+    ],
+    "calibration": [
+      {
+        "id": "cal-01",
+        "unit": "m",
+        "parameter": "入口、后挡、指垫偏置与排线厚度",
+        "prior_source": "显微镜、量块、装配基准与手眼标定。",
+        "response": "夹持预压、入口接触时刻、最浅插深和偏斜。",
+        "video_constraint": "带标尺的近景可估左右边，俯视看不见内部高度和隐藏中点。",
+        "additional_test": "空槽校零，夹一组不同厚度的量片，分别测开度和夹力。",
+        "reject_if": "初始指垫交叠或指面偏置与排线厚度同量级，却把额外夹持力归给高摩擦。"
+      },
+      {
+        "id": "cal-02",
+        "unit": "N/m, N·m, 1/m",
+        "parameter": "膜/补强区弯曲与屈服",
+        "prior_source": "同片不同方向的拉伸和短悬臂。",
+        "response": "进给时弓形、端部转角与二次插装残余折痕。",
+        "video_constraint": "多视角曲率历史可约束有效弯曲，不能把印刷区等同于力学补强区。",
+        "additional_test": "分别测薄区与补强区纯弯、加载卸载及送进屈曲。",
+        "reject_if": "需改变补强长度才能通过不同姿态，或有不可恢复折痕却继续用纯弹性。"
+      },
+      {
+        "id": "cal-03",
+        "unit": "N·m, N·m·s/rad",
+        "parameter": "定位力矩、阻尼与轴摩擦",
+        "prior_source": "无排线空盖正反慢扫和自由回弹。",
+        "response": "开闭稳定角、过中点角、压盖峰力和松开后角度。",
+        "video_constraint": "侧视可读角度和时刻，压指接触位置不清时无法还原扭矩。",
+        "additional_test": "标定已知力臂，在有线与无线状态重复。改变压指触点和速度。",
+        "reject_if": "无压指仍提前闭合，或靠时间触发翻盖状态。正反扫迟滞必须能复现。"
+      },
+      {
+        "id": "cal-04",
+        "unit": "1, N/m",
+        "parameter": "指–线、线–座、线–盖摩擦及接触顺应",
+        "prior_source": "独立夹片滑移、开盖与合盖拉拔。",
+        "response": "同一实际回拉的退量差、夹力和抽拔曲线。",
+        "video_constraint": "视频给位移差，不能直接给出法向力或电连接质量。",
+        "additional_test": "固定实测回拉位移，交叉做浅插/足插、开盖/合盖与不同夹力，测轴向力。",
+        "reject_if": "只核对合盖角度，或开盖对照也有压条反力。几何吻合而动量残差未通过时拒收。"
+      }
+    ],
+    "physics": {
+      "behavior": "送进依赖指尖压紧和静摩擦，受导壁、底板及后挡限制。压指施力使翻盖越过定位点，压条保持反力抑制轻拉退回。翻盖闭合也可能压在浅插或歪斜的排线上。",
+      "proposed_model": "采用非均匀薄壳、球形指垫、真实插槽几何和被动转动副。基准用实际角度反馈的扭矩曲线近似双稳机构。单独采集压指–翻盖的刚体接触和翻盖–排线的软接触，排除手仍在压造成的假锁。",
+      "omissions": "首轮没有端子簧片、回路电阻、插拔寿命或轻拉以外的抗拔试验。夹持指面为半径 12 mm 的等效球体，未解完整指腹压缩和 28 路铜迹。"
+    },
+    "acceptance": {
+      "task": "合盖前最浅插深 >7 mm，压盖时最大偏斜 <0.40 mm，送料最弱夹力 >0.02 N。撤手后全宽最浅插深 >6.8 mm、绝对盖角 <4°、盖对线保持反力 >0.01 N、指尖残力 <0.004 N。对照开盖 >45°。相同实际轻拉下比较退量和力。",
+      "physics": {
+        "verification": "用自由铰链和已知角度验证双稳力矩及 PD 索引。逐步查侧壁、盖和指垫重叠、面积比、枢轴漂移和手指互穿。独立分解刚–刚与刚–软接触。细化后要同时稳定插深、偏斜、反力和薄片动量。",
+        "validation": "采用实际料号、显微标尺和同步轻拉测力，做浅插、歪插、无压盖与正常插装配对。电气指标必须加入逐路独立通断或接触电阻试验。视频可确认压盖顺序和外显退量，不能确认导通。",
+        "uncertainty_quantification": "传播板件高度、有效厚度、填隙、指垫标定、翻盖关节定位角和三对摩擦。计算闭盖却未插足、合盖无保持、撤手弹开和开盖误判的概率与上界。将相机分辨率与 0.4 mm 斜差界比较。",
+        "dynamics": "指压矩、定位矩、铰链阻尼、重力和排线反力矩应解释翻盖角动量变化。排线仅约克级，残差同时按 N 与自重归一。不能用夹爪驱动目标充当保持力或把腕行程直接当排线滑移。"
+      },
+      "anti_cheat": [
+        {
+          "path": "到点自动关盖，或误索引把盖驱动到零。",
+          "check": "无右指对照必须保持开启。核对关节坐标起始表与速度起始表，用自由运动测试压盖前角度。"
+        },
+        {
+          "path": "只插一角、把排线焊在座内，或撤手后仍保留隐藏夹力。",
+          "check": "全宽最浅深度、压盖歪斜、所有指尖零力、开启对照和轻拉同时查。"
+        },
+        {
+          "path": "穿过承面或压条后以电气图案宣称接通。",
+          "check": "独立抽查完整面和入口路径，通断只能由外部电测确认。"
+        }
+      ],
+      "calibration": "参考连接器制造商的水平插入与翻盖操作说明复核工序。需匹配具体间距、端子、插深标记与排线厚度后才可取厂规，演示图片不能作为电连接专家签字。",
+      "mechanisms": {
+        "success": "先全宽送足，右指驱动盖越过定位点，撤指后被动闭合产生持续夹力，轻拉退量小于开启对照。",
+        "failure": "浅插却合盖、补强端翘曲、压指偏心、欠夹或过中点不足都可能引起回退。",
+        "counterfactual": "不压盖时仍能插入，但应无保持反力。去掉送料或指面摩擦后不应仍然满插。不同实际回拉量需在同一位移刻度上比较。"
+      },
+      "rl": {
+        "observation": "入口相对位姿、两侧可见插深、指尖力与盖角。",
+        "action": "送料、姿态微调、夹力、压盖与轻拉时机。",
+        "reward_constraints": "只对顺序正确、撤手保持且通过回拉对照的任务计分。过力、过度弯折、偏插或假闭合判失败。",
+        "evaluation": "与定行程和视觉对中基线比较。留出插口偏位、片厚、补强长度和定位力矩，统计误锁、重插、保持及实机电测分开通过率。",
+        "status": "未训练或验证策略"
+      }
+    },
+    "solver_plan": [
+      {
+        "layer": "适配层",
+        "target": "VBD 关节指令和可测反力",
+        "change": "用 joint_target_q_start 定位位置目标，速度索引按速度布局取值。按当前角度查表计算双稳力矩并保留阻尼。压指–盖和盖–线接触分组。",
+        "regression": "让盖在两稳定角附近自由释放，逐个撤去指压和送料。预先检查位置目标槽位是否与速度槽位错开。"
+      },
+      {
+        "layer": "配置",
+        "target": "薄片、滑指和细槽接触",
+        "change": "先测夹力–指距与退量曲线，增加真实指垫顺应或自由指关节。口缘、补强边缘局部加密，跟踪单步穿越与压条反力。",
+        "regression": "同一组参数预测开盖和合盖两条力–位移曲线。偏斜、自由保持和力收支须同时通过。"
+      },
+      {
+        "layer": "有条件改内核",
+        "target": "壳–窄槽接触和局部投影",
+        "change": "若残差随步长和迭代仍有偏置，输出每个接触的端点冲量，排查面采样重复计力和静摩擦误差。必要时做多接触块联合求解或口缘连续碰撞。若目标升级到电接触，加独立的端子簧片与实测电学模型。",
+        "regression": "薄片夹持静力、已知负载拉拔、端子力–行程和浅插假锁样本均进入回归。不得用直接设角或设插深修复。"
+      }
+    ],
+    "channels": [
+      {
+        "key": "min_depth_m",
+        "label": "最浅插深",
+        "unit": "m",
+        "instrument": "标定近摄或透明座多视角",
+        "proposed_min_hz": 240,
+        "definition": "全宽 11 点沿送料轴距入口的最小值，未到入口为负。"
+      },
+      {
+        "key": "skew_m",
+        "label": "前缘歪斜",
+        "unit": "m",
+        "instrument": "双侧近摄",
+        "proposed_min_hz": 240,
+        "definition": "同一时刻最大插深减最小插深。"
+      },
+      {
+        "key": "lid_angle_deg",
+        "label": "翻盖转角",
+        "unit": "deg",
+        "instrument": "角度标志或编码器",
+        "proposed_min_hz": 500,
+        "definition": "以合盖为零位，开盖方向为正。"
+      },
+      {
+        "key": "tip_grip_N",
+        "label": "左手较弱夹力",
+        "unit": "N",
+        "instrument": "两路指尖力",
+        "proposed_min_hz": 1000,
+        "definition": "左指上下垫 Z 向压缩反力较小值。"
+      },
+      {
+        "key": "index_lid_N",
+        "label": "右指压盖力",
+        "unit": "N",
+        "instrument": "指尖力与盖基座传感器",
+        "proposed_min_hz": 2000,
+        "definition": "仅指–盖对的合力模，不含手指碰到排线或台面的分量。"
+      },
+      {
+        "key": "lid_sheet_z_N",
+        "label": "压条保持反力",
+        "unit": "N",
+        "instrument": "压条测力或经校验的基座力",
+        "proposed_min_hz": 2000,
+        "definition": "排线对翻盖的 +Z 反力，不含右手按压和铰链反力。"
+      },
+      {
+        "key": "left_x_m",
+        "label": "左侧指垫实际送料坐标",
+        "unit": "m",
+        "instrument": "指尖 FK 与标志点",
+        "proposed_min_hz": 500,
+        "definition": "两枚夹持指垫中心的平均 X，另存腕座 X，不合并为一个测量。"
+      },
+      {
+        "key": "left_pair_x_N",
+        "label": "轻拉时两指轴向总反力",
+        "unit": "N",
+        "instrument": "两枚指面测力，分别换到工装轴后求和",
+        "proposed_min_hz": 2000,
+        "definition": "沿送料轴 +X 的有符号合力，记录在左侧两个指垫上，含两指和所有物体的接触。另核指–座、指–盖分量。"
+      },
+      {
+        "key": "mean_depth_m",
+        "label": "前缘平均插深",
+        "unit": "m",
+        "instrument": "透明工装的标定多视角或独立位移计",
+        "proposed_min_hz": 240,
+        "definition": "前缘 11 点沿送料轴的平均插深，在相同指垫实际回拉量处与轻拉起点作差。不能代替最浅插深。"
+      }
+    ],
+    "protocols": [
+      {
+        "id": "09",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/09.json",
+        "sha256": "53fda50d87414ccdbb94c50f61b9952f413c68dafc90b003e865a175e178ab8f"
+      },
+      {
+        "id": "09-fine",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/09-fine.json",
+        "sha256": "a98bc928eec74f347a8efb703465c111d2fd367e5370fd46fb9797e5e073031a"
+      },
+      {
+        "id": "09-stage3",
+        "solver": "SolverVBD",
+        "href": "evidence/protocols/09-stage3.json",
+        "sha256": "ce3bed9f5c67a09b2b392fced7e669ce9b52b859979bbaca354971fbe014a318"
+      }
+    ],
+    "decision": {
+      "priority": "targeted_validation",
+      "native": "VBD 壳和被动盖可进线合盖，需同载开盖对照。",
+      "blocker": "退量差与原档不符，未验证导通。",
+      "witness": "同为 0.400 mm 回拉，开闭退量差约 0.064 mm，旧档约 0.272 mm。",
+      "first_test": "盖角扭矩回线与同载拉脱"
+    },
+    "status": {
+      "physical_validation": "inconclusive",
+      "rl": "not_tested",
+      "real_samples": 0,
+      "simulation_trials": 31
+    },
+    "video": {
+      "kind": "archived_simulation",
+      "source": "evidence/video/C09.mp4",
+      "sha256": "0e19ff8a685c55974ac312cb4ca2706b6f31f510c2cccf3730710a00161590a9",
+      "duration_s": 7.25,
+      "fps": 24.0,
+      "release_item": 10,
+      "clock": "evidence/video/C09-clock.csv",
+      "thumbnail": "evidence/video/C09.jpg",
+      "clock_scope": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+      "projection_scope": "右上镜头。按原片随时间变化的正交宽度和镜头中心。开盖与无送料都对照发布的闭盖片，未把开盖存档当视频。"
+    },
+    "evidence": [
+      {
+        "id": "mono-inputs",
+        "kind": "simulation_source",
+        "href": "evidence/monolithic/C09.json",
+        "label": "原案例资产清单",
+        "note": "原始仿真文件名与 SHA-256。"
+      },
+      {
+        "id": "mono-task",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-allegro-ffc-insertion",
+        "label": "原任务与轨迹",
+        "note": "需要原仓库读取权限。"
+      },
+      {
+        "id": "newton-runs",
+        "kind": "simulation_result",
+        "href": "evidence/newton/C09.json",
+        "label": "Newton 逐次试验",
+        "note": "包括反例和重复，按各自局部协议判分。"
+      },
+      {
+        "id": "newton-source",
+        "kind": "code",
+        "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+        "label": "Newton 正式版源代码",
+        "note": "冻结的上游基线。"
+      },
+      {
+        "id": "projection",
+        "kind": "simulation_result",
+        "href": "evidence/projection/C09.json",
+        "label": "逐帧投影数据",
+        "note": "右上镜头。按原片随时间变化的正交宽度和镜头中心。开盖与无送料都对照发布的闭盖片，未把开盖存档当视频。"
+      },
+      {
+        "id": "method-1",
+        "kind": "method_reference",
+        "href": "https://www.hirose.com/en/product/series/FH12",
+        "label": "Hirose FH12 系列产品与操作资料",
+        "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+      },
+      {
+        "id": "paired",
+        "kind": "simulation_result",
+        "href": "evidence/newton/09-paired.json",
+        "label": "同位移回拉",
+        "note": "比较开盖与闭盖。"
+      },
+      {
+        "id": "mono-film",
+        "kind": "simulation_source",
+        "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-allegro-ffc-insertion/media/dual-allegro-ffc-insertion.mp4",
+        "label": "成片上游位置",
+        "note": "原仓库需权限。本站提供逐字节相同的成片。"
+      }
+    ],
+    "engines": [
+      {
+        "id": "monolithic",
+        "engine": "Newton Monolithic",
+        "version": "d50ead9b",
+        "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+        "status": "source_task",
+        "components": [
+          "Monolithic"
+        ],
+        "evidence_ids": [
+          "mono-task",
+          "mono-inputs",
+          "mono-film"
+        ],
+        "scope": "原发布工序及其自身的验收口径。",
+        "result": "闭盖和开盖的释放后最浅插深 7.678、6.953 mm，盖角 0.635°、55.013°，最小保持反力 0.183、0 N。",
+        "local_changes": "Newton 的 Monolithic 专用分支。"
+      },
+      {
+        "id": "vbd",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+        "status": "tested_subtask",
+        "components": [
+          "SolverVBD"
+        ],
+        "evidence_ids": [
+          "newton-runs",
+          "newton-source",
+          "paired"
+        ],
+        "scope": "275 个自由点、480 个三角形。三个指尖驱动，双稳翻盖被动受力。",
+        "result": "VBD 壳和被动盖可进线合盖，需同载开盖对照。",
+        "local_changes": "按 joint_target_q_start 取位置目标，分离指–盖与盖–线反力，按实际指垫行程配对。"
+      }
+    ]
+  }
+]

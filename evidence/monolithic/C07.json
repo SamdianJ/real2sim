@@ -1,0 +1,136 @@
+{
+  "id": "07",
+  "task": "franka-oring-install",
+  "scope_commit": "09c621d9a5ac47813a9ad2ca3f83d899c3292358",
+  "sources": [
+    {
+      "path": "tasks/franka-oring-install/evidence/assembly.json",
+      "sha256": "672f2b8e1543112c82af71a46fd2a515f6ff3055584a05f3620397533eedecfb",
+      "bytes": 1015,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/franka-oring-install/evidence/run.json",
+      "sha256": "bb3ec1e7895f86ed058b4a51bad86bde291b53855c0991cdff82e4eb2e156628",
+      "bytes": 1079,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/franka-oring-install/evidence/trajectory.npz",
+      "sha256": "09e505dc0bdaf1aefc1533955c5718fbd602817e5ec9ccc05b17efca6fb605fd",
+      "bytes": 6144611,
+      "matches_ref": true,
+      "fields": {
+        "t": [
+          "float64",
+          [
+            1081
+          ]
+        ],
+        "x": [
+          "float32",
+          [
+            1081,
+            528,
+            3
+          ]
+        ],
+        "q": [
+          "float32",
+          [
+            1081,
+            9
+          ]
+        ],
+        "target_q": [
+          "float64",
+          [
+            1081,
+            9
+          ]
+        ],
+        "tool": [
+          "float64",
+          [
+            1081,
+            7
+          ]
+        ],
+        "link_names": [
+          "<U15",
+          [
+            11
+          ]
+        ],
+        "poses": [
+          "float64",
+          [
+            1081,
+            11,
+            7
+          ]
+        ],
+        "load_z_N": [
+          "float64",
+          [
+            1081
+          ]
+        ],
+        "publication": [
+          "<U16",
+          [
+            1081
+          ]
+        ],
+        "rest": [
+          "float64",
+          [
+            528,
+            3
+          ]
+        ],
+        "tets": [
+          "int32",
+          [
+            1440,
+            4
+          ]
+        ],
+        "faces": [
+          "int32",
+          [
+            960,
+            3
+          ]
+        ],
+        "shaft": [
+          "float64",
+          [
+            15,
+            2
+          ]
+        ],
+        "sleeve": [
+          "float64",
+          [
+            9,
+            2
+          ]
+        ]
+      }
+    }
+  ],
+  "video": {
+    "path": "tasks/franka-oring-install/media/franka-oring-install.mp4",
+    "sha256": "243aed9ef3a9f88287488c461bde9eb5e6606d7b1db91aa5d70a2aa4608323f9",
+    "bytes": 546154,
+    "matches_ref": true,
+    "frames": 318,
+    "duration_s": 10.6,
+    "fps": 30.0,
+    "size": [
+      1280,
+      712
+    ]
+  }
+}

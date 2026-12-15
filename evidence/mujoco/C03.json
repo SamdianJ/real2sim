@@ -1,0 +1,105 @@
+{
+  "case": "C03",
+  "version": "4.0.1",
+  "reference_commit": "9589fcc10e9b6746814bb89e703dfd560623fcbd",
+  "sources": [
+    {
+      "source": "outputs/gantry-service-loop/summary.json",
+      "sha256": "a8eed17da6793eb9d34503c7b1c75602d384055b81ea25beb78f906d0a6eb492",
+      "record": {
+        "task": "gantry-service-loop",
+        "variant": null,
+        "engine": "4.0.1",
+        "dt_s": 0.002,
+        "steps": 3000,
+        "duration_s": 5.999999999999561,
+        "metrics": {
+          "stroke_m": 0.5800665790359361,
+          "lowest_point_excursion_m": 0.27753818464890745,
+          "minimum_deck_clearance_m": 0.20874896036595186,
+          "return_error_m": 1.615530519038382e-05
+        },
+        "checks": {
+          "stroke": true,
+          "bends": true,
+          "clears_deck": true,
+          "returns": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "source": "validation/gantry.json",
+      "sha256": "1d67eb2724862dafe70f3eac52630d91ba1c857de1a15f09685cead8c86119a2",
+      "record": {
+        "engine": "4.0.1",
+        "experiment": "gantry",
+        "result": {
+          "nominal": {
+            "dt_s": 0.002,
+            "task_metrics": {
+              "stroke_m": 0.5800665790359361,
+              "lowest_point_excursion_m": 0.27753818464890745,
+              "minimum_deck_clearance_m": 0.20874896036595186,
+              "return_error_m": 1.615530519038382e-05
+            },
+            "task_gates": {
+              "stroke": true,
+              "bends": true,
+              "clears_deck": true,
+              "returns": true
+            },
+            "peak_abs_segment_strain_pct": 1.594035690036688,
+            "peak_whole_length_change_pct": 1.483573055183407,
+            "lowest_center_at_0p6_and_3_s_mm": [
+              273.668675827858,
+              539.8606977277301
+            ]
+          },
+          "half": {
+            "dt_s": 0.001,
+            "task_metrics": {
+              "stroke_m": 0.5800665915488925,
+              "lowest_point_excursion_m": 0.2776774294744524,
+              "minimum_deck_clearance_m": 0.20858693853314064,
+              "return_error_m": 1.6139540602858163e-05
+            },
+            "task_gates": {
+              "stroke": true,
+              "bends": true,
+              "clears_deck": true,
+              "returns": true
+            },
+            "peak_abs_segment_strain_pct": 1.5940909715300267,
+            "peak_whole_length_change_pct": 1.4835203162524513,
+            "lowest_center_at_0p6_and_3_s_mm": [
+              273.9929424548107,
+              539.8967469313651
+            ]
+          },
+          "control": {
+            "dt_s": 0.002,
+            "task_metrics": {
+              "stroke_m": 0.5800737831749805,
+              "lowest_point_excursion_m": 0.28217604168427407,
+              "minimum_deck_clearance_m": 0.2308625649811924,
+              "return_error_m": 7.802884323746295e-07
+            },
+            "task_gates": {
+              "stroke": true,
+              "bends": true,
+              "clears_deck": true,
+              "returns": true
+            },
+            "peak_abs_segment_strain_pct": 1.1044273704722718,
+            "peak_whole_length_change_pct": 0.9816062477441045,
+            "lowest_center_at_0p6_and_3_s_mm": [
+              285.0,
+              565.2208122575456
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

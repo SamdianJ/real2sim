@@ -1,0 +1,13 @@
+﻿probe,signal,unit,simulation_column,scope_zh
+06,middle,1,middle,同名列。按采样定义核对正方向、工装坐标和时间零点。
+06,left,1,left,同名列。按采样定义核对正方向、工装坐标和时间零点。
+06,right,1,right,同名列。按采样定义核对正方向、工装坐标和时间零点。
+06,all,1,all,同名列。按采样定义核对正方向、工装坐标和时间零点。
+06,gap_m,m,gap_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+06,opposing_min_N,N,opposing_min_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+06j,middle,1,middle,同名列。按采样定义核对正方向、工装坐标和时间零点。
+06j,left,1,left,同名列。按采样定义核对正方向、工装坐标和时间零点。
+06j,right,1,right,同名列。按采样定义核对正方向、工装坐标和时间零点。
+06j,all,1,all,同名列。按采样定义核对正方向、工装坐标和时间零点。
+06j,gap_m,m,gap_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+06j,opposing_min_N,N,opposing_min_N,同名列。按采样定义核对正方向、工装坐标和时间零点。

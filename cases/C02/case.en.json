@@ -1,0 +1,658 @@
+{
+  "id": "C02",
+  "source_id": "MNT-02",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "monolithic-nine",
+  "scenario": "cola-pour-bimanual",
+  "title": "Bimanual opening, half pour and recapping",
+  "task": {
+    "description": "The left hand lifts a thin-walled bottle, squeezes it and relaxes. The right hand regrips twice to unscrew and remove the cap. The left hand uses measured outflow to leave about half the liquid in each vessel. The right hand realigns and tightens the cap. Set down and release. Grip, deformation, torque, flow and collected volume must agree.",
+    "initial": "The bottle is upright on the table with the equivalent screw engaged. The initial 294.351624 mL is represented by 3973 equal-mass particles at 4.2 mm spacing. The cup center is at x=211 mm with a 55 mm inner radius. The base and neck are fixed relative to the carrier. The sidewall can deform.",
+    "boundary": "The source cycle lasts 28 s. In the grip rig 96 neck and base points are fixed in carrier coordinates under four finger motions and hydrostatic pressure. A separate open-bottle rig starts at rest and uses geometric outflow feedback after 0.5 s for up to 12 s of pouring. A coaxial rig tests engaged rotation. Separate 0.4 s and 0.8 s windows test fluid–structure exchange. These runs have independent initial states."
+  },
+  "entities": [
+    {
+      "id": "ent-01",
+      "class": "articulated",
+      "name": "Left and right Allegro hands and wrists",
+      "state": "Joint angles and rates, wrist poses, fingertip centers, aperture and contacts.",
+      "standardization": "Commercial hands. Check handed versions and pad batches.",
+      "geometry_evidence": "Kinematic assets or endpoint records exist. Measured pad compliance and assembly errors are missing.",
+      "material_hypothesis": "Rigid links with effective soft pads.",
+      "unresolved": "Pad profile, actuator torque limits, backlash and fingertip bias."
+    },
+    {
+      "id": "ent-02",
+      "class": "rigid",
+      "name": "Bottle base, neck ring and load-bearing carrier",
+      "state": "Six-axis pose, base height, liquid mass and changing combined center of mass.",
+      "standardization": "Generic beverage bottle with no part number.",
+      "geometry_evidence": "A radius–height profile and 172 mm mouth height exist. Wall map and measured inertia are missing.",
+      "material_hypothesis": "Approximate the thicker base and neck as rigid.",
+      "unresolved": "Base flexibility, inertia, eccentricity and floor friction."
+    },
+    {
+      "id": "ent-03",
+      "class": "shell_2d",
+      "name": "Thin sidewall",
+      "state": "Track 336 vertices and 624 faces, boundary motion, four dents, recovery, area, orientation and fluid reactions.",
+      "standardization": "Demonstration geometry without tooling drawings.",
+      "geometry_evidence": "Initial mesh and boundary masks exist. Ribs, residual stress and blow-molded thickness are unmeasured.",
+      "material_hypothesis": "PET-like demo assumptions are E=1.4 GPa, ν=0.36 and thickness 0.7 mm.",
+      "unresolved": "Orientation, buckling, viscoelastic recovery, permanent dents and sealed pressure."
+    },
+    {
+      "id": "ent-04",
+      "class": "articulated",
+      "name": "Cap and equivalent screw",
+      "state": "Relative rotation, lift, engagement, free cap pose and opposing torque.",
+      "standardization": "Standard type, unspecified thread profile.",
+      "geometry_evidence": "The model maps 270° to 4.5 mm, with 6 mm lead per turn. No thread drawing.",
+      "material_hypothesis": "Rigid cap and equivalent frictional screw.",
+      "unresolved": "Tamper band, seal, cross-threading, thread compliance and release force."
+    },
+    {
+      "id": "ent-05",
+      "class": "fluid",
+      "name": "Contained and discharged liquid",
+      "state": "Total mass, velocity, free surface, mouth flux and inventory in cup, bottle and elsewhere.",
+      "standardization": "Single-phase surrogate.",
+      "geometry_evidence": "Equal-mass initial particles and vessel profile are known. Formulation and rheology are missing.",
+      "material_hypothesis": "Reference density 1030 kg/m³. Measure viscosity, wetting and surface tension.",
+      "unresolved": "Gas exchange, intermittent flow, bubbles, foam and droplet breakup."
+    },
+    {
+      "id": "ent-06",
+      "class": "rigid",
+      "name": "Glass and table",
+      "state": "Cup opening, captured mass, table and cup base reactions.",
+      "standardization": "Illustrative glass.",
+      "geometry_evidence": "Demo cavity and height are available. Calibration and inner wall drawings are missing.",
+      "material_hypothesis": "Rigid glass and work surface.",
+      "unresolved": "Film retention, rim bevel and scale filtering."
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-01",
+      "window_s": [
+        0,
+        1.4
+      ],
+      "phase": "Grip and lift",
+      "command": "Place four left pads around the lower half and lift clear of the table.",
+      "interaction_force": "Pad normals and upward friction support bottle and liquid as the table unloads.",
+      "expected_response": "The base separates without hidden support.",
+      "readout": "Track individual pad normals, base height, table load and bottle yaw."
+    },
+    {
+      "id": "stage-02",
+      "window_s": [
+        1.4,
+        3.68
+      ],
+      "phase": "Squeeze and ease",
+      "command": "Increase indentation and return to a lighter grip.",
+      "interaction_force": "Four pad forces balance membrane, bending and internal pressure.",
+      "expected_response": "Dents increase and return near light grip without early leakage.",
+      "readout": "Compare medians of four dents and normals over 1.2–1.4 s, 2.1–2.9 s and 3.66–4.4 s."
+    },
+    {
+      "id": "stage-03",
+      "window_s": [
+        3.68,
+        8.56
+      ],
+      "phase": "Regrip and unscrew",
+      "command": "Grip the cap, apply relative rotation in stages and unload during regrasp.",
+      "interaction_force": "Pad normal and friction limit right torque. The thread applies opposite moments to cap and neck. The left hand resists.",
+      "expected_response": "About 270° relative rotation and 4.5 mm lift with the bottle suspended.",
+      "readout": "Check lift against relative rotation. When absolute thread torque exceeds 0.015 N·m, measure the left opposing fraction."
+    },
+    {
+      "id": "stage-04",
+      "window_s": [
+        8.56,
+        10.76
+      ],
+      "phase": "Remove cap and position bottle",
+      "command": "Lift the released cap clear, hold away from the mouth and move the bottle to the cup.",
+      "interaction_force": "Right finger friction supports the free cap, thread torque vanishes and the left hand bears the filled bottle.",
+      "expected_response": "The free cap remains spatially separated from the neck.",
+      "readout": "Check three-finger contact, cap pose and closest mouth-to-hand distance."
+    },
+    {
+      "id": "stage-05",
+      "window_s": [
+        10.76,
+        18.36
+      ],
+      "phase": "Pour and anticipate residual flow",
+      "command": "Increase tilt and trigger righting from integrated outflow and estimated residual flow.",
+      "interaction_force": "Liquid weight, wall impulses, free-surface motion, jet impact and wrist reaction moments act together.",
+      "expected_response": "Cup arrival lags mouth crossing. Inventory after residual flow stops.",
+      "readout": "Track individual particle crossings of the moving mouth and final geometry. Synchronize bottle, cup and spill tray scales and calibrate their delay."
+    },
+    {
+      "id": "stage-06",
+      "window_s": [
+        18.36,
+        25.4
+      ],
+      "phase": "Return, align and tighten",
+      "command": "Return the bottle, align the free cap and reverse the regrasp sequence after geometric engagement.",
+      "interaction_force": "Axial preload, tightening resistance, end torque and opposing left torque.",
+      "expected_response": "Seat through contact and continuous cap motion.",
+      "readout": "Measure eccentricity, tilt, lead, reverse torque and seat height. Reject deliberately misaligned re-entry."
+    },
+    {
+      "id": "stage-07",
+      "window_s": [
+        25.4,
+        28.0
+      ],
+      "phase": "Release and inventory",
+      "command": "Release the cap, set down the bottle and withdraw.",
+      "interaction_force": "The table reloads, finger reactions vanish and the surface settles.",
+      "expected_response": "The cap seats, the bottle stands upright and all inventories balance.",
+      "readout": "Include airborne, wall-bound and spilled material. Retain late drops after control triggers."
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-01",
+      "unit": "m, N/m, N·m",
+      "parameter": "Thickness, membrane and bending stiffness, pad compliance",
+      "prior_source": "Map wall thickness, then indent and unload an empty bottle at several locations.",
+      "response": "Four dents, normal force, recovery time and hysteresis.",
+      "video_constraint": "Outlines and markers resolve shape. Different elastic and contact stiffness values may give similar dents.",
+      "additional_test": "Use an instrumented indenter at several locations, depths, two speeds and during holds. Compare empty and known fill levels.",
+      "reject_if": "Inferring a unique modulus from dents alone or predicting the wrong force at the same deformation."
+    },
+    {
+      "id": "cal-02",
+      "unit": "m/rev, N·m, 1",
+      "parameter": "Lead, breakaway torque, rotational resistance and pad friction",
+      "prior_source": "Cap phase marks, opening and closing torque rig and pad pull tests.",
+      "response": "Relative angle and lift, regrasp pauses, opening and reseating peaks.",
+      "video_constraint": "Mark neck and cap to resolve relative angle. Occlusion hides thread loads.",
+      "additional_test": "Measure bidirectional torque versus angle on a fixed bottle, then both hand reactions on a free one. Include shallow preload, offset and weak grip.",
+      "reject_if": "The cap opens without counter-torque or re-engages at invalid phase or offset."
+    },
+    {
+      "id": "cal-03",
+      "unit": "kg, kg/m³, Pa·s",
+      "parameter": "Initial mass, density, effective flow parameters and wall retention",
+      "prior_source": "Weigh empty and filled bottles and calibrated cup. Measure fluid properties independently.",
+      "response": "Flow onset and rate, captured volume and late drops versus tilt and level.",
+      "video_constraint": "A scale reference and inner profile constrain volume. A jet image alone cannot recover the mass or velocity field.",
+      "additional_test": "Verify static support and free surface, then hold fixed angles and use two tilt rates. Vary cup offset and measure spill separately.",
+      "reject_if": "Surface collapse, transfer without mouth crossing, position resets to hide leaks or reasonable flow at only one resolution."
+    },
+    {
+      "id": "cal-04",
+      "unit": "s, N·s",
+      "parameter": "Righting lead, fluid reaction and control latency",
+      "prior_source": "Synchronize mouth view, scales and wrist wrench. Calibrate offsets separately.",
+      "response": "Trigger, residual stream, wrist torque and pressure response to squeezing.",
+      "video_constraint": "Video estimates timing and tilt. Matching trigger times cannot establish feedback control.",
+      "additional_test": "Hold out fill, neck radius and cup position. Disable liquid feedback and compare shell motion and total momentum.",
+      "reject_if": "A timed stop, recovery time presented as viscosity, or matching buffers without momentum balance."
+    }
+  ],
+  "physics": {
+    "behavior": "Pinching causes local shell buckling and dents resisted by internal pressure. The right hand transmits torque to the suspended bottle through the screw. Left-hand friction resists that torque. Gravity, inertia, wall reactions and free surface determine flux and liquid in flight. Flow continues after righting.",
+    "proposed_model": "Separate VBD wall compression, a reversible screw with release and re-entry, and ImplicitMPM for fluid in a moving container. Return liquid impulses to the same wall and free carrier, counting weight once. The source combines a Monolithic shell with external Warp PBF and equivalent grip and cap logic.",
+    "omissions": "Hydrostatic loading omits fluid motion. Rigid pouring omits squeeze-induced volume change and suspended grasp. The rendered surface is reconstructed and cannot measure mass. Sealed pressure, carbonation, tamper band fracture, actual cross-threading and residual dents remain outside scope."
+  },
+  "acceptance": {
+    "task": "Apply all 29 source gates. Require grip, suspended counter-torque, regrasp, relative lift, free cap separation, righting and recapping. Cup and bottle must each contain 48%–52% of the initial amount, with <1% elsewhere and no early leaks. Independently check hand and object clearances and release.",
+    "physics": {
+      "verification": "Progress from empty shell, hydrostatic weight, single-phase volume and level, through rigid pouring and two-way moving-shell coupling to screw work and full integration. At each step check inventories, paired impulses, projection, finite values and boundary error. Refine particles and grid together.",
+      "validation": "Synchronize mass, torque, four pad loads and level on one physical bottle. Hold out fill, tilt speed and grip. Check flow onset, scale trace, residual stream and recapping. Simulation footage currently constrains phase, shape and source outputs only.",
+      "uncertainty_quantification": "Separate physical uncertainty in fill, mouth diameter, wetting, pinch and latency from numerical effects of particle spacing, voxel size, wall proxy, recovery time and lag. Sample the three mass fractions jointly and report simultaneous acceptance and overpour tail risk.",
+      "dynamics": "Check opposing hand torques, lead and zero free-cap thread force. Balance liquid momentum against gravity and wall impulse. Return the opposite impulse to the shell. Count hydrostatic and dynamic loads once and report corrections and supports separately."
+    },
+    "anti_cheat": [
+      {
+        "path": "Replay a trigger time or allocate particles to a target fraction.",
+        "check": "Perturb fill and speed. Require online mouth measurements and rebuild inventories independently in world coordinates."
+      },
+      {
+        "path": "Delete spill, teleport particles or hide wall leakage with a surface mesh.",
+        "check": "Audit identities, moving-mouth crossings, corrections, final mass and impulse. A displaced cup must fail even with half the bottle discharged."
+      },
+      {
+        "path": "Attach the cap, hide a counter-torque support or snap back to the thread by time.",
+        "check": "Check free-cap forces, base clearance, table load, right-hand unloading, relative rotation and screw reactions. Reject eccentric re-entry."
+      }
+    ],
+    "calibration": "Packaging engineers can review cap torque and metrology staff can assess gravimetric volume. The source 49.53% and peak torque serve as implementation references. Test the actual bottle and liquid independently.",
+    "mechanisms": {
+      "success": "Grip supports weight and torque. Relative rotation releases the screw. Timely feedback accommodates liquid in flight and alignment permits recapping.",
+      "failure": "Weak grip rotates the bottle with the cap. Excess squeeze buckles the wall. Surface collapse, late righting, cup offset or cross-threading cause underfill, spill or failed closure.",
+      "counterfactual": "Test without extra squeeze, with a displaced cup, no tilt, no fluid feedback or reduced left-hand counter-torque."
+    },
+    "rl": {
+      "observation": "Bilateral tactile data, relative cap pose, liquid level or cup scale and available wrist loads. Keep future drops and particle truth hidden.",
+      "action": "Control grasp, regrasp, tilt rate, early righting and re-entry.",
+      "reward_constraints": "Reward genuine opening, net capture and recapping. Penalize crushing, leaks, hand penetration and spill independently. Time elapsed cannot satisfy a gate.",
+      "evaluation": "Compare timed pouring, flux feedback and staged policies. Hold out mouth, fill, slipperiness and delay. Pass conservation and held-out flow first. Then transfer low-cost training policies to two-way coupling and hardware.",
+      "status": "No policy trained or evaluated."
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "Adapter",
+      "target": "Carrier, fingers and equivalent screw",
+      "change": "Model engagement, separation and re-entry. While engaged use z=z₀+Lθ/(2π), convert axial force through L/(2π), include relative inertia, friction and end stops. Output paired loads and preserve release velocity.",
+      "regression": "Check unloaded lead, reversal, limited slip, suspended counter-torque, eccentric rejection and gravity after release before adding explicit threads."
+    },
+    {
+      "layer": "Configuration",
+      "target": "Separate SolverImplicitMPM and VBD rigs",
+      "change": "Verify level, weight and free discharge. Hold the inner cavity fixed while varying outer wall thickness, particle spacing, voxel size, iterations and recovery. Use current outflow feedback and track actual arrival separately.",
+      "regression": "Discriminate no tilt, cup offset and an open base. Refine particles and grid jointly and compare flux histories and final inventories."
+    },
+    {
+      "layer": "Adapter",
+      "target": "Experimental SolverCoupledProxy interface",
+      "change": "Send consistent wall positions and velocities through the VBD–MPM proxy. Return impulses by actual weights to shell and fixed neck and base. Log angular momentum and one-step lag. Subcycle if needed.",
+      "regression": "Check static containment, moving wall and squeeze–release separately. Feedback ablation should change motion. Leakage and impulse error must converge with coupling enabled."
+    },
+    {
+      "layer": "Conditional kernel work",
+      "target": "Two-sided walls and time integration",
+      "change": "If thin walls or the neck leak, implement oriented two-sided triangles, conservative opening flux and wall impulse mapping. Try native iterations and relaxation first. Persistent lag or energy gain calls for rollback, interface work and rejection.",
+      "regression": "Mass, flux, pressure feedback and work must stabilize under spatial and temporal refinement without projection-based refilling."
+    }
+  ],
+  "channels": [
+    {
+      "key": "dent_m",
+      "label": "Local indentation",
+      "unit": "m",
+      "instrument": "Four synchronized displacement probes or multiple views",
+      "proposed_min_hz": 400,
+      "definition": "Radial dent in the unloaded carrier frame. Keep a separate record per finger."
+    },
+    {
+      "key": "pad_N",
+      "label": "Pad normal",
+      "unit": "N",
+      "instrument": "Four fingertip sensors",
+      "proposed_min_hz": 1000,
+      "definition": "Positive in compression. Pair with the same finger’s indentation."
+    },
+    {
+      "key": "pad_radial_N",
+      "label": "Pad radial load",
+      "unit": "N",
+      "instrument": "Four vector sensors and carrier marks",
+      "proposed_min_hz": 1000,
+      "definition": "Project the resultant on the horizontal radius from bottle axis to pad center. Outward is positive. Keep magnitude and summed contact normals separate."
+    },
+    {
+      "key": "wall_max_m",
+      "label": "Maximum shell displacement",
+      "unit": "m",
+      "instrument": "Synchronized multiview speckle tracking",
+      "proposed_min_hz": 400,
+      "definition": "In the carrier frame find the maximum three-dimensional displacement from rest, excluding fixed boundaries. A fixed probe cannot measure this field."
+    },
+    {
+      "key": "liquid_support_N",
+      "label": "Vertical wall force on liquid",
+      "unit": "N",
+      "instrument": "Container wrench plate and paired empty run",
+      "proposed_min_hz": 1000,
+      "definition": "Up is positive. Correct empty-bottle inertia, fixture force and moving walls. The rig divides fluid-side impulse by step."
+    },
+    {
+      "key": "cap_deg",
+      "label": "Relative cap angle",
+      "unit": "deg",
+      "instrument": "Phase marks or encoders on cap and neck",
+      "proposed_min_hz": 240,
+      "definition": "Accumulated rotation relative to neck around the bottle axis. Positive for opening."
+    },
+    {
+      "key": "cap_lift_m",
+      "label": "Cap lift",
+      "unit": "m",
+      "instrument": "Axial encoder or stereo",
+      "proposed_min_hz": 240,
+      "definition": "Measure relative to neck along the bottle axis during engagement."
+    },
+    {
+      "key": "thread_Nm",
+      "label": "Thread reaction torque",
+      "unit": "N·m",
+      "instrument": "Cap torque and carrier force sensors",
+      "proposed_min_hz": 2000,
+      "definition": "About the axis. Cap torque on the bottle during opening is positive."
+    },
+    {
+      "key": "tilt_deg",
+      "label": "Bottle tilt",
+      "unit": "deg",
+      "instrument": "Pose markers or IMU",
+      "proposed_min_hz": 240,
+      "definition": "Angle between bottle axis and upward vertical."
+    },
+    {
+      "key": "cup_fraction",
+      "label": "Captured mass fraction",
+      "unit": "1",
+      "instrument": "Dynamically calibrated cup scale",
+      "proposed_min_hz": 100,
+      "definition": "Net captured mass over initial liquid mass. Store impact loads separately."
+    },
+    {
+      "key": "retained_fraction",
+      "label": "Remaining mass fraction",
+      "unit": "1",
+      "instrument": "Bottle scale and settled reweigh",
+      "proposed_min_hz": 100,
+      "definition": "Prefer static reweighing. State uncertainty when fusing dynamic sensors."
+    },
+    {
+      "key": "spill_fraction",
+      "label": "Lost mass fraction",
+      "unit": "1",
+      "instrument": "Catch tray and final reweigh",
+      "proposed_min_hz": 100,
+      "definition": "Separate airborne droplets, film and tray where possible. Reconcile final inventory."
+    }
+  ],
+  "protocols": [
+    {
+      "id": "02",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/02.json",
+      "sha256": "4c0696a9b4ea713b2f027ebe02dc2ec6db09762c500404c7e2ee49fb0bedbe72"
+    },
+    {
+      "id": "02c",
+      "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+      "href": "evidence/protocols/02c.json",
+      "sha256": "ef752aeb0dfca1884a6d362a252318739bb874bac0886b38adf6ecd31d867e77"
+    },
+    {
+      "id": "02d",
+      "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+      "href": "evidence/protocols/02d.json",
+      "sha256": "c7b69fb1e5f9af384d71870300b45898fb909db63d5befc6c11232896df95751"
+    },
+    {
+      "id": "02e",
+      "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+      "href": "evidence/protocols/02e.json",
+      "sha256": "aed4d473f63c144fc5adb4bcceec9999e5ddf563c3d6a09b154e88ee5e9580ad"
+    },
+    {
+      "id": "02r",
+      "solver": "SolverImplicitMPM",
+      "href": "evidence/protocols/02r.json",
+      "sha256": "41797e419006626dfe683cc4a6a55aee7eea2d807d1f733dabf97c5e6a28fa3f"
+    },
+    {
+      "id": "02s",
+      "solver": "SolverMuJoCo CPU",
+      "href": "evidence/protocols/02s.json",
+      "sha256": "3b7ab05a87860eb2ec9b192598fdb029c6bd2aa019bb0450b7c16cf1a963189b"
+    },
+    {
+      "id": "02w",
+      "solver": "SolverImplicitMPM",
+      "href": "evidence/protocols/02w.json",
+      "sha256": "0dbc965e3598c892d9ced83850073a0e8e31f3398889017fac86c40db2f929ea"
+    },
+    {
+      "id": "02d-mass",
+      "solver": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM",
+      "href": "evidence/protocols/02d-mass.json",
+      "sha256": "a37c632deb55f63284a38af599805afcf8d7e91c828120dfa1d77a31d377e234"
+    },
+    {
+      "id": "02s-grid",
+      "solver": "SolverMuJoCo CPU",
+      "href": "evidence/protocols/02s-grid.json",
+      "sha256": "12fb84b88b4b1c96ca14d2b90f6b07e2fd37593dbeac713636a49bddef8f6d07"
+    },
+    {
+      "id": "02s-stop",
+      "solver": "SolverMuJoCo CPU",
+      "href": "evidence/protocols/02s-stop.json",
+      "sha256": "cfdd8fd9d2fe013718d26d3eac2e301fd396a9c59cc9ecb47cee70993f31ef31"
+    },
+    {
+      "id": "02w-pack",
+      "solver": "SolverImplicitMPM",
+      "href": "evidence/protocols/02w-pack.json",
+      "sha256": "393f975520b9c26ba7214982005e586c55fdb1f0fc278ea0296d079c4eee28e0"
+    },
+    {
+      "id": "02w-pour",
+      "solver": "SolverImplicitMPM",
+      "href": "evidence/protocols/02w-pour.json",
+      "sha256": "02e10c8cfdec796ff5bc655e077f8ba08eac00435e4d3ba6e05a535e171f8669"
+    }
+  ],
+  "decision": {
+    "priority": "split_and_integrate",
+    "native": "VBD compresses the shell, MuJoCo tests the engaged screw and MPM pours roughly half under prescribed rigid motion.",
+    "blocker": "Free-cap re-entry, regrasp and deformable pouring remain separate.",
+    "witness": "At half step, 15 particles escaped radially at rest and 18 under 1 N per side.",
+    "first_test": "Synchronize compression on empty and filled bottles"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 201
+  },
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C02.mp4",
+    "sha256": "1cc8ccc92725ca464c6bb14b1b36a448f6ea7cf50616a2f85c9ea74d84b898e8",
+    "duration_s": 28.04,
+    "fps": 25.0,
+    "release_item": 2,
+    "clock": "evidence/video/C02-clock.csv",
+    "thumbnail": "evidence/video/C02.jpg",
+    "clock_scope": "Windows use source simulation seconds. Gaps and overlaps are intentional. Each rig starts a separate clock. Use the frame map for slow motion and edits.",
+    "projection_scope": "Free wall nodes in the 1.32–3.68 s squeeze close-up share the source bottle transform. Only local deformation is compared."
+  },
+  "evidence": [
+    {
+      "id": "mono-inputs",
+      "kind": "simulation_source",
+      "href": "evidence/monolithic/C02.json",
+      "label": "Source artifact manifest",
+      "note": "Original simulation file names and SHA-256 hashes."
+    },
+    {
+      "id": "mono-task",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/cola-pour-bimanual",
+      "label": "Source task and trajectories",
+      "note": "Access to the source repository is required."
+    },
+    {
+      "id": "newton-runs",
+      "kind": "simulation_result",
+      "href": "evidence/newton/C02.json",
+      "label": "Newton trial records",
+      "note": "Includes controls and repeats scored under local rules."
+    },
+    {
+      "id": "newton-source",
+      "kind": "code",
+      "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+      "label": "Newton release source",
+      "note": "Pinned upstream baseline."
+    },
+    {
+      "id": "projection",
+      "kind": "simulation_result",
+      "href": "evidence/projection/C02.json",
+      "label": "Frame-by-frame projection",
+      "note": "Free wall nodes in the 1.32–3.68 s squeeze close-up share the source bottle transform. Only local deformation is compared."
+    },
+    {
+      "id": "method-1",
+      "kind": "method_reference",
+      "href": "https://store.astm.org/d2063_d2063m-24.html",
+      "label": "ASTM D2063/D2063M-24",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "method-2",
+      "kind": "method_reference",
+      "href": "https://doi.org/10.6028/NIST.IR.7383-2019",
+      "label": "NISTIR 7383 (2019)",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "coupling",
+      "kind": "simulation_result",
+      "href": "evidence/newton/coupling-diagnostics.csv",
+      "label": "52 additional coupling diagnostics",
+      "note": "Separate from the 597 release trials."
+    },
+    {
+      "id": "hydrostatic",
+      "kind": "simulation_result",
+      "href": "evidence/newton/hydrostatic.csv",
+      "label": "Hydrostatic load audit",
+      "note": "Analytical reference without hardware data."
+    },
+    {
+      "id": "mj-runs",
+      "kind": "simulation_result",
+      "href": "evidence/mujoco/C02.json",
+      "label": "Independent MuJoCo runs and controls",
+      "note": "Archived 4.0.1 results based on 9589fcc. Recorded separately from Newton."
+    },
+    {
+      "id": "mono-film",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/demos/pour/cola-pour-glass.mp4",
+      "label": "Original video location",
+      "note": "Source access is restricted. A byte-identical video is included here."
+    }
+  ],
+  "engines": [
+    {
+      "id": "monolithic",
+      "engine": "Newton Monolithic",
+      "version": "026f3881",
+      "revision": "026f388102eba1cf5712d1b68f148724f94a9391",
+      "status": "source_task",
+      "components": [
+        "Monolithic",
+        "Warp PBF"
+      ],
+      "evidence_ids": [
+        "mono-task",
+        "mono-inputs",
+        "mono-film"
+      ],
+      "scope": "Published reference process and its original scoring conventions.",
+      "result": "Of 3,973 particles, 1,968 entered the cup and 2,005 remained. Collected 145.81 mL (49.53%) with no spill.",
+      "local_changes": "Dedicated Monolithic fork of Newton. Also uses external Warp PBF."
+    },
+    {
+      "id": "vbd",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverVBD"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "Four-pad indentation of a 336-node, 624-face bottle with hydrostatic controls.",
+      "result": "Indentation is comparable but all four pad reactions are high.",
+      "local_changes": "Log dents and radial loads separately. Doubling contact stiffness versus halving modulus differs by just 0.00143 mm in indentation, yet forces differ almost twofold."
+    },
+    {
+      "id": "screw",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverMuJoCo CPU",
+        "mujoco-core 4.1.0"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "89 coaxial engaged-thread tests. Free separation and re-entry remain untested.",
+      "result": "Relative opening 270.06° and lift about 4.490 mm. Removing left-hand resistance nearly eliminates relative rotation.",
+      "local_changes": "Three degrees of freedom, a scalar joint equality and finite stops."
+    },
+    {
+      "id": "mpm",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverImplicitMPM"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "47 static and rigid-wall liquid trials.",
+      "result": "In a 14 s window, a 0.025 s recovery time and disabled recovery yield 50.14% and 50.06% captured, with about 3 s difference in righting.",
+      "local_changes": "Mouth flux feedback with a separate geometric inventory."
+    },
+    {
+      "id": "coupled",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "diagnostic",
+      "components": [
+        "SolverCoupledProxy",
+        "SolverVBD",
+        "SolverImplicitMPM"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source",
+        "coupling",
+        "hydrostatic"
+      ],
+      "scope": "54 experimental moving-wall coupling trials.",
+      "result": "With a 0.8 s window and 1.25 ms step, 15 particles cross the radial boundary at rest and 18 under 1 N per side.",
+      "local_changes": "Separate diagnostics filter grid location and voxel allocation. At 0.625 ms location filtering alone removes crossings but leaves 23.50% regional hydrostatic force error."
+    },
+    {
+      "id": "mujoco",
+      "engine": "MuJoCo",
+      "version": "4.0.1",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "MuJoCo CPU",
+        "Warp PBF"
+      ],
+      "evidence_ids": [
+        "mj-runs"
+      ],
+      "scope": "Equivalent hold and cap motion. Warp advances the fluid separately.",
+      "result": "1,977 / 3,973 particles reach the cup (146.47 mL). Scale increase is only 0.668 N against 2.974 N expected.",
+      "local_changes": "Ideal hand constraints and external particle feedback. The bottle lifts and opens even without pads."
+    }
+  ]
+}

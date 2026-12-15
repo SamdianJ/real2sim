@@ -1,0 +1,7 @@
+﻿key,label,unit,instrument,proposed_min_hz,definition
+gap_max_m,Worst stop gap,m,Multiview imaging or profilometer,240,Stop coordinate minus x of the rearmost rim point along +X.
+axial_N,Axial thrust,N,Wrist or gripper load cells,2000,Gripper-on-hose resultant along +X corrected for weight and tool inertia.
+min_grip_N,Weakest lateral grip,N,Four finger load cells,1000,Minimum lateral compressive reaction across four fingers. Store each separately.
+slip_m,Front grip slip,m,Hose markers and jaw encoder,240,Material x minus front jaw x relative to the difference at stroke start.
+bow_m,Maximum front bow,m,Synchronized stereo,240,Largest normal distance from the span centerline to the line from mouth to front grip center.
+shortening_m,Front-span shortening,m,Material markers,240,Initial arc length minus current arc length of the same material interval.

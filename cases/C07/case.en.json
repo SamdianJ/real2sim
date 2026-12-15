@@ -1,0 +1,399 @@
+{
+  "id": "C07",
+  "source_id": "MNT-07",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "monolithic-nine",
+  "scenario": "franka-oring-install",
+  "title": "Installing an O-ring in an external groove",
+  "task": {
+    "description": "Start with a free O-ring on the guide. Drive it down the cone with a hollow sleeve, expand it over the shaft shoulder and let it contract into the external groove. Require full-circumference retention after the sleeve clears. Sealing requires a separate test.",
+    "initial": "The natural-size ring rests on the guide cone under gravity. No node is fixed or tied to the groove. The reference mesh has 48 material sections with 10 boundary points and 1 center each.",
+    "boundary": "Fix the piston shaft and apply gravity along −Z. The VBD rig drives only the sleeve pose from 360 Hz forward kinematics. Shaft–sleeve collision is filtered. Audit minimum radial clearance independently throughout the stroke. The original 9-joint robot drive is excluded."
+  },
+  "entities": [
+    {
+      "id": "ent-01",
+      "class": "articulated",
+      "name": "FR3 and sleeve adapter",
+      "state": "Joint angles and rates, tool pose and opening plus drive and external loads where measured.",
+      "standardization": "Production arm with local tooling.",
+      "geometry_evidence": "FR3 assets or kinematics exist. Station calibration and assembly tolerances are missing.",
+      "material_hypothesis": "Rigid links. Verify pads and coatings.",
+      "unresolved": "Wrist compliance, payload, servo bandwidth and pad friction."
+    },
+    {
+      "id": "ent-02",
+      "class": "tet_3d",
+      "name": "Free O-ring",
+      "state": "Bore 40 mm, cross-section diameter 8 mm, 528 free points and 1440 tetrahedra. Record sections, circumference, local deformation gradients and rolling.",
+      "standardization": "Standard component type with unknown size code and compound.",
+      "geometry_evidence": "geometry.py supplies dimensions and mesh. Tolerances, hardness certificate and lot are missing.",
+      "material_hypothesis": "Elastomer with demo E=0.22 MPa, ν=0.40 and ρ=1100 kg/m³. Color cannot identify NBR or EPDM.",
+      "unresolved": "Hyperelasticity, near incompressibility, viscoelasticity, permanent set and wetting."
+    },
+    {
+      "id": "ent-03",
+      "class": "rigid",
+      "name": "Guide cone, shaft and external groove",
+      "state": "Shoulder diameter 51 mm, groove base diameter 41.6 mm, width 11 mm. Record upper and lower margins per section.",
+      "standardization": "Custom shaft.",
+      "geometry_evidence": "Revolved profile and mesh exist. No measured chamfers or finish.",
+      "material_hypothesis": "Treat the hard shaft as rigid metal.",
+      "unresolved": "Fillets, coatings, finish and lubrication."
+    },
+    {
+      "id": "ent-04",
+      "class": "rigid",
+      "name": "Hollow pushing sleeve",
+      "state": "Bore radius 26.45 mm. Measure travel, tilt, eccentricity, reaction and withdrawal clearance.",
+      "standardization": "Dedicated fixture.",
+      "geometry_evidence": "Complete annular geometry and pose are recorded. Cutaways are visual. Assembly tolerances unknown.",
+      "material_hypothesis": "Source inertia assumes an aluminum cylinder.",
+      "unresolved": "End chamfer, friction, wrist compliance and eccentricity."
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-01",
+      "window_s": [
+        0,
+        0.25
+      ],
+      "phase": "Align and approach",
+      "command": "Keep axes aligned and approach the free ring.",
+      "interaction_force": "Gravity and cone support act with nearly zero sleeve force.",
+      "expected_response": "No initial attachment or forced seating.",
+      "readout": "Measure initial sections, eccentricity and a lower bound on bore clearance."
+    },
+    {
+      "id": "stage-02",
+      "window_s": [
+        0.25,
+        1.35
+      ],
+      "phase": "Expand on the cone",
+      "command": "Push along −Z. Identify expansion and shoulder crossing by contact events.",
+      "interaction_force": "Axial sleeve force, hoop tension, cone normals and friction at both interfaces.",
+      "expected_response": "Circumference grows first and force varies over travel.",
+      "readout": "Take upward ring-on-sleeve force as positive. Record raw and 10 ms moving-average peaks, travel and impulse."
+    },
+    {
+      "id": "stage-03",
+      "window_s": [
+        0.25,
+        1.48
+      ],
+      "phase": "Clear, contract and dwell",
+      "command": "Within the pressing window use peak circumference and the last unseated section to locate the event, then pause.",
+      "interaction_force": "Elastic recovery, groove support and lip friction.",
+      "expected_response": "Exclude hanging and rebound out of the groove.",
+      "readout": "Save z extrema and inner radius per material section. Sustained seating begins one sample after the final incomplete frame."
+    },
+    {
+      "id": "stage-04",
+      "window_s": [
+        1.48,
+        2.12
+      ],
+      "phase": "Withdraw sleeve",
+      "command": "Return the sleeve upward.",
+      "interaction_force": "Axial force decays. Adhesion can pull the ring up.",
+      "expected_response": "Ring and sleeve separate without following.",
+      "readout": "Measure separation and residual axial force simultaneously."
+    },
+    {
+      "id": "stage-05",
+      "window_s": [
+        2.12,
+        3.0
+      ],
+      "phase": "Free hold",
+      "command": "Keep the tool away.",
+      "interaction_force": "Weight, groove reaction and elastic preload remain.",
+      "expected_response": "All 48/48 sections stay seated with little drift.",
+      "readout": "Report times and upper and lower margins for the worst section. Preserve borderline samples."
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-01",
+      "unit": "m, rad",
+      "parameter": "Free bore, section diameter, groove edges and eccentricity",
+      "prior_source": "Multi-angle profiles and coaxiality of shaft and sleeve.",
+      "response": "Contact onset, peak expansion, last sector to seat and margins.",
+      "video_constraint": "A scale constrains visible diameter. One cutaway hides the opposite shoulder.",
+      "additional_test": "Scan the free ring at rotated positions, measure shoulder and width, then introduce known small offsets.",
+      "reject_if": "Geometry error is comparable to the margin or collision padding compensates for dimensions."
+    },
+    {
+      "id": "cal-02",
+      "unit": "Pa, s",
+      "parameter": "Shear modulus, bulk modulus and loss",
+      "prior_source": "Same-lot tension, compression and relaxation. Source E and ν are priors.",
+      "response": "Force versus stroke, contraction speed, dwell relaxation and volume change.",
+      "video_constraint": "Timing and outer diameter can be estimated. Friction and bulk stiffness remain confounded.",
+      "additional_test": "Start with low-friction expansion. Test radial compression, holds and unloading at several rates. Measure volumetric effects separately near incompressibility.",
+      "reject_if": "Fitting one peak by E fails on unloading or a second strain level, or local volume inverts."
+    },
+    {
+      "id": "cal-03",
+      "unit": "1, N·m",
+      "parameter": "Cone and sleeve friction and rolling resistance",
+      "prior_source": "Drag the ring against each material separately.",
+      "response": "Stick–slip onset, peak thrust, stripe rotation and withdrawal drag.",
+      "video_constraint": "Markers distinguish sliding and rolling. Friction needs loads.",
+      "additional_test": "Keep compound fixed, cross speed with finish and synchronize stripe video with axial force.",
+      "reject_if": "One coefficient for all interfaces fails reversal, or twist visible in stripes is missed by a diameter-only fit."
+    }
+  ],
+  "physics": {
+    "behavior": "Sleeve contact converts axial load through the cone into hoop stretch and radial support. After shoulder passage, stored energy drives contraction. Rolling, stick–slip and one-sided hanging are possible. Groove geometry and contact retain the ring.",
+    "proposed_model": "Prefer stable hyperelastic tetrahedra with surface contact. Check shaft and sleeve boundaries independently with revolved sections. Store physical section radius separately from collision sampling radius. Use the physical contour for scoring.",
+    "omissions": "A single E and ν cannot describe large-strain rubber, rolling resistance, rate dependence or long-term set. Pressure, leakage and damage are excluded. Inspect the continuous surface between the 48 scored sections."
+  },
+  "acceptance": {
+    "task": "Peak circumferential extension >5% followed by contraction >3 percentage points. Throughout the free hold every section must remain within z=140.5–151.5 mm with minimum radius <25 mm. Require peak force >0.05 N, separated gap >10 mm, residual force <0.01 N and center drift <0.5 mm. Sealing is untested.",
+    "physics": {
+      "verification": "Check det(F)>0.2 each step, sampled penetration <0.55 mm and conservative shaft clearance >0. Benchmark ring stretch, free release and one-sided contact. Refine time, iterations, volume mesh, circular resolution and artificial radius separately. A 48/48 count can hide unconverged geometry and loads.",
+      "validation": "Use multiview circumference, axial force versus travel, full-circumference gauges after withdrawal and twist marks. Hold out a speed and offset. Renders alone cannot confirm hidden sectors or sealing.",
+      "uncertainty_quantification": "Sample lot dimensions, friction, compound fit and eccentricity. Report worst-sector margin distributions, hanging frequency and peak thrust. Mark margins as unresolved if numerical skin or sensor error can reverse their signs.",
+      "dynamics": "Track sleeve work, shaft reactions, strain energy and friction loss. Compare raw peak, 10 ms average and impulse on passage. Balance forces using mass and center velocity after withdrawal. Match sensor bandwidth before comparing peaks."
+    },
+    "anti_cheat": [
+      {
+        "path": "Tie the ring to the groove or sleeve or reset its radius.",
+        "check": "Require positive masses and continuous states every substep. A sleeve-free control should fail."
+      },
+      {
+        "path": "Check only mean diameter, front view or final frame.",
+        "check": "Score both lips and radial margins per sector continuously, including hidden surface."
+      },
+      {
+        "path": "Increase contact radius to force seating or filter conflicting contacts.",
+        "check": "Check penetration against fixed physical geometry, sweep collision radius and audit real shaft clearance."
+      }
+    ],
+    "calibration": "Seal engineers can review real compound, groove, tolerances and installation. The Parker handbook provides selection and assembly context. Demo material, load and rated seal performance need separate evidence.",
+    "mechanisms": {
+      "success": "Expansion stores energy. The last sector clears, the ring contracts and geometry retains the entire circumference during withdrawal.",
+      "failure": "Friction and offset can leave one side hanging. Soft material rolls, withdrawal adhesion lifts and coarse contact can cause penetration or false seating.",
+      "counterfactual": "Without pressing, thrust and capture should vanish. Change collision skin at fixed physical dimensions to detect dependence on the numerical boundary."
+    },
+    "rl": {
+      "observation": "Sleeve height, wrist force, visible circumferential markers and estimated offset.",
+      "action": "Command axial speed, force limit, pause, small realignment and withdrawal for retry.",
+      "reward_constraints": "Reward full seating after withdrawal. Limit peak force, overlap, impacts and permanent twist. Reserve hidden sections for evaluation.",
+      "evaluation": "Compare fixed stroke and force-threshold stopping. Hold out compound lot, lubrication and eccentricity. Report false seating, retry success, peak force and overload.",
+      "status": "No policy trained or evaluated."
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "Configuration",
+      "target": "VBD tetrahedra and surface sampling",
+      "change": "Preserve solid ring and groove. Separate physical radius, search spacing, contact offset and penalty stiffness. Check the static ring and shaft clearance first.",
+      "regression": "No seating without drive. Halve collision radius and time step. Keep worst-sector lower margin and load within declared tolerance."
+    },
+    {
+      "layer": "Adapter",
+      "target": "Axisymmetric profiles and sector observations",
+      "change": "Check the entrance using an analytical profile or high-quality signed distance field. Record contact, direction, impulse and rolling markers per sector. Refine locally and retry fast crossings.",
+      "regression": "Pass a single fillet at constant speed. Compare geometric distance and contact projection. Rotating circular mesh phase should preserve capture class."
+    },
+    {
+      "layer": "Conditional kernel work",
+      "target": "Tet material, inversion control and contact integration",
+      "change": "If sampling radius still dominates at small steps, add area-normalized surface integration and sweeps. For measured near incompressibility and locking, assess mixed displacement–pressure or stabilization. Add viscoelastic state only if unloading demands it.",
+      "regression": "Check objectivity, uniaxial and confined compression, deformation gradients, ring volume and contact work. Compare expansion and thrust on two volume meshes."
+    }
+  ],
+  "channels": [
+    {
+      "key": "sleeve_height_m",
+      "label": "Sleeve height",
+      "unit": "m",
+      "instrument": "Calibrated tool center and encoder",
+      "proposed_min_hz": 500,
+      "definition": "Lower sleeve z in the shaft frame. Record tilt as well."
+    },
+    {
+      "key": "push_N",
+      "label": "Axial reaction",
+      "unit": "N",
+      "instrument": "Six-axis load plate",
+      "proposed_min_hz": 2000,
+      "definition": "Ring-on-sleeve reaction along +Z after tare and tool weight and inertia correction."
+    },
+    {
+      "key": "stretch",
+      "label": "Circumferential strain",
+      "unit": "1",
+      "instrument": "Stereo or multiview markers",
+      "proposed_min_hz": 240,
+      "definition": "Connect material section centers. Divide current circumference by initial circumference and subtract one."
+    },
+    {
+      "key": "sections",
+      "label": "Seated sections",
+      "unit": "count",
+      "instrument": "Full view or indexed scan",
+      "proposed_min_hz": 240,
+      "definition": "Combine minimum and maximum heights and minimum bore radius per section. Unseen sections remain unknown."
+    },
+    {
+      "key": "lower_margin_m",
+      "label": "Minimum lower margin",
+      "unit": "m",
+      "instrument": "Circumferential gauge or 3D scan",
+      "proposed_min_hz": 240,
+      "definition": "Minimum signed height of each section’s lowest point above the lower groove edge."
+    }
+  ],
+  "protocols": [
+    {
+      "id": "07",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/07.json",
+      "sha256": "26372f9a184b36ab1d99d3e0409f4703e513a3d98bb082190bf43b09d7c8f84f"
+    },
+    {
+      "id": "07m",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/07m.json",
+      "sha256": "93353ec94e7937b5b46579b917a324756cdcd64415e31f7ec903f3843397c189"
+    },
+    {
+      "id": "07-refine",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/07-refine.json",
+      "sha256": "ddf45343630f4de4bf3b33f7e7c5225b219404dbe30a225ab935ea783933c667"
+    },
+    {
+      "id": "07-stage3",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/07-stage3.json",
+      "sha256": "69c1e5310d0a9b5fcbc313744f573bd5c6d97d07b64378ff4d7b39db0a04ae69"
+    }
+  ],
+  "decision": {
+    "priority": "targeted_validation",
+    "native": "VBD tetrahedra seat the entire ring at selected fine steps.",
+    "blocker": "Section count and lower margin are sensitive. Sealing remains untested.",
+    "witness": "Both runs show 48/48, yet halving the step moves the lower margin from 0.023 to 1.389 mm.",
+    "first_test": "Track circumferential marks with sleeve force and displacement"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 56
+  },
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C07.mp4",
+    "sha256": "243aed9ef3a9f88287488c461bde9eb5e6606d7b1db91aa5d70a2aa4608323f9",
+    "duration_s": 10.6,
+    "fps": 30.0,
+    "release_item": 8,
+    "clock": "evidence/video/C07-clock.csv",
+    "thumbnail": "evidence/video/C07.jpg",
+    "clock_scope": "Windows use source simulation seconds. Gaps and overlaps are intentional. Each rig starts a separate clock. Use the frame map for slow motion and edits.",
+    "projection_scope": "Left assembly view. Use 10 surface samples per section, omitting centers. Full seating requires an independent circumferential score."
+  },
+  "evidence": [
+    {
+      "id": "mono-inputs",
+      "kind": "simulation_source",
+      "href": "evidence/monolithic/C07.json",
+      "label": "Source artifact manifest",
+      "note": "Original simulation file names and SHA-256 hashes."
+    },
+    {
+      "id": "mono-task",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-oring-install",
+      "label": "Source task and trajectories",
+      "note": "Access to the source repository is required."
+    },
+    {
+      "id": "newton-runs",
+      "kind": "simulation_result",
+      "href": "evidence/newton/C07.json",
+      "label": "Newton trial records",
+      "note": "Includes controls and repeats scored under local rules."
+    },
+    {
+      "id": "newton-source",
+      "kind": "code",
+      "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+      "label": "Newton release source",
+      "note": "Pinned upstream baseline."
+    },
+    {
+      "id": "projection",
+      "kind": "simulation_result",
+      "href": "evidence/projection/C07.json",
+      "label": "Frame-by-frame projection",
+      "note": "Left assembly view. Use 10 surface samples per section, omitting centers. Full seating requires an independent circumferential score."
+    },
+    {
+      "id": "method-1",
+      "kind": "method_reference",
+      "href": "https://www.parker.com/content/dam/Parker-com/Literature/O-Ring-Division-Literature/ORD-5700.pdf#page=53",
+      "label": "Parker O-Ring Handbook ORD 5700",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "method-2",
+      "kind": "method_reference",
+      "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+      "label": "Franka Research 3 operating manual",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "mono-film",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-oring-install/media/franka-oring-install.mp4",
+      "label": "Original video location",
+      "note": "Source access is restricted. A byte-identical video is included here."
+    }
+  ],
+  "engines": [
+    {
+      "id": "monolithic",
+      "engine": "Newton Monolithic",
+      "version": "d50ead9b",
+      "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+      "status": "source_task",
+      "components": [
+        "Monolithic"
+      ],
+      "evidence_ids": [
+        "mono-task",
+        "mono-inputs",
+        "mono-film"
+      ],
+      "scope": "Published reference process and its original scoring conventions.",
+      "result": "Circumferential extension peaks at 20.18% and ends at 2.59%. All sections seat at 1.061 s. Peak thrust is 5.075 N.",
+      "local_changes": "Dedicated Monolithic fork of Newton."
+    },
+    {
+      "id": "vbd",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverVBD"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "Free tetrahedral ring, fixed shaft and driven sleeve. Inspect capture across 48 material sections.",
+      "result": "VBD tetrahedra seat the entire ring at selected fine steps.",
+      "local_changes": "Separate groove geometry, numerical skin, volume mesh and section margins. No sealing model."
+    }
+  ]
+}

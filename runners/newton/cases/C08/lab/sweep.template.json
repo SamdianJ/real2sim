@@ -1,0 +1,48 @@
+{
+  "case_id": "MNT-08",
+  "protocol": "08j-transfer",
+  "base_variant": "nominal",
+  "purpose": "只调接头。夹面、托板以及排布固定。按夹距留出。",
+  "candidates": [
+    {
+      "label": "P1",
+      "parameters": {
+        "mu": 0.16
+      }
+    },
+    {
+      "label": "P2",
+      "parameters": {
+        "mu": 0.24
+      }
+    },
+    {
+      "label": "P3",
+      "parameters": {
+        "mu": 0.32
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "label": "near",
+      "split": "fit",
+      "inputs": {
+        "mode": "near"
+      }
+    },
+    {
+      "label": "far",
+      "split": "holdout",
+      "inputs": {
+        "mode": "far"
+      }
+    }
+  ],
+  "signals": [
+    "gap_max_m",
+    "axial_N",
+    "slip_m",
+    "min_grip_N"
+  ]
+}

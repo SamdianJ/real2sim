@@ -1,0 +1,6 @@
+﻿trial_id,specimen_id,condition,split,source_kind,signal,unit,time_s,value,sigma,valid,instrument_id,calibration_ref,sync_uncertainty_s
+,,,,,tool_z_m,m,,,,,,,
+,,,,,tool_N,N,,,,,,,
+,,,,,angle1_deg,deg,,,,,,,
+,,,,,angle2_deg,deg,,,,,,,
+,,,,,throat_m,m,,,,,,,

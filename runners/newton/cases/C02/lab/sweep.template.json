@@ -1,0 +1,47 @@
+{
+  "case_id": "MNT-02",
+  "protocol": "02s-grid",
+  "base_variant": "nominal",
+  "purpose": "只核同轴啮合段。不给自由落盖结论。",
+  "candidates": [
+    {
+      "label": "P1",
+      "parameters": {
+        "lead_m": 0.0058
+      }
+    },
+    {
+      "label": "P2",
+      "parameters": {
+        "lead_m": 0.006
+      }
+    },
+    {
+      "label": "P3",
+      "parameters": {
+        "lead_m": 0.0062
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "label": "down",
+      "split": "fit",
+      "inputs": {
+        "axial_N": -2.0
+      }
+    },
+    {
+      "label": "up",
+      "split": "holdout",
+      "inputs": {
+        "axial_N": 2.0
+      }
+    }
+  ],
+  "signals": [
+    "cap_deg",
+    "cap_lift_m",
+    "thread_Nm"
+  ]
+}

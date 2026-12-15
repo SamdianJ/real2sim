@@ -1,0 +1,152 @@
+{
+  "case": "C01",
+  "id": "01-hold",
+  "source_sha256": "498e61a2b23b425ab62962fbae8ea9aa0771cc4a948c31192d3c108e677ee4a2",
+  "solver": "SolverVBD",
+  "representation": "Only 1.290 s reference poses to initialize a static loaded R25 restart. 27 teeth and slider always free, all initial velocities zero. No feed credit. Hold the same proof force for 0.2 s.",
+  "nominal": {
+    "steps_per_s": 2000,
+    "duration_s": 0.2,
+    "iterations": 32,
+    "mu": 0.08,
+    "gap_m": 0.00012,
+    "margin_m": 1.5e-05,
+    "ke_N_m": 10000,
+    "kd_Ns_m": 0.08,
+    "proof_N": 0.06,
+    "tape_ky_scale": 1.0,
+    "pull_limit_N": 7.0,
+    "sdf_res": 64,
+    "reduce": true,
+    "plain": false,
+    "tooth_contact": true,
+    "capacity": 4096,
+    "per_body": 512,
+    "loaded_restart": true
+  },
+  "variants": [
+    "nominal",
+    "plain",
+    "no_teeth",
+    "no_friction",
+    "half",
+    "soft",
+    "medium",
+    "stiff",
+    "fine",
+    "iter",
+    "no_margin",
+    "repeat"
+  ],
+  "windows_s": {
+    "source_equivalent": [
+      0.0,
+      0.05
+    ],
+    "hold": [
+      0.1,
+      0.2
+    ]
+  },
+  "rules": [
+    {
+      "id": "01-hold-R01",
+      "group": "protocol",
+      "metric": "initial_engaged",
+      "original_op": "==",
+      "original_threshold": 13,
+      "op": "==",
+      "threshold": 13
+    },
+    {
+      "id": "01-hold-R02",
+      "group": "protocol",
+      "metric": "proof_ok",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "01-hold-R03",
+      "group": "behavior",
+      "metric": "first50_min",
+      "original_op": "==",
+      "original_threshold": 13,
+      "op": "==",
+      "threshold": 13
+    },
+    {
+      "id": "01-hold-R04",
+      "group": "behavior",
+      "metric": "min_hold",
+      "original_op": "==",
+      "original_threshold": 13,
+      "op": "==",
+      "threshold": 13
+    },
+    {
+      "id": "01-hold-R05",
+      "group": "behavior",
+      "metric": "weakest_mean_N",
+      "original_op": ">",
+      "original_threshold": 0.009,
+      "op": ">=",
+      "threshold": 0.009000000000000001
+    },
+    {
+      "id": "01-hold-R06",
+      "group": "behavior",
+      "metric": "slider_hold_peak_N",
+      "original_op": "<",
+      "original_threshold": 0.002,
+      "op": "<=",
+      "threshold": 0.0019999999999999996
+    },
+    {
+      "id": "01-hold-R07",
+      "group": "behavior",
+      "metric": "min_exit_m",
+      "original_op": ">",
+      "original_threshold": 0.014,
+      "op": ">=",
+      "threshold": 0.014000000000000002
+    },
+    {
+      "id": "01-hold-R08",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01-hold-R09",
+      "group": "numerical_guard",
+      "metric": "list_overflow",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01-hold-R10",
+      "group": "numerical_guard",
+      "metric": "hold_defect_over_proof",
+      "original_op": "<",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.09999999999999999
+    },
+    {
+      "id": "01-hold-R11",
+      "group": "numerical_guard",
+      "metric": "max_tooth_step_m",
+      "original_op": "<",
+      "original_threshold": 0.001,
+      "op": "<=",
+      "threshold": 0.0009999999999999998
+    }
+  ]
+}

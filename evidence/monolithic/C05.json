@@ -1,0 +1,140 @@
+{
+  "id": "05",
+  "task": "franka-cable-clip",
+  "scope_commit": "09c621d9a5ac47813a9ad2ca3f83d899c3292358",
+  "sources": [
+    {
+      "path": "tasks/franka-cable-clip/evidence/fps-profile-fp32.json",
+      "sha256": "9e5d255f833afba956fa0cc5b7c3952f1f7b21e2e8b61d783fea2bcdd2a51696",
+      "bytes": 5884,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/franka-cable-clip/evidence/fps-profile.json",
+      "sha256": "47512b6f2f2862fc6d62cb43a90719f32164925efec74ff97eb21497d0bbd422",
+      "bytes": 4476,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/franka-cable-clip/evidence/hotspots-fp32.json",
+      "sha256": "f52f17709413d7ae21f43e2cf10bc89a1c017bd60db31acb60bc8592ca77d903",
+      "bytes": 75021,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/franka-cable-clip/evidence/press.npz",
+      "sha256": "817c3246a32c070c70a754b88dd36e983555ec89aa868350131054caf3b973a2",
+      "bytes": 2791756,
+      "matches_ref": true,
+      "fields": {
+        "t": [
+          "float64",
+          [
+            1711
+          ]
+        ],
+        "xyz": [
+          "float64",
+          [
+            1711,
+            70,
+            3
+          ]
+        ],
+        "tcp": [
+          "float64",
+          [
+            1711,
+            3
+          ]
+        ],
+        "q": [
+          "float64",
+          [
+            1711,
+            9
+          ]
+        ],
+        "target": [
+          "float64",
+          [
+            1711,
+            7
+          ]
+        ],
+        "forces": [
+          "float64",
+          [
+            1711,
+            9
+          ]
+        ],
+        "link_names": [
+          "<U15",
+          [
+            11
+          ]
+        ],
+        "poses": [
+          "float64",
+          [
+            145,
+            11,
+            7
+          ]
+        ],
+        "pose_steps": [
+          "int64",
+          [
+            145
+          ]
+        ],
+        "diameter": [
+          "float64",
+          []
+        ],
+        "press_nodes": [
+          "int64",
+          [
+            21
+          ]
+        ],
+        "fixed_nodes": [
+          "int64",
+          [
+            4
+          ]
+        ],
+        "pad_offset": [
+          "float64",
+          []
+        ],
+        "pad_half": [
+          "float64",
+          [
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "path": "tasks/franka-cable-clip/evidence/summary.json",
+      "sha256": "fb743026fe63185b3e5aaca89a57f91458397802b5e81e9b151aa3b4c3163987",
+      "bytes": 2063,
+      "matches_ref": true
+    }
+  ],
+  "video": {
+    "path": "tasks/franka-cable-clip/media/franka-cable-clip.mp4",
+    "sha256": "90bd5ef92f1254fe4d7582b1a51779c1a0d32eaea62e50c9f7a6b69d807eb361",
+    "bytes": 409384,
+    "matches_ref": true,
+    "frames": 157,
+    "duration_s": 5.23,
+    "fps": 30.0,
+    "size": [
+      1504,
+      850
+    ]
+  }
+}

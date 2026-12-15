@@ -1,0 +1,3031 @@
+{
+  "binding": {
+    "case_id": "MNT-02",
+    "case_sha": "91e0f13a9ae0e63badaf0c264d5a525fe7ae3826468577d8a379aa36a5ca7a27",
+    "plan_sha": "b83d033c0c5c0a3d73e7f198e9afec518f4da494ea3d98808b137707ba663efa",
+    "protocol_sha": "12fb84b88b4b1c96ca14d2b90f6b07e2fd37593dbeac713636a49bddef8f6d07",
+    "protocol": "02s-grid",
+    "source_kind": "synthetic_fixture",
+    "software": {
+      "calibration/__init__.py": "142904ba17f65aa9f5f37f0713f821bc9bd12b93782165fd206c073b5d074240",
+      "calibration/compare.py": "26b4eb7fe47c62ba0844d6ee3819cb7a4f05658ccec2979845d16c7dd49499db",
+      "calibration/derived.py": "1ab1df1b895cd1310f692cd20b5eece1bf075848e8abdead2b06b88e73364df3",
+      "calibration/fit.py": "28b355fb71051e29c8719f4b9ed2e04a350850be07125e237cdc3baad1d2dbba",
+      "calibration/mapping.py": "fbbd99b8b019cc8aaeecbe0a924368ac5b5ca834b5c4bd56e1652696536a10b0",
+      "calibration/series.py": "b4f8b6716e4a7b9cffa270fafe79f1b5ab410f2fc62c5b1b6dddca98450a0e52",
+      "bench/score.py": "e52f5481c363bee83b6f595b1a8f81dab27fee2b9f7db7c40f22017b96f714a7",
+      "bench/case_io.py": "04bb063bd6d94365585c23126a4c959e723790ac28f1a17eed4c4b2431e175be",
+      "bench/metrics_rods.py": "d74551b7fa94c18a2592f8428d0e3e8103476eeda1d64224d029eb1d768418ae"
+    },
+    "purpose": "合成正例。检验锁定参数、换向轴载留出与单位检查。只用中段转动与换握，不含止挡峰值。"
+  },
+  "stage": "selection",
+  "data_sha": "cea278e5ada2a44786191342ec2b046d4633d4c40174356f0e93c0c494999409",
+  "groups": {
+    "trial_ids": [
+      "mock-down"
+    ],
+    "specimen_ids": [
+      "synthetic-0"
+    ],
+    "conditions": [
+      "down"
+    ]
+  },
+  "ranking": [
+    "L1C1D1",
+    "L1C2D0",
+    "L1C0D2",
+    "L1C1D0",
+    "L1C1D2",
+    "L1C2D1",
+    "L1C0D1",
+    "L2C1D1",
+    "L0C1D1",
+    "L2C2D0",
+    "L0C0D2",
+    "L2C1D2",
+    "L0C1D0",
+    "L2C0D2",
+    "L1C0D0",
+    "L2C1D0",
+    "L1C2D2",
+    "L0C2D0",
+    "L0C1D2",
+    "L2C2D1",
+    "L0C0D1",
+    "L2C0D1",
+    "L0C2D1",
+    "L2C2D2",
+    "L0C0D0",
+    "L2C0D0",
+    "L0C2D2"
+  ],
+  "candidates": [
+    {
+      "label": "L0C0D0",
+      "runs": {
+        "down": {
+          "raw_sha": "2adb26fa98421c0743bb261518c24d177b8d9f89dc7ea8906c5f8764bb83e49f",
+          "overflow_max": null,
+          "run_sha": "f3d6461774870731a4c8ef6ffa85b0d124f908b6c3276d70cbe9aa69565dc8cf",
+          "trace_sha": "ee7cd18f82bfe0a334eb5765d8cef475a18d36b45717ba967994714b0a37d2b9",
+          "score_sha": "aace09cd15126720fce5c614de053c36d5cbe3bb6472ce06a6e225f5a33275c4",
+          "ref": "archive:screw-grid/02s-down-L0C0D0",
+          "condition": "down-L0C0D0",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "9e498103ede57f29501dac308dd9a3ac84958755ba621e0400eb4e670d8d9f0e",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0058,
+        "running_Nm": 0.016,
+        "viscous_Nms": 0.004
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 19.576523132734625,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 7.369516205591488,
+              "bias": 0.48781449842223623,
+              "mae": 0.49017811579635395,
+              "rmse": 0.5429370573313812,
+              "peak_abs_error": 1.1377623729999868,
+              "rmse_sync_three_points": 0.5429370573313812,
+              "peak_abs_sync_three_points": 1.1377623729999868,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.5429370573313812,
+              "peak_abs_sync_envelope": 1.1377623729999868,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 23.446356455044704,
+              "bias": -6.551730222322701e-05,
+              "mae": 6.624682953900349e-05,
+              "rmse": 7.263215680664494e-05,
+              "peak_abs_error": 0.00016549587561000018,
+              "rmse_sync_three_points": 7.263215680664494e-05,
+              "peak_abs_sync_three_points": 0.00016549587561000018,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 7.263215680664494e-05,
+              "peak_abs_sync_envelope": 0.00016549587561000018,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 27.91369673756768,
+              "bias": -0.0034452670334556503,
+              "mae": 0.003663671419581131,
+              "rmse": 0.004226673149421814,
+              "peak_abs_error": 0.007828924106200001,
+              "rmse_sync_three_points": 0.004226673149421814,
+              "peak_abs_sync_three_points": 0.007828924106200001,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.004226673149421814,
+              "peak_abs_sync_envelope": 0.007828924106200001,
+              "within_limits": false
+            }
+          },
+          "score": 19.576523132734625,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L0C0D1",
+      "runs": {
+        "down": {
+          "raw_sha": "3b9b1117501a6170d7437273eaad26c6d73723863d5fa7c4a4d45490a7f0a457",
+          "overflow_max": null,
+          "run_sha": "e7fffea4df1b5675c16ff3576e2a0b65f95c0ba1807cdf571f68fd9c4730926a",
+          "trace_sha": "33661714d733940ff9a4bebfc2a628688589d568a391503e16c392d4608a0254",
+          "score_sha": "8f43ac054a7d42afeb7ea919935ff00344824dcb39ece5c69ad7d57c696cb4f0",
+          "ref": "archive:screw-grid/02s-down-L0C0D1",
+          "condition": "down-L0C0D1",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "da85a245918e754a7391e7f146fac68b50cb5391913ae861a570c35d7d727de6",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0058,
+        "running_Nm": 0.016,
+        "viscous_Nms": 0.005
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 13.471915824469272,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 3.9946082919564025,
+              "bias": 0.3443639865281137,
+              "mae": 0.35163607517140805,
+              "rmse": 0.3997303236911807,
+              "peak_abs_error": 1.0548821729999815,
+              "rmse_sync_three_points": 0.3997303236911807,
+              "peak_abs_sync_three_points": 1.0548821729999815,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.3997303236911807,
+              "peak_abs_sync_envelope": 1.0548821729999815,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 24.80254275335523,
+              "bias": -6.78284495261683e-05,
+              "mae": 6.830411338393065e-05,
+              "rmse": 7.470322696848462e-05,
+              "peak_abs_error": 0.00017021389461000002,
+              "rmse_sync_three_points": 7.470322696848462e-05,
+              "peak_abs_sync_three_points": 0.00017021389461000002,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 7.470322696848462e-05,
+              "peak_abs_sync_envelope": 0.00017021389461000002,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 11.618596428096183,
+              "bias": -0.0021896846995565324,
+              "mae": 0.0024090937250920838,
+              "rmse": 0.0027268849836363756,
+              "peak_abs_error": 0.0054650258524999995,
+              "rmse_sync_three_points": 0.0027268849836363756,
+              "peak_abs_sync_three_points": 0.0054650258524999995,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0027268849836363756,
+              "peak_abs_sync_envelope": 0.0054650258524999995,
+              "within_limits": false
+            }
+          },
+          "score": 13.471915824469272,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L0C0D2",
+      "runs": {
+        "down": {
+          "raw_sha": "f747e5ab7cb6ae1ef79cffdbc63344929181dba5b08f9e3f38497d97959006cb",
+          "overflow_max": null,
+          "run_sha": "9cd30c493ffd812b667856c69d26079101ec79d049e3b7c11d47a3ae456640ea",
+          "trace_sha": "bbec5623c19ebb05f6419ce78c8f94943074cff1c59cfda037a01b447caccd35",
+          "score_sha": "fd5c61d8c5d4f47c009b724ed21224dde2af937898469a7073704bcfa6272966",
+          "ref": "archive:screw-grid/02s-down-L0C0D2",
+          "condition": "down-L0C0D2",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "f8feb0d7960791cec621c8bd268d88aba15ee8af49dc7d5319060939c86b7b90",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0058,
+        "running_Nm": 0.016,
+        "viscous_Nms": 0.006
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 10.989077070132945,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 2.4104180956553827,
+              "bias": 0.20213680393752684,
+              "mae": 0.251372481668821,
+              "rmse": 0.3105104246659286,
+              "peak_abs_error": 0.9703126080000004,
+              "rmse_sync_three_points": 0.3105104246659286,
+              "peak_abs_sync_three_points": 0.9703126080000004,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.3105104246659286,
+              "peak_abs_sync_envelope": 0.9703126080000004,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 26.22974840497893,
+              "bias": -7.01198871384036e-05,
+              "mae": 7.03919951518436e-05,
+              "rmse": 7.682247972514464e-05,
+              "peak_abs_error": 0.0001749441766100003,
+              "rmse_sync_three_points": 7.682247972514464e-05,
+              "peak_abs_sync_three_points": 0.0001749441766100003,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 7.682247972514464e-05,
+              "peak_abs_sync_envelope": 0.0001749441766100003,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 4.327064709764522,
+              "bias": -0.0009387052258368184,
+              "mae": 0.0012813848340497826,
+              "rmse": 0.0016641278238913304,
+              "peak_abs_error": 0.005247616431399999,
+              "rmse_sync_three_points": 0.0016641278238913304,
+              "peak_abs_sync_three_points": 0.005247616431399999,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0016641278238913304,
+              "peak_abs_sync_envelope": 0.005247616431399999,
+              "within_limits": false
+            }
+          },
+          "score": 10.989077070132945,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L0C1D0",
+      "runs": {
+        "down": {
+          "raw_sha": "348047d27822f0f565073244a29034112506f5a1f8d791017da5666461ea4abb",
+          "overflow_max": null,
+          "run_sha": "3fa8e201b847bbff0b1555ad06819d207cc13f0bc0011669351659299afb7041",
+          "trace_sha": "cea2dd33507d06562b3229f0d593c19fc6fb44e182e8bc6e1a3fc88175db97e0",
+          "score_sha": "a66739c07e0360bfcfefaafc8491cd30bbce5275e28330b1217ca89f4fe331ab",
+          "ref": "archive:screw-grid/02s-down-L0C1D0",
+          "condition": "down-L0C1D0",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "616a458965f5a68289882808f784e1452cc485afe35defcba6c2a66379e818f5",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0058,
+        "running_Nm": 0.019,
+        "viscous_Nms": 0.004
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 11.41799992947933,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 2.0052133491761563,
+              "bias": 0.15708131052459265,
+              "mae": 0.2318781906671766,
+              "rmse": 0.2832111120119517,
+              "peak_abs_error": 0.8041652729999953,
+              "rmse_sync_three_points": 0.2832111120119517,
+              "peak_abs_sync_three_points": 0.8041652729999953,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.2832111120119517,
+              "peak_abs_sync_envelope": 0.8041652729999953,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 26.67407780626357,
+              "bias": -7.084578139652113e-05,
+              "mae": 7.122902758462465e-05,
+              "rmse": 7.747042988398414e-05,
+              "peak_abs_error": 0.00017087049561000014,
+              "rmse_sync_three_points": 7.747042988398414e-05,
+              "peak_abs_sync_three_points": 0.00017087049561000014,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 7.747042988398414e-05,
+              "peak_abs_sync_envelope": 0.00017087049561000014,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 5.5747086329982665,
+              "bias": -0.0012686495460759038,
+              "mae": 0.0015413505417970332,
+              "rmse": 0.0018888656715391095,
+              "peak_abs_error": 0.0048289241061999985,
+              "rmse_sync_three_points": 0.0018888656715391095,
+              "peak_abs_sync_three_points": 0.0048289241061999985,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0018888656715391095,
+              "peak_abs_sync_envelope": 0.0048289241061999985,
+              "within_limits": false
+            }
+          },
+          "score": 11.41799992947933,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L0C1D1",
+      "runs": {
+        "down": {
+          "raw_sha": "64d2bcd455782288c2cba69922d01de5647c442b2f3a497a0b9b4e9d155c1513",
+          "overflow_max": null,
+          "run_sha": "9f0be51d1be764a0514d7e5ae637d1705f0772f54f3d794ad9b39d2d2ea751cb",
+          "trace_sha": "0bd991fe11610266f5ebf25e0b74577164bc8d4aa35aeef77feb31f665bfaae0",
+          "score_sha": "4f1d04084f8cfe5b1b9100592bf08d705e4c15324bdb0b76422fd6d01316c014",
+          "ref": "archive:screw-grid/02s-down-L0C1D1",
+          "condition": "down-L0C1D1",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "1bd6101b68d8cf6707b9ea9f2bf640e4f59ebaa52d035990c7b9b80f3f4bf353",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0058,
+        "running_Nm": 0.019,
+        "viscous_Nms": 0.005
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 10.062115351108714,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 1.018447020291782,
+              "bias": 0.013850102321060835,
+              "mae": 0.16181176345823536,
+              "rmse": 0.20183627228937637,
+              "peak_abs_error": 0.72128507299999,
+              "rmse_sync_three_points": 0.20183627228937637,
+              "peak_abs_sync_three_points": 0.72128507299999,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.20183627228937637,
+              "peak_abs_sync_envelope": 0.72128507299999,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 28.13813487515543,
+              "bias": -7.31533950306977e-05,
+              "mae": 7.335775579082242e-05,
+              "rmse": 7.956808623380338e-05,
+              "peak_abs_error": 0.0001755885156100004,
+              "rmse_sync_three_points": 7.956808623380338e-05,
+              "peak_abs_sync_three_points": 0.0001755885156100004,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 7.956808623380338e-05,
+              "peak_abs_sync_envelope": 0.0001755885156100004,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 1.0297641578789278,
+              "bias": -1.4958204540265869e-05,
+              "mae": 0.0006506328291210747,
+              "rmse": 0.0008118183670270795,
+              "peak_abs_error": 0.0027372004456,
+              "rmse_sync_three_points": 0.0008118183670270795,
+              "peak_abs_sync_three_points": 0.0027372004456,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0008118183670270795,
+              "peak_abs_sync_envelope": 0.0027372004456,
+              "within_limits": true
+            }
+          },
+          "score": 10.062115351108714,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L0C1D2",
+      "runs": {
+        "down": {
+          "raw_sha": "30d4a81279488084fe590c53af3cd4eb1c32d8c9975b24bdfb72e4d9f5381995",
+          "overflow_max": null,
+          "run_sha": "9493afe556b29a173b67a2c9f434ace4a8c16e34da5f9e80d351701dc8c61fe4",
+          "trace_sha": "93810886554d1ad0a4ff32159e807f8e21a82dcedeb0853cb3726a96f1c8eaea",
+          "score_sha": "9c38f545bd25ff87636b9c0e304161174099b80a1da723bb4eff76cd11c6ad2e",
+          "ref": "archive:screw-grid/02s-down-L0C1D2",
+          "condition": "down-L0C1D2",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "9966ec14c5132aa0112f3467f7edef170292ce81d6ae8e7de10c8acf7f390e06",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0058,
+        "running_Nm": 0.019,
+        "viscous_Nms": 0.006
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 12.321674973999476,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 1.8028704523119998,
+              "bias": -0.12837513306129308,
+              "mae": 0.21733391177211722,
+              "rmse": 0.2685420229544717,
+              "peak_abs_error": 0.8392188130000022,
+              "rmse_sync_three_points": 0.2685420229544717,
+              "peak_abs_sync_three_points": 0.8392188130000022,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.2685420229544717,
+              "peak_abs_sync_envelope": 0.8392188130000022,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 29.674581632087676,
+              "bias": -7.544480207028593e-05,
+              "mae": 7.555311651174475e-05,
+              "rmse": 8.171157119539269e-05,
+              "peak_abs_error": 0.00018031879661000024,
+              "rmse_sync_three_points": 8.171157119539269e-05,
+              "peak_abs_sync_three_points": 0.00018031879661000024,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 8.171157119539269e-05,
+              "peak_abs_sync_envelope": 0.00018031879661000024,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 5.487572837598754,
+              "bias": 0.0012286617896796292,
+              "mae": 0.0015199708338421403,
+              "rmse": 0.0018740455213423187,
+              "peak_abs_error": 0.004733019760800001,
+              "rmse_sync_three_points": 0.0018740455213423187,
+              "peak_abs_sync_three_points": 0.004733019760800001,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0018740455213423187,
+              "peak_abs_sync_envelope": 0.004733019760800001,
+              "within_limits": true
+            }
+          },
+          "score": 12.321674973999476,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L0C2D0",
+      "runs": {
+        "down": {
+          "raw_sha": "572bc09843d10a94759171c8edfc8f8555e7ef4d77e15c98bee25d1eed6c9647",
+          "overflow_max": null,
+          "run_sha": "a5931167fea18ccd4d8db78c7f5f11ba41f5ebe62232bd4642fc052c9387f8ae",
+          "trace_sha": "591f8c433f99dbb84c144b25118564f3b7cec33f2c683e74c37e216e6ca462cd",
+          "score_sha": "353663d3c4c2ab447c01f7fe1468fd482b5a6b7adfac57f868ab79fc69a04e5c",
+          "ref": "archive:screw-grid/02s-down-L0C2D0",
+          "condition": "down-L0C2D0",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "7caa50358545a1a461d2727c5d2f315f74e03d4ecd14ed6e0def5eb31d809530",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0058,
+        "running_Nm": 0.022,
+        "viscous_Nms": 0.004
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 11.993179158381954,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 2.1478200674770065,
+              "bias": -0.17416162067658914,
+              "mae": 0.23556145751188254,
+              "rmse": 0.2931088581040844,
+              "peak_abs_error": 0.8946107419999976,
+              "rmse_sync_three_points": 0.2931088581040844,
+              "peak_abs_sync_three_points": 0.8946107419999976,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.2931088581040844,
+              "peak_abs_sync_envelope": 0.8946107419999976,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 30.160760858731805,
+              "bias": -7.618247279540345e-05,
+              "mae": 7.633417443321523e-05,
+              "rmse": 8.237822038144947e-05,
+              "peak_abs_error": 0.0001762451166100001,
+              "rmse_sync_three_points": 8.237822038144947e-05,
+              "peak_abs_sync_three_points": 0.0001762451166100001,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 8.237822038144947e-05,
+              "peak_abs_sync_envelope": 0.0001762451166100001,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 3.670956548937051,
+              "bias": 0.0008888898081361512,
+              "mae": 0.0011851120013770073,
+              "rmse": 0.0015327792376332973,
+              "peak_abs_error": 0.004874777655600002,
+              "rmse_sync_three_points": 0.0015327792376332973,
+              "peak_abs_sync_three_points": 0.004874777655600002,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0015327792376332973,
+              "peak_abs_sync_envelope": 0.004874777655600002,
+              "within_limits": false
+            }
+          },
+          "score": 11.993179158381954,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L0C2D1",
+      "runs": {
+        "down": {
+          "raw_sha": "0170437feae752d79bcfe2e87f867ee4297091350b814fcb8eb79d8c819b828a",
+          "overflow_max": null,
+          "run_sha": "96c390ba73ec64e3582aba31ba7fec940e9de417d230dcdc45322d8fef4f9feb",
+          "trace_sha": "046a86c19432163ae7c8958a11b417d6f3265d1814592025f584f5ff8dbbf3bb",
+          "score_sha": "d6b9ffbfd50c0069491c52b5c720335f20c629d71dffcd5cab6fe4036b597c68",
+          "ref": "archive:screw-grid/02s-down-L0C2D1",
+          "condition": "down-L0C2D1",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "8849455f38b0f0c3c6e67554e17678045248c333677016928ea80cf23d9be876",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0058,
+        "running_Nm": 0.022,
+        "viscous_Nms": 0.005
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 15.374937040773261,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 3.54687625943989,
+              "bias": -0.31740143073070104,
+              "mae": 0.32861620609446607,
+              "rmse": 0.37666304620654734,
+              "peak_abs_error": 0.9100817419999885,
+              "rmse_sync_three_points": 0.37666304620654734,
+              "peak_abs_sync_three_points": 0.9100817419999885,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.37666304620654734,
+              "peak_abs_sync_envelope": 0.9100817419999885,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 31.73523106602347,
+              "bias": -7.849022525069765e-05,
+              "mae": 7.857018199850942e-05,
+              "rmse": 8.45010472707604e-05,
+              "peak_abs_error": 0.00018096313561000036,
+              "rmse_sync_three_points": 8.45010472707604e-05,
+              "peak_abs_sync_three_points": 0.00018096313561000036,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 8.45010472707604e-05,
+              "peak_abs_sync_envelope": 0.00018096313561000036,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 10.84270379685643,
+              "bias": 0.002140743302233288,
+              "mae": 0.0023128850011090553,
+              "rmse": 0.0026342608887481352,
+              "peak_abs_error": 0.005737200445600003,
+              "rmse_sync_three_points": 0.0026342608887481352,
+              "peak_abs_sync_three_points": 0.005737200445600003,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0026342608887481352,
+              "peak_abs_sync_envelope": 0.005737200445600003,
+              "within_limits": false
+            }
+          },
+          "score": 15.374937040773261,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L0C2D2",
+      "runs": {
+        "down": {
+          "raw_sha": "78a246ec799e425a1ddbffdcdf9e03d5f61570c45fe08b4521b3f7509cfd9d94",
+          "overflow_max": null,
+          "run_sha": "3acde9c81207ead810344fd39b5e5f417410ca6cb9cb4fd4b21f6e34e5b86a7a",
+          "trace_sha": "c156766779fa5d91a2f077f7e35375ea9720cbc03ae8173fc478bfde157de620",
+          "score_sha": "2b78754550ed0815e52f950827a6a3dd1aca048f568a06be4a0705ca36817f76",
+          "ref": "archive:screw-grid/02s-down-L0C2D2",
+          "condition": "down-L0C2D2",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "724e66c5cfce85fa959856ae0acfa5569f54497b6da34b8ff475e793814842bd",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0058,
+        "running_Nm": 0.022,
+        "viscous_Nms": 0.006
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 22.339843085404137,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 6.699746048078044,
+              "bias": -0.4596086144889413,
+              "mae": 0.4645807791312942,
+              "rmse": 0.5176773531101412,
+              "peak_abs_error": 1.1728159129999938,
+              "rmse_sync_three_points": 0.5176773531101412,
+              "peak_abs_sync_three_points": 1.1728159129999938,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.5176773531101412,
+              "peak_abs_sync_envelope": 1.1728159129999938,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 33.38093830792562,
+              "bias": -8.078134112205062e-05,
+              "mae": 8.082065965333299e-05,
+              "rmse": 8.666435899078273e-05,
+              "peak_abs_error": 0.0001856934176100002,
+              "rmse_sync_three_points": 8.666435899078273e-05,
+              "peak_abs_sync_three_points": 0.0001856934176100002,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 8.666435899078273e-05,
+              "peak_abs_sync_envelope": 0.0001856934176100002,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 26.938844900208746,
+              "bias": 0.0033887607565534234,
+              "mae": 0.0035589418186534084,
+              "rmse": 0.004152211547613344,
+              "peak_abs_error": 0.007721922635199999,
+              "rmse_sync_three_points": 0.004152211547613344,
+              "peak_abs_sync_three_points": 0.007721922635199999,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.004152211547613344,
+              "peak_abs_sync_envelope": 0.007721922635199999,
+              "within_limits": false
+            }
+          },
+          "score": 22.339843085404137,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L1C0D0",
+      "runs": {
+        "down": {
+          "raw_sha": "033cf85d663f3237432f32bb5eb5f7b4cc1b650d4cd3e36d23ef80768b059066",
+          "overflow_max": null,
+          "run_sha": "284b54569fcfc3cf9b3234e906134a5a3daa9dd72b56d54787a0f6227f9608e5",
+          "trace_sha": "2aaa3b87a2e09a1ecb67d1d2d126a7a85d61277f9f3c27889a693beb81294e58",
+          "score_sha": "d865eb6da7ab518710e6bf3bbd14b69d291ce4632a5cd28f925fe55e92e0b796",
+          "ref": "archive:screw-grid/02s-down-L1C0D0",
+          "condition": "down-L1C0D0",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "pass",
+          "eligible": true,
+          "stopped_by": []
+        }
+      },
+      "frozen_sha": "4879110300832c3d1c903fa6e26ee149598cf9dfaf6d79d9a5963f22e19d903f",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.006,
+        "running_Nm": 0.016,
+        "viscous_Nms": 0.004
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 11.909967842561437,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 7.198104914387426,
+              "bias": 0.48073543549870257,
+              "mae": 0.48336764974105584,
+              "rmse": 0.5365856842811751,
+              "peak_abs_error": 1.1306834729999764,
+              "rmse_sync_three_points": 0.5365856842811751,
+              "peak_abs_sync_three_points": 1.1306834729999764,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.5365856842811751,
+              "peak_abs_sync_envelope": 1.1306834729999764,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 1.3024541304183401,
+              "bias": 7.022934148890541e-06,
+              "mae": 1.366796512684587e-05,
+              "rmse": 1.7118766875687238e-05,
+              "peak_abs_error": 4.916905001799989e-05,
+              "rmse_sync_three_points": 1.7118766875687238e-05,
+              "peak_abs_sync_three_points": 4.916905001799989e-05,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 1.7118766875687238e-05,
+              "peak_abs_sync_envelope": 4.916905001799989e-05,
+              "within_limits": true
+            },
+            "thread_Nm": {
+              "weighted_mse": 27.229344482878545,
+              "bias": -0.003398213802198717,
+              "mae": 0.003617186550652689,
+              "rmse": 0.00417453955174008,
+              "peak_abs_error": 0.007765261906200003,
+              "rmse_sync_three_points": 0.00417453955174008,
+              "peak_abs_sync_three_points": 0.007765261906200003,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.00417453955174008,
+              "peak_abs_sync_envelope": 0.007765261906200003,
+              "within_limits": false
+            }
+          },
+          "score": 11.909967842561437,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L1C0D1",
+      "runs": {
+        "down": {
+          "raw_sha": "4d0b835d0bf21add60e07fe5a82e597407a708ddb6feab27b6adbbb1ab4c4b11",
+          "overflow_max": null,
+          "run_sha": "21f7f9514a82d93e061ab1b2a83ee43cc688b1dbc0cb9e528dd87dd0db9afda0",
+          "trace_sha": "6b937db6e40d60818fef703d3c31ad8b298472067b0f5cb51977a57f6ce0841b",
+          "score_sha": "62c9eb190f505cf5383c6e1788270c52bbecc56cb035c1ced4bb5bc26436bdfd",
+          "ref": "archive:screw-grid/02s-down-L1C0D1",
+          "condition": "down-L1C0D1",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "pass",
+          "eligible": true,
+          "stopped_by": []
+        }
+      },
+      "frozen_sha": "780d5bf958ea0c939e7b66d01b409b009fce19c8345cd792e854598bd41a4a91",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.006,
+        "running_Nm": 0.016,
+        "viscous_Nms": 0.005
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 5.405175468438323,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 3.8739718458756762,
+              "bias": 0.33728488693400616,
+              "mae": 0.34525656673024113,
+              "rmse": 0.3936481599538185,
+              "peak_abs_error": 1.0478032729999995,
+              "rmse_sync_three_points": 0.3936481599538185,
+              "peak_abs_sync_three_points": 1.0478032729999995,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.3936481599538185,
+              "peak_abs_sync_envelope": 1.0478032729999995,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 1.1575605960081823,
+              "bias": 4.6320918131847785e-06,
+              "mae": 1.2861800672495311e-05,
+              "rmse": 1.613849850828264e-05,
+              "peak_abs_error": 4.939219129e-05,
+              "rmse_sync_three_points": 1.613849850828264e-05,
+              "peak_abs_sync_three_points": 4.939219129e-05,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 1.613849850828264e-05,
+              "peak_abs_sync_envelope": 4.939219129e-05,
+              "within_limits": true
+            },
+            "thread_Nm": {
+              "weighted_mse": 11.183993963431108,
+              "bias": -0.002142667270723737,
+              "mae": 0.0023625827876466985,
+              "rmse": 0.0026753983136340487,
+              "peak_abs_error": 0.005401365992500001,
+              "rmse_sync_three_points": 0.0026753983136340487,
+              "peak_abs_sync_three_points": 0.005401365992500001,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0026753983136340487,
+              "peak_abs_sync_envelope": 0.005401365992500001,
+              "within_limits": false
+            }
+          },
+          "score": 5.405175468438323,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L1C0D2",
+      "runs": {
+        "down": {
+          "raw_sha": "d2bd49e4022fce9103bf2c01078dbd09da21b41a64130e27c64fdaef6bfc463d",
+          "overflow_max": null,
+          "run_sha": "d5a1ba44cf557da192e95b140e103bfe97fbb078d7230427da682783f484d0a7",
+          "trace_sha": "7100fb07984c5862cfca6f7a9da6b6fa0a87982bf4d85031fb0fadac053ab32b",
+          "score_sha": "2860d66ae8f38c3974bb8c38291a357ea55146508b193a8435b1d3c476007d5f",
+          "ref": "archive:screw-grid/02s-down-L1C0D2",
+          "condition": "down-L1C0D2",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "pass",
+          "eligible": true,
+          "stopped_by": []
+        }
+      },
+      "frozen_sha": "92021da4a560d330bf29a9bcd5261b4590018dcbb6786fb6993be337bbaf5a82",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.006,
+        "running_Nm": 0.016,
+        "viscous_Nms": 0.006
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 2.527545632826864,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 2.340124441911402,
+              "bias": 0.19505773397576362,
+              "mae": 0.24709122098941053,
+              "rmse": 0.305949305729652,
+              "peak_abs_error": 0.9632336079999959,
+              "rmse_sync_three_points": 0.305949305729652,
+              "peak_abs_sync_three_points": 0.9632336079999959,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.305949305729652,
+              "peak_abs_sync_envelope": 0.9632336079999959,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 1.1012421392982246,
+              "bias": 2.26163913036117e-06,
+              "mae": 1.265056633281293e-05,
+              "rmse": 1.574101271653449e-05,
+              "peak_abs_error": 4.941348528999991e-05,
+              "rmse_sync_three_points": 1.574101271653449e-05,
+              "peak_abs_sync_three_points": 4.941348528999991e-05,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 1.574101271653449e-05,
+              "peak_abs_sync_envelope": 4.941348528999991e-05,
+              "within_limits": true
+            },
+            "thread_Nm": {
+              "weighted_mse": 4.1412703172709655,
+              "bias": -0.0008917325520125723,
+              "mae": 0.001249644694869916,
+              "rmse": 0.00162800890754732,
+              "peak_abs_error": 0.0051839564014,
+              "rmse_sync_three_points": 0.00162800890754732,
+              "peak_abs_sync_three_points": 0.0051839564014,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.00162800890754732,
+              "peak_abs_sync_envelope": 0.0051839564014,
+              "within_limits": false
+            }
+          },
+          "score": 2.527545632826864,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L1C1D0",
+      "runs": {
+        "down": {
+          "raw_sha": "f94d712f513e5ec817f9c88db669ae737d0bb527ea72da5cb716047a43f34687",
+          "overflow_max": null,
+          "run_sha": "83f7b4b78206bfdf74cc649adc2eee00a452ad34875e6749fed32517af7dd1a2",
+          "trace_sha": "3a03f60e79cb69dea4eb2f44e8790ed2a2ac0eea8e22bcb3be5473bb15658478",
+          "score_sha": "141794d560fdcef0a835f61136db3731306545047d9828c3d38357d525d01221",
+          "ref": "archive:screw-grid/02s-down-L1C1D0",
+          "condition": "down-L1C1D0",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "pass",
+          "eligible": true,
+          "stopped_by": []
+        }
+      },
+      "frozen_sha": "48dcc3b76816e8edf11fc68bc4c9af3d029643ee8e0d9c98da1e9ed971e3a514",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.006,
+        "running_Nm": 0.019,
+        "viscous_Nms": 0.004
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 2.7890972013039317,
+      "all_within_limits": true,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 1.950866020961507,
+              "bias": 0.15000222348576667,
+              "mae": 0.22871403117305922,
+              "rmse": 0.2793468110404346,
+              "peak_abs_error": 0.7970863729999849,
+              "rmse_sync_three_points": 0.2793468110404346,
+              "peak_abs_sync_three_points": 0.7970863729999849,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.2793468110404346,
+              "peak_abs_sync_envelope": 0.7970863729999849,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 1.0923683236657533,
+              "bias": 1.5107140688906621e-06,
+              "mae": 1.2539863062189412e-05,
+              "rmse": 1.567746385180953e-05,
+              "peak_abs_error": 4.939432328999972e-05,
+              "rmse_sync_three_points": 1.567746385180953e-05,
+              "peak_abs_sync_three_points": 4.939432328999972e-05,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 1.567746385180953e-05,
+              "peak_abs_sync_envelope": 4.939432328999972e-05,
+              "within_limits": true
+            },
+            "thread_Nm": {
+              "weighted_mse": 5.324057259284535,
+              "bias": -0.0012221352932477204,
+              "mae": 0.001504866409800321,
+              "rmse": 0.0018459134990410854,
+              "peak_abs_error": 0.004765261906200004,
+              "rmse_sync_three_points": 0.0018459134990410854,
+              "peak_abs_sync_three_points": 0.004765261906200004,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0018459134990410854,
+              "peak_abs_sync_envelope": 0.004765261906200004,
+              "within_limits": true
+            }
+          },
+          "score": 2.7890972013039317,
+          "within_limits": true
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L1C1D1",
+      "runs": {
+        "down": {
+          "raw_sha": "56949441f647aa5ba2263f9700f9e1e7037255353546393a2f8142ba05b7b816",
+          "overflow_max": null,
+          "run_sha": "e5edd2c08838e57810ea7f043b507f3a6f9046903b5a0f4bd70433bdb534e5d8",
+          "trace_sha": "ccfb431f21518d53bb21d976ce8d8ce5683a03711535f0d75f5f32f6fe076441",
+          "score_sha": "7e88001b43942d9725a6534ba2e917b5da9447bdcca4df32b2294df1f5e8ebd1",
+          "ref": "archive:screw-grid/02s-down-L1C1D1",
+          "condition": "down-L1C1D1",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "pass",
+          "eligible": true,
+          "stopped_by": []
+        }
+      },
+      "frozen_sha": "96b9f40b49581030ff721b30ed6a25b7417ae3be3100c04deac9f2f946c6a404",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.006,
+        "running_Nm": 0.019,
+        "viscous_Nms": 0.005
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 1.0362874439161673,
+      "all_within_limits": true,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 1.0147975156758848,
+              "bias": 0.0067710381016449165,
+              "mae": 0.16162750872447085,
+              "rmse": 0.20147431753708805,
+              "peak_abs_error": 0.7142061729999796,
+              "rmse_sync_three_points": 0.20147431753708805,
+              "peak_abs_sync_three_points": 0.7142061729999796,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.20147431753708805,
+              "peak_abs_sync_envelope": 0.7142061729999796,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 1.0654168600188034,
+              "bias": -8.764726662858621e-07,
+              "mae": 1.246707603907647e-05,
+              "rmse": 1.5482854824102394e-05,
+              "peak_abs_error": 4.9603700290000094e-05,
+              "rmse_sync_three_points": 1.5482854824102394e-05,
+              "peak_abs_sync_three_points": 4.9603700290000094e-05,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 1.5482854824102394e-05,
+              "peak_abs_sync_envelope": 4.9603700290000094e-05,
+              "within_limits": true
+            },
+            "thread_Nm": {
+              "weighted_mse": 1.0286479560538135,
+              "bias": 3.15047986121921e-05,
+              "mae": 0.0006492626960585538,
+              "rmse": 0.0008113782668240754,
+              "peak_abs_error": 0.0028008611756000015,
+              "rmse_sync_three_points": 0.0008113782668240754,
+              "peak_abs_sync_three_points": 0.0028008611756000015,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0008113782668240754,
+              "peak_abs_sync_envelope": 0.0028008611756000015,
+              "within_limits": true
+            }
+          },
+          "score": 1.0362874439161673,
+          "within_limits": true
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L1C1D2",
+      "runs": {
+        "down": {
+          "raw_sha": "1d5b4c2f532b28c970c43ec915f0dc4b60b3a50c7898ffd3ac1bf0298b5a5a66",
+          "overflow_max": null,
+          "run_sha": "10d4f38a0bbcca9a611fa9156ec39a707dd961cc4389f71aa87c8a7c29c36665",
+          "trace_sha": "f23caaf8d38275e28359ddc9e19aae2cc8f1a654b7e3868fe8c70a1d586517e6",
+          "score_sha": "660619dc2f9621384c32a8023eb0cee432a8faa60a5d77a54e4eeb9fa9efd532",
+          "ref": "archive:screw-grid/02s-down-L1C1D2",
+          "condition": "down-L1C1D2",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "pass",
+          "eligible": true,
+          "stopped_by": []
+        }
+      },
+      "frozen_sha": "8ba68eb37149435371023223e3016bf7c9aac4921d42741d8b3c6cc8a7e5a876",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.006,
+        "running_Nm": 0.019,
+        "viscous_Nms": 0.006
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 2.903157900987832,
+      "all_within_limits": true,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 1.8495625698739306,
+              "bias": -0.13545421393070703,
+              "mae": 0.22050026862341157,
+              "rmse": 0.27199724777092366,
+              "peak_abs_error": 0.8462979130000008,
+              "rmse_sync_three_points": 0.27199724777092366,
+              "peak_abs_sync_three_points": 0.8462979130000008,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.27199724777092366,
+              "peak_abs_sync_envelope": 0.8462979130000008,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 1.1260300628413693,
+              "bias": -3.246893581933e-06,
+              "mae": 1.2849385027669412e-05,
+              "rmse": 1.591718455441502e-05,
+              "peak_abs_error": 5.27895856100003e-05,
+              "rmse_sync_three_points": 1.591718455441502e-05,
+              "peak_abs_sync_three_points": 5.27895856100003e-05,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 1.591718455441502e-05,
+              "peak_abs_sync_envelope": 5.27895856100003e-05,
+              "within_limits": true
+            },
+            "thread_Nm": {
+              "weighted_mse": 5.733881070248197,
+              "bias": 0.0012751189548670144,
+              "mae": 0.0015559943862652327,
+              "rmse": 0.0019156418989359273,
+              "peak_abs_error": 0.004785583865200001,
+              "rmse_sync_three_points": 0.0019156418989359273,
+              "peak_abs_sync_three_points": 0.004785583865200001,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0019156418989359273,
+              "peak_abs_sync_envelope": 0.004785583865200001,
+              "within_limits": true
+            }
+          },
+          "score": 2.903157900987832,
+          "within_limits": true
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L1C2D0",
+      "runs": {
+        "down": {
+          "raw_sha": "502c9a3debe7bb45a45add57fe42755345e21c6316c71df99b901df31be2b4a7",
+          "overflow_max": null,
+          "run_sha": "feed27e2e06f84ad6a8deddcdfc699b9c585b4af927964ad9839414e2070a685",
+          "trace_sha": "7bd27fe4ce172722f5d797f4e44772219059d4fdf895a8e4aac8cc7fed78ff95",
+          "score_sha": "e6255fccc93895a372d3c5de887af52baf95a60f40f168f89e9e9e4caafb1367",
+          "ref": "archive:screw-grid/02s-down-L1C2D0",
+          "condition": "down-L1C2D0",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "pass",
+          "eligible": true,
+          "stopped_by": []
+        }
+      },
+      "frozen_sha": "586ec83a03d61db93e0fd6a578c87838be85cfabf4efb660513382be8b994788",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.006,
+        "running_Nm": 0.022,
+        "viscous_Nms": 0.004
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 2.404039424343644,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 2.2107173114473233,
+              "bias": -0.18124069333953385,
+              "mae": 0.23949361226259203,
+              "rmse": 0.2973696226212303,
+              "peak_abs_error": 0.9016897420000021,
+              "rmse_sync_three_points": 0.2973696226212303,
+              "peak_abs_sync_three_points": 0.9016897420000021,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.2973696226212303,
+              "peak_abs_sync_envelope": 0.9016897420000021,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 1.1535608669059407,
+              "bias": -4.0100016682859145e-06,
+              "mae": 1.2932119019236479e-05,
+              "rmse": 1.611059263509064e-05,
+              "peak_abs_error": 5.2138415290000056e-05,
+              "rmse_sync_three_points": 1.611059263509064e-05,
+              "peak_abs_sync_three_points": 5.2138415290000056e-05,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 1.611059263509064e-05,
+              "peak_abs_sync_envelope": 5.2138415290000056e-05,
+              "within_limits": true
+            },
+            "thread_Nm": {
+              "weighted_mse": 3.847840094677667,
+              "bias": 0.0009348898718003715,
+              "mae": 0.0012169168680397837,
+              "rmse": 0.0015692729719821556,
+              "peak_abs_error": 0.004938438415599999,
+              "rmse_sync_three_points": 0.0015692729719821556,
+              "peak_abs_sync_three_points": 0.004938438415599999,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0015692729719821556,
+              "peak_abs_sync_envelope": 0.004938438415599999,
+              "within_limits": false
+            }
+          },
+          "score": 2.404039424343644,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L1C2D1",
+      "runs": {
+        "down": {
+          "raw_sha": "bc1d747598ac52a7f808a3650c21cfd06306a1017913dcd9233007da9ffb388d",
+          "overflow_max": null,
+          "run_sha": "40279b34913d07f05e7a4d8dce22d03d99ac53e40f4eed973e91eef9e70ca53a",
+          "trace_sha": "f6321fb92ad12cdf5989fe3f169ae3398271090b392eb4edb53c2da96bc21b23",
+          "score_sha": "c17cbf0382fb7cd2d5e5870102d5fe209f365cf8927b4b701b2931884e54b1cb",
+          "ref": "archive:screw-grid/02s-down-L1C2D1",
+          "condition": "down-L1C2D1",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "pass",
+          "eligible": true,
+          "stopped_by": []
+        }
+      },
+      "frozen_sha": "cacbc008853b50b8790ef157da532cd02ce658967455e7c81b7a4dc0c83af74a",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.006,
+        "running_Nm": 0.022,
+        "viscous_Nms": 0.005
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 5.391003579500054,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 3.6604744090806407,
+              "bias": -0.32448050313305765,
+              "mae": 0.33487857643094016,
+              "rmse": 0.38264732635055165,
+              "peak_abs_error": 0.917160741999993,
+              "rmse_sync_three_points": 0.38264732635055165,
+              "peak_abs_sync_three_points": 0.917160741999993,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.38264732635055165,
+              "peak_abs_sync_envelope": 0.917160741999993,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 1.244671965306555,
+              "bias": -6.397331889462426e-06,
+              "mae": 1.3478892642391783e-05,
+              "rmse": 1.673473012014161e-05,
+              "peak_abs_error": 5.34561426100001e-05,
+              "rmse_sync_three_points": 1.673473012014161e-05,
+              "peak_abs_sync_three_points": 5.34561426100001e-05,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 1.673473012014161e-05,
+              "peak_abs_sync_envelope": 5.34561426100001e-05,
+              "within_limits": true
+            },
+            "thread_Nm": {
+              "weighted_mse": 11.267864364112963,
+              "bias": 0.002186669009974347,
+              "mae": 0.0023582791222215888,
+              "rmse": 0.0026854111776471582,
+              "peak_abs_error": 0.005800861175600001,
+              "rmse_sync_three_points": 0.0026854111776471582,
+              "peak_abs_sync_three_points": 0.005800861175600001,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0026854111776471582,
+              "peak_abs_sync_envelope": 0.005800861175600001,
+              "within_limits": false
+            }
+          },
+          "score": 5.391003579500054,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L1C2D2",
+      "runs": {
+        "down": {
+          "raw_sha": "5da26541e16554e5eab35a6b03235e8db4c09367bc5a1e455ef823938fa1801c",
+          "overflow_max": null,
+          "run_sha": "20ad3cfc9c9a2394bbd206f3053cd7ac7e5d315141aa9d8c67231035d5f8bc38",
+          "trace_sha": "31085b48e2d579931aaff420b0831c32fbfc6263ff5c27eed4b76d88c5b50c96",
+          "score_sha": "445f07b1ef4067263a1fa6e74f523ddc40b442beaf2ebdc41f864f9f0b1cbb13",
+          "ref": "archive:screw-grid/02s-down-L1C2D2",
+          "condition": "down-L1C2D2",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "pass",
+          "eligible": true,
+          "stopped_by": []
+        }
+      },
+      "frozen_sha": "5726067d5ace7e040c5e62944828c6ae89a37c0ae850a1be1b161dd83b00c45a",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.006,
+        "running_Nm": 0.022,
+        "viscous_Nms": 0.006
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 11.966118663821526,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 6.863679319123806,
+              "bias": -0.46668768349541395,
+              "mae": 0.4712644771777666,
+              "rmse": 0.5239724923743156,
+              "peak_abs_error": 1.1798950129999923,
+              "rmse_sync_three_points": 0.5239724923743156,
+              "peak_abs_sync_three_points": 1.1798950129999923,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.5239724923743156,
+              "peak_abs_sync_envelope": 1.1798950129999923,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 1.4224093322170508,
+              "bias": -8.767451627756495e-06,
+              "mae": 1.4526728319568242e-05,
+              "rmse": 1.788972050505084e-05,
+              "peak_abs_error": 5.8349537609999995e-05,
+              "rmse_sync_three_points": 1.788972050505084e-05,
+              "peak_abs_sync_three_points": 5.8349537609999995e-05,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 1.788972050505084e-05,
+              "peak_abs_sync_envelope": 5.8349537609999995e-05,
+              "within_limits": true
+            },
+            "thread_Nm": {
+              "weighted_mse": 27.612267340123722,
+              "bias": 0.0034346817015612333,
+              "mae": 0.003604345418766731,
+              "rmse": 0.004203790087252119,
+              "peak_abs_error": 0.007785583865200004,
+              "rmse_sync_three_points": 0.004203790087252119,
+              "peak_abs_sync_three_points": 0.007785583865200004,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.004203790087252119,
+              "peak_abs_sync_envelope": 0.007785583865200004,
+              "within_limits": false
+            }
+          },
+          "score": 11.966118663821526,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L2C0D0",
+      "runs": {
+        "down": {
+          "raw_sha": "771f57797739a04064219ea2f402d93a45c59c0b979f5a68ec657295ec17c65a",
+          "overflow_max": null,
+          "run_sha": "259a717b60f5cdcfcfb899519228e06f493ed9708a0f3e31d7727ebccb0a22f9",
+          "trace_sha": "b43da2a508e892c2a378ff8df94a56becab1a10fa1df531043724d59468c02d9",
+          "score_sha": "df212b40f0d14b4ab567a0f499e63ea1edd008c640245dac99dda7550e658ffe",
+          "ref": "archive:screw-grid/02s-down-L2C0D0",
+          "condition": "down-L2C0D0",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "f8f4b143c5d264b46008195fb961f6b8e7746471d7de373aec09d9e9d1edd033",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0062,
+        "running_Nm": 0.016,
+        "viscous_Nms": 0.004
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 22.107817795651442,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 7.029200171154741,
+              "bias": 0.4736564164457671,
+              "mae": 0.47658844857047283,
+              "rmse": 0.5302527763682051,
+              "peak_abs_error": 1.1236045729999944,
+              "rmse_sync_three_points": 0.5302527763682051,
+              "peak_abs_sync_three_points": 1.1236045729999944,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.5302527763682051,
+              "peak_abs_sync_envelope": 1.1236045729999944,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 32.73988417442818,
+              "bias": 7.955504013924355e-05,
+              "mae": 7.962853396208825e-05,
+              "rmse": 8.582816518629733e-05,
+              "peak_abs_error": 0.0001754500129100005,
+              "rmse_sync_three_points": 8.582816518629733e-05,
+              "peak_abs_sync_three_points": 0.0001754500129100005,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 8.582816518629733e-05,
+              "peak_abs_sync_envelope": 0.0001754500129100005,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 26.554369041371412,
+              "bias": -0.0033511647120064865,
+              "mae": 0.0035707038136051188,
+              "rmse": 0.0041224745222351224,
+              "peak_abs_error": 0.007701599936200003,
+              "rmse_sync_three_points": 0.0041224745222351224,
+              "peak_abs_sync_three_points": 0.007701599936200003,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0041224745222351224,
+              "peak_abs_sync_envelope": 0.007701599936200003,
+              "within_limits": false
+            }
+          },
+          "score": 22.107817795651442,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L2C0D1",
+      "runs": {
+        "down": {
+          "raw_sha": "76272cc071c4c5bc3e22ae4ea5132ca1b9dd1969ad0b8184c67dab4e0a7772ca",
+          "overflow_max": null,
+          "run_sha": "21a175f49338846d7da4db03290a8657b65bcc183f5d4d469554a245bbe8382d",
+          "trace_sha": "ffed9469f6abb68381bad13f31875045418474261f7e3f8e6fdc6be8c117be8e",
+          "score_sha": "2dc7faaecc1dd7e6140b520b93301641902eb0c7fddf75d3537c47c1ed26a534",
+          "ref": "archive:screw-grid/02s-down-L2C0D1",
+          "condition": "down-L2C0D1",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "f4dd8d4925a7d44ad1d0b84f37dfdc2f58d866400666c511b77f9b46860dd12e",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0062,
+        "running_Nm": 0.016,
+        "viscous_Nms": 0.005
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 15.168470101837137,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 3.7558426012301958,
+              "bias": 0.33020588165752884,
+              "mae": 0.33887714373611705,
+              "rmse": 0.3875999278240488,
+              "peak_abs_error": 1.040724372999989,
+              "rmse_sync_three_points": 0.3875999278240488,
+              "peak_abs_sync_three_points": 1.040724372999989,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.3875999278240488,
+              "peak_abs_sync_envelope": 1.040724372999989,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 30.99089956382182,
+              "bias": 7.708450311042005e-05,
+              "mae": 7.721830517297297e-05,
+              "rmse": 8.350420589323576e-05,
+              "peak_abs_error": 0.0001705285599100004,
+              "rmse_sync_three_points": 8.350420589323576e-05,
+              "peak_abs_sync_three_points": 0.0001705285599100004,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 8.350420589323576e-05,
+              "peak_abs_sync_envelope": 0.0001705285599100004,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 10.7586681404594,
+              "bias": -0.0020956921028409113,
+              "mae": 0.0023160342175180494,
+              "rmse": 0.0026240326998522748,
+              "peak_abs_error": 0.005337706432500002,
+              "rmse_sync_three_points": 0.0026240326998522748,
+              "peak_abs_sync_three_points": 0.005337706432500002,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0026240326998522748,
+              "peak_abs_sync_envelope": 0.005337706432500002,
+              "within_limits": false
+            }
+          },
+          "score": 15.168470101837137,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L2C0D2",
+      "runs": {
+        "down": {
+          "raw_sha": "a8af5196df47927786e7dfcf9de53aa6c7c6be637cf71c17d41db19e4962474e",
+          "overflow_max": null,
+          "run_sha": "8390b8ab75536d9d8e1b494f500d38d517350cb527ee27a39e24b0d8f608477f",
+          "trace_sha": "d72ceb598ffc430868dd698a53d3cc832fe73b3b789e34d05713ed32e91c8b8b",
+          "score_sha": "2d04984c93efaf0cea205e7b8a659be8f8e23a16ea7d67fee43ebb8a01a3ec1f",
+          "ref": "archive:screw-grid/02s-down-L2C0D2",
+          "condition": "down-L2C0D2",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "db953e59a9a4f36a72df1138314e192961f14381b4996f2882e4df2c2acd0701",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0062,
+        "running_Nm": 0.016,
+        "viscous_Nms": 0.006
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 11.862074109054435,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 2.272337393980615,
+              "bias": 0.18797873669694173,
+              "mae": 0.24295697353035303,
+              "rmse": 0.30148548183822155,
+              "peak_abs_error": 0.956154808000008,
+              "rmse_sync_three_points": 0.30148548183822155,
+              "peak_abs_sync_three_points": 0.956154808000008,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.30148548183822155,
+              "peak_abs_sync_envelope": 0.956154808000008,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 29.349051364008563,
+              "bias": 7.46350357640671e-05,
+              "mae": 7.484415094702005e-05,
+              "rmse": 8.12621471344557e-05,
+              "peak_abs_error": 0.00016559124190999993,
+              "rmse_sync_three_points": 8.12621471344557e-05,
+              "peak_abs_sync_three_points": 0.00016559124190999993,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 8.12621471344557e-05,
+              "peak_abs_sync_envelope": 0.00016559124190999993,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 3.964833569174128,
+              "bias": -0.0008447617116760132,
+              "mae": 0.0012191784527086783,
+              "rmse": 0.0015929511870335018,
+              "peak_abs_error": 0.005120296851399999,
+              "rmse_sync_three_points": 0.0015929511870335018,
+              "peak_abs_sync_three_points": 0.005120296851399999,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0015929511870335018,
+              "peak_abs_sync_envelope": 0.005120296851399999,
+              "within_limits": false
+            }
+          },
+          "score": 11.862074109054435,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L2C1D0",
+      "runs": {
+        "down": {
+          "raw_sha": "25d3f006449e2d4cf24fc924dcf6dfd20f85ef6a8aa1c283134cc8f22e7d68d9",
+          "overflow_max": null,
+          "run_sha": "4b98c08f9d452de71f8e7568aa4e3e1910d94e66aa38bca08d7c44f6ff0a2967",
+          "trace_sha": "98c3eea7c674a390e070660e660abfd7668857a77fcbd513760661c6468ce1f0",
+          "score_sha": "8906a69ec93d7bf8518746ee840fa13ce197a79791f7dbb331be2ee0e75664e6",
+          "ref": "archive:screw-grid/02s-down-L2C1D0",
+          "condition": "down-L2C1D0",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "ce617305ff3e3f9799b519ad297f8c5470d93c98cb5242796a7caaa65f10e4d5",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0062,
+        "running_Nm": 0.019,
+        "viscous_Nms": 0.004
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 11.945851890039721,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 1.8990245225755795,
+              "bias": 0.14292320077752574,
+              "mae": 0.22562969280294176,
+              "rmse": 0.27561019738577014,
+              "peak_abs_error": 0.7900074729999744,
+              "rmse_sync_three_points": 0.27561019738577014,
+              "peak_abs_sync_three_points": 0.7900074729999744,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.27561019738577014,
+              "peak_abs_sync_envelope": 0.7900074729999744,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 28.85579564336677,
+              "bias": 7.38590795960083e-05,
+              "mae": 7.402954472997302e-05,
+              "rmse": 8.057638624161251e-05,
+              "peak_abs_error": 0.0001697047289100002,
+              "rmse_sync_three_points": 8.057638624161251e-05,
+              "peak_abs_sync_three_points": 0.0001697047289100002,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 8.057638624161251e-05,
+              "peak_abs_sync_envelope": 0.0001697047289100002,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 5.082735504176818,
+              "bias": -0.0011756528021323346,
+              "mae": 0.0014688281755331355,
+              "rmse": 0.001803593835283644,
+              "peak_abs_error": 0.004701599946200001,
+              "rmse_sync_three_points": 0.001803593835283644,
+              "peak_abs_sync_three_points": 0.004701599946200001,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.001803593835283644,
+              "peak_abs_sync_envelope": 0.004701599946200001,
+              "within_limits": true
+            }
+          },
+          "score": 11.945851890039721,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L2C1D1",
+      "runs": {
+        "down": {
+          "raw_sha": "0d4cb6ff1b04e3a0bfbe286fed844990a684fcc09a1a715562eef52c75959ae3",
+          "overflow_max": null,
+          "run_sha": "c2a3c5c7834e3fe88ef790e2aebbc7c253f2dd64e7ed0152b5e26ca026888fbb",
+          "trace_sha": "1312773f4bf08e76c0b7d87fff31579a6a5e373c8ec05cb1d53bcf8095b3053b",
+          "score_sha": "f38d165d3aa8e501ad99b0a77abb0244155a07d43628fe10a23f68d704ad4a0f",
+          "ref": "archive:screw-grid/02s-down-L2C1D1",
+          "condition": "down-L2C1D1",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "083e3ae4ee7224d3c89d950eb3ba753081566f8879e6a471a54f0a885f20d1bb",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0062,
+        "running_Nm": 0.019,
+        "viscous_Nms": 0.005
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 9.76189509894593,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 1.0136536664688305,
+              "bias": -0.0003079838595258115,
+              "mae": 0.16172740687105835,
+              "rmse": 0.20136073762964127,
+              "peak_abs_error": 0.7071272729999976,
+              "rmse_sync_three_points": 0.20136073762964127,
+              "peak_abs_sync_three_points": 0.7071272729999976,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.20136073762964127,
+              "peak_abs_sync_envelope": 0.7071272729999976,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 27.23524771991474,
+              "bias": 7.139232022789067e-05,
+              "mae": 7.16562607967942e-05,
+              "rmse": 7.828110076500469e-05,
+              "peak_abs_error": 0.00016478327591000009,
+              "rmse_sync_three_points": 7.828110076500469e-05,
+              "peak_abs_sync_three_points": 0.00016478327591000009,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 7.828110076500469e-05,
+              "peak_abs_sync_envelope": 0.00016478327591000009,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 1.0367839104542231,
+              "bias": 7.796337641772907e-05,
+              "mae": 0.0006512762764261718,
+              "rmse": 0.0008145806913318674,
+              "peak_abs_error": 0.0028645216256000007,
+              "rmse_sync_three_points": 0.0008145806913318674,
+              "peak_abs_sync_three_points": 0.0028645216256000007,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0008145806913318674,
+              "peak_abs_sync_envelope": 0.0028645216256000007,
+              "within_limits": true
+            }
+          },
+          "score": 9.76189509894593,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L2C1D2",
+      "runs": {
+        "down": {
+          "raw_sha": "ddd1daaf9257e386d3a9d6ff32e5de003a86cf6dca3925f0a27af4a6907bceee",
+          "overflow_max": null,
+          "run_sha": "990fa3ce4459d5c1793696e70a2fa13ab665dd849491caa8faee1cc65c949d4c",
+          "trace_sha": "5dd11f52f969af872af4ab8bce11e8b0573b2e1e5e9ab5a59cf0a5711859de8a",
+          "score_sha": "bcc8d3eacb8331587ba9b67f9fda4a5ce08c80e1ec1ab648047c6935f83ca1b8",
+          "ref": "archive:screw-grid/02s-down-L2C1D2",
+          "condition": "down-L2C1D2",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "141c5e4ee1f3cbe4ceb0fead2f9bb24a4931a4c24185e6ddf5d2950c40bf0de3",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0062,
+        "running_Nm": 0.019,
+        "viscous_Nms": 0.006
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 11.202160591152444,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 1.8987600821446076,
+              "bias": -0.1425332167789417,
+              "mae": 0.22379759358694107,
+              "rmse": 0.27559100726581104,
+              "peak_abs_error": 0.8533770129999994,
+              "rmse_sync_three_points": 0.27559100726581104,
+              "peak_abs_sync_three_points": 0.8533770129999994,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.27559100726581104,
+              "peak_abs_sync_envelope": 0.8533770129999994,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 25.71828335202954,
+              "bias": 6.89428856693611e-05,
+              "mae": 6.932225556713522e-05,
+              "rmse": 7.606979528174536e-05,
+              "peak_abs_error": 0.0001598459579100005,
+              "rmse_sync_three_points": 7.606979528174536e-05,
+              "peak_abs_sync_three_points": 0.0001598459579100005,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 7.606979528174536e-05,
+              "peak_abs_sync_envelope": 0.0001598459579100005,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 5.989438339283179,
+              "bias": 0.001321572711591574,
+              "mae": 0.0015924726658593168,
+              "rmse": 0.0019578663225923356,
+              "peak_abs_error": 0.0048492448351999985,
+              "rmse_sync_three_points": 0.0019578663225923356,
+              "peak_abs_sync_three_points": 0.0048492448351999985,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0019578663225923356,
+              "peak_abs_sync_envelope": 0.0048492448351999985,
+              "within_limits": false
+            }
+          },
+          "score": 11.202160591152444,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L2C2D0",
+      "runs": {
+        "down": {
+          "raw_sha": "2507e6ea6b02cd8054c39ee5f1ccc46b6586e950ee91cd0c58f07f5c523081a4",
+          "overflow_max": null,
+          "run_sha": "9efb1de7a7c271aa5c68e78df10376b51853121fe489ec79ffb8c8056a1e94ac",
+          "trace_sha": "397b81f4ff99158103ffd759367823aa9ec3f33229cd18046a4abe956b2e9557",
+          "score_sha": "817d36ea26d0644446f5e82f8729d5a8c61abf10adb6343341f5889c5d2a79f4",
+          "ref": "archive:screw-grid/02s-down-L2C2D0",
+          "condition": "down-L2C2D0",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "17089bfca104304a1a6bbbc34b4a96997d9eeda4b50ff5369d891e1516dc37da",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0062,
+        "running_Nm": 0.022,
+        "viscous_Nms": 0.004
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 10.521693938224397,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 2.2761197270476035,
+              "bias": -0.18831972729423363,
+              "mae": 0.2435241284972924,
+              "rmse": 0.3017362906279325,
+              "peak_abs_error": 0.908768441999996,
+              "rmse_sync_three_points": 0.3017362906279325,
+              "peak_abs_sync_three_points": 0.908768441999996,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.3017362906279325,
+              "peak_abs_sync_envelope": 0.908768441999996,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 25.2555285253703,
+              "bias": 6.815434056371414e-05,
+              "mae": 6.847674268614708e-05,
+              "rmse": 7.5382318339305e-05,
+              "peak_abs_error": 0.00016395944490999988,
+              "rmse_sync_three_points": 7.5382318339305e-05,
+              "peak_abs_sync_three_points": 0.00016395944490999988,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 7.5382318339305e-05,
+              "peak_abs_sync_envelope": 0.00016395944490999988,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 4.0334335622552855,
+              "bias": 0.0009808472254574237,
+              "mae": 0.0012499693756471508,
+              "rmse": 0.0016066727980031848,
+              "peak_abs_error": 0.005002097855600001,
+              "rmse_sync_three_points": 0.0016066727980031848,
+              "peak_abs_sync_three_points": 0.005002097855600001,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0016066727980031848,
+              "peak_abs_sync_envelope": 0.005002097855600001,
+              "within_limits": false
+            }
+          },
+          "score": 10.521693938224397,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L2C2D1",
+      "runs": {
+        "down": {
+          "raw_sha": "f5516d622f6895926d7a88148e943bce97e36ccda61f70bf205a8690fc99bef8",
+          "overflow_max": null,
+          "run_sha": "2258a9f68d3f5d1f708adba9098fe448dee1b457c0ac376525d341772e592288",
+          "trace_sha": "5f9e924a62570d9e46289379e623bf16dc9352846f1e416eb351339891400905",
+          "score_sha": "ad7916a16b96af4b1d44bf526517edaa85726561d44dfebb7d858ca665920877",
+          "ref": "archive:screw-grid/02s-down-L2C2D1",
+          "condition": "down-L2C2D1",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "da4556896ebb9d5cd21c93c78d3a9ae9c97a77f12cfb4c056b2762a311f11603",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0062,
+        "running_Nm": 0.022,
+        "viscous_Nms": 0.005
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 13.079890349751238,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 3.776577117861367,
+              "bias": -0.3315595114154056,
+              "mae": 0.3411665250638766,
+              "rmse": 0.3886683479709335,
+              "peak_abs_error": 0.9242395419999809,
+              "rmse_sync_three_points": 0.3886683479709335,
+              "peak_abs_sync_three_points": 0.9242395419999809,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.3886683479709335,
+              "peak_abs_sync_envelope": 0.9242395419999809,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 23.760948753729494,
+              "bias": 6.56874328811259e-05,
+              "mae": 6.614402885024119e-05,
+              "rmse": 7.311780542104047e-05,
+              "peak_abs_error": 0.0001590379929100002,
+              "rmse_sync_three_points": 7.311780542104047e-05,
+              "peak_abs_sync_three_points": 0.0001590379929100002,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 7.311780542104047e-05,
+              "peak_abs_sync_envelope": 0.0001590379929100002,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 11.70214517766285,
+              "bias": 0.0022325917025239417,
+              "mae": 0.0024036706692407038,
+              "rmse": 0.0027366718681099173,
+              "peak_abs_error": 0.005864521625600003,
+              "rmse_sync_three_points": 0.0027366718681099173,
+              "peak_abs_sync_three_points": 0.005864521625600003,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.0027366718681099173,
+              "peak_abs_sync_envelope": 0.005864521625600003,
+              "within_limits": false
+            }
+          },
+          "score": 13.079890349751238,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    },
+    {
+      "label": "L2C2D2",
+      "runs": {
+        "down": {
+          "raw_sha": "06359a4d768816b8a7ba7716cbc60a7eb2ce0ca46f261682ce6057cae592bb45",
+          "overflow_max": null,
+          "run_sha": "d373263aa429f016a2d0441d92cb68ebb173b9efb67d550559d007cba92f2417",
+          "trace_sha": "fbbcea848ef6ee04fa1d6da42783dfd07c78e3187db50613f6399af0e7eb1cb8",
+          "score_sha": "22094caf5ddf2f5092188402af9cb5ccc319d8e4a845db24a1fca3e23a7331c2",
+          "ref": "archive:screw-grid/02s-down-L2C2D2",
+          "condition": "down-L2C2D2",
+          "protocol": "pass",
+          "numerical": "pass",
+          "behavior": "fail",
+          "eligible": true,
+          "stopped_by": [
+            "open_lift_error_m",
+            "lead_residual_m"
+          ]
+        }
+      },
+      "frozen_sha": "220fe593e5b2b9fd2beee7ff098fde1c6a732931e2cc5578ce89aeb90d95bc47",
+      "remaining_sha": "18ba41182cca832c761ac85249eb59007227eebdff221ef1ea0dde17a44ed2d6",
+      "parameters": {
+        "lead_m": 0.0062,
+        "running_Nm": 0.022,
+        "viscous_Nms": 0.006
+      },
+      "inputs": {
+        "down": {
+          "axial_N": -2.0
+        }
+      },
+      "eligible": true,
+      "mean_error_score": 19.231391813046276,
+      "all_within_limits": false,
+      "records": [
+        {
+          "trial": "mock-down",
+          "specimen": "synthetic-0",
+          "condition": "down",
+          "values": {
+            "cap_deg": {
+              "weighted_mse": 7.030116961563639,
+              "bias": -0.47376668575011455,
+              "mae": 0.47797498903482055,
+              "rmse": 0.5302873546130866,
+              "peak_abs_error": 1.186974112999991,
+              "rmse_sync_three_points": 0.5302873546130866,
+              "peak_abs_sync_three_points": 1.186974112999991,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "deg",
+              "rmse_limit": 0.6000000000000001,
+              "peak_abs_error_limit": 1.2000000000000002,
+              "rmse_sync_envelope": 0.5302873546130866,
+              "peak_abs_sync_envelope": 1.186974112999991,
+              "within_limits": true
+            },
+            "cap_lift_m": {
+              "weighted_mse": 22.36924518980233,
+              "bias": 6.323830946647882e-05,
+              "mae": 6.391607308444352e-05,
+              "rmse": 7.094420460971794e-05,
+              "peak_abs_error": 0.00015410067391000018,
+              "rmse_sync_three_points": 7.094420460971794e-05,
+              "peak_abs_sync_three_points": 0.00015410067391000018,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "m",
+              "rmse_limit": 4.5e-05,
+              "peak_abs_error_limit": 9e-05,
+              "rmse_sync_envelope": 7.094420460971794e-05,
+              "peak_abs_sync_envelope": 0.00015410067391000018,
+              "within_limits": false
+            },
+            "thread_Nm": {
+              "weighted_mse": 28.294813287772854,
+              "bias": 0.0034806003446814448,
+              "mae": 0.003650149611701038,
+              "rmse": 0.004255429532276927,
+              "peak_abs_error": 0.007849244835200001,
+              "rmse_sync_three_points": 0.004255429532276927,
+              "peak_abs_sync_three_points": 0.007849244835200001,
+              "rows": 851,
+              "t0_s": 0.5,
+              "t1_s": 3.9,
+              "sync_uncertainty_s": 0.0,
+              "unit": "N·m",
+              "rmse_limit": 0.0024000000000000002,
+              "peak_abs_error_limit": 0.0048000000000000004,
+              "rmse_sync_envelope": 0.004255429532276927,
+              "peak_abs_sync_envelope": 0.007849244835200001,
+              "within_limits": false
+            }
+          },
+          "score": 19.231391813046276,
+          "within_limits": false
+        }
+      ],
+      "uncertainty": {
+        "n": 1,
+        "limits": null,
+        "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+      }
+    }
+  ],
+  "selection": {
+    "label": "L1C1D1",
+    "parameters": {
+      "lead_m": 0.006,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.005
+    },
+    "frozen_sha": "96b9f40b49581030ff721b30ed6a25b7417ae3be3100c04deac9f2f946c6a404",
+    "inputs": {
+      "down": {
+        "axial_N": -2.0
+      }
+    },
+    "expected_holdout": {
+      "up": "archive:screw-grid/02s-up-L1C1D1"
+    }
+  },
+  "fit_status": "within_limits",
+  "real_validation": "inconclusive",
+  "rl": "not_tested",
+  "note": "只读拟合组。按试件等权排序，不按任务成败筛掉不利响应。演示使用的 sigma 是设计尺度。选中候选仍需独立留出并复核动力学和测量不确定度。",
+  "lock_digest": "6f09dac107b11c5b85e2c5a4a88914e89bc4149cd72226141bba60f8f66321de"
+}

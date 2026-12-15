@@ -1,0 +1,186 @@
+{
+  "id": "01a",
+  "rev": 1,
+  "kind": "mechanism_coupon",
+  "source": "Same free bodies as 01. Contact area and margins informed by public fork 026f3881 (contact_sampling.py, contact.py).",
+  "motion": "Only 1.290 s reference poses to initialize a static loaded R25 restart. 27 teeth and slider always free, all initial velocities zero. No feed credit. Hold the same proof force for 0.2 s. Independent directional P1Q3 per triangle, paired half area, closest point on closed opposing mesh, first-order contact planes held over one VBD step. VBD cached contact stiffness overridden per row. No change to saved trajectories.",
+  "nominal": {
+    "steps_per_s": 1000,
+    "duration_s": 0.2,
+    "iterations": 32,
+    "mu": 0.08,
+    "gap_m": 0.0002,
+    "margin_m": 1.5e-05,
+    "kd_Ns_m": 0.0,
+    "proof_N": 0.06,
+    "tape_ky_scale": 1.0,
+    "pull_limit_N": 7.0,
+    "plain": false,
+    "tooth_contact": true,
+    "capacity": 8192,
+    "per_body": 2048,
+    "area_k_N_m3": 600000000.0,
+    "gate": 0.08,
+    "tooth_subdiv": 0,
+    "tool_subdiv": 0,
+    "loaded_restart": true
+  },
+  "variations": {
+    "half": {
+      "steps_per_s": 2000
+    },
+    "quarter": {
+      "steps_per_s": 4000
+    },
+    "iter": {
+      "iterations": 64
+    },
+    "plain": {
+      "plain": true
+    },
+    "no_teeth": {
+      "tooth_contact": false
+    },
+    "no_pull": {
+      "pull_limit_N": 0.0
+    },
+    "mu0": {
+      "mu": 0.0
+    },
+    "no-margin": {
+      "margin_m": 0.0
+    },
+    "low": {
+      "area_k_N_m3": 300000000.0
+    },
+    "high": {
+      "area_k_N_m3": 1200000000.0
+    },
+    "repeat": {},
+    "tooth-fine": {
+      "tooth_subdiv": 1,
+      "per_body": 4096,
+      "capacity": 16384
+    },
+    "tooth-tool-fine": {
+      "tool_subdiv": 1,
+      "tooth_subdiv": 1,
+      "per_body": 4096,
+      "capacity": 16384
+    },
+    "fine-half": {
+      "tool_subdiv": 1,
+      "tooth_subdiv": 1,
+      "per_body": 4096,
+      "capacity": 16384,
+      "steps_per_s": 2000
+    }
+  },
+  "design_assumptions": [
+    "6e8 N/m^3 times half face sample area times frozen orientation weight yields row stiffness N/m. Both directions are queried. Signed distance via closest point. Contact shells 15 micrometres per side.",
+    "Uses the same drives, original released VBD integrator and CONTACT_F, no custom postintegration forces. No smoothing of target surface or smooth penetration law.",
+    "Extra rules: force pair cancellation within 0.1 mN and observed row stiffness matches. Inspect overlaps, displacement and impulse separately."
+  ],
+  "windows_s": {
+    "source_equivalent": [
+      0.0,
+      0.05
+    ],
+    "hold": [
+      0.1,
+      0.2
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "initial_engaged",
+      "==",
+      13
+    ],
+    [
+      "protocol",
+      "proof_ok",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "first50_min",
+      "==",
+      13
+    ],
+    [
+      "behavior",
+      "min_hold",
+      "==",
+      13
+    ],
+    [
+      "behavior",
+      "weakest_mean_N",
+      ">",
+      0.009
+    ],
+    [
+      "behavior",
+      "slider_hold_peak_N",
+      "<",
+      0.002
+    ],
+    [
+      "behavior",
+      "min_exit_m",
+      ">",
+      0.014
+    ],
+    [
+      "numerical_guard",
+      "capacity_hit",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "list_overflow",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "hold_defect_over_proof",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "max_tooth_step_m",
+      "<",
+      0.001
+    ],
+    [
+      "numerical_guard",
+      "force_pair_error_N",
+      "<",
+      0.0001
+    ],
+    [
+      "numerical_guard",
+      "area_override_failures",
+      "==",
+      0
+    ]
+  ],
+  "rule_source": "原 hold_refinement.py 的头 50 ms 保载，另检后 100 ms 及全程数值异常。跳变和保持力平衡是附加规则。 另检验总接触力内消和行刚度写入。此为本地适配器，不属于标准安装版。",
+  "sensitivity_screen": "Provisional: same count, same order, weakest mean reaction within 15% under half step, separate timing scatter.",
+  "negative": "Flat or collision-off from exactly the same overlapping initial positions must separate. No engagement inference.",
+  "not_tested": [
+    "bag's full 103 teeth here",
+    "two R25 shoulders",
+    "robot gripper compliance",
+    "mouth opening",
+    "bottle pick-release",
+    "long-cycle wear"
+  ],
+  "solver": "SolverVBD + local area adapter"
+}

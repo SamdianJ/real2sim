@@ -1,0 +1,415 @@
+{
+  "id": "C03",
+  "source_id": "MNT-03",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "monolithic-nine",
+  "scenario": "gantry-service-loop",
+  "title": "Gantry service loop",
+  "task": {
+    "description": "Drive a gantry through a 580 mm out-and-back stroke with both ends of a preformed U-shaped cable clamped. The loop must unfold, return and stay above the table. Check low-point timing and vibration after reversal as well as the final pose.",
+    "initial": "Two 245 mm straights join an R190 mm semicircle. The tops are at z=720 mm in the y=−90 mm plane. Initial velocity is zero. Arc length is about 1.087 m. Use the initial curve as the rest shape and settle under gravity for 0.6 s.",
+    "boundary": "Fix the left end and translate the right only along X. Lock orientation and twist at both ends over about 30.19 mm each. The free span carries its own weight. The table is a geometric datum. Enable collision for possible contact."
+  },
+  "entities": [
+    {
+      "id": "ent-01",
+      "class": "articulated",
+      "name": "Carriage, rail and fixed mount",
+      "state": "Track carriage displacement x, velocity, acceleration and both clamp poses. The rail uses a prismatic joint.",
+      "standardization": "Commercial linear stage, model unknown.",
+      "geometry_evidence": "Motion law and start pose exist. Physical rail, encoder and mount drawings are missing.",
+      "material_hypothesis": "Assume rigid metal supports.",
+      "unresolved": "Backlash, tracking error, drive force and mount stiffness."
+    },
+    {
+      "id": "ent-02",
+      "class": "deformable_1d",
+      "name": "Preformed jacketed cable",
+      "state": "Track centerline, material frames, axial strain, curvature and twist. Diameter is 18 mm.",
+      "standardization": "Section dimensions known, cable part number unknown.",
+      "geometry_evidence": "The reference script defines the curve, a 36-segment baseline and clamps. Conductor lay is unspecified.",
+      "material_hypothesis": "A multicore polymer-jacket cable is plausible. Demo priors are 0.16 kg/m, EA=1200 N, EI=0.006 N·m² and GJ=0.003 N·m².",
+      "unresolved": "Pre-bend memory, shear compliance, bending–twist coupling and cyclic hysteresis."
+    },
+    {
+      "id": "ent-03",
+      "class": "rigid",
+      "name": "Table and edge obstacles",
+      "state": "Use z=45 mm as datum. Record both surface normals and clearance.",
+      "standardization": "Demonstration geometry.",
+      "geometry_evidence": "Height and rendering dimensions are known. No site survey.",
+      "material_hypothesis": "Rigid table. Material has little influence while clear.",
+      "unresolved": "Local protrusions, slots and camera extrinsics."
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-01",
+      "window_s": [
+        0,
+        0.6
+      ],
+      "phase": "Settle",
+      "command": "Hold both ends and release the free span.",
+      "interaction_force": "Distributed weight acts along −Z. End mounts supply shear and bending moments.",
+      "expected_response": "Establish gravity preload and capture first undershoot.",
+      "readout": "Record the lowest outer surface every step. Reconcile end wrenches with gravity and inertia."
+    },
+    {
+      "id": "stage-02",
+      "window_s": [
+        0.6,
+        2.65
+      ],
+      "phase": "Extend right",
+      "command": "Translate 580 mm on a smooth quintic profile with fixed end orientation.",
+      "interaction_force": "The X drive does work through axial force, shear and bending moment.",
+      "expected_response": "The U rises with bounded length change and joint gaps.",
+      "readout": "Synchronize encoder and full-length markers. Drive load needs end reaction measurements."
+    },
+    {
+      "id": "stage-03",
+      "window_s": [
+        2.65,
+        3.25
+      ],
+      "phase": "Dwell at full travel",
+      "command": "Stop at maximum displacement.",
+      "interaction_force": "Static end reactions coexist with residual vibration.",
+      "expected_response": "Compare the low-point timing, secondary peak and settled offset.",
+      "readout": "Measure displacement envelope and peak mount forces together."
+    },
+    {
+      "id": "stage-04",
+      "window_s": [
+        3.25,
+        5.3
+      ],
+      "phase": "Return",
+      "command": "Reverse on the same time scale.",
+      "interaction_force": "Drive force reverses while elastic recovery combines with inertia.",
+      "expected_response": "Inspect undershoot, bend radius and local overstretch.",
+      "readout": "Compare height and force at matched carriage positions on both passes."
+    },
+    {
+      "id": "stage-05",
+      "window_s": [
+        5.3,
+        6.0
+      ],
+      "phase": "Hold at home",
+      "command": "Stop the drive and continue sampling.",
+      "interaction_force": "Mount reactions balance weight as vibration decays.",
+      "expected_response": "Check residual vibration and static return error.",
+      "readout": "Compare 5.5–6 s peak-to-peak motion and the 5.8–6 s offset against initial equilibrium to distinguish transient motion from permanent set."
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-01",
+      "unit": "kg/m, 1/m",
+      "parameter": "Linear density and rest curvature",
+      "prior_source": "Weigh a measured length and scan the unloaded centerline. Source values are priors.",
+      "response": "Initial sag, minimum clearance and return shape.",
+      "video_constraint": "A scaled side view gives the planar curve. Mass and residual moment remain unknown.",
+      "additional_test": "Weigh without clamps, image the free shape and repeat with installation reversed.",
+      "reject_if": "Drift persists across settling durations or a single rest curve is forced onto different installation histories."
+    },
+    {
+      "id": "cal-02",
+      "unit": "N·m², N·m/rad",
+      "parameter": "Effective EI and clamp rotational stiffness",
+      "prior_source": "Moment–curvature test and rotation markers on the mounts.",
+      "response": "Sag over several spans, bend width and drive force.",
+      "video_constraint": "In bending-dominated gravitational sag a silhouette primarily constrains EI divided by linear density.",
+      "additional_test": "Use two free lengths under the same moment. Apply a small mount rotation and record loading and unloading.",
+      "reject_if": "Stiffness fits only one span, mount rotation is absorbed into bending, or EI and density scale together without changing the fit."
+    },
+    {
+      "id": "cal-03",
+      "unit": "N, N, N·m²",
+      "parameter": "EA, kGA and GJ",
+      "prior_source": "Axial, transverse shear and torsion rigs. kGA=EA is an initial guess.",
+      "response": "Local elongation, end force and rotation of a material stripe.",
+      "video_constraint": "In-plane footage barely constrains twist and perspective biases apparent length.",
+      "additional_test": "Use short-gauge tension and torque–angle tests with asymmetric stripes and a second view.",
+      "reject_if": "Node displacement is interpreted as twist or a larger EA hides joint errors."
+    },
+    {
+      "id": "cal-04",
+      "unit": "s⁻¹, N/m",
+      "parameter": "Bending loss and base compliance",
+      "prior_source": "Decay envelopes at different speeds and the phase of end force.",
+      "response": "Modal frequencies, decay and reversal hysteresis.",
+      "video_constraint": "Adequate frame rate can constrain low modes and damping. 24 fps can miss impacts.",
+      "additional_test": "Use two speeds and a small release. Reserve one off-axis round trip for blind testing.",
+      "reject_if": "Fitted damping changes markedly with step size or phase and return drift exceed measurement error despite a good peak."
+    }
+  ],
+  "physics": {
+    "behavior": "Gravity loads the preformed span. The moving clamp changes leg spacing and bending energy. Inertia, bending, shear, stretch and damping govern low-point lag and residual vibration at reversal.",
+    "proposed_model": "Use Newton rod capsules and elastic ROD joints for the centerline and material frame, preserving rest curvature. Replay measured boundary poses and test reactions on an instrumented compliant mount. Leave the free span dynamic.",
+    "omissions": "Interstrand friction, plastic set, thermal drift, wear and bend life are outside scope. Geometric clearance alone cannot evaluate impact. A single stroke gives no cable-chain life estimate."
+  },
+  "acceptance": {
+    "task": "Reference stroke 0.58 m. Endpoint and stroke errors must each stay within 10 µm. Low-point excursion must exceed 80 mm, clearance must remain >0 and reconstructed axial strain <2%. These are numerical gates. Set hardware tolerances from calibration and site clearance.",
+    "physics": {
+      "verification": "Check dimensions with straight tension ΔL=FL/EA and a small-deflection cantilever. Refine the mesh at fixed clamped length. Inspect endpoint errors, joint jumps, reconstructed strain and substep extrema. Separate interframe errors.",
+      "validation": "On held-out speeds use the same camera and drive clock to compare full-span outline, end forces, low-point history and reversal phase. With only renders compare matched-time heights and dynamic features.",
+      "uncertainty_quantification": "Jointly sample clamped length, initial arc, density, EI and camera pose from repeat measurements. Compute the minimum clearance over each run before estimating quantiles, below-limit frequency and numerical bias. Keep adjacent frames correlated.",
+      "dynamics": "The sum of end forces and free-span weight equals the rate of change of free-span momentum. Compare drive work, gravity, bending energy and ring-down. The ideal clamp rig lacks measured drive load."
+    },
+    "anti_cheat": [
+      {
+        "path": "Prescribe the U bottom or guide the middle.",
+        "check": "Drive endpoints only. Recompute centerline and lag under stops, speed changes and reversal perturbations."
+      },
+      {
+        "path": "Lower the table, shrink diameter or inspect whole frames only.",
+        "check": "Verify reference plane and radius hashes. Compute outer clearance at each substep."
+      },
+      {
+        "path": "Let the clamp shrink with mesh size to offset EI error.",
+        "check": "Fix clamped material intervals and freeze parameters through mesh and time refinement."
+      }
+    ],
+    "calibration": "A cable application engineer can check allowable dynamic radius, termination length and rated loads against the actual datasheet. With no part number, compare motion only.",
+    "mechanisms": {
+      "success": "Available slack and restoring force match the drive, leaving clearance through reversal.",
+      "failure": "Low stiffness or a wrong rest curve causes sag. Excess stiffness or inadequate slack increases end load. High acceleration can cause a brief strike.",
+      "counterfactual": "Disable travel. Gravity may settle the cable but the 580 mm task must fail. Change speed to expose artificial phase locking."
+    },
+    "rl": {
+      "observation": "Encoder, end forces and visible material points with masks for occlusion.",
+      "action": "Command velocity or time scaling within speed, acceleration and stroke bounds.",
+      "reward_constraints": "Require a complete clear round trip. Penalize maximum curvature, peak drive force, vibration and delay. No completion credit for standing still.",
+      "evaluation": "Compare fixed quintic and acceleration-limited motion. Hold out length, speed, pre-bend and mount compliance. Report cycle time and worst clearance. Replaying a fixed trajectory supplies no policy evidence.",
+      "status": "No policy trained or evaluated."
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "Configuration",
+      "target": "ModelBuilder.add_rod and SolverVBD",
+      "change": "Enter EA, kGA, EI, GJ and total mass in SI. Apply endpoint poses, preserve pre-bend and avoid an extra division by segment length.",
+      "regression": "Pass tension and small-deflection checks. Hold the material interval fixed and check low-point convergence."
+    },
+    {
+      "layer": "Adapter",
+      "target": "Clamp frames, arc resampling and force sensing",
+      "change": "Store clamped length, pre-bend and reference twist. Use an instrumented end joint or an independent balance residual. Separate driven mass.",
+      "regression": "No spurious force at rest in zero gravity. Compare full histories at equal clamped length."
+    },
+    {
+      "layer": "Conditional kernel work",
+      "target": "ROD energy and residuals in VBD",
+      "change": "If hysteresis persists on held-out speeds after numerical dissipation converges, introduce directional bending damping or bounded internal variables. Output axial, shear, bending, torsion and dissipated work.",
+      "regression": "Preserve static stiffness. Prevent energy creation under pure bending or twist. Explain cycles with shared parameters."
+    }
+  ],
+  "channels": [
+    {
+      "key": "carriage_x_m",
+      "label": "Carriage coordinate",
+      "unit": "m",
+      "instrument": "Encoder",
+      "proposed_min_hz": 240,
+      "definition": "Right is positive in the work frame. Record both measured clamp frames."
+    },
+    {
+      "key": "lowest_m",
+      "label": "Lowest jacket point",
+      "unit": "m",
+      "instrument": "Synchronized stereo and scale",
+      "proposed_min_hz": 240,
+      "definition": "Minimum centerline z minus outer radius. Keep occlusion flags and sample at camera times."
+    },
+    {
+      "key": "clearance_m",
+      "label": "Minimum clearance",
+      "unit": "m",
+      "instrument": "Stereo and surveyed datum",
+      "proposed_min_hz": 240,
+      "definition": "Minimum signed distance from the outer surface to the measured table or obstacles."
+    },
+    {
+      "key": "joint_pair_z_N",
+      "label": "Vertical resultant at both ends",
+      "unit": "N",
+      "instrument": "End plates and high-rate accelerometer",
+      "proposed_min_hz": 1000,
+      "definition": "Force from both clamped spans on the free cable. Up is positive. Tare clamp and gripped mass and inertia. In simulation difference free-span momentum. Prefer settled means because quantized poses bias peaks."
+    },
+    {
+      "key": "anchor_x_N",
+      "label": "Moving-end axial force",
+      "unit": "N",
+      "instrument": "Tared mount load cell",
+      "proposed_min_hz": 1000,
+      "definition": "Clamp-on-free-cable force along X. Remove inertia between sensor and mount."
+    }
+  ],
+  "protocols": [
+    {
+      "id": "03",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/03.json",
+      "sha256": "8937b54e803a921bcb60a3158b2458e9483da54e284b84061ec62be1c1cb9c66"
+    },
+    {
+      "id": "03b",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/03b.json",
+      "sha256": "001af2658b61152bbbeadee763459a5b8dbb8c7585d8c817e65885379b66db1e"
+    },
+    {
+      "id": "03-grid",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/03-grid.json",
+      "sha256": "abe53d544b2fedbdf4d23c1024ce01e8c346483b7aab81cbcf83820dd7ee44e2"
+    },
+    {
+      "id": "03-stage3",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/03-stage3.json",
+      "sha256": "c26b266023b19cbea36802cae727aeeda7aa9ddbd680b1962a5a83089725f661"
+    }
+  ],
+  "decision": {
+    "priority": "early_migration",
+    "native": "VBD rods support stroke, low-point and clearance screening.",
+    "blocker": "A matched path cannot identify absolute stiffness or torsion.",
+    "witness": "Scaling mass and stiffness together leaves nearly the same path while resultant force spans about 0.81 to 3.23 N.",
+    "first_test": "Weigh the cable and measure cantilever bending and twist"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 54
+  },
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C03.mp4",
+    "sha256": "2c57f02c12e0ce2500a2c8ead1c79746169dd24557323c8028a99b833fa5353d",
+    "duration_s": 6.0,
+    "fps": 24.0,
+    "release_item": 4,
+    "clock": "evidence/video/C03-clock.csv",
+    "thumbnail": "evidence/video/C03.jpg",
+    "clock_scope": "Windows use source simulation seconds. Gaps and overlaps are intentional. Each rig starts a separate clock. Use the frame map for slow motion and edits.",
+    "projection_scope": "Main camera. Match the original 37 centerline samples by rest arc, including endpoints. One control disables travel."
+  },
+  "evidence": [
+    {
+      "id": "mono-inputs",
+      "kind": "simulation_source",
+      "href": "evidence/monolithic/C03.json",
+      "label": "Source artifact manifest",
+      "note": "Original simulation file names and SHA-256 hashes."
+    },
+    {
+      "id": "mono-task",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/gantry-service-loop",
+      "label": "Source task and trajectories",
+      "note": "Access to the source repository is required."
+    },
+    {
+      "id": "newton-runs",
+      "kind": "simulation_result",
+      "href": "evidence/newton/C03.json",
+      "label": "Newton trial records",
+      "note": "Includes controls and repeats scored under local rules."
+    },
+    {
+      "id": "newton-source",
+      "kind": "code",
+      "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+      "label": "Newton release source",
+      "note": "Pinned upstream baseline."
+    },
+    {
+      "id": "projection",
+      "kind": "simulation_result",
+      "href": "evidence/projection/C03.json",
+      "label": "Frame-by-frame projection",
+      "note": "Main camera. Match the original 37 centerline samples by rest arc, including endpoints. One control disables travel."
+    },
+    {
+      "id": "method-1",
+      "kind": "method_reference",
+      "href": "https://www.igus.com/_wpck/pdf/US_en/TechTalk-How-To-Select-The-Bend-Radius-Of-A-Cable-Carrier.pdf#page=2",
+      "label": "igus cable carrier bend radius guidance",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "mj-runs",
+      "kind": "simulation_result",
+      "href": "evidence/mujoco/C03.json",
+      "label": "Independent MuJoCo runs and controls",
+      "note": "Archived 4.0.1 results based on 9589fcc. Recorded separately from Newton."
+    },
+    {
+      "id": "mono-film",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/gantry-service-loop/media/service-loop.mp4",
+      "label": "Original video location",
+      "note": "Source access is restricted. A byte-identical video is included here."
+    }
+  ],
+  "engines": [
+    {
+      "id": "monolithic",
+      "engine": "Newton Monolithic",
+      "version": "d50ead9b",
+      "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+      "status": "source_task",
+      "components": [
+        "Monolithic"
+      ],
+      "evidence_ids": [
+        "mono-task",
+        "mono-inputs",
+        "mono-film"
+      ],
+      "scope": "Published reference process and its original scoring conventions.",
+      "result": "Stroke 580 mm, low-point excursion 291.71 mm. Clearance 211.592 mm at full rate and 211.862 mm at 24 Hz.",
+      "local_changes": "Dedicated Monolithic fork of Newton."
+    },
+    {
+      "id": "vbd",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverVBD"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "Preformed rod with endpoint drives only. Measure clearance and return vibration.",
+      "result": "VBD rods support stroke, low-point and clearance screening.",
+      "local_changes": "Hold material grip length fixed and resample by arc. Infer resultant by momentum. Measured end loads remain absent."
+    },
+    {
+      "id": "mujoco",
+      "engine": "MuJoCo",
+      "version": "4.0.1",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "MuJoCo flex 1D"
+      ],
+      "evidence_ids": [
+        "mj-runs"
+      ],
+      "scope": "A 36-segment elastic rod follows the carriage.",
+      "result": "Stroke 580.1 mm, low-point excursion 277.5 mm, minimum clearance 208.7 mm.",
+      "local_changes": "Edge constraints and bending elasticity control shape."
+    }
+  ]
+}

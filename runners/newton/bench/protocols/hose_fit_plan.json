@@ -1,0 +1,11 @@
+{
+ "method":"Discrete surrogate match to archived simulation; no real calibration",
+ "registered_after":"08j nominal, before the friction sweep. Published comparison outcomes known before analysis.",
+ "select_on_mode":"near","transfer_mode":"far","pinch_N":7.0,
+ "candidate_mu":[0.16,0.24,0.32,0.40,0.48,0.56],
+ "response":["hold_max_gap_m","peak_push_N","max_slip_m","max_bow_m"],
+ "scales":[0.0005,1.72,0.0005,0.0003],"scale_source":"Provisional engineering resolutions for a known legacy trajectory, not statistical weights.",
+ "eligible":"Complete, protocol pass and numerical guard pass, no use of behavior to filter the objective. Require all 4 measurements finite.",
+ "select":"Minimum mean squared normalized deviation from published near metrics. Report ranking and all complete cases. Evaluate unmodified same input physics at far and at half step for the selected near setting. Not blinded.",
+ "reject":"If a normalized deviation exceeds 1, either mode changes legacy task class, or verification fails, do not recommend fitted parameters. No real validation."
+}

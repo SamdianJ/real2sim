@@ -1,0 +1,6 @@
+﻿key,label,unit,instrument,proposed_min_hz,definition
+tool_z_m,Press height,m,Encoder or marker,500,Positive upward in the clip frame.
+tool_N,Press reaction,N,Instrumented tines,2000,Norm of the two reaction vectors summed. Store axial component and split separately. Start at 2 kHz for process histories. Verify impact bandwidth with faster preliminary recordings.
+angle1_deg,First leaf angle,deg,Hinge encoder or fast close-up,500,Signed about local X from closed zero.
+angle2_deg,Second leaf angle,deg,Hinge encoder or fast close-up,500,"Same convention, usually opposite in sign."
+throat_m,Effective lip spacing,m,Calibrated close-up and CAD,500,Minimum true lip-to-lip distance on the working section.

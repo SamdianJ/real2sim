@@ -1,0 +1,13 @@
+﻿probe,signal,unit,simulation_column,scope_zh
+08,gap_max_m,m,gap_max_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+08,axial_N,N,axial_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+08,min_grip_N,N,min_grip_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+08,slip_m,m,slip_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+08,bow_m,m,bow_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+08,shortening_m,m,shortening_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+08j,gap_max_m,m,gap_max_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+08j,axial_N,N,axial_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+08j,min_grip_N,N,min_grip_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+08j,slip_m,m,slip_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+08j,bow_m,m,bow_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+08j,shortening_m,m,shortening_m,同名列。按采样定义核对正方向、工装坐标和时间零点。

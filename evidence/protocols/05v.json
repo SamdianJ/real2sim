@@ -1,0 +1,259 @@
+{
+  "case": "C05",
+  "id": "05v",
+  "source_sha256": "6dca83c6423721507460ac69f33fae5f5545494dc77d7ab73763f2d2a0cbd1d4",
+  "solver": "SolverVBD",
+  "representation": "70-node single chain represented by 69 capsules with ROD joints. First/last segment clamped. Commanded fork from path_height(t). Both gate flaps dynamic, gravity compensated; cable retains gravity. No filtering between wire and the gate. Only fixture-fixture pairs and rod self-pairs filtered. Place nodes 52..66 under the remote guide before t=0. The reformed cable uses this path to define material bend/twist rest rotations at every joint. The start is unchanged across the series. Only the first 12.8 mm of the prescribed approach are changed, retaining start/end positions and zero speed at the transition to rest. Original boundary can be selected separately.",
+  "nominal": {
+    "steps_per_s": 9600,
+    "duration_s": 2.85,
+    "iterations": 32,
+    "radius_m": 0.003535,
+    "EA_N": 100,
+    "kGA_N": 100,
+    "EI_Nm2": 0.0013,
+    "GJ_Nm2": 0.0013,
+    "rhoL_kg_m": 0.05,
+    "mu": 0,
+    "ke_N_m": 50000,
+    "gap_m": 0.0004,
+    "joint_ke_N_m": 1000000,
+    "joint_ka_Nm": 50,
+    "press": true,
+    "spring": 1,
+    "contact": true,
+    "limit_ke_Nm": 0.05,
+    "capacity": 2048,
+    "place": true,
+    "reform": true,
+    "rise": "quintic",
+    "approach_s": 0.105
+  },
+  "variants": [
+    "nominal",
+    "half",
+    "coarse",
+    "slow",
+    "original",
+    "no-press",
+    "no-spring"
+  ],
+  "windows_s": {
+    "press": [
+      0,
+      0.46
+    ],
+    "hold": [
+      0.46,
+      1.5
+    ],
+    "withdraw": [
+      1.5,
+      2.22
+    ],
+    "settled": [
+      2.6,
+      2.85
+    ]
+  },
+  "rules": [
+    {
+      "id": "05v-R01",
+      "group": "protocol",
+      "metric": "clamp_error_m",
+      "original_op": "<",
+      "original_threshold": 1e-05,
+      "op": "<=",
+      "threshold": 9.999999999999999e-06
+    },
+    {
+      "id": "05v-R02",
+      "group": "protocol",
+      "metric": "length_m",
+      "original_op": ">",
+      "original_threshold": 0.75,
+      "op": ">=",
+      "threshold": 0.7500000000000001
+    },
+    {
+      "id": "05v-R03",
+      "group": "behavior",
+      "metric": "former_support_free_m",
+      "original_op": ">",
+      "original_threshold": 0.0005,
+      "op": ">=",
+      "threshold": 0.0005000000000000001
+    },
+    {
+      "id": "05v-R04",
+      "group": "behavior",
+      "metric": "sequence",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "05v-R05",
+      "group": "behavior",
+      "metric": "passes_throat",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "05v-R06",
+      "group": "behavior",
+      "metric": "held_below",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "05v-R07",
+      "group": "behavior",
+      "metric": "closed_025",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "05v-R08",
+      "group": "behavior",
+      "metric": "after_release_s",
+      "original_op": ">",
+      "original_threshold": 0.5,
+      "op": ">=",
+      "threshold": 0.5000000000000001
+    },
+    {
+      "id": "05v-R09",
+      "group": "behavior",
+      "metric": "retract_m",
+      "original_op": ">",
+      "original_threshold": 0.08,
+      "op": ">=",
+      "threshold": 0.08000000000000002
+    },
+    {
+      "id": "05v-R10",
+      "group": "numerical_guard",
+      "metric": "final_base_gap_m",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "05v-R11",
+      "group": "numerical_guard",
+      "metric": "min_base_gap_m",
+      "original_op": ">",
+      "original_threshold": -0.0003535,
+      "op": ">=",
+      "threshold": -0.0003534999999999999
+    },
+    {
+      "id": "05v-R12",
+      "group": "numerical_guard",
+      "metric": "peak_flap_deg",
+      "original_op": "<=",
+      "original_threshold": 92,
+      "op": "<=",
+      "threshold": 92
+    },
+    {
+      "id": "05v-R13",
+      "group": "numerical_guard",
+      "metric": "hinge_pivot_error_m",
+      "original_op": "<",
+      "original_threshold": 0.0001,
+      "op": "<=",
+      "threshold": 9.999999999999999e-05
+    },
+    {
+      "id": "05v-R14",
+      "group": "numerical_guard",
+      "metric": "peak_jump",
+      "original_op": "<",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.09999999999999999
+    },
+    {
+      "id": "05v-R15",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "05v-R16",
+      "group": "protocol",
+      "metric": "requested_length_error_m",
+      "original_op": "<",
+      "original_threshold": 1e-08,
+      "op": "<=",
+      "threshold": 9.999999999999999e-09
+    },
+    {
+      "id": "05v-R17",
+      "group": "protocol",
+      "metric": "placement_error_m",
+      "original_op": "<",
+      "original_threshold": 1e-06,
+      "op": "<=",
+      "threshold": 9.999999999999997e-07
+    },
+    {
+      "id": "05v-R18",
+      "group": "protocol",
+      "metric": "initial_gate_error_m",
+      "original_op": "<",
+      "original_threshold": 1e-06,
+      "op": "<=",
+      "threshold": 9.999999999999997e-07
+    },
+    {
+      "id": "05v-R19",
+      "group": "protocol",
+      "metric": "clamp_initial_error_m",
+      "original_op": "<",
+      "original_threshold": 1e-06,
+      "op": "<=",
+      "threshold": 9.999999999999997e-07
+    },
+    {
+      "id": "05v-R20",
+      "group": "numerical_guard",
+      "metric": "all_initial_gap_m",
+      "original_op": ">",
+      "original_threshold": 0.0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "05v-R21",
+      "group": "numerical_guard",
+      "metric": "initial_overlaps",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "05v-R22",
+      "group": "numerical_guard",
+      "metric": "list_overflow",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    }
+  ]
+}

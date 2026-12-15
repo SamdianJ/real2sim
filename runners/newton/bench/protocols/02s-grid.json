@@ -1,0 +1,508 @@
+{
+  "id": "02s",
+  "rev": 3,
+  "kind": "mechanism_coupon",
+  "solver": "SolverMuJoCo CPU",
+  "source": "09c621d:tasks/cola-pour-bimanual/{simulate.py,scene.py}. Relative torque law, inertias and two 1.30s strokes with 1.36s regrip, 4deg overdrive. Fresh axial preload experiment.",
+  "motion": "Engaged cap fixture, 3 unconstrained generalized coordinates before equality. Coaxial yaw, relative cap angle and axial slide. Joint equality by Newton SolverMuJoCo on CPU. Free rotation under opposing finite torques. No angle resets, motion replay or prescribed body states.",
+  "nominal": {
+    "steps_per_s": 2000,
+    "duration_s": 9.4,
+    "iterations": 32,
+    "lead_m": 0.006,
+    "screw": true,
+    "solref_s": 0.002,
+    "impedance": 0.9999,
+    "limit_ke": 50.0,
+    "limit_kd": 0.5477225575051661,
+    "bottle_I_kgm2": 0.0002,
+    "cap_I_kgm2": 0.00012,
+    "axial_mass_kg": 0.005,
+    "left_k_Nm": 1.6,
+    "left_d_Nms": 0.023,
+    "left_cap_Nm": 0.075,
+    "right_cap_Nm": 0.055,
+    "break_Nm": 0.034,
+    "static_Nm": 0.024,
+    "running_Nm": 0.019,
+    "viscous_Nms": 0.005,
+    "axial_N": -2.0
+  },
+  "variations": {
+    "down-L0C0D0": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.004,
+      "axial_N": -2.0
+    },
+    "down-L0C0D1": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.005,
+      "axial_N": -2.0
+    },
+    "down-L0C0D2": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.006,
+      "axial_N": -2.0
+    },
+    "down-L0C1D0": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.004,
+      "axial_N": -2.0
+    },
+    "down-L0C1D1": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.005,
+      "axial_N": -2.0
+    },
+    "down-L0C1D2": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.006,
+      "axial_N": -2.0
+    },
+    "down-L0C2D0": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.004,
+      "axial_N": -2.0
+    },
+    "down-L0C2D1": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.005,
+      "axial_N": -2.0
+    },
+    "down-L0C2D2": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.006,
+      "axial_N": -2.0
+    },
+    "down-L1C0D0": {
+      "lead_m": 0.006,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.004,
+      "axial_N": -2.0
+    },
+    "down-L1C0D1": {
+      "lead_m": 0.006,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.005,
+      "axial_N": -2.0
+    },
+    "down-L1C0D2": {
+      "lead_m": 0.006,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.006,
+      "axial_N": -2.0
+    },
+    "down-L1C1D0": {
+      "lead_m": 0.006,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.004,
+      "axial_N": -2.0
+    },
+    "down-L1C1D1": {
+      "lead_m": 0.006,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.005,
+      "axial_N": -2.0
+    },
+    "down-L1C1D2": {
+      "lead_m": 0.006,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.006,
+      "axial_N": -2.0
+    },
+    "down-L1C2D0": {
+      "lead_m": 0.006,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.004,
+      "axial_N": -2.0
+    },
+    "down-L1C2D1": {
+      "lead_m": 0.006,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.005,
+      "axial_N": -2.0
+    },
+    "down-L1C2D2": {
+      "lead_m": 0.006,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.006,
+      "axial_N": -2.0
+    },
+    "down-L2C0D0": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.004,
+      "axial_N": -2.0
+    },
+    "down-L2C0D1": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.005,
+      "axial_N": -2.0
+    },
+    "down-L2C0D2": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.006,
+      "axial_N": -2.0
+    },
+    "down-L2C1D0": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.004,
+      "axial_N": -2.0
+    },
+    "down-L2C1D1": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.005,
+      "axial_N": -2.0
+    },
+    "down-L2C1D2": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.006,
+      "axial_N": -2.0
+    },
+    "down-L2C2D0": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.004,
+      "axial_N": -2.0
+    },
+    "down-L2C2D1": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.005,
+      "axial_N": -2.0
+    },
+    "down-L2C2D2": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.006,
+      "axial_N": -2.0
+    },
+    "up-L0C0D0": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.004,
+      "axial_N": 2.0
+    },
+    "up-L0C0D1": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.005,
+      "axial_N": 2.0
+    },
+    "up-L0C0D2": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.006,
+      "axial_N": 2.0
+    },
+    "up-L0C1D0": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.004,
+      "axial_N": 2.0
+    },
+    "up-L0C1D1": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.005,
+      "axial_N": 2.0
+    },
+    "up-L0C1D2": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.006,
+      "axial_N": 2.0
+    },
+    "up-L0C2D0": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.004,
+      "axial_N": 2.0
+    },
+    "up-L0C2D1": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.005,
+      "axial_N": 2.0
+    },
+    "up-L0C2D2": {
+      "lead_m": 0.0058,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.006,
+      "axial_N": 2.0
+    },
+    "up-L1C0D0": {
+      "lead_m": 0.006,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.004,
+      "axial_N": 2.0
+    },
+    "up-L1C0D1": {
+      "lead_m": 0.006,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.005,
+      "axial_N": 2.0
+    },
+    "up-L1C0D2": {
+      "lead_m": 0.006,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.006,
+      "axial_N": 2.0
+    },
+    "up-L1C1D0": {
+      "lead_m": 0.006,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.004,
+      "axial_N": 2.0
+    },
+    "up-L1C1D1": {
+      "lead_m": 0.006,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.005,
+      "axial_N": 2.0
+    },
+    "up-L1C1D2": {
+      "lead_m": 0.006,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.006,
+      "axial_N": 2.0
+    },
+    "up-L1C2D0": {
+      "lead_m": 0.006,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.004,
+      "axial_N": 2.0
+    },
+    "up-L1C2D1": {
+      "lead_m": 0.006,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.005,
+      "axial_N": 2.0
+    },
+    "up-L1C2D2": {
+      "lead_m": 0.006,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.006,
+      "axial_N": 2.0
+    },
+    "up-L2C0D0": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.004,
+      "axial_N": 2.0
+    },
+    "up-L2C0D1": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.005,
+      "axial_N": 2.0
+    },
+    "up-L2C0D2": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.016,
+      "viscous_Nms": 0.006,
+      "axial_N": 2.0
+    },
+    "up-L2C1D0": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.004,
+      "axial_N": 2.0
+    },
+    "up-L2C1D1": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.005,
+      "axial_N": 2.0
+    },
+    "up-L2C1D2": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.019,
+      "viscous_Nms": 0.006,
+      "axial_N": 2.0
+    },
+    "up-L2C2D0": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.004,
+      "axial_N": 2.0
+    },
+    "up-L2C2D1": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.005,
+      "axial_N": 2.0
+    },
+    "up-L2C2D2": {
+      "lead_m": 0.0062,
+      "running_Nm": 0.022,
+      "viscous_Nms": 0.006,
+      "axial_N": 2.0
+    }
+  },
+  "design_assumptions": [
+    "Effective source inertias, not measurements. Gravity absent. Additional 2 N net downward preload, opposing left-hand PD and torque caps are test design. A friction wrench is derived from relative drive, inertia and the sticking budget without changing state.",
+    "Opening and closing use the same engaged joint. Deliberately no detachment or geometric re-entry. Soft end limits are enforced by the official backend. Negative controls vary one physical input except the no-screw control paired with light to avoid unbounded descent.",
+    "CPU only. The solver integrates natively and exports qpos, qvel, qfrc_applied, qfrc_constraint, equality force and Newton fp32 state discrepancies."
+  ],
+  "windows_s": {
+    "opening": [
+      0.25,
+      4.21
+    ],
+    "off1": [
+      1.98,
+      2.49
+    ],
+    "open_wait": [
+      4.5,
+      4.6
+    ],
+    "closing": [
+      4.85,
+      8.81
+    ],
+    "off2": [
+      6.58,
+      7.09
+    ],
+    "release": [
+      9.2,
+      9.4
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "correct_drive",
+      "==",
+      1
+    ],
+    [
+      "protocol",
+      "regrip_max_Nm",
+      "<",
+      1e-05
+    ],
+    [
+      "behavior",
+      "open_min_deg",
+      ">",
+      268.0
+    ],
+    [
+      "behavior",
+      "open_max_deg",
+      "<",
+      272.0
+    ],
+    [
+      "behavior",
+      "open_lift_error_m",
+      "<",
+      5e-05
+    ],
+    [
+      "behavior",
+      "close_max_deg",
+      "<",
+      2.0
+    ],
+    [
+      "behavior",
+      "lead_residual_m",
+      "<",
+      5e-05
+    ],
+    [
+      "behavior",
+      "brace_max_deg",
+      "<",
+      5.0
+    ],
+    [
+      "behavior",
+      "left_opposes_fraction",
+      ">",
+      0.95
+    ],
+    [
+      "behavior",
+      "stroke_count",
+      "==",
+      4
+    ],
+    [
+      "behavior",
+      "regrip_slip_deg",
+      "<",
+      1.0
+    ],
+    [
+      "numerical_guard",
+      "algorithm_lead_error_m",
+      "<",
+      5e-05
+    ],
+    [
+      "numerical_guard",
+      "axial_impulse_rel",
+      "<",
+      0.001
+    ],
+    [
+      "numerical_guard",
+      "angular_impulse_rel",
+      "<",
+      0.001
+    ],
+    [
+      "numerical_guard",
+      "transfer_imbalance_Nm",
+      "<",
+      1e-05
+    ],
+    [
+      "numerical_guard",
+      "peak_overtravel_deg",
+      "<",
+      0.5
+    ],
+    [
+      "numerical_guard",
+      "state_projection_error",
+      "<",
+      1e-05
+    ],
+    [
+      "numerical_guard",
+      "warnings",
+      "==",
+      0
+    ]
+  ],
+  "rule_source": "原 270°、4.5 mm、反扭矩判定 >0.015 N·m。±2°、升程 50 μm、漂移 5° 等为本台架提前设定的工程门槛。全程保持同一螺旋约束，不能作脱盖证据。",
+  "sensitivity_screen": "Also check against 02s-stop 4 kHz and 8 kHz reference case. A model generating its own noisy observations can test the fitting implementation only.",
+  "negative": "Disable the left-hand reaction, reduce right grip authority, increase seal load, disable the equality under zero axial load, and substitute a wrong lead. Classify by measured angle, lift and torque, independently of input labels.",
+  "not_tested": [
+    "cap disengagement, free flight and re-entry",
+    "thread contact geometry, sealing or breakaway measured on real hardware",
+    "articulated hand and grip force",
+    "dynamic liquid and bottle, axial support and pitch or roll"
+  ],
+  "followup": "Known-answer synthetic calibration example. Three levels of lead, Coulomb and viscous torque, fitted at −2 N net preload, frozen and checked with +2 N. Reuse the 50 N m/rad stop and same time resolution. All trajectories scored independently of the calibration exercise."
+}

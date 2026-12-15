@@ -1,0 +1,415 @@
+{
+  "id": "C03",
+  "source_id": "MNT-03",
+  "version": "1.0.0",
+  "language": "zh",
+  "batch": "monolithic-nine",
+  "scenario": "gantry-service-loop",
+  "title": "滑台随行电缆",
+  "task": {
+    "description": "让滑台带着一根两端已夹紧、预弯成 U 形的随行电缆完成一次 580 mm 往返。电缆应随动展开、回程复位，全程不刮台面。要检查换向时的最低点和余振，不能只看终态。",
+    "initial": "两条 245 mm 直段接 R190 mm 半圆，顶端 z=720 mm，平面 y=−90 mm，初速为零。全长按弧长约 1.087 m。起始形状作为预弯参考形状，前 0.6 s 在重力下沉降。",
+    "boundary": "左端固定，右端只作 X 向平移，端部方向和扭角夹紧。基准各锁住约 30.19 mm。自由段承受重力，台面仅作几何净距基准。若可能碰台，需要启用真实碰撞。"
+  },
+  "entities": [
+    {
+      "id": "ent-01",
+      "class": "articulated",
+      "name": "滑台、导轨与固定端座",
+      "state": "滑台位移 x、速度、加速度和两端夹持姿态。用一个移动副表示导轨。",
+      "standardization": "直线模组可采购，具体型号未知。",
+      "geometry_evidence": "给出解析运动律和起点，缺实体导轨、编码器和端座图。",
+      "material_hypothesis": "金属底座可视为刚体。",
+      "unresolved": "背隙、跟踪误差、轴向驱动力和夹具刚度。"
+    },
+    {
+      "id": "ent-02",
+      "class": "deformable_1d",
+      "name": "预弯护套电缆",
+      "state": "中心线、局部材料标架、轴向应变、曲率与扭角。直径 18 mm。",
+      "standardization": "只知截面尺寸，未给电缆料号。",
+      "geometry_evidence": "run.py 给出弧线、36 段基准和夹点。无导体绞合截面图。",
+      "material_hypothesis": "可猜测多芯线束及聚合物护套。用 0.16 kg/m、EA=1200 N、EI=0.006 N·m²、GJ=0.003 N·m² 作演示先验。",
+      "unresolved": "预弯记忆、剪切柔度、弯扭耦合与循环滞回。"
+    },
+    {
+      "id": "ent-03",
+      "class": "rigid",
+      "name": "台面与边缘障碍物",
+      "state": "基准面 z=45 mm，记录上下表面法向与安全间隙。",
+      "standardization": "演示几何。",
+      "geometry_evidence": "有高度和渲染尺寸，无现场障碍物测绘。",
+      "material_hypothesis": "刚性台面，净空工况对材料不敏感。",
+      "unresolved": "现场凸起、槽轨及相机外参。"
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-01",
+      "window_s": [
+        0,
+        0.6
+      ],
+      "phase": "静置下垂",
+      "command": "两端不动，释放自由段。",
+      "interaction_force": "分布自重沿 −Z，端座提供剪力和夹持弯矩。",
+      "expected_response": "形成重力预载，记录首次下冲。",
+      "readout": "逐步记录外表面最低点。端座六维传感器应能闭合重量与惯性收支。"
+    },
+    {
+      "id": "stage-02",
+      "window_s": [
+        0.6,
+        2.65
+      ],
+      "phase": "向右展开",
+      "command": "五次平滑曲线平移 580 mm，保持夹端方向。",
+      "interaction_force": "驱动在 X 向做功，端部传递轴力、剪力和弯矩。",
+      "expected_response": "U 底抬升，弧长和局部接缝受限。",
+      "readout": "编码器与全长标志点同步。无端座反力记录时，不能从轨迹宣称驱动负载。"
+    },
+    {
+      "id": "stage-03",
+      "window_s": [
+        2.65,
+        3.25
+      ],
+      "phase": "远端停顿",
+      "command": "停在最大行程。",
+      "interaction_force": "端部静力平衡叠加未消退的弹性振动。",
+      "expected_response": "比较最低点时刻、二次峰和稳定偏移。",
+      "readout": "同时测位移包络和端座力峰值。"
+    },
+    {
+      "id": "stage-04",
+      "window_s": [
+        3.25,
+        5.3
+      ],
+      "phase": "回程",
+      "command": "按同一时间尺度反向收回。",
+      "interaction_force": "驱动力方向变化，弹性回复与惯性叠加。",
+      "expected_response": "依次检查下冲、曲率半径及局部过伸。",
+      "readout": "在相同滑台坐标比较去程和回程的高度与力。"
+    },
+    {
+      "id": "stage-05",
+      "window_s": [
+        5.3,
+        6.0
+      ],
+      "phase": "回零后保持",
+      "command": "端点停止驱动，继续采样。",
+      "interaction_force": "夹持端反力与重力平衡，剩余振动衰减。",
+      "expected_response": "检查残振和静态复位误差。",
+      "readout": "用 5.5–6 s 峰峰值和 5.8–6 s 相对初始稳定段的偏移，区别瞬态与永久变形。"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-01",
+      "unit": "kg/m, 1/m",
+      "parameter": "线密度与参考曲率",
+      "prior_source": "称长称重和卸载后的中心线。原值是演示先验。",
+      "response": "初始下垂、离台最小值和回零形状。",
+      "video_constraint": "经标尺校正的侧视可提取面内曲线，不能给出质量或残余弯矩。",
+      "additional_test": "分离夹具称重，松夹拍自由形状。交换安装方向并复测。",
+      "reject_if": "不同时长静置出现持久漂移，或初始预弯随装配改变却仍强制一套参考曲率。"
+    },
+    {
+      "id": "cal-02",
+      "unit": "N·m², N·m/rad",
+      "parameter": "等效 EI 与夹持角刚度",
+      "prior_source": "弯曲力矩–曲率试验与端座转角标记。",
+      "response": "多跨长下垂、弯曲区宽度和驱动力。",
+      "video_constraint": "若只有重力下的轮廓，弯曲主导时主要约束 EI/线密度。",
+      "additional_test": "相同弯矩换两种自由长度，再做端座局部微转。记录全程加载与卸载。",
+      "reject_if": "刚度只在一个跨长成立，夹端旋转被误当杆弯曲，或 EI 与线密度同时任意缩放仍拟合。"
+    },
+    {
+      "id": "cal-03",
+      "unit": "N, N, N·m²",
+      "parameter": "EA、kGA 与 GJ",
+      "prior_source": "轴拉、横剪与扭转台架，kGA=EA 仅为初猜。",
+      "response": "局部轴伸、端力与材料条纹转角。",
+      "video_constraint": "面内视频基本不约束扭转，曲线长度变化易被透视污染。",
+      "additional_test": "做短标距拉伸和扭矩–转角试验，布置不对称色带及第二视角。",
+      "reject_if": "把连续节点位移当扭转，或用提高 EA 掩盖接缝求解误差。"
+    },
+    {
+      "id": "cal-04",
+      "unit": "s⁻¹, N/m",
+      "parameter": "弯曲耗散与底座柔顺",
+      "prior_source": "多速度衰减包络和端力相位。",
+      "response": "停止后的模态频率、振幅衰减、反向回线。",
+      "video_constraint": "足够高帧率可约束低阶频率及衰减，24 fps 未必捕获短暂撞击。",
+      "additional_test": "两档速度和一次小幅释放，另留一次偏载往返做盲测。",
+      "reject_if": "减小时间步后拟合阻尼显著变化，或峰值合理而相位及回零漂移超量测误差。"
+    }
+  ],
+  "physics": {
+    "behavior": "重力使预弯段下沉，移动夹端改变两腿间距和弯曲能。换向时惯性、弯曲、剪切、轴伸和阻尼决定最低点滞后与残振。",
+    "proposed_model": "用 Newton Rod 的胶囊段和弹性 ROD 关节描述中心线与截面，保留参考曲率。用实测位姿回放边界，另用带传感器的柔性端座测试反力。自由段不写位置。",
+    "omissions": "首轮不解绞合芯线间摩擦、塑性、热漂移、护套磨损或弯曲寿命。只量几何净空，不外推到碰撞。单根往返也不能推出拖链额定寿命。"
+  },
+  "acceptance": {
+    "task": "基准行程 0.58 m，端点误差和行程误差各不超过 10 µm，最低点起伏 >80 mm，全程净空 >0 且重建轴向应变 <2%。这是原脚本的数值任务门槛，实机精度另按标定误差和现场安全净空制定。",
+    "physics": {
+      "verification": "用直杆静拉 ΔL=FL/EA 和小挠度悬臂试验验证量纲。对往返工况，固定夹长再做网格加密，同时检查端点、接缝跳量、重建应变和子步极值。帧间误差单列。",
+      "validation": "同一相机和驱动时钟下比较留出速度的全长轮廓、端力、最低点时序与换向相位。只有渲染参考时只给同采样高度偏差和动态特征差。",
+      "uncertainty_quantification": "夹长、初始弧度、线密度、EI 和相机外参从重复测量联合采样。对每个样本先求全程净空最小值，再报告分位数、低于现场界限的比例和数值偏差。不可把相邻帧当独立样本。",
+      "dynamics": "端座合力加自由段重量应等于自由段动量变化率。比较驱动功、重力势能、弯曲能和停机后余振。当前理想夹紧台架没有实测驱动负载。"
+    },
+    "anti_cheat": [
+      {
+        "path": "按时间直接画 U 底或给中段加导向。",
+        "check": "仅准写两端状态。停机、变速、反向扰动下逐点重算中心线和反应滞后。"
+      },
+      {
+        "path": "把台面移低，缩线径，或只挑整帧量净空。",
+        "check": "校验基准面与半径输入哈希，每个子步求实体外沿距离。"
+      },
+      {
+        "path": "以夹具随网格缩短抵消 EI 偏差。",
+        "check": "固定夹持材料区间，在网格和时间步检查通过前冻结材料参数。"
+      }
+    ],
+    "calibration": "可请线缆应用工程师复核允许动态弯曲半径、端接长度和额定载荷。按实际型号数据表验证，未知型号时只比较运动。参考厂商资料仅指明需查哪些规格。",
+    "mechanisms": {
+      "success": "可用余长与回复力匹配驱动，最低点越过换向仍保有裕量。",
+      "failure": "过软或预弯错误引起下垂，过硬或余长不足使端力过大。高加速度可短时触台。",
+      "counterfactual": "禁止行程后，电缆只能重力沉降，不能仍完成 580 mm 起伏任务。换一档速度检查有无不合理的相位锁死。"
+    },
+    "rl": {
+      "observation": "编码器、端力与可见材料点，遮挡用掩码。",
+      "action": "受速度、加速度、行程约束的滑台速度或时间标度。",
+      "reward_constraints": "同时要求完成往返且满足净空，惩罚最大曲率、峰值驱动力、残振和拖延。停在原位不给完成分。",
+      "evaluation": "与固定五次轨迹和限加速度规划比较。在未参与标定的线长、速度、预弯和端座柔度上比较节拍与最差净空。固定轨迹回放没有策略学习证据。",
+      "status": "未训练或验证策略"
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "配置",
+      "target": "ModelBuilder.add_rod / SolverVBD",
+      "change": "按 SI 输入 EA、kGA、EI、GJ 与实际总质量。在两端施加位姿边界并保留预弯，不预先再除以段长。",
+      "regression": "静拉和小挠度弯曲先过关，锁住同一材料区间，细化后最低点不漂移。"
+    },
+    {
+      "layer": "适配层",
+      "target": "夹具标架、弧长重采样与测力",
+      "change": "把夹持长度、预弯零位和参考扭角写入夹具数据。用显式端部测力关节或独立平衡残差测载荷，分离被驱动段质量。",
+      "regression": "零重力静止时无虚假端力。同一夹持长度下比较全时序，禁止只对齐峰峰值。"
+    },
+    {
+      "layer": "有条件改内核",
+      "target": "VBD 的 ROD 关节局部能量和残差输出",
+      "change": "若留出速度出现稳定滞回且数值耗散已收敛，再加入按材料坐标的分轴弯曲阻尼或有界内变量。输出轴、剪、弯、扭分量和耗散功。",
+      "regression": "静态刚度保持，纯弯扭试片的能量不凭空增加，循环试验能用同一组参数解释。"
+    }
+  ],
+  "channels": [
+    {
+      "key": "carriage_x_m",
+      "label": "滑台坐标",
+      "unit": "m",
+      "instrument": "编码器",
+      "proposed_min_hz": 240,
+      "definition": "工作坐标系，右为正。与两端实测夹持标架一起记录。"
+    },
+    {
+      "key": "lowest_m",
+      "label": "护套最低点",
+      "unit": "m",
+      "instrument": "同步双目与标尺",
+      "proposed_min_hz": 240,
+      "definition": "全中心线最低 z 减外半径。保持遮挡标签，按相机时刻采样。"
+    },
+    {
+      "key": "clearance_m",
+      "label": "最小净空",
+      "unit": "m",
+      "instrument": "双目与基准面测量",
+      "proposed_min_hz": 240,
+      "definition": "全外表面到实测台面或凸起物的最小有符号距离。"
+    },
+    {
+      "key": "joint_pair_z_N",
+      "label": "双端竖向合力",
+      "unit": "N",
+      "instrument": "两端力台与高频加速度计",
+      "proposed_min_hz": 1000,
+      "definition": "两夹持段施加给自由线段的竖向合力，向上为正。需扣夹具与夹住段自重及惯性。仿真按自由段动量差分，静稳窗口均值优先，瞬时峰值受位姿量化影响。"
+    },
+    {
+      "key": "anchor_x_N",
+      "label": "移动端轴力",
+      "unit": "N",
+      "instrument": "去皮后端座力传感器",
+      "proposed_min_hz": 1000,
+      "definition": "夹座对自由电缆的 X 力，扣除传感器至夹座的惯性。"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "03",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/03.json",
+      "sha256": "8937b54e803a921bcb60a3158b2458e9483da54e284b84061ec62be1c1cb9c66"
+    },
+    {
+      "id": "03b",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/03b.json",
+      "sha256": "001af2658b61152bbbeadee763459a5b8dbb8c7585d8c817e65885379b66db1e"
+    },
+    {
+      "id": "03-grid",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/03-grid.json",
+      "sha256": "abe53d544b2fedbdf4d23c1024ce01e8c346483b7aab81cbcf83820dd7ee44e2"
+    },
+    {
+      "id": "03-stage3",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/03-stage3.json",
+      "sha256": "c26b266023b19cbea36802cae727aeeda7aa9ddbd680b1962a5a83089725f661"
+    }
+  ],
+  "decision": {
+    "priority": "early_migration",
+    "native": "VBD 杆可做行程、最低点和净空筛查。",
+    "blocker": "同一路径不能确定绝对刚度或扭转。",
+    "witness": "质量与刚度同比缩放，路径基本不变，合力约 0.81 至 3.23 N。",
+    "first_test": "称重、悬臂与扭转"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 54
+  },
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C03.mp4",
+    "sha256": "2c57f02c12e0ce2500a2c8ead1c79746169dd24557323c8028a99b833fa5353d",
+    "duration_s": 6.0,
+    "fps": 24.0,
+    "release_item": 4,
+    "clock": "evidence/video/C03-clock.csv",
+    "thumbnail": "evidence/video/C03.jpg",
+    "clock_scope": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+    "projection_scope": "主镜头。按初始材料弧长对应到原 37 个线心采样点，包含两端。另给去掉滑台动作的反例。"
+  },
+  "evidence": [
+    {
+      "id": "mono-inputs",
+      "kind": "simulation_source",
+      "href": "evidence/monolithic/C03.json",
+      "label": "原案例资产清单",
+      "note": "原始仿真文件名与 SHA-256。"
+    },
+    {
+      "id": "mono-task",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/gantry-service-loop",
+      "label": "原任务与轨迹",
+      "note": "需要原仓库读取权限。"
+    },
+    {
+      "id": "newton-runs",
+      "kind": "simulation_result",
+      "href": "evidence/newton/C03.json",
+      "label": "Newton 逐次试验",
+      "note": "包括反例和重复，按各自局部协议判分。"
+    },
+    {
+      "id": "newton-source",
+      "kind": "code",
+      "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+      "label": "Newton 正式版源代码",
+      "note": "冻结的上游基线。"
+    },
+    {
+      "id": "projection",
+      "kind": "simulation_result",
+      "href": "evidence/projection/C03.json",
+      "label": "逐帧投影数据",
+      "note": "主镜头。按初始材料弧长对应到原 37 个线心采样点，包含两端。另给去掉滑台动作的反例。"
+    },
+    {
+      "id": "method-1",
+      "kind": "method_reference",
+      "href": "https://www.igus.com/_wpck/pdf/US_en/TechTalk-How-To-Select-The-Bend-Radius-Of-A-Cable-Carrier.pdf#page=2",
+      "label": "igus 电缆弯曲半径选用说明",
+      "note": "用于设计标定与核验方法，尚无本工件的实物签核。"
+    },
+    {
+      "id": "mj-runs",
+      "kind": "simulation_result",
+      "href": "evidence/mujoco/C03.json",
+      "label": "独立 MuJoCo 运行与对照",
+      "note": "4.0.1 的既有存档，参考 9589fcc。与 Newton 运行分列。"
+    },
+    {
+      "id": "mono-film",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/gantry-service-loop/media/service-loop.mp4",
+      "label": "成片上游位置",
+      "note": "原仓库需权限。本站提供逐字节相同的成片。"
+    }
+  ],
+  "engines": [
+    {
+      "id": "monolithic",
+      "engine": "Newton Monolithic",
+      "version": "d50ead9b",
+      "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+      "status": "source_task",
+      "components": [
+        "Monolithic"
+      ],
+      "evidence_ids": [
+        "mono-task",
+        "mono-inputs",
+        "mono-film"
+      ],
+      "scope": "原发布工序及其自身的验收口径。",
+      "result": "行程 580 mm，最低点起伏 291.71 mm。全步净空 211.592 mm，24 Hz 重算 211.862 mm。",
+      "local_changes": "Newton 的 Monolithic 专用分支。"
+    },
+    {
+      "id": "vbd",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverVBD"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "预弯杆仅驱动两端，测全程净空和回程余振。",
+      "result": "VBD 杆可做行程、最低点和净空筛查。",
+      "local_changes": "固定夹持物质长度，按弧长重采样。由动量推断双端合力，尚无实测端力。"
+    },
+    {
+      "id": "mujoco",
+      "engine": "MuJoCo",
+      "version": "4.0.1",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "MuJoCo flex 1D"
+      ],
+      "evidence_ids": [
+        "mj-runs"
+      ],
+      "scope": "36 段弹性杆随滑台往返。",
+      "result": "行程 580.1 mm，最低点起伏 277.5 mm，最小净空 208.7 mm。",
+      "local_changes": "边长约束与弯曲弹性共同控制线形。"
+    }
+  ]
+}

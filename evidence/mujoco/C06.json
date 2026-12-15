@@ -1,0 +1,507 @@
+{
+  "case": "C06",
+  "version": "4.0.1",
+  "reference_commit": "9589fcc10e9b6746814bb89e703dfd560623fcbd",
+  "sources": [
+    {
+      "source": "outputs/dual-franka-cloth-drape/direct/summary.json",
+      "sha256": "b4fff86e0ae8a69d27b40c45785789dfb5f33be5ba7f1c125ce3b6dd4455ad98",
+      "record": {
+        "task": "dual-franka-cloth-drape",
+        "variant": "direct",
+        "engine": "4.0.1",
+        "dt_s": 0.002,
+        "steps": 2125,
+        "duration_s": 4.249999999999754,
+        "metrics": {
+          "final_area_within_2mm": 0.7523148127839531,
+          "left_center_right_contact_s": [
+            1.9500000000000015,
+            1.334000000000001,
+            1.9500000000000015
+          ],
+          "initial_jaw_load_N": [
+            1.1222899546683727,
+            1.2105651555314683,
+            1.122289953076269,
+            1.2105651530369859
+          ],
+          "withdrawn_peak_jaw_N": 0.0,
+          "final_minimum_gap_m": 8.209262076758423e-06
+        },
+        "checks": {
+          "initially_gripped": true,
+          "released": true,
+          "draped": true,
+          "center_contacts": true,
+          "penetration": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "source": "outputs/dual-franka-cloth-drape/progressive/summary.json",
+      "sha256": "cf857fb568414a2db4464995707ba67bd25b23a562f3bdd7120fed4fbb5e927a",
+      "record": {
+        "task": "dual-franka-cloth-drape",
+        "variant": "progressive",
+        "engine": "4.0.1",
+        "dt_s": 0.002,
+        "steps": 2125,
+        "duration_s": 4.249999999999754,
+        "metrics": {
+          "final_area_within_2mm": 0.7372685184755594,
+          "left_center_right_contact_s": [
+            1.6000000000000012,
+            0.8340000000000006,
+            2.183999999999981
+          ],
+          "initial_jaw_load_N": [
+            1.1222899546683727,
+            1.2105651555314683,
+            1.122289953076269,
+            1.2105651530369859
+          ],
+          "withdrawn_peak_jaw_N": 0.0,
+          "final_minimum_gap_m": -2.886808339680252e-06
+        },
+        "checks": {
+          "initially_gripped": true,
+          "released": true,
+          "draped": true,
+          "center_contacts": true,
+          "penetration": true,
+          "center_first": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "source": "validation/direct.json",
+      "sha256": "4c87ee6cc32c5ed34b8276423471170d89a31dc7e6aaab67eb985ef4438f755f",
+      "record": {
+        "engine": "4.0.1",
+        "experiment": "direct",
+        "result": {
+          "nominal": {
+            "dt_s": 0.002,
+            "task_metrics": {
+              "final_area_within_2mm": 0.7523148127839531,
+              "left_center_right_contact_s": [
+                1.9500000000000015,
+                1.334000000000001,
+                1.9500000000000015
+              ],
+              "initial_jaw_load_N": [
+                1.1222899546683727,
+                1.2105651555314683,
+                1.122289953076269,
+                1.2105651530369859
+              ],
+              "withdrawn_peak_jaw_N": 0.0,
+              "final_minimum_gap_m": 8.209262076758423e-06
+            },
+            "task_gates": {
+              "initially_gripped": true,
+              "released": true,
+              "draped": true,
+              "center_contacts": true,
+              "penetration": true
+            },
+            "fr3": {
+              "joints": [
+                "arm0_fr3_joint1",
+                "arm0_fr3_joint2",
+                "arm0_fr3_joint3",
+                "arm0_fr3_joint4",
+                "arm0_fr3_joint5",
+                "arm0_fr3_joint6",
+                "arm0_fr3_joint7",
+                "arm1_fr3_joint1",
+                "arm1_fr3_joint2",
+                "arm1_fr3_joint3",
+                "arm1_fr3_joint4",
+                "arm1_fr3_joint5",
+                "arm1_fr3_joint6",
+                "arm1_fr3_joint7"
+              ],
+              "peak_speed_rad_s": [
+                0.3372393708170592,
+                1.2047597487364174,
+                0.15725794252161082,
+                0.4141448373181158,
+                0.7104706079159702,
+                0.7262848511454251,
+                0.23203541540085143,
+                0.3372394145835662,
+                1.2047596795057325,
+                0.1572579425216273,
+                0.414144987637438,
+                0.7104706066023906,
+                0.7262848526686282,
+                0.2320354154008566
+              ],
+              "peak_accel_rad_s2": [
+                17.37656047102458,
+                33.77159453398581,
+                19.67898924831654,
+                15.34218711557289,
+                69.71011453196571,
+                75.03375011463648,
+                23.11218731725966,
+                17.376560520122762,
+                33.771594451371286,
+                19.67898920378852,
+                15.343075867483194,
+                69.71011453632842,
+                75.03375011236821,
+                23.112187317582926
+              ],
+              "peak_effort_including_gravcomp_Nm": [
+                9.174590480213283,
+                53.7638156167569,
+                8.102688219466442,
+                23.629159078234824,
+                21.558919861872678,
+                20.36396158493157,
+                5.133876005183148,
+                9.17436426935592,
+                53.76417460021504,
+                8.10268815695738,
+                23.629159007429873,
+                21.55823890882741,
+                20.363985144442076,
+                5.133876136257621
+              ],
+              "seconds_over_speed_accel_effort": [
+                0.0,
+                0.14,
+                0.014
+              ],
+              "seconds_over_directional_speed": 0.0,
+              "seconds_outside_position_range": 0.0
+            },
+            "peak_flex_contact_overlap_mm": 1.1649179902104843,
+            "peak_overlap_time_s": 3.0339999999998875,
+            "weight_N": 0.16635248639999997,
+            "mean_final_vertical_contact_N": 0.16635200799243416,
+            "minmax_final_vertical_contact_N": [
+              0.1663477840410162,
+              0.16636726011762354
+            ],
+            "peak_abs_grid_axis_strain_pct": [
+              7.042156270720268,
+              3.7468754407754323
+            ],
+            "final_p95_abs_grid_axis_strain_pct": [
+              0.43421019060015387,
+              0.13513275670890001
+            ],
+            "cloth_mean_height_at_0p3_s_mm": 496.1600335187969
+          },
+          "half": {
+            "dt_s": 0.001,
+            "task_metrics": {
+              "final_area_within_2mm": 0.7991898175232839,
+              "left_center_right_contact_s": [
+                1.949999999999896,
+                1.332999999999964,
+                1.949999999999896
+              ],
+              "initial_jaw_load_N": [
+                1.1221450510526327,
+                1.2118278899017634,
+                1.1221450494878766,
+                1.2118278915565368
+              ],
+              "withdrawn_peak_jaw_N": 0.0,
+              "final_minimum_gap_m": -7.838531651813748e-07
+            },
+            "task_gates": {
+              "initially_gripped": true,
+              "released": true,
+              "draped": true,
+              "center_contacts": true,
+              "penetration": true
+            },
+            "peak_flex_contact_overlap_mm": 0.9128334761256127,
+            "peak_overlap_time_s": 3.0169999999997787,
+            "weight_N": 0.16635248639999997,
+            "mean_final_vertical_contact_N": 0.16636976945810839,
+            "minmax_final_vertical_contact_N": [
+              0.16545453785482184,
+              0.16675081307992032
+            ],
+            "peak_abs_grid_axis_strain_pct": [
+              6.917982937038558,
+              4.059517588111583
+            ],
+            "final_p95_abs_grid_axis_strain_pct": [
+              0.3628021460771791,
+              0.16292927951582492
+            ],
+            "cloth_mean_height_at_0p3_s_mm": 496.273651338588
+          },
+          "control": {
+            "dt_s": 0.002,
+            "task_metrics": {
+              "final_area_within_2mm": 0.7731481421688194,
+              "left_center_right_contact_s": [
+                0.18400000000000014,
+                0.1500000000000001,
+                0.18400000000000014
+              ],
+              "initial_jaw_load_N": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "withdrawn_peak_jaw_N": 0.0,
+              "final_minimum_gap_m": -1.6151431918298492e-05
+            },
+            "task_gates": {
+              "initially_gripped": false,
+              "released": true,
+              "draped": true,
+              "center_contacts": true,
+              "penetration": true
+            },
+            "peak_flex_contact_overlap_mm": 3.502951267766452,
+            "peak_overlap_time_s": 0.1500000000000001,
+            "weight_N": 0.16635248639999997,
+            "mean_final_vertical_contact_N": 0.16635234361374332,
+            "minmax_final_vertical_contact_N": [
+              0.1663430545225513,
+              0.16635887511880718
+            ],
+            "peak_abs_grid_axis_strain_pct": [
+              3.5178344644607784,
+              3.0684539458835314
+            ],
+            "final_p95_abs_grid_axis_strain_pct": [
+              0.4682109759856168,
+              0.17419861584468954
+            ],
+            "cloth_mean_height_at_0p3_s_mm": 366.36050271605507
+          }
+        }
+      }
+    },
+    {
+      "source": "validation/progressive.json",
+      "sha256": "ed48578db6bf90f69da8a6ef6937b43014da641e5a7067c2cec4ac6ce00ca99c",
+      "record": {
+        "engine": "4.0.1",
+        "experiment": "progressive",
+        "result": {
+          "nominal": {
+            "dt_s": 0.002,
+            "task_metrics": {
+              "final_area_within_2mm": 0.7372685184755594,
+              "left_center_right_contact_s": [
+                1.6000000000000012,
+                0.8340000000000006,
+                2.183999999999981
+              ],
+              "initial_jaw_load_N": [
+                1.1222899546683727,
+                1.2105651555314683,
+                1.122289953076269,
+                1.2105651530369859
+              ],
+              "withdrawn_peak_jaw_N": 0.0,
+              "final_minimum_gap_m": -2.886808339680252e-06
+            },
+            "task_gates": {
+              "initially_gripped": true,
+              "released": true,
+              "draped": true,
+              "center_contacts": true,
+              "penetration": true,
+              "center_first": true
+            },
+            "fr3": {
+              "joints": [
+                "arm0_fr3_joint1",
+                "arm0_fr3_joint2",
+                "arm0_fr3_joint3",
+                "arm0_fr3_joint4",
+                "arm0_fr3_joint5",
+                "arm0_fr3_joint6",
+                "arm0_fr3_joint7",
+                "arm1_fr3_joint1",
+                "arm1_fr3_joint2",
+                "arm1_fr3_joint3",
+                "arm1_fr3_joint4",
+                "arm1_fr3_joint5",
+                "arm1_fr3_joint6",
+                "arm1_fr3_joint7"
+              ],
+              "peak_speed_rad_s": [
+                0.33369951500470807,
+                1.1979320921761982,
+                0.23224598852022976,
+                0.4152449555269483,
+                0.707784760075405,
+                1.080861225605355,
+                0.3181148565008091,
+                0.33369108850934637,
+                1.197916129301807,
+                0.22487809036069192,
+                0.4152473505659538,
+                0.7077784308043117,
+                1.0428215402610148,
+                0.3081432117671908
+              ],
+              "peak_accel_rad_s2": [
+                17.030193454540495,
+                33.558690696263824,
+                19.202980505928622,
+                15.352187207390912,
+                69.54586243849297,
+                101.46408201952673,
+                33.918060488445576,
+                17.029386014927162,
+                33.55819150316386,
+                19.201868549379395,
+                15.355011560345826,
+                69.54547404375438,
+                96.86540537164522,
+                33.12246079072713
+              ],
+              "peak_effort_including_gravcomp_Nm": [
+                9.073230995084941,
+                53.653456299511376,
+                8.023464586159559,
+                23.646800763569757,
+                21.460022081537584,
+                29.93543165937868,
+                9.533973764725516,
+                9.072674867450587,
+                53.6522169728168,
+                8.023279410122328,
+                23.646842375607832,
+                21.461025371392516,
+                29.31576773584001,
+                9.300418531028747
+              ],
+              "seconds_over_speed_accel_effort": [
+                0.0,
+                0.242,
+                0.442
+              ],
+              "seconds_over_directional_speed": 0.0,
+              "seconds_outside_position_range": 0.0
+            },
+            "peak_flex_contact_overlap_mm": 0.5012459983628479,
+            "peak_overlap_time_s": 3.0339999999998875,
+            "weight_N": 0.16635248639999997,
+            "mean_final_vertical_contact_N": 0.1663479082434347,
+            "minmax_final_vertical_contact_N": [
+              0.16625708196129152,
+              0.16640082489173194
+            ],
+            "peak_abs_grid_axis_strain_pct": [
+              8.92052378815016,
+              3.821867476944951
+            ],
+            "final_p95_abs_grid_axis_strain_pct": [
+              0.4870837890391666,
+              0.16005833802841263
+            ],
+            "cloth_mean_height_at_0p3_s_mm": 496.1600335187969
+          },
+          "half": {
+            "dt_s": 0.001,
+            "task_metrics": {
+              "final_area_within_2mm": 0.776041668101941,
+              "left_center_right_contact_s": [
+                1.5999999999999346,
+                0.8330000000000006,
+                2.1829999999998706
+              ],
+              "initial_jaw_load_N": [
+                1.1221450510526327,
+                1.2118278899017634,
+                1.1221450494878766,
+                1.2118278915565368
+              ],
+              "withdrawn_peak_jaw_N": 0.0,
+              "final_minimum_gap_m": -2.2946074892391585e-06
+            },
+            "task_gates": {
+              "initially_gripped": true,
+              "released": true,
+              "draped": true,
+              "center_contacts": true,
+              "penetration": true,
+              "center_first": true
+            },
+            "peak_flex_contact_overlap_mm": 1.3732304874669308,
+            "peak_overlap_time_s": 3.0669999999997732,
+            "weight_N": 0.16635248639999997,
+            "mean_final_vertical_contact_N": 0.16635133272311944,
+            "minmax_final_vertical_contact_N": [
+              0.16634197267158604,
+              0.16635447795537225
+            ],
+            "peak_abs_grid_axis_strain_pct": [
+              8.75517355053117,
+              3.7670322280768165
+            ],
+            "final_p95_abs_grid_axis_strain_pct": [
+              0.4186772672615524,
+              0.14230725920550136
+            ],
+            "cloth_mean_height_at_0p3_s_mm": 496.273651338588
+          },
+          "control": {
+            "dt_s": 0.002,
+            "task_metrics": {
+              "final_area_within_2mm": 0.7731481421688194,
+              "left_center_right_contact_s": [
+                0.18400000000000014,
+                0.1500000000000001,
+                0.18400000000000014
+              ],
+              "initial_jaw_load_N": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "withdrawn_peak_jaw_N": 0.0,
+              "final_minimum_gap_m": -1.615143180005974e-05
+            },
+            "task_gates": {
+              "initially_gripped": false,
+              "released": true,
+              "draped": true,
+              "center_contacts": true,
+              "penetration": true,
+              "center_first": false
+            },
+            "peak_flex_contact_overlap_mm": 3.502951267766452,
+            "peak_overlap_time_s": 0.1500000000000001,
+            "weight_N": 0.16635248639999997,
+            "mean_final_vertical_contact_N": 0.16635234361383494,
+            "minmax_final_vertical_contact_N": [
+              0.16634305451621204,
+              0.16635887512487815
+            ],
+            "peak_abs_grid_axis_strain_pct": [
+              3.5178344644607784,
+              3.0684539458835314
+            ],
+            "final_p95_abs_grid_axis_strain_pct": [
+              0.46821097839613857,
+              0.17419861699207173
+            ],
+            "cloth_mean_height_at_0p3_s_mm": 366.36050271605507
+          }
+        }
+      }
+    }
+  ]
+}

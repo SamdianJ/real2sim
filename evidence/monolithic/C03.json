@@ -1,0 +1,66 @@
+{
+  "id": "03",
+  "task": "gantry-service-loop",
+  "scope_commit": "09c621d9a5ac47813a9ad2ca3f83d899c3292358",
+  "sources": [
+    {
+      "path": "tasks/gantry-service-loop/evidence/summary.json",
+      "sha256": "fa6bafce5ff55efc74649f525de731981af0e99255bb0817aefd1afd258d0536",
+      "bytes": 573,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/gantry-service-loop/evidence/trajectory.npz",
+      "sha256": "c91662830d10e455517c566c84541ea528d311be51079eee6b2e280f453b8aeb",
+      "bytes": 42777,
+      "matches_ref": true,
+      "fields": {
+        "xyz": [
+          "float32",
+          [
+            145,
+            37,
+            3
+          ]
+        ],
+        "fps": [
+          "int64",
+          []
+        ],
+        "radius": [
+          "float64",
+          []
+        ],
+        "deck_z": [
+          "float64",
+          []
+        ],
+        "control_time_s": [
+          "float64",
+          [
+            577
+          ]
+        ],
+        "carriage_target_x_m": [
+          "float64",
+          [
+            577
+          ]
+        ]
+      }
+    }
+  ],
+  "video": {
+    "path": "tasks/gantry-service-loop/media/service-loop.mp4",
+    "sha256": "2c57f02c12e0ce2500a2c8ead1c79746169dd24557323c8028a99b833fa5353d",
+    "bytes": 907451,
+    "matches_ref": true,
+    "frames": 144,
+    "duration_s": 6.0,
+    "fps": 24.0,
+    "size": [
+      1600,
+      900
+    ]
+  }
+}

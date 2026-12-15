@@ -1,0 +1,216 @@
+{
+  "id": "01c",
+  "rev": 2,
+  "kind": "mechanism_coupon",
+  "source": "Same 103 compact teeth and fixed seam as 01b. Independently installed with profile and discrete seating optimization, scripts/fit_seam.py. Prior poses of teeth are not used as control.",
+  "motion": "Same two R25 shoulders, 103 free teeth, a free slider. Both banks anchored at fixed closed-flap geometry. Alternative assembly with positive geometric clearance for all hard pairs. Two smooth 4.15 s strokes with a grip-limited equivalent actuator and passive end detents, compressed transfer after unzip. Release and witness transverse load. No prescribed body states.",
+  "nominal": {
+    "steps_per_s": 1000,
+    "duration_s": 9.25,
+    "iterations": 32,
+    "mu": 0.08,
+    "gap_m": 0.00012,
+    "margin_m": 1.5e-05,
+    "kd_Ns_m": 0.08,
+    "proof_N": 0.03308207999999999,
+    "tape_ky_scale": 1.0,
+    "pull_limit_N": 7.0,
+    "plain": false,
+    "tooth_contact": true,
+    "capacity": 16384,
+    "per_body": 2048,
+    "area_k_N_m3": 600000000.0,
+    "gate": 0.08,
+    "tooth_subdiv": 0,
+    "tool_subdiv": 0,
+    "local_area": false,
+    "pull": true,
+    "ke_N_m": 10000.0,
+    "sdf_res": 64
+  },
+  "variations": {
+    "half": {
+      "steps_per_s": 2000
+    },
+    "iter": {
+      "iterations": 64
+    },
+    "no_pull": {
+      "pull": false
+    },
+    "plain": {
+      "plain": true
+    },
+    "no_teeth": {
+      "tooth_contact": false
+    },
+    "stiffer": {
+      "ke_N_m": 30000.0
+    },
+    "softer": {
+      "ke_N_m": 3000.0
+    },
+    "repeat": {}
+  },
+  "design_assumptions": [
+    "Opposite mounting offsets of 1.23 mm in original material frames. Constrained tangential redistribution within 80 micrometres. Target static hard gap 35 micrometres (15 micrometres margin on each face plus 5 micrometres). No edit after t=0.",
+    "Fixed-flap simplification excludes hand pick-up and vial. The equivalent actuator assumes a firm grasp, not measured hand squeeze. A 0.06 N x scale^3 outward release load per tooth is a test design.",
+    "Stock mesh SDF contacts with per-point stiffness and no per-row override."
+  ],
+  "windows_s": {
+    "initial": [
+      0.0,
+      0.17
+    ],
+    "opening": [
+      0.17,
+      4.32
+    ],
+    "ungripped_open": [
+      4.44,
+      4.52
+    ],
+    "closing": [
+      4.65,
+      8.8
+    ],
+    "proof": [
+      9.05,
+      9.25
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "initial_locked",
+      "==",
+      51
+    ],
+    [
+      "protocol",
+      "proof_ok",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "unzipped_max",
+      "==",
+      0
+    ],
+    [
+      "behavior",
+      "opened_order",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "closed_order",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "opening_reach_m",
+      ">",
+      0.22
+    ],
+    [
+      "behavior",
+      "closing_reach_m",
+      ">",
+      0.22
+    ],
+    [
+      "behavior",
+      "end_error_m",
+      "<",
+      0.001
+    ],
+    [
+      "behavior",
+      "relocked_min",
+      "==",
+      51
+    ],
+    [
+      "behavior",
+      "proof_weakest_N",
+      ">",
+      0.005
+    ],
+    [
+      "behavior",
+      "pull_under_proof_N",
+      "<",
+      0.001
+    ],
+    [
+      "behavior",
+      "slider_l1_under_proof_N",
+      "<",
+      0.002
+    ],
+    [
+      "numerical_guard",
+      "capacity_hit",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "list_overflow",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "max_tooth_step_m",
+      "<",
+      0.001
+    ],
+    [
+      "numerical_guard",
+      "pair_sum_force_error_N",
+      "<",
+      0.0001
+    ],
+    [
+      "numerical_guard",
+      "normalized_impulse_error",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "hold_defect_over_proof",
+      "<",
+      0.1
+    ],
+    [
+      "protocol",
+      "initial_hard_intersections",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "initial_free_gap_m",
+      ">",
+      0.0
+    ]
+  ],
+  "rule_source": "原 51 位顺序、两向行程与止口尺度。增加自由保持、承载、步进及总冲量预算的工程筛查。有限穿透不能凭行为成绩豁免，离线实体交叠量单列。 补充检查所有硬齿及拉头硬件的起始构型，要求扣除双边距后仍有正净距。",
+  "sensitivity_screen": "Verify task order, crossing geometry, held state and force at half dt. A single full trajectory is an existence test only.",
+  "negative": "No drive must never complete opening and reclosing. Removing teeth or flattening undercuts should prevent transverse proof after release. Replacing the tooth with the flat control also changes initial contact.",
+  "not_tested": [
+    "articulated hand",
+    "grip friction",
+    "hinged opening transfer and vial",
+    "continuous collision detection",
+    "physical calibration"
+  ],
+  "solver": "SolverVBD",
+  "followup": "Geometric quality of initial assembly. All prior gates retained, add positive time-zero clearance and no hard overlap. Dynamic overlap analyzed separately."
+}

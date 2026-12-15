@@ -1,0 +1,178 @@
+{
+  "case": "C02",
+  "version": "4.0.1",
+  "reference_commit": "9589fcc10e9b6746814bb89e703dfd560623fcbd",
+  "sources": [
+    {
+      "source": "outputs/cola-pour-bimanual/summary.json",
+      "sha256": "3b683587267d91f430de7b245a41efa3a4de98c956cb3eb7b3959b654dc88f13",
+      "record": {
+        "task": "cola-pour-bimanual",
+        "variant": null,
+        "engine": "4.0.1",
+        "dt_s": 0.0025,
+        "steps": 12800,
+        "duration_s": 32.00000000000714,
+        "metrics": {
+          "particles": 3973,
+          "pbf_device": "cuda:0",
+          "pbf_iterations": 6,
+          "actual_stop_s": 18.1925,
+          "received_fraction": 0.4976088598036748,
+          "cup_mL": 146.47197599999996,
+          "spilled_particles": 0,
+          "max_cap_deg": 270.3091171891655,
+          "final_cap_gap_m": 5.2448493342213825e-05,
+          "final_screw_rad": -1.310857948851212e-05,
+          "waist_recovery_mm": 6.0762687824314625
+        },
+        "checks": {
+          "opened": true,
+          "cap_held_aside": true,
+          "half_pour": true,
+          "no_spill": true,
+          "waist_recovers": true,
+          "recapped": true,
+          "set_down": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "source": "validation/pour-nominal.json",
+      "sha256": "3f8186e98d542e90d4bf9f1a3fa7436d2dd3380d49e1c6b397da64b106c1f5c5",
+      "record": {
+        "engine": "4.0.1",
+        "experiment": "pour-nominal",
+        "result": {
+          "dt_s": 0.0025,
+          "duration_s": 32.00000000000714,
+          "region_counts": [
+            1995,
+            0,
+            1978
+          ],
+          "geometry_cup_count": 1978,
+          "final_geometry_tag_disagreements": 0,
+          "geometric_cup_ml": 146.54606399999997,
+          "first_outflow_s": 13.867499999999383,
+          "maximum_cap_turn_deg": 270.29978312980506,
+          "maximum_cap_separation_mm": 334.6720011265951,
+          "maximum_bottle_lift_mm": 152.97103589151908,
+          "maximum_left_pad_N": 2.317184337859909,
+          "final_cap_gap_mm": 0.05243843555651426,
+          "final_screw_deg": -0.000751037701701018,
+          "thread_engaged": true
+        }
+      }
+    },
+    {
+      "source": "validation/pour-no-pads.json",
+      "sha256": "18addc6cc096525e24a99477fa56315ad81fcf24a54b403f8ffd187a42f0fffe",
+      "record": {
+        "engine": "4.0.1",
+        "experiment": "pour-no-pads",
+        "result": {
+          "dt_s": 0.0025,
+          "duration_s": 10.700000000000014,
+          "region_counts": [
+            3973,
+            0,
+            0
+          ],
+          "geometry_cup_count": 0,
+          "final_geometry_tag_disagreements": 0,
+          "geometric_cup_ml": 0.0,
+          "first_outflow_s": null,
+          "maximum_cap_turn_deg": 270.0785546030416,
+          "maximum_cap_separation_mm": 237.2030736488115,
+          "maximum_bottle_lift_mm": 108.30397444582718,
+          "maximum_left_pad_N": 0.0,
+          "final_cap_gap_mm": 237.2030736488115,
+          "final_screw_deg": 269.98989857946964,
+          "thread_engaged": false
+        }
+      }
+    },
+    {
+      "source": "validation/pour-half.json",
+      "sha256": "5ed9b5870b422a9bbd8442d4b8729b2d311c40eb671aed418aae76b441613d84",
+      "record": {
+        "engine": "4.0.1",
+        "experiment": "pour-half",
+        "result": {
+          "dt_s": 0.00125,
+          "duration_s": 31.99999999998902,
+          "region_counts": [
+            1994,
+            0,
+            1979
+          ],
+          "geometry_cup_count": 1979,
+          "final_geometry_tag_disagreements": 0,
+          "geometric_cup_ml": 146.62015199999996,
+          "first_outflow_s": 13.88375000000249,
+          "maximum_cap_turn_deg": 270.2533807680619,
+          "maximum_cap_separation_mm": 334.65884701454183,
+          "maximum_bottle_lift_mm": 150.74902688591612,
+          "maximum_left_pad_N": 2.0267012063465772,
+          "final_cap_gap_mm": 0.05264393869195971,
+          "final_screw_deg": -0.0008100154447692965,
+          "thread_engaged": true
+        }
+      }
+    },
+    {
+      "source": "validation/pour-scale.json",
+      "sha256": "447db6b3f52161e4ebf309f18757b2cec07d69567ab0d0d06fd22fcab8b54fe8",
+      "record": {
+        "engine": "4.0.1",
+        "experiment": "pour-scale",
+        "result": {
+          "dt_s": 0.0025,
+          "dry_mass_kg": 0.13173668571428615,
+          "liquid_mass_kg": 0.3031821727199999,
+          "interval_s": [
+            1,
+            5
+          ],
+          "dry_scale_N": 1.292336886857389,
+          "wet_scale_N": 1.9604009884832305,
+          "wet_scale_mean_each_second_N": [
+            1.9599077389938693,
+            1.9729810881859668,
+            1.918042419574174,
+            1.9624472765588343,
+            1.9881331696139466
+          ],
+          "wet_liquid_downward_feedback_mean_each_second_N": [
+            0.6659641034236478,
+            0.6796424073278067,
+            0.6322804089680432,
+            0.6642157822503373,
+            0.684478322663079
+          ],
+          "fixed_vessel_downward_feedback_each_second_N": [
+            0.6970265276450663,
+            0.6798605379834771,
+            0.6947455981746316,
+            0.6923827480524778,
+            0.6907087632454931
+          ],
+          "fixed_vessel_downward_feedback_N": 0.6894244118640199,
+          "fixed_vessel_registered_weight_fraction": 0.2318002974732376,
+          "fixed_vessel_sealed_bottle_count": 3973,
+          "wet_scale_minmax_N": [
+            -0.0,
+            13.606752284410437
+          ],
+          "dry_weight_N": 1.2923368868571472,
+          "expected_increment_N": 2.9742171143831992,
+          "measured_increment_N": 0.6680641016258415,
+          "registered_liquid_weight_fraction": 0.22461847132649101,
+          "sealed_bottle_count": 3973
+        }
+      }
+    }
+  ]
+}

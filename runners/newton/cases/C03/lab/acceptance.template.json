@@ -1,0 +1,70 @@
+{
+  "case_id": "MNT-03",
+  "status": "draft",
+  "reviewed_by": null,
+  "source_kind": "physical_measurement",
+  "purpose": null,
+  "protocol": null,
+  "observable_limits": [
+    {
+      "signal": "carriage_x_m",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "lowest_m",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "clearance_m",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "joint_pair_z_N",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "anchor_x_N",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    }
+  ],
+  "fit_conditions": [],
+  "holdout_conditions": [],
+  "condition_fields": [],
+  "fit_fields": [],
+  "candidates": [
+    {
+      "label": "A",
+      "runs": {}
+    }
+  ]
+}

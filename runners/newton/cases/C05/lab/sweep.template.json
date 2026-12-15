@@ -1,0 +1,47 @@
+{
+  "case_id": "MNT-05",
+  "protocol": "05p-rest",
+  "base_variant": "nominal",
+  "purpose": "spring 为相对原回簧力矩的倍数。无压头只做排伪，另需新速度和实物回线。",
+  "candidates": [
+    {
+      "label": "P1",
+      "parameters": {
+        "spring": 0.85
+      }
+    },
+    {
+      "label": "P2",
+      "parameters": {
+        "spring": 1.0
+      }
+    },
+    {
+      "label": "P3",
+      "parameters": {
+        "spring": 1.15
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "label": "pressed",
+      "split": "fit",
+      "inputs": {
+        "press": true
+      }
+    },
+    {
+      "label": "idle",
+      "split": "holdout",
+      "inputs": {
+        "press": false
+      }
+    }
+  ],
+  "signals": [
+    "tool_N",
+    "angle1_deg",
+    "angle2_deg"
+  ]
+}

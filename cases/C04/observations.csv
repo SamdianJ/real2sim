@@ -1,0 +1,7 @@
+﻿trial_id,specimen_id,condition,split,source_kind,signal,unit,time_s,value,sigma,valid,instrument_id,calibration_ref,sync_uncertainty_s
+,,,,,feed_m,m,,,,,,,
+,,,,,left_terminal_x_m,m,,,,,,,
+,,,,,load_1_N,N,,,,,,,
+,,,,,load_2_N,N,,,,,,,
+,,,,,load_3_N,N,,,,,,,
+,,,,,out_of_plane_m,m,,,,,,,

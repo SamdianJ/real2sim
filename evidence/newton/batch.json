@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-15",
+  "source": {
+    "repo": "https://github.com/SamdianJ/monolithic-solver-demos",
+    "publication": "3662c4b0a13ce13a2f8a90a555c8a4aa67d036ac",
+    "scope": "09c621d9a5ac47813a9ad2ca3f83d899c3292358"
+  },
+  "release": "56dd2bfd51de05685693de631222687bfb5676ea",
+  "development_snapshot": "8b0e6e96d85a84c0595ca71fba1f3f337f208bf9",
+  "latest_development_snapshot": "9aa5cb0ab115cb883dfa5c5c31fb7c53221b6b6d",
+  "main_checked_utc": "2026-12-15T14:00:00Z",
+  "counts": {
+    "cases": 9,
+    "entities": 43,
+    "stages": 48,
+    "signals": 60,
+    "expanded": 69,
+    "protocols": 49,
+    "parameters": 33,
+    "trials": 597,
+    "verified": 597,
+    "dev": 16,
+    "same": 14,
+    "recent": 20,
+    "recent_common": 16,
+    "recent_common_same": 15,
+    "recent_extra": 4,
+    "recent_extra_same": 4,
+    "dev_repeats": 15,
+    "diagnostics": 52,
+    "instrumentation_excluded": 3,
+    "hydrostatic_profiles": 28,
+    "old_hash": 61,
+    "passed": 264,
+    "not_passed": 333,
+    "no_overflow_log": 135,
+    "storage": 23065028233,
+    "real_samples": 0,
+    "rl_trained": 0
+  },
+  "packages": {
+    "newton": "1.9.0",
+    "warp-lang": "1.20.1",
+    "mujoco-core": "4.1.0",
+    "mujoco-warp": "4.1.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "study_sha256": "9dba8f00de545f27f94398aa06f24d759ab24331c9f997a4514aa8370b8559c3"
+}

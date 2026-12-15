@@ -1,0 +1,715 @@
+{
+  "version": "1.0.0",
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "schemas": {
+    "zh": "schema/case.zh.schema.json",
+    "en": "schema/case.en.schema.json"
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "source_id": "MNT-01",
+      "batch": "monolithic-nine",
+      "scenario": "bag-bottle",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 75
+      },
+      "engines": [
+        {
+          "id": "monolithic",
+          "engine": "Newton Monolithic",
+          "version": "026f3881",
+          "revision": "026f388102eba1cf5712d1b68f148724f94a9391",
+          "components": [
+            "Monolithic"
+          ],
+          "status": "source_task"
+        },
+        {
+          "id": "vbd",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+          "components": [
+            "SolverVBD"
+          ],
+          "status": "tested_subtask"
+        },
+        {
+          "id": "vbd-area",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+          "components": [
+            "SolverVBD",
+            "AreaSolver"
+          ],
+          "status": "diagnostic"
+        },
+        {
+          "id": "mujoco",
+          "engine": "MuJoCo",
+          "version": "4.0.1",
+          "revision": null,
+          "components": [
+            "Rigid contact",
+            "friction"
+          ],
+          "status": "tested_task"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "旅行包开合与放瓶",
+          "record": "cases/C01/case.zh.json",
+          "schema": "cases/C01/case.zh.schema.json",
+          "report": "cases/C01/REPORT.zh.md",
+          "signals": "cases/C01/signals.zh.csv",
+          "viewer": "index.html#C01",
+          "sha256": {
+            "cases/C01/case.zh.json": "2013aff1c931604b6d0c6fb6915a713db0a55da5ff7fe43b79085f7b9969defa",
+            "cases/C01/case.zh.schema.json": "abac54f55dffaef6f66baf13c8b0c67bde8acb9e848fc7b5cd8b3a24b8bed3df",
+            "cases/C01/REPORT.zh.md": "b9bece6623c4a398a5c5df0c56b023ac317651fbfbcae5b5e9bdc51b496be3fc",
+            "cases/C01/signals.zh.csv": "be97533fe44914f6067589cc7e2176475b4d78d3a7f7d84747707e85fec88152"
+          }
+        },
+        "en": {
+          "title": "Travel bag zipper and bottle placement",
+          "record": "cases/C01/case.en.json",
+          "schema": "cases/C01/case.en.schema.json",
+          "report": "cases/C01/REPORT.en.md",
+          "signals": "cases/C01/signals.en.csv",
+          "viewer": "en.html#C01",
+          "sha256": {
+            "cases/C01/case.en.json": "1838dfe5189aa39075dcccbccfdc971f5e701dd9178c34e75bbf6e4d49dc2e74",
+            "cases/C01/case.en.schema.json": "5957f9c40482f13db4b178db7d8eac26f0e00b49423acddf9c59dd5972118c46",
+            "cases/C01/REPORT.en.md": "7dfe3d067d439f9dcf03d3d02e543a78b1f24d0a45d16e83d0bed13f6dcd137c",
+            "cases/C01/signals.en.csv": "6782e20df3fffc5bb4d25f299d01f4574ae61cd0c0b788ffc8ce46b2e28f425d"
+          }
+        }
+      },
+      "observations": "cases/C01/observations.csv"
+    },
+    {
+      "id": "C02",
+      "source_id": "MNT-02",
+      "batch": "monolithic-nine",
+      "scenario": "cola-pour-bimanual",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 201
+      },
+      "engines": [
+        {
+          "id": "monolithic",
+          "engine": "Newton Monolithic",
+          "version": "026f3881",
+          "revision": "026f388102eba1cf5712d1b68f148724f94a9391",
+          "components": [
+            "Monolithic",
+            "Warp PBF"
+          ],
+          "status": "source_task"
+        },
+        {
+          "id": "vbd",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+          "components": [
+            "SolverVBD"
+          ],
+          "status": "tested_subtask"
+        },
+        {
+          "id": "screw",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+          "components": [
+            "SolverMuJoCo CPU",
+            "mujoco-core 4.1.0"
+          ],
+          "status": "tested_subtask"
+        },
+        {
+          "id": "mpm",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+          "components": [
+            "SolverImplicitMPM"
+          ],
+          "status": "tested_subtask"
+        },
+        {
+          "id": "coupled",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+          "components": [
+            "SolverCoupledProxy",
+            "SolverVBD",
+            "SolverImplicitMPM"
+          ],
+          "status": "diagnostic"
+        },
+        {
+          "id": "mujoco",
+          "engine": "MuJoCo",
+          "version": "4.0.1",
+          "revision": null,
+          "components": [
+            "MuJoCo CPU",
+            "Warp PBF"
+          ],
+          "status": "tested_task"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "双手开盖倒半瓶与复盖",
+          "record": "cases/C02/case.zh.json",
+          "schema": "cases/C02/case.zh.schema.json",
+          "report": "cases/C02/REPORT.zh.md",
+          "signals": "cases/C02/signals.zh.csv",
+          "viewer": "index.html#C02",
+          "sha256": {
+            "cases/C02/case.zh.json": "e35b62b0b91a390dadfcfa587834adefbcd6b2640ca6c152e3fee57121ab5199",
+            "cases/C02/case.zh.schema.json": "0dd9a343afde1c9e968671eaf6faa1647d708865db7dbfec3a07c6dfd9004414",
+            "cases/C02/REPORT.zh.md": "49058705f5f639e6c39795eccb968f5dd74b81c299825c0fb53896d023f3426e",
+            "cases/C02/signals.zh.csv": "cfd63bff056deffad62cd44e33349b3f868a0d7116ef8ba493d334b04690e5ca"
+          }
+        },
+        "en": {
+          "title": "Bimanual opening, half pour and recapping",
+          "record": "cases/C02/case.en.json",
+          "schema": "cases/C02/case.en.schema.json",
+          "report": "cases/C02/REPORT.en.md",
+          "signals": "cases/C02/signals.en.csv",
+          "viewer": "en.html#C02",
+          "sha256": {
+            "cases/C02/case.en.json": "293edd852e16c20c0f900b9c63817b00bba55961b52d7b48201e7af8b340a36f",
+            "cases/C02/case.en.schema.json": "3cbb10fe9908a52e0ae5de3b193f2c8e30b83a5c4949c2df5a6c6be2092bb59c",
+            "cases/C02/REPORT.en.md": "410ca0d52662f9589ad19d2ebb0f1cf2500fd593c3936453bf1f94992cc3cbb6",
+            "cases/C02/signals.en.csv": "a332202481674cd590f4d3bb57acc4b301842d97f10330447cb5508f260712f5"
+          }
+        }
+      },
+      "observations": "cases/C02/observations.csv"
+    },
+    {
+      "id": "C03",
+      "source_id": "MNT-03",
+      "batch": "monolithic-nine",
+      "scenario": "gantry-service-loop",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 54
+      },
+      "engines": [
+        {
+          "id": "monolithic",
+          "engine": "Newton Monolithic",
+          "version": "d50ead9b",
+          "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+          "components": [
+            "Monolithic"
+          ],
+          "status": "source_task"
+        },
+        {
+          "id": "vbd",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+          "components": [
+            "SolverVBD"
+          ],
+          "status": "tested_subtask"
+        },
+        {
+          "id": "mujoco",
+          "engine": "MuJoCo",
+          "version": "4.0.1",
+          "revision": null,
+          "components": [
+            "MuJoCo flex 1D"
+          ],
+          "status": "tested_task"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "滑台随行电缆",
+          "record": "cases/C03/case.zh.json",
+          "schema": "cases/C03/case.zh.schema.json",
+          "report": "cases/C03/REPORT.zh.md",
+          "signals": "cases/C03/signals.zh.csv",
+          "viewer": "index.html#C03",
+          "sha256": {
+            "cases/C03/case.zh.json": "a02a1c321e50e841dde3388ba4112085bcb2289ca8613c589b18208d3e7a911a",
+            "cases/C03/case.zh.schema.json": "0f62fe9ef8e145f36f84d6164af87ad991c675b82c7955dcf2a4a32074ab7745",
+            "cases/C03/REPORT.zh.md": "c77d515f12042a75d82c7dcd75dbf8fc402be7f98bb184dd6b8f7d282b876328",
+            "cases/C03/signals.zh.csv": "127def5f7b51f65d3bddeca429128511f8c233a49a6c1f1294b5b3fc397a0ce3"
+          }
+        },
+        "en": {
+          "title": "Gantry service loop",
+          "record": "cases/C03/case.en.json",
+          "schema": "cases/C03/case.en.schema.json",
+          "report": "cases/C03/REPORT.en.md",
+          "signals": "cases/C03/signals.en.csv",
+          "viewer": "en.html#C03",
+          "sha256": {
+            "cases/C03/case.en.json": "f778cb50136c61ec13615c6fb3b40c9f366b4f4a1274e31df1d550e2bb7beee9",
+            "cases/C03/case.en.schema.json": "0b842ff5002a1a61c4fa05b45bcffdf3b1a9155233398658ebadf7e68f4bf867",
+            "cases/C03/REPORT.en.md": "24311b5304efc7410af2f68a2444fb680610326d5ffc26e6e6d53c3cd70e1278",
+            "cases/C03/signals.en.csv": "549e9f154570ffb195db7c7456ccbb107bff386714065944717cee38de03f93b"
+          }
+        }
+      },
+      "observations": "cases/C03/observations.csv"
+    },
+    {
+      "id": "C04",
+      "source_id": "MNT-04",
+      "batch": "monolithic-nine",
+      "scenario": "dual-franka-wire-routing",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 37
+      },
+      "engines": [
+        {
+          "id": "monolithic",
+          "engine": "Newton Monolithic",
+          "version": "d50ead9b",
+          "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+          "components": [
+            "Monolithic"
+          ],
+          "status": "source_task"
+        },
+        {
+          "id": "vbd",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+          "components": [
+            "SolverVBD"
+          ],
+          "status": "tested_subtask"
+        },
+        {
+          "id": "mujoco",
+          "engine": "MuJoCo",
+          "version": "4.0.1",
+          "revision": null,
+          "components": [
+            "MuJoCo flex 1D"
+          ],
+          "status": "tested_task"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "双臂绕三柱布线",
+          "record": "cases/C04/case.zh.json",
+          "schema": "cases/C04/case.zh.schema.json",
+          "report": "cases/C04/REPORT.zh.md",
+          "signals": "cases/C04/signals.zh.csv",
+          "viewer": "index.html#C04",
+          "sha256": {
+            "cases/C04/case.zh.json": "fa2c1665eddf2cc82d3e065df96dee90eb0177b7e06236a53a3df85b4d1069f1",
+            "cases/C04/case.zh.schema.json": "0414ed29d3b1e4806cef6f847a3b5ea317d9720398985cbf840e8274983fcf2e",
+            "cases/C04/REPORT.zh.md": "796584385035083e70121b23e3715066194da22f942a219de4d5e77d2232b97b",
+            "cases/C04/signals.zh.csv": "e5c66c1177a173b8458fada9dd732167f6cd70ebb6196ea6865f092701f207d3"
+          }
+        },
+        "en": {
+          "title": "Dual-arm cable routing around three posts",
+          "record": "cases/C04/case.en.json",
+          "schema": "cases/C04/case.en.schema.json",
+          "report": "cases/C04/REPORT.en.md",
+          "signals": "cases/C04/signals.en.csv",
+          "viewer": "en.html#C04",
+          "sha256": {
+            "cases/C04/case.en.json": "57698d0ae50d10991b7113efd55dd54a89b6a14ef0e58c3dae9f862c37b9de4b",
+            "cases/C04/case.en.schema.json": "daeb834ccaf5b88904b7301a0e83d4bf721301b8ff74b5e113191486c6021ceb",
+            "cases/C04/REPORT.en.md": "230c971205c97441fb8f86541259a228964eba642bfa315c3a1061cbec330788",
+            "cases/C04/signals.en.csv": "7d3d9f17fc322c5509d3cd15c33e674287d3d2763fda4d64b6fbb8a274ba8b32"
+          }
+        }
+      },
+      "observations": "cases/C04/observations.csv"
+    },
+    {
+      "id": "C05",
+      "source_id": "MNT-05",
+      "batch": "monolithic-nine",
+      "scenario": "franka-cable-clip",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 63
+      },
+      "engines": [
+        {
+          "id": "monolithic",
+          "engine": "Newton Monolithic",
+          "version": "d50ead9b",
+          "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+          "components": [
+            "Monolithic"
+          ],
+          "status": "source_task"
+        },
+        {
+          "id": "vbd",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+          "components": [
+            "SolverVBD"
+          ],
+          "status": "tested_subtask"
+        },
+        {
+          "id": "mujoco",
+          "engine": "MuJoCo",
+          "version": "4.0.1",
+          "revision": null,
+          "components": [
+            "MuJoCo flex 1D",
+            "hinge"
+          ],
+          "status": "tested_task"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "长线缆压入双瓣卡扣",
+          "record": "cases/C05/case.zh.json",
+          "schema": "cases/C05/case.zh.schema.json",
+          "report": "cases/C05/REPORT.zh.md",
+          "signals": "cases/C05/signals.zh.csv",
+          "viewer": "index.html#C05",
+          "sha256": {
+            "cases/C05/case.zh.json": "518a3758f7c7b843230b3719836b098af4bc18a675fce8fe01e92caad83e4109",
+            "cases/C05/case.zh.schema.json": "78ff2fac57c9654046114c9fbf2dde8a475199a236c63f0bcb1597731d063cb6",
+            "cases/C05/REPORT.zh.md": "9b430f741cf9dafba2ae8a6ba8dfe0a5f82e1849999656ad13f40f092214153c",
+            "cases/C05/signals.zh.csv": "7061530b6fb752b25929bddb6d9233a4592f9a2f0d2527e343f575fd316fc77b"
+          }
+        },
+        "en": {
+          "title": "Pressing a long cable into a two-leaf clip",
+          "record": "cases/C05/case.en.json",
+          "schema": "cases/C05/case.en.schema.json",
+          "report": "cases/C05/REPORT.en.md",
+          "signals": "cases/C05/signals.en.csv",
+          "viewer": "en.html#C05",
+          "sha256": {
+            "cases/C05/case.en.json": "605558abee8fc00c97562cd4246abee4722ed44e57510f5a982e2e59ffde5c61",
+            "cases/C05/case.en.schema.json": "7f1cd9a2e27c2ab7af27a05694b5197ce6b24213e63f5ae58ef4a0c8bd60108b",
+            "cases/C05/REPORT.en.md": "36ba4e2697d91626442c3faacba39b477eeb83ad3a0b6b9c10b07e2c14593086",
+            "cases/C05/signals.en.csv": "b5ac24d8d7a1d11f69d971990592a4d1d133c7e793107f167058b068acf91f68"
+          }
+        }
+      },
+      "observations": "cases/C05/observations.csv"
+    },
+    {
+      "id": "C06",
+      "source_id": "MNT-06",
+      "batch": "monolithic-nine",
+      "scenario": "dual-franka-cloth-drape",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 40
+      },
+      "engines": [
+        {
+          "id": "monolithic",
+          "engine": "Newton Monolithic",
+          "version": "d50ead9b",
+          "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+          "components": [
+            "Monolithic"
+          ],
+          "status": "source_task"
+        },
+        {
+          "id": "vbd",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+          "components": [
+            "SolverVBD"
+          ],
+          "status": "tested_subtask"
+        },
+        {
+          "id": "mujoco",
+          "engine": "MuJoCo",
+          "version": "4.0.1",
+          "revision": null,
+          "components": [
+            "MuJoCo flex 2D"
+          ],
+          "status": "tested_task"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "碳纤维布曲面铺放",
+          "record": "cases/C06/case.zh.json",
+          "schema": "cases/C06/case.zh.schema.json",
+          "report": "cases/C06/REPORT.zh.md",
+          "signals": "cases/C06/signals.zh.csv",
+          "viewer": "index.html#C06",
+          "sha256": {
+            "cases/C06/case.zh.json": "fd252cd02fb486f9402977d8f232028522d38b4615137fd193e5c06ab0a08289",
+            "cases/C06/case.zh.schema.json": "1c4ee62edbfc7a03bb7b1e1b529341a4e559a86bd8f79fb91284508f0a6f733b",
+            "cases/C06/REPORT.zh.md": "550e54677cf0f1bbd801fc23cdd74711d702012ad968e9cc5b312429c07bf95e",
+            "cases/C06/signals.zh.csv": "55ac9ab93bbe20b3ceffd9aca5c4bf0c2f2ddb00bd77b4045f3b353e5182e54f"
+          }
+        },
+        "en": {
+          "title": "Draping carbon fabric over a curved tool",
+          "record": "cases/C06/case.en.json",
+          "schema": "cases/C06/case.en.schema.json",
+          "report": "cases/C06/REPORT.en.md",
+          "signals": "cases/C06/signals.en.csv",
+          "viewer": "en.html#C06",
+          "sha256": {
+            "cases/C06/case.en.json": "51009adfb63ebccc26ea2a52b075b267ede988a6da7a5e67670c351e094c5b6d",
+            "cases/C06/case.en.schema.json": "e8b15f9703d324c74e1797d16fe8e008755e0b873674f4b0be3000af3f2349ef",
+            "cases/C06/REPORT.en.md": "3732015e21cab7dd9c2fcf14945785f22eebb95792c23c85a352f549d1458f67",
+            "cases/C06/signals.en.csv": "66aabd9aa97a7c9b7fc7b78d317fe7df5055de57bfdf9ca10dd829c8f62ba53b"
+          }
+        }
+      },
+      "observations": "cases/C06/observations.csv"
+    },
+    {
+      "id": "C07",
+      "source_id": "MNT-07",
+      "batch": "monolithic-nine",
+      "scenario": "franka-oring-install",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 56
+      },
+      "engines": [
+        {
+          "id": "monolithic",
+          "engine": "Newton Monolithic",
+          "version": "d50ead9b",
+          "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+          "components": [
+            "Monolithic"
+          ],
+          "status": "source_task"
+        },
+        {
+          "id": "vbd",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+          "components": [
+            "SolverVBD"
+          ],
+          "status": "tested_subtask"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "O 形圈装入外槽",
+          "record": "cases/C07/case.zh.json",
+          "schema": "cases/C07/case.zh.schema.json",
+          "report": "cases/C07/REPORT.zh.md",
+          "signals": "cases/C07/signals.zh.csv",
+          "viewer": "index.html#C07",
+          "sha256": {
+            "cases/C07/case.zh.json": "6da5e43ff181f6d7e543a9c11fc5c3b811647d055d245ae42a95b4ee8b371ff6",
+            "cases/C07/case.zh.schema.json": "59a724a82538a4c80b51888892c3e17ae1f9e79712205bd7e0b5ec41e89d6054",
+            "cases/C07/REPORT.zh.md": "606000571248c985f7b72ba17466236ca0f7d80c15b43720730d3ce866cde6e9",
+            "cases/C07/signals.zh.csv": "a6c5c9522a7751ccf48187ace9dcba47cf5bbac60dbe4d58c4020b1668a60280"
+          }
+        },
+        "en": {
+          "title": "Installing an O-ring in an external groove",
+          "record": "cases/C07/case.en.json",
+          "schema": "cases/C07/case.en.schema.json",
+          "report": "cases/C07/REPORT.en.md",
+          "signals": "cases/C07/signals.en.csv",
+          "viewer": "en.html#C07",
+          "sha256": {
+            "cases/C07/case.en.json": "d0c05e229a171239050c1b9bf24f307899e27830f082463cbbd7f3d330ffb1b4",
+            "cases/C07/case.en.schema.json": "a9f9d316f6f241f133e6e8ecca9056a6b63cfd929ad68709f76f831624a610a0",
+            "cases/C07/REPORT.en.md": "58d341ec8ae40caf040a7fdd7cbda2e62178fabefd540b30e328250f6cff1109",
+            "cases/C07/signals.en.csv": "010a13ed7a84fc56c60430713aaa9c3654ce3023e4da34300e1fcb0feea6a6d8"
+          }
+        }
+      },
+      "observations": "cases/C07/observations.csv"
+    },
+    {
+      "id": "C08",
+      "source_id": "MNT-08",
+      "batch": "monolithic-nine",
+      "scenario": "dual-franka-coolant-hose",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 40
+      },
+      "engines": [
+        {
+          "id": "monolithic",
+          "engine": "Newton Monolithic",
+          "version": "d50ead9b",
+          "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+          "components": [
+            "Monolithic"
+          ],
+          "status": "source_task"
+        },
+        {
+          "id": "vbd",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+          "components": [
+            "SolverVBD"
+          ],
+          "status": "tested_subtask"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "冷却软管套双倒刺",
+          "record": "cases/C08/case.zh.json",
+          "schema": "cases/C08/case.zh.schema.json",
+          "report": "cases/C08/REPORT.zh.md",
+          "signals": "cases/C08/signals.zh.csv",
+          "viewer": "index.html#C08",
+          "sha256": {
+            "cases/C08/case.zh.json": "c120008da8c786b5fe2951e5c473cf88f0a4d8995bb87b0fc522e42bf792d7ee",
+            "cases/C08/case.zh.schema.json": "7d4fb1204daf8dd2571f3da8218c455089b9d5bc15c937f192b4f916526a518f",
+            "cases/C08/REPORT.zh.md": "8cb1a1c0d5b22ae37ef922d3cabeb1b3797374b9adadffe3b89dfbfd2893cdbf",
+            "cases/C08/signals.zh.csv": "9243e66a1afdf7f2bd47a2667d29a199f0bdd30e22f0bf5c5daf3f6170aa4453"
+          }
+        },
+        "en": {
+          "title": "Fitting a coolant hose over two barbs",
+          "record": "cases/C08/case.en.json",
+          "schema": "cases/C08/case.en.schema.json",
+          "report": "cases/C08/REPORT.en.md",
+          "signals": "cases/C08/signals.en.csv",
+          "viewer": "en.html#C08",
+          "sha256": {
+            "cases/C08/case.en.json": "6764fdeba5d30499d46f521d5c6040a7cf0171f50fefe4f0fca5ba2dd0fbe280",
+            "cases/C08/case.en.schema.json": "0b63bf6739471dc0dba0a0c6838b54cacc3112e0805faf1f0e617c4fced3fa95",
+            "cases/C08/REPORT.en.md": "e4a19bac0b4ae78b32dfcb37cb187d4f1903dc5f7930bf5dbdc01ace6e2a359e",
+            "cases/C08/signals.en.csv": "0ba9832c302c23d813fb8cd31e7ba8ba4326127b72d55043211f5d71753c5c9c"
+          }
+        }
+      },
+      "observations": "cases/C08/observations.csv"
+    },
+    {
+      "id": "C09",
+      "source_id": "MNT-09",
+      "batch": "monolithic-nine",
+      "scenario": "dual-allegro-ffc-insertion",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 31
+      },
+      "engines": [
+        {
+          "id": "monolithic",
+          "engine": "Newton Monolithic",
+          "version": "d50ead9b",
+          "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+          "components": [
+            "Monolithic"
+          ],
+          "status": "source_task"
+        },
+        {
+          "id": "vbd",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+          "components": [
+            "SolverVBD"
+          ],
+          "status": "tested_subtask"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "柔性排线插装与合盖",
+          "record": "cases/C09/case.zh.json",
+          "schema": "cases/C09/case.zh.schema.json",
+          "report": "cases/C09/REPORT.zh.md",
+          "signals": "cases/C09/signals.zh.csv",
+          "viewer": "index.html#C09",
+          "sha256": {
+            "cases/C09/case.zh.json": "5580977cd1f68769a07e1214f072bf203605fe9b484eeda4209cad3edd7f20e3",
+            "cases/C09/case.zh.schema.json": "1020ee4a54b3b74d410e6c24c274eb5457ae45f52efd5fd4ac1e8143c3d2e6f4",
+            "cases/C09/REPORT.zh.md": "baa4d389b9ba5249ebd2e68b712e7cb72b8934e10702eda732678c8b3202efa1",
+            "cases/C09/signals.zh.csv": "29c7a778e07f7436452971c460e48f427ef563b74dac350d0c409ed2a2a0b8f5"
+          }
+        },
+        "en": {
+          "title": "Inserting a flexible flat cable and closing the latch",
+          "record": "cases/C09/case.en.json",
+          "schema": "cases/C09/case.en.schema.json",
+          "report": "cases/C09/REPORT.en.md",
+          "signals": "cases/C09/signals.en.csv",
+          "viewer": "en.html#C09",
+          "sha256": {
+            "cases/C09/case.en.json": "d7d52e19a8488495d0448254d1178a3556438ec39325c710c5461f5aca67b9ef",
+            "cases/C09/case.en.schema.json": "d478a5cd82c34f58751a52e0c06fb889b36cf0d215cadb9faec417a8d722c9ac",
+            "cases/C09/REPORT.en.md": "ea1c06c369a739dcc11eab9a19afbfb0aeff4fa483ffad56013bf409156dfab2",
+            "cases/C09/signals.en.csv": "0e46c97727771446947c3e0636c9f33e4624ea35054075d415f6596255a6162b"
+          }
+        }
+      },
+      "observations": "cases/C09/observations.csv"
+    }
+  ]
+}

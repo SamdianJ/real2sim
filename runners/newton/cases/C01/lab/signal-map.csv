@@ -1,0 +1,25 @@
+﻿probe,signal,unit,simulation_column,scope_zh
+01,slider_m,m,slider_s_m,机构弧长，各轨道单独定零。
+01,pull_N,N,raw/pull_N,从原始矢量投影至步前最近弧长点的增弧切向。01b 与 01c 排除被动端点力。曲线中的同名合力模不能替代该投影。
+01,sites,count,locked,逐齿几何判定。13 位与 51 位台架禁止混拟。
+01,opening_deg,deg,,本机构试验无活动包边。
+01,vial_bottom_z_m,m,,本机构试验没有瓶。
+01,floor_N,N,,本机构试验没有完整袋底。
+01a,slider_m,m,slider_s_m,机构弧长，各轨道单独定零。
+01a,pull_N,N,raw/pull_N,从原始矢量投影至步前最近弧长点的增弧切向。01b 与 01c 排除被动端点力。曲线中的同名合力模不能替代该投影。
+01a,sites,count,locked,逐齿几何判定。13 位与 51 位台架禁止混拟。
+01a,opening_deg,deg,,本机构试验无活动包边。
+01a,vial_bottom_z_m,m,,本机构试验没有瓶。
+01a,floor_N,N,,本机构试验没有完整袋底。
+01b,slider_m,m,slider_s_m,机构弧长，各轨道单独定零。
+01b,pull_N,N,raw/pull_N,从原始矢量投影至步前最近弧长点的增弧切向。01b 与 01c 排除被动端点力。曲线中的同名合力模不能替代该投影。
+01b,sites,count,locked,逐齿几何判定。13 位与 51 位台架禁止混拟。
+01b,opening_deg,deg,,本机构试验无活动包边。
+01b,vial_bottom_z_m,m,,本机构试验没有瓶。
+01b,floor_N,N,,本机构试验没有完整袋底。
+01c,slider_m,m,slider_s_m,机构弧长，各轨道单独定零。
+01c,pull_N,N,raw/pull_N,从原始矢量投影至步前最近弧长点的增弧切向。01b 与 01c 排除被动端点力。曲线中的同名合力模不能替代该投影。
+01c,sites,count,locked,逐齿几何判定。13 位与 51 位台架禁止混拟。
+01c,opening_deg,deg,,本机构试验无活动包边。
+01c,vial_bottom_z_m,m,,本机构试验没有瓶。
+01c,floor_N,N,,本机构试验没有完整袋底。

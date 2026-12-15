@@ -1,0 +1,1876 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:real2sim:case:C02:1.0.0:en",
+  "title": "C02 · Bimanual opening, half pour and recapping · Schema",
+  "description": "English edition of a structured real2sim case record.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9-]*[0-9]$",
+      "const": "C02"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "const": "MNT-02"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$",
+      "const": "1.0.0"
+    },
+    "language": {
+      "const": "en"
+    },
+    "batch": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "const": "monolithic-nine"
+    },
+    "scenario": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "const": "cola-pour-bimanual"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "task": {
+      "$ref": "#/$defs/task"
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "ent-01"
+            },
+            "class": {
+              "const": "articulated"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "ent-02"
+            },
+            "class": {
+              "const": "rigid"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "ent-03"
+            },
+            "class": {
+              "const": "shell_2d"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "ent-04"
+            },
+            "class": {
+              "const": "articulated"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "ent-05"
+            },
+            "class": {
+              "const": "fluid"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "ent-06"
+            },
+            "class": {
+              "const": "rigid"
+            }
+          }
+        }
+      ]
+    },
+    "physics": {
+      "$ref": "#/$defs/physics"
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "stage-01"
+            },
+            "window_s": {
+              "const": [
+                0,
+                1.4
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "stage-02"
+            },
+            "window_s": {
+              "const": [
+                1.4,
+                3.68
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "stage-03"
+            },
+            "window_s": {
+              "const": [
+                3.68,
+                8.56
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "stage-04"
+            },
+            "window_s": {
+              "const": [
+                8.56,
+                10.76
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "stage-05"
+            },
+            "window_s": {
+              "const": [
+                10.76,
+                18.36
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "stage-06"
+            },
+            "window_s": {
+              "const": [
+                18.36,
+                25.4
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "stage-07"
+            },
+            "window_s": {
+              "const": [
+                25.4,
+                28.0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "calibration": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "cal-01"
+            },
+            "unit": {
+              "const": "m, N/m, N·m"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "cal-02"
+            },
+            "unit": {
+              "const": "m/rev, N·m, 1"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "cal-03"
+            },
+            "unit": {
+              "const": "kg, kg/m³, Pa·s"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "cal-04"
+            },
+            "unit": {
+              "const": "s, N·s"
+            }
+          }
+        }
+      ]
+    },
+    "acceptance": {
+      "$ref": "#/$defs/acceptance"
+    },
+    "channels": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "dent_m"
+            },
+            "unit": {
+              "const": "m"
+            },
+            "proposed_min_hz": {
+              "const": 400
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "pad_N"
+            },
+            "unit": {
+              "const": "N"
+            },
+            "proposed_min_hz": {
+              "const": 1000
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "pad_radial_N"
+            },
+            "unit": {
+              "const": "N"
+            },
+            "proposed_min_hz": {
+              "const": 1000
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "wall_max_m"
+            },
+            "unit": {
+              "const": "m"
+            },
+            "proposed_min_hz": {
+              "const": 400
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "liquid_support_N"
+            },
+            "unit": {
+              "const": "N"
+            },
+            "proposed_min_hz": {
+              "const": 1000
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "cap_deg"
+            },
+            "unit": {
+              "const": "deg"
+            },
+            "proposed_min_hz": {
+              "const": 240
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "cap_lift_m"
+            },
+            "unit": {
+              "const": "m"
+            },
+            "proposed_min_hz": {
+              "const": 240
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "thread_Nm"
+            },
+            "unit": {
+              "const": "N·m"
+            },
+            "proposed_min_hz": {
+              "const": 2000
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "tilt_deg"
+            },
+            "unit": {
+              "const": "deg"
+            },
+            "proposed_min_hz": {
+              "const": 240
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "cup_fraction"
+            },
+            "unit": {
+              "const": "1"
+            },
+            "proposed_min_hz": {
+              "const": 100
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "retained_fraction"
+            },
+            "unit": {
+              "const": "1"
+            },
+            "proposed_min_hz": {
+              "const": 100
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "spill_fraction"
+            },
+            "unit": {
+              "const": "1"
+            },
+            "proposed_min_hz": {
+              "const": 100
+            }
+          }
+        }
+      ]
+    },
+    "protocols": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "02"
+            },
+            "solver": {
+              "const": "SolverVBD"
+            },
+            "href": {
+              "const": "evidence/protocols/02.json"
+            },
+            "sha256": {
+              "const": "4c0696a9b4ea713b2f027ebe02dc2ec6db09762c500404c7e2ee49fb0bedbe72"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "02c"
+            },
+            "solver": {
+              "const": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM"
+            },
+            "href": {
+              "const": "evidence/protocols/02c.json"
+            },
+            "sha256": {
+              "const": "ef752aeb0dfca1884a6d362a252318739bb874bac0886b38adf6ecd31d867e77"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "02d"
+            },
+            "solver": {
+              "const": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM"
+            },
+            "href": {
+              "const": "evidence/protocols/02d.json"
+            },
+            "sha256": {
+              "const": "c7b69fb1e5f9af384d71870300b45898fb909db63d5befc6c11232896df95751"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "02e"
+            },
+            "solver": {
+              "const": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM"
+            },
+            "href": {
+              "const": "evidence/protocols/02e.json"
+            },
+            "sha256": {
+              "const": "aed4d473f63c144fc5adb4bcceec9999e5ddf563c3d6a09b154e88ee5e9580ad"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "02r"
+            },
+            "solver": {
+              "const": "SolverImplicitMPM"
+            },
+            "href": {
+              "const": "evidence/protocols/02r.json"
+            },
+            "sha256": {
+              "const": "41797e419006626dfe683cc4a6a55aee7eea2d807d1f733dabf97c5e6a28fa3f"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "02s"
+            },
+            "solver": {
+              "const": "SolverMuJoCo CPU"
+            },
+            "href": {
+              "const": "evidence/protocols/02s.json"
+            },
+            "sha256": {
+              "const": "3b7ab05a87860eb2ec9b192598fdb029c6bd2aa019bb0450b7c16cf1a963189b"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "02w"
+            },
+            "solver": {
+              "const": "SolverImplicitMPM"
+            },
+            "href": {
+              "const": "evidence/protocols/02w.json"
+            },
+            "sha256": {
+              "const": "0dbc965e3598c892d9ced83850073a0e8e31f3398889017fac86c40db2f929ea"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "02d-mass"
+            },
+            "solver": {
+              "const": "SolverCoupledProxy + SolverVBD + SolverImplicitMPM"
+            },
+            "href": {
+              "const": "evidence/protocols/02d-mass.json"
+            },
+            "sha256": {
+              "const": "a37c632deb55f63284a38af599805afcf8d7e91c828120dfa1d77a31d377e234"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "02s-grid"
+            },
+            "solver": {
+              "const": "SolverMuJoCo CPU"
+            },
+            "href": {
+              "const": "evidence/protocols/02s-grid.json"
+            },
+            "sha256": {
+              "const": "12fb84b88b4b1c96ca14d2b90f6b07e2fd37593dbeac713636a49bddef8f6d07"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "02s-stop"
+            },
+            "solver": {
+              "const": "SolverMuJoCo CPU"
+            },
+            "href": {
+              "const": "evidence/protocols/02s-stop.json"
+            },
+            "sha256": {
+              "const": "cfdd8fd9d2fe013718d26d3eac2e301fd396a9c59cc9ecb47cee70993f31ef31"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "02w-pack"
+            },
+            "solver": {
+              "const": "SolverImplicitMPM"
+            },
+            "href": {
+              "const": "evidence/protocols/02w-pack.json"
+            },
+            "sha256": {
+              "const": "393f975520b9c26ba7214982005e586c55fdb1f0fc278ea0296d079c4eee28e0"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "02w-pour"
+            },
+            "solver": {
+              "const": "SolverImplicitMPM"
+            },
+            "href": {
+              "const": "evidence/protocols/02w-pour.json"
+            },
+            "sha256": {
+              "const": "02e10c8cfdec796ff5bc655e077f8ba08eac00435e4d3ba6e05a535e171f8669"
+            }
+          }
+        }
+      ]
+    },
+    "solver_plan": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/solver_change"
+      }
+    },
+    "engines": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "monolithic"
+            },
+            "engine": {
+              "const": "Newton Monolithic"
+            },
+            "version": {
+              "const": "026f3881"
+            },
+            "revision": {
+              "const": "026f388102eba1cf5712d1b68f148724f94a9391"
+            },
+            "status": {
+              "const": "source_task"
+            },
+            "components": {
+              "const": [
+                "Monolithic",
+                "Warp PBF"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "mono-task",
+                "mono-inputs",
+                "mono-film"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "vbd"
+            },
+            "engine": {
+              "const": "Newton"
+            },
+            "version": {
+              "const": "1.9.0"
+            },
+            "revision": {
+              "const": "56dd2bfd51de05685693de631222687bfb5676ea"
+            },
+            "status": {
+              "const": "tested_subtask"
+            },
+            "components": {
+              "const": [
+                "SolverVBD"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "newton-runs",
+                "newton-source"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "screw"
+            },
+            "engine": {
+              "const": "Newton"
+            },
+            "version": {
+              "const": "1.9.0"
+            },
+            "revision": {
+              "const": "56dd2bfd51de05685693de631222687bfb5676ea"
+            },
+            "status": {
+              "const": "tested_subtask"
+            },
+            "components": {
+              "const": [
+                "SolverMuJoCo CPU",
+                "mujoco-core 4.1.0"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "newton-runs",
+                "newton-source"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "mpm"
+            },
+            "engine": {
+              "const": "Newton"
+            },
+            "version": {
+              "const": "1.9.0"
+            },
+            "revision": {
+              "const": "56dd2bfd51de05685693de631222687bfb5676ea"
+            },
+            "status": {
+              "const": "tested_subtask"
+            },
+            "components": {
+              "const": [
+                "SolverImplicitMPM"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "newton-runs",
+                "newton-source"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "coupled"
+            },
+            "engine": {
+              "const": "Newton"
+            },
+            "version": {
+              "const": "1.9.0"
+            },
+            "revision": {
+              "const": "56dd2bfd51de05685693de631222687bfb5676ea"
+            },
+            "status": {
+              "const": "diagnostic"
+            },
+            "components": {
+              "const": [
+                "SolverCoupledProxy",
+                "SolverVBD",
+                "SolverImplicitMPM"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "newton-runs",
+                "newton-source",
+                "coupling",
+                "hydrostatic"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "mujoco"
+            },
+            "engine": {
+              "const": "MuJoCo"
+            },
+            "version": {
+              "const": "4.0.1"
+            },
+            "revision": {
+              "const": null
+            },
+            "status": {
+              "const": "tested_task"
+            },
+            "components": {
+              "const": [
+                "MuJoCo CPU",
+                "Warp PBF"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "mj-runs"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "mono-inputs"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "evidence/monolithic/C02.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "mono-task"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/cola-pour-bimanual"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "newton-runs"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/newton/C02.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "newton-source"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "projection"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/projection/C02.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "method-1"
+            },
+            "kind": {
+              "const": "method_reference"
+            },
+            "href": {
+              "const": "https://store.astm.org/d2063_d2063m-24.html"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "method-2"
+            },
+            "kind": {
+              "const": "method_reference"
+            },
+            "href": {
+              "const": "https://doi.org/10.6028/NIST.IR.7383-2019"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "coupling"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/newton/coupling-diagnostics.csv"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "hydrostatic"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/newton/hydrostatic.csv"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "mj-runs"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/mujoco/C02.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "mono-film"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/demos/pour/cola-pour-glass.mp4"
+            }
+          }
+        }
+      ]
+    },
+    "video": {
+      "$ref": "#/$defs/video",
+      "properties": {
+        "kind": {
+          "const": "archived_simulation"
+        },
+        "source": {
+          "const": "evidence/video/C02.mp4"
+        },
+        "sha256": {
+          "const": "1cc8ccc92725ca464c6bb14b1b36a448f6ea7cf50616a2f85c9ea74d84b898e8"
+        },
+        "duration_s": {
+          "const": 28.04
+        },
+        "fps": {
+          "const": 25.0
+        },
+        "release_item": {
+          "const": 2
+        },
+        "clock": {
+          "const": "evidence/video/C02-clock.csv"
+        },
+        "thumbnail": {
+          "const": "evidence/video/C02.jpg"
+        }
+      }
+    },
+    "status": {
+      "$ref": "#/$defs/status",
+      "const": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 201
+      }
+    },
+    "decision": {
+      "$ref": "#/$defs/decision",
+      "properties": {
+        "priority": {
+          "const": "split_and_integrate"
+        }
+      }
+    }
+  },
+  "required": [
+    "id",
+    "source_id",
+    "version",
+    "language",
+    "batch",
+    "scenario",
+    "title",
+    "task",
+    "entities",
+    "physics",
+    "stages",
+    "calibration",
+    "acceptance",
+    "channels",
+    "protocols",
+    "solver_plan",
+    "engines",
+    "evidence",
+    "video",
+    "status",
+    "decision"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "channel": {
+      "description": "Signal key, units, sensor, proposed sampling rate and signed definition.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "instrument": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "proposed_min_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "unit",
+        "instrument",
+        "definition",
+        "proposed_min_hz"
+      ],
+      "additionalProperties": false
+    },
+    "protocol": {
+      "description": "Protocol, solver and original configuration hash.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "solver": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "href": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "solver",
+        "href",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "task": {
+      "description": "Task goal, initial state, actuation, and constraints.",
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "initial": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "boundary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "description",
+        "initial",
+        "boundary"
+      ],
+      "additionalProperties": false
+    },
+    "entity": {
+      "description": "Entity and state, model class, and modeling and physical information.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "class": {
+          "enum": [
+            "rigid",
+            "articulated",
+            "deformable_1d",
+            "shell_2d",
+            "tet_3d",
+            "fluid"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "standardization": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geometry_evidence": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "material_hypothesis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "unresolved": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "class",
+        "name",
+        "state",
+        "standardization",
+        "geometry_evidence",
+        "material_hypothesis",
+        "unresolved"
+      ],
+      "additionalProperties": false
+    },
+    "physics": {
+      "description": "Actions, forces, response, modeling method, and omissions.",
+      "type": "object",
+      "properties": {
+        "behavior": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "proposed_model": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "omissions": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "behavior",
+        "proposed_model",
+        "omissions"
+      ],
+      "additionalProperties": false
+    },
+    "stage": {
+      "description": "Stage, source clock window, action, interaction force, and readout.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "window_s": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "phase": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "interaction_force": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "expected_response": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "readout": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "window_s",
+        "phase",
+        "command",
+        "interaction_force",
+        "expected_response",
+        "readout"
+      ],
+      "additionalProperties": false
+    },
+    "calibration": {
+      "description": "Parameter, unit, prior, response, video constraints, additional excitation, and rejection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "parameter": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "prior_source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "video_constraint": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "additional_test": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reject_if": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "parameter",
+        "unit",
+        "prior_source",
+        "response",
+        "video_constraint",
+        "additional_test",
+        "reject_if"
+      ],
+      "additionalProperties": false
+    },
+    "physical_assessment": {
+      "description": "Verification, validation, uncertainty quantification, and separate dynamics checks.",
+      "type": "object",
+      "properties": {
+        "verification": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "validation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "uncertainty_quantification": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "dynamics": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "verification",
+        "validation",
+        "uncertainty_quantification",
+        "dynamics"
+      ],
+      "additionalProperties": false
+    },
+    "anti_cheat": {
+      "description": "Potential shortcut and its independent check.",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "path",
+        "check"
+      ],
+      "additionalProperties": false
+    },
+    "mechanisms": {
+      "description": "Success, failure, and counterfactual controls.",
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "failure": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "counterfactual": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "success",
+        "failure",
+        "counterfactual"
+      ],
+      "additionalProperties": false
+    },
+    "rl": {
+      "description": "Reinforcement learning design and evidence status.",
+      "type": "object",
+      "properties": {
+        "observation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reward_constraints": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evaluation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "observation",
+        "action",
+        "reward_constraints",
+        "evaluation",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "acceptance": {
+      "description": "Task, physics, anti-cheating, calibration basis, mechanisms, and RL.",
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "physics": {
+          "$ref": "#/$defs/physical_assessment"
+        },
+        "anti_cheat": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/anti_cheat"
+          }
+        },
+        "calibration": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "mechanisms": {
+          "$ref": "#/$defs/mechanisms"
+        },
+        "rl": {
+          "$ref": "#/$defs/rl"
+        }
+      },
+      "required": [
+        "task",
+        "physics",
+        "anti_cheat",
+        "calibration",
+        "mechanisms",
+        "rl"
+      ],
+      "additionalProperties": false
+    },
+    "solver_change": {
+      "description": "Configuration, adapter, or kernel change and its regression check.",
+      "type": "object",
+      "properties": {
+        "layer": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "change": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "regression": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "layer",
+        "target",
+        "change",
+        "regression"
+      ],
+      "additionalProperties": false
+    },
+    "engine": {
+      "description": "Engine version, components, evidence level, coverage, and local changes.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "engine": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "status": {
+          "enum": [
+            "source_task",
+            "tested_task",
+            "tested_subtask",
+            "diagnostic",
+            "planned"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "result": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "local_changes": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "engine",
+        "version",
+        "revision",
+        "status",
+        "components",
+        "evidence_ids",
+        "scope",
+        "result",
+        "local_changes"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "description": "Evidence link and classification.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "kind": {
+          "enum": [
+            "simulation_source",
+            "simulation_result",
+            "method_reference",
+            "code",
+            "physical_measurement",
+            "expert_review",
+            "rl_result"
+          ]
+        },
+        "href": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "href",
+        "label",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "video": {
+      "description": "Source video, clock, and keyframes.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "archived_simulation",
+            "physical_recording"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "release_item": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "clock": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "thumbnail": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "clock_scope": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "projection_scope": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "kind",
+        "source",
+        "sha256",
+        "duration_s",
+        "fps",
+        "release_item",
+        "clock",
+        "thumbnail",
+        "clock_scope",
+        "projection_scope"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "description": "Physical validation, policy evaluation, and simulation counts.",
+      "type": "object",
+      "properties": {
+        "physical_validation": {
+          "enum": [
+            "inconclusive",
+            "confirmed",
+            "rejected"
+          ]
+        },
+        "rl": {
+          "enum": [
+            "not_tested",
+            "tested"
+          ]
+        },
+        "real_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "simulation_trials": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "physical_validation",
+        "rl",
+        "real_samples",
+        "simulation_trials"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "description": "Migration recommendation, simulation witness, and first additional measurement.",
+      "type": "object",
+      "properties": {
+        "priority": {
+          "enum": [
+            "early_migration",
+            "targeted_validation",
+            "split_and_integrate"
+          ]
+        },
+        "native": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "blocker": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "witness": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "first_test": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "priority",
+        "native",
+        "blocker",
+        "witness",
+        "first_test"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

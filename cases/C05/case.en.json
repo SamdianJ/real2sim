@@ -1,0 +1,451 @@
+{
+  "id": "C05",
+  "source_id": "MNT-05",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "monolithic-nine",
+  "scenario": "franka-cable-clip",
+  "title": "Pressing a long cable into a two-leaf clip",
+  "task": {
+    "description": "Press the arched middle of a full board cable through a two-leaf clip with a forked tool. The jacket must open the leaves by contact. After it passes fully, both leaves return. With the tool removed, the cable stays seated while the plugs and remote route remain constrained.",
+    "initial": "Join 5 curves into one material line with two plugs and four fixed guides. The static CAD route is 790.08 mm long. Raising the working span gives 796.06 mm. The leaves start almost closed. Reconstruction gives 0.19 mm nearest tool clearance but 5 penetrating pairs at a remote guide. An equal-length control keeps the rest curvature and moves only 15 remote material points at t=0.",
+    "boundary": "Fix two material points at each end. Both leaves of CableHolder001_01 turn independently under passive centering drives and soft stops. Gravity loads the cable and is compensated on the leaves. A control disables contact on the visible tool while retaining fixture collisions."
+  },
+  "entities": [
+    {
+      "id": "ent-01",
+      "class": "articulated",
+      "name": "FR3 and wrist adapter",
+      "state": "Joint angles, rates, tool pose and aperture plus measured drive and external loads.",
+      "standardization": "Production arm with station-specific tooling.",
+      "geometry_evidence": "FR3 assets or kinematics exist. Station extrinsics and tolerances are missing.",
+      "material_hypothesis": "Rigid links. Verify pads and coatings.",
+      "unresolved": "Wrist compliance, payload, bandwidth and pad friction."
+    },
+    {
+      "id": "ent-02",
+      "class": "rigid",
+      "name": "Forked pressing tool",
+      "state": "Height, speed, force on each tine and lateral offset.",
+      "standardization": "Custom tool.",
+      "geometry_evidence": "Two contact boxes and tool center reference with 24 mm center spacing. Machining and centering tolerances are missing.",
+      "material_hypothesis": "Hard tool with unknown coating and edge radii.",
+      "unresolved": "Load imbalance, pad compression and fixture tilt."
+    },
+    {
+      "id": "ent-03",
+      "class": "deformable_1d",
+      "name": "Jacketed cable and fixed ends",
+      "state": "Track the 70 nodes, 69 segments and 7.07 mm diameter, route, bending, stretch and joint jumps.",
+      "standardization": "Assembly route known. Jacket part number unspecified.",
+      "geometry_evidence": "USD supplies the assembled curve and wire_path.py the working span. No conductor section.",
+      "material_hypothesis": "Demo priors are 0.05 kg/m, EA=100 N and EI=GJ=0.0013 N·m².",
+      "unresolved": "Jacket flattening, pretension, terminal twist and local buckling."
+    },
+    {
+      "id": "ent-04",
+      "class": "articulated",
+      "name": "Two returning leaves",
+      "state": "Hinge angles, rates, moments and opening. About 5 g per leaf with ±90° stops.",
+      "standardization": "Genesis task-board asset. Installed part unknown.",
+      "geometry_evidence": "USD defines geometry, axes and acceleration drives. Missing torque curves and measured inertia.",
+      "material_hypothesis": "Rigid leaves with torsion springs. Test flexure for integral molded parts.",
+      "unresolved": "Preload, play, bearing friction, impact stops and fatigue."
+    },
+    {
+      "id": "ent-05",
+      "class": "rigid",
+      "name": "Base, fixed guides and plugs",
+      "state": "Floor gap, fixed exit poses and guide reactions.",
+      "standardization": "Named digital components with no metrological qualification.",
+      "geometry_evidence": "USD provides 109 extracted convex pieces in addition to board and press.",
+      "material_hypothesis": "Rigid fixtures with unknown finish.",
+      "unresolved": "Guide deflection, loose plugs and board warp."
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-01",
+      "window_s": [
+        0,
+        0.15
+      ],
+      "phase": "Contact and initial opening",
+      "command": "Descend from a pre-contact pose and slow down.",
+      "interaction_force": "Downward normals from both tines produce opposing opening moments through the jacket.",
+      "expected_response": "Tool loading should precede significant opening. Compare the gravity-only case.",
+      "readout": "Detect first total force >1 mN and log both angles and material motion. The 1 mN threshold belongs to this rig."
+    },
+    {
+      "id": "stage-02",
+      "window_s": [
+        0.15,
+        0.46
+      ],
+      "phase": "Cross the throat",
+      "command": "Continue to the lowest position.",
+      "interaction_force": "Tool reaction, both lip normals, return moments, stop impacts and cable forces.",
+      "expected_response": "Distinguish center crossing from full passage of the upper jacket surface.",
+      "readout": "Measure lip gap, crossing fraction, top of jacket and minimum floor gap. Retain any early event time."
+    },
+    {
+      "id": "stage-03",
+      "window_s": [
+        0.46,
+        1.5
+      ],
+      "phase": "Dwell and reclose",
+      "command": "Hold the tool height.",
+      "interaction_force": "Springs and hinge damping close the mouth. The base may support the cable.",
+      "expected_response": "Both leaves approach zero with a retention margin.",
+      "readout": "Record angle versus time, force versus travel and clearance to the closed mouth."
+    },
+    {
+      "id": "stage-04",
+      "window_s": [
+        1.5,
+        2.22
+      ],
+      "phase": "Withdraw",
+      "command": "Raise the press about 103 mm.",
+      "interaction_force": "The tool unloads as guides, terminals and clip take restoring forces.",
+      "expected_response": "Prevent adhesion and tool-following. Keep the two remote support points free.",
+      "readout": "Identify the last tool reaction and check geometric separation independently."
+    },
+    {
+      "id": "stage-05",
+      "window_s": [
+        2.22,
+        2.85
+      ],
+      "phase": "Passive retention",
+      "command": "Keep the tool clear.",
+      "interaction_force": "Only gravity, internal forces, terminal constraints and passive clip remain.",
+      "expected_response": "Both leaves close and the jacket stays under the lips for the last 0.25 s.",
+      "readout": "Measure retention, clearance and rebound every step. Additional extraction tests require a defined load. The source covers withdrawal only."
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-01",
+      "unit": "N·m/rad, N·m·s/rad, N·m",
+      "parameter": "Leaf kθ, cθ, preload and stops",
+      "prior_source": "Multiply source gains 50 s⁻² and 14.14 s⁻¹ by axis inertia for a prior.",
+      "response": "Peak opening, free return time and rebound from stops.",
+      "video_constraint": "Video gives angles and return near zero. It cannot separate inertia and torsional stiffness.",
+      "additional_test": "Remove cable. Push a leaf slowly through a known lever and release freely from two angles. Measure inertia independently.",
+      "reject_if": "Gains interpreted directly as N·m/rad, or undamped free return masked by excessive contact dissipation under load."
+    },
+    {
+      "id": "cal-02",
+      "unit": "m, N·m², N",
+      "parameter": "Free cable length, EI and pretension",
+      "prior_source": "Clamp references and bare cable bending.",
+      "response": "Sag without the press, opening threshold and insertion force curve.",
+      "video_constraint": "Arch height and remote movement are visible. Pretension is underdetermined.",
+      "additional_test": "Allow settling, then load in steps at varied arch heights and end spacing. Measure force and shape.",
+      "reject_if": "Complete seating without the press, or an arch sustained only by locking interior nodes."
+    },
+    {
+      "id": "cal-03",
+      "unit": "m, 1",
+      "parameter": "Effective diameter, lip clearance and friction",
+      "prior_source": "Gauges, imaging and extraction coupons.",
+      "response": "Crossing time, peak angles, rebound and pull-out load.",
+      "video_constraint": "Close views estimate width. Use two views or synchronized triggering through occlusion.",
+      "additional_test": "Vary diameter and offset. Insert slowly and reverse. Test jacket compression separately.",
+      "reject_if": "Passage by penetration, escape through a closed clip or a definite positive gap below measurement resolution."
+    }
+  ],
+  "physics": {
+    "behavior": "Tool force passes through the cable. Each lip opens as its contact moment exceeds the return torque. The jacket slides through the throat and the leaves close. Released bending energy competes with retention during withdrawal.",
+    "proposed_model": "Solve the entire cable, revolute joints and convex contacts in one VBD system. Prescribe only tool height. Contact generates insertion load. Convert acceleration gains using axis inertia and verify the resulting stiffness and damping in an unloaded test.",
+    "omissions": "Plug extraction, current loops, jacket failure and fatigue are excluded. Baseline cable–clip contact is frictionless and fixture pairs are filtered. Check tool clearance to base and leaves separately. Use a local shell or solid if jacket flattening dominates."
+  },
+  "acceptance": {
+    "task": "Require loading, opening, center crossing, full jacket passage, separation and continuous retention. Effective width must reach at least 95% of diameter, final angles within ±2°, tool withdrawal >80 mm and retention >0.5 s after separation. Report positive base clearance and soft-stop checks separately.",
+    "physics": {
+      "verification": "Test the distance kernel against boxes, oblique edges and convex penetration. Track segment distances, clamp errors, both returns, tool clearance and stop peaks every substep. Halve the step and vary stop stiffness. Preserve strict scores but flag nanometer-scale signs as unresolved.",
+      "validation": "Hold out arch height or diameter. Compare order, crossing time, peak angles, peak tool load, work, return and pull-out. Video alone supports timing and angle. Base support and tool reaction require measurements.",
+      "uncertainty_quantification": "Jointly sample diameter, pre-bend, lip gap, both preloads and tool offset. Separate failure to open, one-sided jam, failure to reclose, insufficient floor gap and rebound. Quote an uncertainty interval around zero clearance.",
+      "dynamics": "Reconcile press work with cable and spring energy, gravity, friction and stop losses. Unloaded angular frequency depends on kθ/I. Remove tool inertia from measured force. Report impulse and sampling bandwidth for spikes."
+    },
+    "anti_cheat": [
+      {
+        "path": "Prescribe leaf angles or add hidden anchors.",
+        "check": "Drive the press only. Removing return torque should spoil reliable closure. Verify motion at both original auxiliary nodes."
+      },
+      {
+        "path": "Count a brief center crossing as success.",
+        "check": "Check lip width and crossing location, then full upper jacket passage and the entire passive hold."
+      },
+      {
+        "path": "Pass the tool through leaves or force insertion by deep penetration.",
+        "check": "Audit CAD distances for tool, base and leaves. List filtered pairs. Exclude spontaneous opening or seating from active insertion credit."
+      }
+    ],
+    "calibration": "Clip designers can confirm material, preload, working angle and fatigue. Prefer unloaded torque–angle and return measurements for cθ. Until available, compare events in close-ups and the archived trajectory.",
+    "mechanisms": {
+      "success": "The press loads the jacket, the jacket opens both leaves and passive reclosure blocks rebound after withdrawal.",
+      "failure": "High preload blocks seating. Low preload permits gravity opening. Offset causes one-sided jamming and slow return permits escape.",
+      "counterfactual": "Remove the tool or disable its contacts. Full seating should fail. Remove the spring and check closure loss. Record transient gravity opening and its effect on causal interpretation."
+    },
+    "rl": {
+      "observation": "Local cable shape, tool pose, wrist force and visible opening.",
+      "action": "Command press position, lateral corrections, speed and force-limited retreat.",
+      "reward_constraints": "Reward full passage and retention after withdrawal. Reject penetration, locked remote points and high impacts. Require withdrawal for completion.",
+      "evaluation": "Compare fixed stroke and force-limited baselines. Blind-test diameter, offset, preload and initial arch. Report peak load, recovery, false locks and success.",
+      "status": "No policy trained or evaluated."
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "Adapter",
+      "target": "Assembly and stress-free reference",
+      "change": "Inspect each capsule against every convex part, tool and board. Solve placement only before integration. Keep endpoints, working region and segment lengths fixed. Minimize remote displacement and curvature changes. Save rest geometry separately.",
+      "regression": "Require nonnegative initial clearance. Compare original, equal-length prestrain, revised rest shape and stopped press. Exclude remote spikes in the first 10 ms from spring fitting."
+    },
+    {
+      "layer": "Configuration",
+      "target": "Rod and revolute returns",
+      "change": "Retain the full route, gravity and two hinges. Convert gains using I_axis=I_cm+m d². Check unloaded sag and leaf return before insertion.",
+      "regression": "No-press and no-spring controls must fail as expected. Compare angles and tool load without clipping state to 90°."
+    },
+    {
+      "layer": "Adapter",
+      "target": "Press and stop contacts",
+      "change": "Output each tine load, base reaction and opening moment separately. Drive a compliant slide or FR3 from measured motion. Restore tool–fixture collisions. Parameterize stops and axis friction.",
+      "regression": "Check clearance, full passage, closure and impulse at negative, zero and positive offsets."
+    },
+    {
+      "layer": "Conditional kernel work",
+      "target": "VBD active limits and rod–convex contact",
+      "change": "If overshoot persists after refinement, replace soft stops with unilateral constraints or implicit local limits. Trigger substeps by swept distance for missed crossings. Add cross-section compliance only if supported by compression tests.",
+      "regression": "Impacts must generate no net energy. Event time, peak angle and floor gap must stabilize under time and geometry refinement without hard angle clipping."
+    }
+  ],
+  "channels": [
+    {
+      "key": "tool_z_m",
+      "label": "Press height",
+      "unit": "m",
+      "instrument": "Encoder or marker",
+      "proposed_min_hz": 500,
+      "definition": "Positive upward in the clip frame."
+    },
+    {
+      "key": "tool_N",
+      "label": "Press reaction",
+      "unit": "N",
+      "instrument": "Instrumented tines",
+      "proposed_min_hz": 2000,
+      "definition": "Norm of the two reaction vectors summed. Store axial component and split separately. Start at 2 kHz for process histories. Verify impact bandwidth with faster preliminary recordings."
+    },
+    {
+      "key": "angle1_deg",
+      "label": "First leaf angle",
+      "unit": "deg",
+      "instrument": "Hinge encoder or fast close-up",
+      "proposed_min_hz": 500,
+      "definition": "Signed about local X from closed zero."
+    },
+    {
+      "key": "angle2_deg",
+      "label": "Second leaf angle",
+      "unit": "deg",
+      "instrument": "Hinge encoder or fast close-up",
+      "proposed_min_hz": 500,
+      "definition": "Same convention, usually opposite in sign."
+    },
+    {
+      "key": "throat_m",
+      "label": "Effective lip spacing",
+      "unit": "m",
+      "instrument": "Calibrated close-up and CAD",
+      "proposed_min_hz": 500,
+      "definition": "Minimum true lip-to-lip distance on the working section."
+    }
+  ],
+  "protocols": [
+    {
+      "id": "05",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/05.json",
+      "sha256": "42b96c8f803793247b123695262bbd687bc1c05812df02fc3a65388e2ffa20b6"
+    },
+    {
+      "id": "05p",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/05p.json",
+      "sha256": "99f0338b2587bc02c1055d435f1e38fdf97ea668e22278085dd5fa09630c890b"
+    },
+    {
+      "id": "05v",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/05v.json",
+      "sha256": "6dca83c6423721507460ac69f33fae5f5545494dc77d7ab73763f2d2a0cbd1d4"
+    },
+    {
+      "id": "05-stage3",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/05-stage3.json",
+      "sha256": "b00f3c56ad5f24a79ca2083940a6bb4abccb16f6b99acdf23d6c2a5b0b90d04c"
+    },
+    {
+      "id": "05p-band",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/05p-band.json",
+      "sha256": "15081fb607d5f061191fd580c5df3fbad75680514c7b5e02c4ee2ecb563cac81"
+    },
+    {
+      "id": "05p-rest",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/05p-rest.json",
+      "sha256": "e88c9c5c6fe079959c68dd368ba90e616af94744cfc918392488c33f239e36d6"
+    }
+  ],
+  "decision": {
+    "priority": "targeted_validation",
+    "native": "VBD rods and hinges can open, pass and reclose the clip.",
+    "blocker": "Floor gap, support and peak opening depend on the stress-free curve.",
+    "witness": "Repositioning the remote cable reduces peak guide force from 74.98 to 1.90 N.",
+    "first_test": "Measure the free cable and unloaded torque loops of both leaves"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 63
+  },
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C05.mp4",
+    "sha256": "90bd5ef92f1254fe4d7582b1a51779c1a0d32eaea62e50c9f7a6b69d807eb361",
+    "duration_s": 5.23,
+    "fps": 30.0,
+    "release_item": 6,
+    "clock": "evidence/video/C05-clock.csv",
+    "thumbnail": "evidence/video/C05.jpg",
+    "clock_scope": "Windows use source simulation seconds. Gaps and overlaps are intentional. Each rig starts a separate clock. Use the frame map for slow motion and edits.",
+    "projection_scope": "Lower-right close-up. Only in-view centerline points are scored. Check remote placement and stops separately. No local best-fit alignment."
+  },
+  "evidence": [
+    {
+      "id": "mono-inputs",
+      "kind": "simulation_source",
+      "href": "evidence/monolithic/C05.json",
+      "label": "Source artifact manifest",
+      "note": "Original simulation file names and SHA-256 hashes."
+    },
+    {
+      "id": "mono-task",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-cable-clip",
+      "label": "Source task and trajectories",
+      "note": "Access to the source repository is required."
+    },
+    {
+      "id": "newton-runs",
+      "kind": "simulation_result",
+      "href": "evidence/newton/C05.json",
+      "label": "Newton trial records",
+      "note": "Includes controls and repeats scored under local rules."
+    },
+    {
+      "id": "newton-source",
+      "kind": "code",
+      "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+      "label": "Newton release source",
+      "note": "Pinned upstream baseline."
+    },
+    {
+      "id": "projection",
+      "kind": "simulation_result",
+      "href": "evidence/projection/C05.json",
+      "label": "Frame-by-frame projection",
+      "note": "Lower-right close-up. Only in-view centerline points are scored. Check remote placement and stops separately. No local best-fit alignment."
+    },
+    {
+      "id": "method-1",
+      "kind": "method_reference",
+      "href": "https://www.guden.com/notes/spring-hinge-torque",
+      "label": "Guden spring hinge torque",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "method-2",
+      "kind": "method_reference",
+      "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+      "label": "Franka Research 3 operating manual",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "mj-runs",
+      "kind": "simulation_result",
+      "href": "evidence/mujoco/C05.json",
+      "label": "Independent MuJoCo runs and controls",
+      "note": "Archived 4.0.1 results based on 9589fcc. Recorded separately from Newton."
+    },
+    {
+      "id": "mono-film",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/franka-cable-clip/media/franka-cable-clip.mp4",
+      "label": "Original video location",
+      "note": "Source access is restricted. A byte-identical video is included here."
+    }
+  ],
+  "engines": [
+    {
+      "id": "monolithic",
+      "engine": "Newton Monolithic",
+      "version": "d50ead9b",
+      "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+      "status": "source_task",
+      "components": [
+        "Monolithic"
+      ],
+      "evidence_ids": [
+        "mono-task",
+        "mono-inputs",
+        "mono-film"
+      ],
+      "scope": "Published reference process and its original scoring conventions.",
+      "result": "Cable length 796.06 mm. Leaf peaks 91.46° and 90.93°. Full passage at about 0.458 s with retention after withdrawal.",
+      "local_changes": "Dedicated Monolithic fork of Newton."
+    },
+    {
+      "id": "vbd",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverVBD"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "69 rod segments, 109 convex parts and two independent hinges under prescribed tool height.",
+      "result": "VBD rods and hinges can open, pass and reclose the clip.",
+      "local_changes": "Reposition equal-length segments at initialization, then vary rest curvature separately. Audit startup spikes and floor gap."
+    },
+    {
+      "id": "mujoco",
+      "engine": "MuJoCo",
+      "version": "4.0.1",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "MuJoCo flex 1D",
+        "hinge"
+      ],
+      "evidence_ids": [
+        "mj-runs"
+      ],
+      "scope": "70-node complete cable and two returning leaves.",
+      "result": "Peaks 66.6° and 67.5° with retention. Remote initial overlap is 3.45 mm.",
+      "local_changes": "Contact opens both leaves. An independent pull-out control is available."
+    }
+  ]
+}

@@ -1,0 +1,4551 @@
+{
+  "C01": [
+    {
+      "title": {
+        "zh": "连续进齿与已扣合重启",
+        "en": "Initial engagement and restart from a locked state"
+      },
+      "caption": {
+        "zh": "两种初态的通过条件不同。重启时的最多啮合数包含给定初态。退场余量以拉头离开锁区为正。未扣合时有符号横力不能解释为承载能力。",
+        "en": "The two initial states have different gates. The peak count after restart includes the specified initial locks. Positive exit margin means the slider clears the locking zone. Signed transverse load cannot establish carrying capacity without engagement."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "最多啮合",
+            "en": "Most locked"
+          },
+          "metric": "max_engaged",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "保持窗最少",
+            "en": "Minimum during hold"
+          },
+          "metric": "min_hold",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "最弱横力 / N",
+            "en": "Weakest lateral load / N"
+          },
+          "metric": "weakest_mean_N",
+          "scale": 1,
+          "decimals": 4
+        },
+        {
+          "label": {
+            "zh": "牵引峰值 / N",
+            "en": "Peak pull / N"
+          },
+          "metric": "pull_peak_N",
+          "scale": 1,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "退场余量 / mm",
+            "en": "Exit margin / mm"
+          },
+          "metric": "min_exit_m",
+          "scale": 1000,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "zipper-v1/01-nominal",
+          "condition": {
+            "zh": "全开出发",
+            "en": "Start open"
+          },
+          "display": [
+            "0",
+            "0",
+            "−0.0139",
+            "7.00",
+            "−49.751"
+          ]
+        },
+        {
+          "id": "zipper-v1/01-half",
+          "condition": {
+            "zh": "时间步减半",
+            "en": "Half step"
+          },
+          "display": [
+            "0",
+            "0",
+            "−0.0453",
+            "7.00",
+            "−49.691"
+          ]
+        },
+        {
+          "id": "zipper-v1/01-low_mu",
+          "condition": {
+            "zh": "降摩擦",
+            "en": "Reduced friction"
+          },
+          "display": [
+            "1",
+            "0",
+            "−0.1163",
+            "7.00",
+            "−42.550"
+          ]
+        },
+        {
+          "id": "zipper-v1/01-no_teeth",
+          "condition": {
+            "zh": "关闭齿间接触",
+            "en": "No tooth contact"
+          },
+          "display": [
+            "4",
+            "0",
+            "0.0000",
+            "6.68",
+            "18.035"
+          ]
+        },
+        {
+          "id": "zip-hold/01-nominal",
+          "condition": {
+            "zh": "已扣合重启",
+            "en": "Restart locked"
+          },
+          "display": [
+            "13",
+            "13",
+            "0.0653",
+            "6.7e−6",
+            "18.035"
+          ]
+        },
+        {
+          "id": "zip-hold/01-plain",
+          "condition": {
+            "zh": "重启，削平齿肩",
+            "en": "Restart with flat shoulders"
+          },
+          "display": [
+            "13",
+            "0",
+            "0.0000",
+            "6.7e−6",
+            "18.035"
+          ]
+        },
+        {
+          "id": "zip-hold/01-no_teeth",
+          "condition": {
+            "zh": "重启，取消齿间接触",
+            "en": "Restart without tooth contact"
+          },
+          "display": [
+            "13",
+            "0",
+            "0.0000",
+            "6.7e−6",
+            "18.035"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "单弯 13 位 · 本地面积积分适配",
+        "en": "Single bend with 13 sites · local area integration"
+      },
+      "caption": {
+        "zh": "溢出报告为超限时需要的单体接触列表容量，非丢弃总数。加密后由 4,096 扩至 8,192 行。只改变缓存也可能因浮点求和次序改变临界值，未隔离具体原因。",
+        "en": "The overflow value is the required contact capacity per body when the limit is exceeded. The refined mesh uses 8,192 rows instead of 4,096. Summation order may change near-threshold results after buffer changes alone. The cause remains unresolved."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "最多扣合",
+            "en": "Most locked"
+          },
+          "metric": "max_engaged",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "保持窗最少",
+            "en": "Minimum during hold"
+          },
+          "metric": "min_hold",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "最弱横力 / N",
+            "en": "Weakest lateral load / N"
+          },
+          "metric": "weakest_mean_N",
+          "scale": 1,
+          "decimals": 4
+        },
+        {
+          "label": {
+            "zh": "单步齿移 / mm",
+            "en": "Tooth motion per step / mm"
+          },
+          "metric": "max_tooth_step_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "溢出报告",
+            "en": "Overflow report"
+          },
+          "metric": "list_overflow",
+          "scale": 1,
+          "decimals": 0
+        }
+      ],
+      "rows": [
+        {
+          "id": "area-feed/01a-nominal",
+          "condition": {
+            "zh": "三点积分",
+            "en": "Three-point quadrature"
+          },
+          "display": [
+            "13",
+            "13",
+            "0.0618",
+            "0.964",
+            "0"
+          ]
+        },
+        {
+          "id": "area-feed/01a-half",
+          "condition": {
+            "zh": "步长减半",
+            "en": "Half step"
+          },
+          "display": [
+            "13",
+            "13",
+            "0.0617",
+            "0.244",
+            "0"
+          ]
+        },
+        {
+          "id": "area-feed/01a-quarter",
+          "condition": {
+            "zh": "步长四分之一",
+            "en": "Quarter step"
+          },
+          "display": [
+            "7",
+            "0",
+            "0.0000",
+            "0.212",
+            "0"
+          ]
+        },
+        {
+          "id": "area-feed/01a-high",
+          "condition": {
+            "zh": "加倍面刚度",
+            "en": "Double surface stiffness"
+          },
+          "display": [
+            "2",
+            "0",
+            "0.0000",
+            "0.740",
+            "0"
+          ]
+        },
+        {
+          "id": "area-feed/01a-plain",
+          "condition": {
+            "zh": "削平齿肩",
+            "en": "Flat shoulders"
+          },
+          "display": [
+            "3",
+            "0",
+            "0.0000",
+            "0.943",
+            "0"
+          ]
+        },
+        {
+          "id": "area-feed/01a-no_teeth",
+          "condition": {
+            "zh": "去掉齿间接触",
+            "en": "No tooth contact"
+          },
+          "display": [
+            "3",
+            "0",
+            "0.0000",
+            "1.071",
+            "0"
+          ]
+        },
+        {
+          "id": "area-feed/01a-tooth-tool-fine",
+          "condition": {
+            "zh": "双面加密，容量不足",
+            "en": "Both sides refined, short buffer"
+          },
+          "display": [
+            "8",
+            "0",
+            "0.0000",
+            "0.306",
+            "5732"
+          ]
+        },
+        {
+          "id": "area-capacity/01a-nominal",
+          "condition": {
+            "zh": "只增大缓存",
+            "en": "Larger buffer only"
+          },
+          "display": [
+            "13",
+            "13",
+            "0.0619",
+            "1.067",
+            "0"
+          ]
+        },
+        {
+          "id": "area-capacity/01a-tooth-fine",
+          "condition": {
+            "zh": "齿面加密，已扩容",
+            "en": "Tooth mesh refined, larger buffer"
+          },
+          "display": [
+            "13",
+            "13",
+            "0.0578",
+            "1.105",
+            "0"
+          ]
+        },
+        {
+          "id": "area-capacity/01a-tooth-tool-fine",
+          "condition": {
+            "zh": "双面加密，已扩容",
+            "en": "Both sides refined, larger buffer"
+          },
+          "display": [
+            "7",
+            "0",
+            "0.0000",
+            "0.306",
+            "0"
+          ]
+        },
+        {
+          "id": "area-capacity/01a-fine-half",
+          "condition": {
+            "zh": "双面加密，半步长",
+            "en": "Both sides refined, half step"
+          },
+          "display": [
+            "11",
+            "3",
+            "0.0000",
+            "0.173",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "整条双肩 51 位 · 机构台架",
+        "en": "Double shoulder with 51 sites · mechanism rig"
+      },
+      "caption": {
+        "zh": "去回程分别在 0.17–4.32 和 4.65–8.80 s，开口观察 4.44–4.52 s，横载保持 9.05–9.25 s。开口窗须为 0。局部通过未计硬件交叠检查。横力按各齿列所需支承方向投影。负值表示实际受力方向相反。",
+        "en": "Outbound and return strokes cover 0.17–4.32 and 4.65–8.80 s. The 4.44–4.52 s open window requires zero locks. Apply transverse load from 9.05 to 9.25 s. Local rules omit hardware overlap. A negative force points against the required reaction for a row."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "开口窗最多",
+            "en": "Most locked while open"
+          },
+          "metric": "unzipped_max",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "回锁窗最少",
+            "en": "Fewest relocked"
+          },
+          "metric": "relocked_min",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "去程 / mm",
+            "en": "Outbound / mm"
+          },
+          "metric": "opening_reach_m",
+          "scale": 1000,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "返程 / mm",
+            "en": "Return / mm"
+          },
+          "metric": "closing_reach_m",
+          "scale": 1000,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "最弱横力 / N",
+            "en": "Weakest lateral load / N"
+          },
+          "metric": "proof_weakest_N",
+          "scale": 1,
+          "decimals": 5
+        },
+        {
+          "label": {
+            "zh": "牵引合力峰 / N",
+            "en": "Peak resultant pull / N"
+          },
+          "metric": "pull_peak_N",
+          "scale": 1,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "zipper-full/01b-nominal",
+          "condition": {
+            "zh": "官方 VBD",
+            "en": "Stock VBD"
+          },
+          "display": [
+            "45",
+            "35",
+            "172.66",
+            "172.66",
+            "−0.07592",
+            "7.000"
+          ]
+        },
+        {
+          "id": "zipper-full-area/01b-nominal",
+          "condition": {
+            "zh": "面积适配",
+            "en": "Area integration"
+          },
+          "display": [
+            "0",
+            "51",
+            "224.67",
+            "224.67",
+            "0.03418",
+            "0.590"
+          ]
+        },
+        {
+          "id": "zipper-full-area/01b-half",
+          "condition": {
+            "zh": "面积适配，半步长",
+            "en": "Area integration, half step"
+          },
+          "display": [
+            "0",
+            "51",
+            "224.67",
+            "224.67",
+            "0.03417",
+            "0.543"
+          ]
+        },
+        {
+          "id": "zipper-full-area/01b-no_pull",
+          "condition": {
+            "zh": "无驱动",
+            "en": "No drive"
+          },
+          "display": [
+            "51",
+            "51",
+            "0.00",
+            "0.00",
+            "0.03418",
+            "0.000"
+          ]
+        },
+        {
+          "id": "zipper-full-area/01b-no_teeth",
+          "condition": {
+            "zh": "关闭齿间接触",
+            "en": "No tooth contact"
+          },
+          "display": [
+            "0",
+            "0",
+            "224.67",
+            "224.67",
+            "0.00000",
+            "1.737"
+          ]
+        },
+        {
+          "id": "zipper-full-area/01b-plain",
+          "condition": {
+            "zh": "削平齿肩",
+            "en": "Flat shoulders"
+          },
+          "display": [
+            "0",
+            "0",
+            "224.67",
+            "224.67",
+            "0.00000",
+            "1.733"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "双肩 51 位 · 无硬齿初始相交的替代装配",
+        "en": "Double shoulder with 51 sites · reseated assembly without initial tooth intersections"
+      },
+      "caption": {
+        "zh": "改变的是整套齿的装配初态。按原安装标架重排，保持原支承与驱动。替代几何公开且独立检查，不允许积分中修改齿位。首帧合格并不能保证后来没有互穿。",
+        "en": "The alternative assembly repositions all teeth in their original mounting frames. Support and actuation stay fixed. Geometry is checked independently before the run. Repositioning teeth during integration is forbidden. The first frame cannot rule out later penetration."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "扣双边距后 / µm",
+            "en": "Gap after both margins / µm"
+          },
+          "metric": "initial_free_gap_m",
+          "scale": 1000000.0,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "开口窗最多",
+            "en": "Most locked while open"
+          },
+          "metric": "unzipped_max",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "回锁窗最少",
+            "en": "Fewest relocked"
+          },
+          "metric": "relocked_min",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "最弱横力 / N",
+            "en": "Weakest lateral load / N"
+          },
+          "metric": "proof_weakest_N",
+          "scale": 1,
+          "decimals": 5
+        },
+        {
+          "label": {
+            "zh": "牵引合力峰 / N",
+            "en": "Peak resultant pull / N"
+          },
+          "metric": "pull_peak_N",
+          "scale": 1,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "zipper-seated/01c-nominal",
+          "condition": {
+            "zh": "官方 VBD",
+            "en": "Stock VBD"
+          },
+          "display": [
+            "4.995",
+            "45",
+            "40",
+            "−0.10707",
+            "7.000"
+          ]
+        },
+        {
+          "id": "zipper-seated-area/01c-nominal",
+          "condition": {
+            "zh": "面积加权",
+            "en": "Area weighting"
+          },
+          "display": [
+            "4.995",
+            "0",
+            "51",
+            "0.03419",
+            "0.603"
+          ]
+        },
+        {
+          "id": "zipper-seated-area/01c-half",
+          "condition": {
+            "zh": "面积加权，半步",
+            "en": "Area weighting, half step"
+          },
+          "display": [
+            "4.995",
+            "0",
+            "51",
+            "0.03417",
+            "0.543"
+          ]
+        },
+        {
+          "id": "zipper-seated-area/01c-stiffer",
+          "condition": {
+            "zh": "面刚度乘 2",
+            "en": "Surface stiffness ×2"
+          },
+          "display": [
+            "4.995",
+            "0",
+            "51",
+            "0.03477",
+            "1.264"
+          ]
+        },
+        {
+          "id": "zipper-seated-area/01c-high4",
+          "condition": {
+            "zh": "面刚度乘 4",
+            "en": "Surface stiffness ×4"
+          },
+          "display": [
+            "4.995",
+            "0",
+            "0",
+            "0.00000",
+            "6.276"
+          ]
+        },
+        {
+          "id": "zipper-seated-area/01c-high8",
+          "condition": {
+            "zh": "面刚度乘 8",
+            "en": "Surface stiffness ×8"
+          },
+          "display": [
+            "4.995",
+            "0",
+            "27",
+            "−0.04621",
+            "5.730"
+          ]
+        }
+      ]
+    }
+  ],
+  "C02": [
+    {
+      "title": {
+        "zh": "局部压入与反力",
+        "en": "Local indentation and reaction"
+      },
+      "caption": {
+        "zh": "依档案的四指顺序。压痕相似的两组力可相差近两倍。动作由指尖轨迹驱动，不能将仿真反力写成真实 Allegro 的能力。",
+        "en": "Finger order follows the archive. Similar dents can hide a nearly twofold difference in load. Prescribed fingertip motion yields simulated reactions. Hardware capacity of the Allegro hand remains unknown."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "重握压痕，四指 / mm",
+            "en": "Four regrip dents / mm"
+          },
+          "metric": "firm_dent_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "重握力，四指 / N",
+            "en": "Four regrip forces / N"
+          },
+          "metric": "firm_N",
+          "scale": 1,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "放松后回复误差 / mm",
+            "en": "Recovery error / mm"
+          },
+          "metric": "recovery_vs_gentle_m",
+          "scale": 1000,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "shell-v1/02-nominal",
+          "condition": {
+            "zh": "全表面接触",
+            "en": "Full surface contact"
+          },
+          "display": [
+            "4.450 / 6.314 / 3.094 / 6.026",
+            "17.67 / 83.01 / 41.60 / 99.83",
+            "0.010"
+          ]
+        },
+        {
+          "id": "shell-v1/02-high_ke",
+          "condition": {
+            "zh": "加倍接触刚度",
+            "en": "Double contact stiffness"
+          },
+          "display": [
+            "4.581 / 6.715 / 3.388 / 6.546",
+            "16.40 / 86.46 / 39.30 / 109.98",
+            "0.010"
+          ]
+        },
+        {
+          "id": "shell-v1/02-low_E",
+          "condition": {
+            "zh": "壳体模量减半",
+            "en": "Half shell modulus"
+          },
+          "display": [
+            "4.581 / 6.714 / 3.387 / 6.544",
+            "8.22 / 43.31 / 19.72 / 55.10",
+            "0.010"
+          ]
+        },
+        {
+          "id": "shell-v1/02-vertices",
+          "condition": {
+            "zh": "仅顶点",
+            "en": "Vertices only"
+          },
+          "display": [
+            "3.035 / 3.585 / 1.239 / 3.275",
+            "18.16 / 48.95 / 22.62 / 46.70",
+            "0.010"
+          ]
+        },
+        {
+          "id": "shell-v1/02-no_extra",
+          "condition": {
+            "zh": "无额外重握",
+            "en": "No extra regrip"
+          },
+          "display": [
+            "2.146 / 2.735 / 1.343 / 2.708",
+            "12.52 / 25.94 / 34.90 / 32.29",
+            "0.011"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "只验啮合期 · 旋开、卸载换握、反向旋紧",
+        "en": "Engaged thread · open, unload for a new grip and reverse to tighten"
+      },
+      "caption": {
+        "zh": "右手按角度伺服且限力矩，螺旋反力矩含摩擦与止挡。左手抗扭比例仅在反力矩绝对值超过 15 mN·m 时统计，无合格采样按原筛查记 0。过硬止挡能通过单次行为判定，未通过跨步长峰值稳定性。",
+        "en": "The right hand tracks angle with limited torque. Thread reaction includes friction and stops. The left-hand resistance fraction uses samples above 15 mN·m in absolute reaction and defaults to zero without eligible samples. An overly stiff stop passes one behavioral check but fails peak stability across time steps."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "相对开角 / °",
+            "en": "Relative opening / °"
+          },
+          "metric": "open_min_deg",
+          "scale": 1,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "升程 / mm",
+            "en": "Lift / mm"
+          },
+          "metric": "open_lift_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "瓶偏航峰 / °",
+            "en": "Peak bottle yaw / °"
+          },
+          "metric": "brace_max_deg",
+          "scale": 1,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "螺旋力矩峰 / mN·m",
+            "en": "Peak thread torque / mN·m"
+          },
+          "metric": "thread_peak_Nm",
+          "scale": 1000.0,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "左手抗扭 / %",
+            "en": "Left-hand resistance / %"
+          },
+          "metric": "left_opposes_fraction",
+          "scale": 100,
+          "decimals": 1
+        }
+      ],
+      "rows": [
+        {
+          "id": "screw-v1/02s-coarse",
+          "condition": {
+            "zh": "过硬止挡",
+            "en": "Stiff stop"
+          },
+          "display": [
+            "270.10",
+            "4.491",
+            "1.29",
+            "75.18",
+            "100.0"
+          ]
+        },
+        {
+          "id": "screw-v1/02s-nominal",
+          "condition": {
+            "zh": "过硬止挡，半步",
+            "en": "Stiff stop, half step"
+          },
+          "display": [
+            "270.06",
+            "4.490",
+            "1.30",
+            "127.80",
+            "100.0"
+          ]
+        },
+        {
+          "id": "screw-v1/02s-half",
+          "condition": {
+            "zh": "过硬止挡，再减半",
+            "en": "Stiff stop, quarter step"
+          },
+          "display": [
+            "270.03",
+            "4.490",
+            "1.30",
+            "235.15",
+            "100.0"
+          ]
+        },
+        {
+          "id": "screw-stop/02s-nominal",
+          "condition": {
+            "zh": "有限止挡",
+            "en": "Finite stop"
+          },
+          "display": [
+            "270.00",
+            "4.489",
+            "1.30",
+            "41.92",
+            "100.0"
+          ]
+        },
+        {
+          "id": "screw-stop/02s-k50-4000Hz",
+          "condition": {
+            "zh": "有限止挡，半步",
+            "en": "Finite stop, half step"
+          },
+          "display": [
+            "270.00",
+            "4.489",
+            "1.30",
+            "41.53",
+            "100.0"
+          ]
+        },
+        {
+          "id": "screw-stop/02s-k50-8000Hz",
+          "condition": {
+            "zh": "有限止挡，再减半",
+            "en": "Finite stop, quarter step"
+          },
+          "display": [
+            "270.00",
+            "4.489",
+            "1.30",
+            "41.54",
+            "100.0"
+          ]
+        },
+        {
+          "id": "screw-v1/02s-no-left",
+          "condition": {
+            "zh": "撤左手抗扭",
+            "en": "No left-hand resistance"
+          },
+          "display": [
+            "-1.7e−8",
+            "−0.011",
+            "274.20",
+            "13.10",
+            "0.0"
+          ]
+        },
+        {
+          "id": "screw-v1/02s-weak-right",
+          "condition": {
+            "zh": "降右手握力",
+            "en": "Weaker right grip"
+          },
+          "display": [
+            "-4.5e−9",
+            "−0.011",
+            "0.51",
+            "13.61",
+            "0.0"
+          ]
+        },
+        {
+          "id": "screw-v1/02s-no-screw",
+          "condition": {
+            "zh": "无螺旋副，无轴载",
+            "en": "No screw pair or axial load"
+          },
+          "display": [
+            "270.06",
+            "0.000",
+            "1.30",
+            "124.14",
+            "100.0"
+          ]
+        },
+        {
+          "id": "screw-v1/02s-wrong-lead",
+          "condition": {
+            "zh": "改导程",
+            "en": "Change lead"
+          },
+          "display": [
+            "270.06",
+            "3.365",
+            "1.30",
+            "127.75",
+            "100.0"
+          ]
+        },
+        {
+          "id": "screw-v1/02s-softer",
+          "condition": {
+            "zh": "降等式阻抗",
+            "en": "Lower equality impedance"
+          },
+          "display": [
+            "270.06",
+            "3.960",
+            "1.30",
+            "127.80",
+            "100.0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "刚瓶倒液",
+        "en": "Pouring from a rigid bottle"
+      },
+      "caption": {
+        "zh": "起始液体体积固定。最初短窗和后续实验的停止机会不同。14 s 试验以瓶口平面和内径加 0.2 mm 逐粒复查，不在结果帧把粒子重新塞回杯瓶。",
+        "en": "Initial fluid volume is fixed. The early short window provides less opportunity to stop. In the 14 s runs every particle is checked against the mouth plane and inner radius plus 0.2 mm. No final-frame relocation into the bottle or cup is allowed."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "入杯 / %",
+            "en": "In cup / %"
+          },
+          "metric": "end_cup_fraction",
+          "scale": 100,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "瓶内 / %",
+            "en": "In bottle / %"
+          },
+          "metric": "end_retained_fraction",
+          "scale": 100,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "其他 / %",
+            "en": "Elsewhere / %"
+          },
+          "metric": "end_other_fraction",
+          "scale": 100,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "触发回正 / s",
+            "en": "Righting trigger / s"
+          },
+          "metric": "stop_s",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "入杯未过口",
+            "en": "In cup without crossing mouth"
+          },
+          "metric": "cup_without_crossing",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "静液位变化 / mm",
+            "en": "Static level change / mm"
+          },
+          "metric": "rest_level_change_m",
+          "scale": 1000,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "mpm-pour/02w-nominal",
+          "condition": {
+            "zh": "早期短窗",
+            "en": "Early short window"
+          },
+          "display": [
+            "46.14",
+            "53.51",
+            "0.35",
+            "−1.000",
+            "—",
+            "5.435"
+          ]
+        },
+        {
+          "id": "mpm-extended/02r-nominal",
+          "condition": {
+            "zh": "14 s 基准",
+            "en": "14 s baseline"
+          },
+          "display": [
+            "50.14",
+            "49.81",
+            "0.05",
+            "8.200",
+            "0",
+            "2.105"
+          ]
+        },
+        {
+          "id": "mpm-extended/02r-no-recovery",
+          "condition": {
+            "zh": "关闭体积恢复",
+            "en": "Volume recovery off"
+          },
+          "display": [
+            "50.06",
+            "49.94",
+            "0.00",
+            "11.190",
+            "0",
+            "5.435"
+          ]
+        },
+        {
+          "id": "mpm-extended/02r-half",
+          "condition": {
+            "zh": "时间步减半",
+            "en": "Half step"
+          },
+          "display": [
+            "50.77",
+            "49.23",
+            "0.00",
+            "8.930",
+            "0",
+            "1.503"
+          ]
+        },
+        {
+          "id": "mpm-extended/02r-thin",
+          "condition": {
+            "zh": "0.7 mm 壁",
+            "en": "0.7 mm wall"
+          },
+          "display": [
+            "50.42",
+            "49.51",
+            "0.08",
+            "8.550",
+            "0",
+            "4.182"
+          ]
+        },
+        {
+          "id": "mpm-extended/02r-thin-half",
+          "condition": {
+            "zh": "薄壁，半步长",
+            "en": "Thin wall, half step"
+          },
+          "display": [
+            "50.29",
+            "49.48",
+            "0.23",
+            "9.080",
+            "0",
+            "3.182"
+          ]
+        },
+        {
+          "id": "mpm-extended/02r-offset",
+          "condition": {
+            "zh": "移开接收杯",
+            "en": "Move cup away"
+          },
+          "display": [
+            "0.00",
+            "49.28",
+            "50.72",
+            "8.430",
+            "0",
+            "2.191"
+          ]
+        },
+        {
+          "id": "mpm-extended/02r-fine",
+          "condition": {
+            "zh": "较细液体网格",
+            "en": "Finer fluid grid"
+          },
+          "display": [
+            "50.15",
+            "49.83",
+            "0.01",
+            "7.510",
+            "0",
+            "2.758"
+          ]
+        },
+        {
+          "id": "mpm-extended/02r-finer",
+          "condition": {
+            "zh": "更细液体网格",
+            "en": "Finest fluid grid"
+          },
+          "display": [
+            "49.87",
+            "50.13",
+            "0.00",
+            "7.130",
+            "0",
+            "2.653"
+          ]
+        },
+        {
+          "id": "mpm-extended/02r-no-recovery-half",
+          "condition": {
+            "zh": "无体积恢复，半步长",
+            "en": "Recovery off, half step"
+          },
+          "display": [
+            "49.69",
+            "50.26",
+            "0.05",
+            "10.600",
+            "0",
+            "3.909"
+          ]
+        },
+        {
+          "id": "mpm-extended/02r-fine-half",
+          "condition": {
+            "zh": "较细网格，半步长",
+            "en": "Finer grid, half step"
+          },
+          "display": [
+            "50.09",
+            "49.80",
+            "0.10",
+            "7.640",
+            "0",
+            "2.144"
+          ]
+        },
+        {
+          "id": "mpm-extended/02r-finer-half",
+          "condition": {
+            "zh": "更细网格，半步长",
+            "en": "Finest grid, half step"
+          },
+          "display": [
+            "50.04",
+            "49.95",
+            "0.01",
+            "7.210",
+            "0",
+            "1.983"
+          ]
+        },
+        {
+          "id": "mpm-extended/02r-no-tilt",
+          "condition": {
+            "zh": "不倾倒",
+            "en": "No tilt"
+          },
+          "display": [
+            "0.00",
+            "100.00",
+            "0.00",
+            "−1.000",
+            "0",
+            "2.156"
+          ]
+        },
+        {
+          "id": "mpm-extended/02r-repeat",
+          "condition": {
+            "zh": "独立重复",
+            "en": "Independent repeat"
+          },
+          "display": [
+            "50.47",
+            "49.51",
+            "0.03",
+            "8.240",
+            "0",
+            "2.103"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "薄壁容器与水的双向传力",
+        "en": "Two-way force transfer between water and a thin wall"
+      },
+      "caption": {
+        "zh": "回写误差按 VBD 第 k 步输入与 MPM 第 k−1 步映射力逐点比较，归一到水重。0.4 s 试验末窗 0.32–0.40 s，0.8 s 试验末窗 0.60–0.80 s。未静止时以动量差核对，不能仅用重力差解释。",
+        "en": "Pointwise feedback error compares the VBD input at step k with the mapped MPM load at k−1, normalized by water weight. The last windows are 0.32–0.40 s for 0.4 s runs and 0.60–0.80 s for 0.8 s runs. Check momentum changes while still moving."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "末窗支承 / N",
+            "en": "Late support / N"
+          },
+          "metric": "mean_support_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "最多越界粒子",
+            "en": "Most escaped particles"
+          },
+          "metric": "max_leak_count",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "最大壁动 / mm",
+            "en": "Max wall motion / mm"
+          },
+          "metric": "max_wall_motion_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "流体冲量误差 / %",
+            "en": "Fluid impulse error / %"
+          },
+          "metric": "liquid_impulse_defect",
+          "scale": 100,
+          "decimals": 4
+        },
+        {
+          "label": {
+            "zh": "错拍回写误差 / %",
+            "en": "Lagged feedback error / %"
+          },
+          "metric": "lagged_transfer_defect",
+          "scale": 100,
+          "decimals": 5
+        }
+      ],
+      "rows": [
+        {
+          "id": "proxy-water/02c-nominal",
+          "condition": {
+            "zh": "0.4 s 静置",
+            "en": "Static, 0.4 s"
+          },
+          "display": [
+            "2.982",
+            "0",
+            "0.397",
+            "0.0006",
+            "1.5e−6"
+          ]
+        },
+        {
+          "id": "proxy-water/02c-half",
+          "condition": {
+            "zh": "静置，半步长",
+            "en": "Static, half step"
+          },
+          "display": [
+            "2.973",
+            "3",
+            "0.320",
+            "0.0003",
+            "8.3e−7"
+          ]
+        },
+        {
+          "id": "proxy-water/02c-press",
+          "condition": {
+            "zh": "两侧各 4 N",
+            "en": "4 N per side"
+          },
+          "display": [
+            "3.737",
+            "0",
+            "19.087",
+            "0.0025",
+            "0.00001"
+          ]
+        },
+        {
+          "id": "proxy-water/02c-press-half",
+          "condition": {
+            "zh": "4 N，半步长",
+            "en": "4 N, half step"
+          },
+          "display": [
+            "3.437",
+            "3",
+            "15.932",
+            "0.0016",
+            "4.0e−6"
+          ]
+        },
+        {
+          "id": "proxy-water/02c-one-way",
+          "condition": {
+            "zh": "停反馈",
+            "en": "Feedback off"
+          },
+          "display": [
+            "2.957",
+            "1985",
+            "0.017",
+            "0.0038",
+            "217.66723"
+          ]
+        },
+        {
+          "id": "proxy-water/02c-no-base",
+          "condition": {
+            "zh": "去掉底板",
+            "en": "Remove base"
+          },
+          "display": [
+            "3.002",
+            "1519",
+            "0.346",
+            "0.0017",
+            "1.1e−6"
+          ]
+        },
+        {
+          "id": "proxy-bench/02d-nominal",
+          "condition": {
+            "zh": "延长至 0.8 s",
+            "en": "Extend to 0.8 s"
+          },
+          "display": [
+            "2.974",
+            "0",
+            "0.440",
+            "0.0004",
+            "1.5e−6"
+          ]
+        },
+        {
+          "id": "proxy-bench/02d-half",
+          "condition": {
+            "zh": "延长，半步长",
+            "en": "Extended, half step"
+          },
+          "display": [
+            "2.978",
+            "15",
+            "0.318",
+            "0.0003",
+            "7.7e−7"
+          ]
+        },
+        {
+          "id": "proxy-bench/02d-press",
+          "condition": {
+            "zh": "延长，两侧各 1 N",
+            "en": "Extended, 1 N per side"
+          },
+          "display": [
+            "2.975",
+            "0",
+            "7.615",
+            "0.0005",
+            "1.9e−6"
+          ]
+        },
+        {
+          "id": "proxy-bench/02d-press-half",
+          "condition": {
+            "zh": "延长 1 N，半步长",
+            "en": "Extended, 1 N, half step"
+          },
+          "display": [
+            "2.976",
+            "18",
+            "6.414",
+            "0.0004",
+            "1.3e−6"
+          ]
+        },
+        {
+          "id": "proxy-bench/02d-large",
+          "condition": {
+            "zh": "延长，两侧各 4 N",
+            "en": "Extended, 4 N per side"
+          },
+          "display": [
+            "2.965",
+            "0",
+            "19.085",
+            "0.0015",
+            "3.4e−6"
+          ]
+        },
+        {
+          "id": "proxy-bench/02d-no-recovery",
+          "condition": {
+            "zh": "延长，无恢复",
+            "en": "Extended, recovery off"
+          },
+          "display": [
+            "2.975",
+            "0",
+            "0.415",
+            "0.0004",
+            "1.4e−6"
+          ]
+        },
+        {
+          "id": "proxy-bench/02d-stg-static",
+          "condition": {
+            "zh": "staggered",
+            "en": "Staggered"
+          },
+          "display": [
+            "2.578",
+            "2517",
+            "0.197",
+            "0.0169",
+            "7.3e−7"
+          ]
+        },
+        {
+          "id": "proxy-bench/02d-stg-static-one-way",
+          "condition": {
+            "zh": "staggered 停反馈",
+            "en": "Staggered, feedback off"
+          },
+          "display": [
+            "2.582",
+            "2529",
+            "0.017",
+            "0.0168",
+            "186.43681"
+          ]
+        },
+        {
+          "id": "proxy-mass/02d-m055",
+          "condition": {
+            "zh": "代理质量 ×5/9",
+            "en": "Proxy mass ×5/9"
+          },
+          "display": [
+            "2.974",
+            "0",
+            "0.425",
+            "0.0004",
+            "1.4e−6"
+          ]
+        },
+        {
+          "id": "proxy-mass/02d-m18-half",
+          "condition": {
+            "zh": "代理 ×1.8，半步",
+            "en": "Proxy ×1.8, half step"
+          },
+          "display": [
+            "2.982",
+            "0",
+            "0.334",
+            "0.0003",
+            "8.9e−7"
+          ]
+        },
+        {
+          "id": "proxy-mass/02d-m18-press-half",
+          "condition": {
+            "zh": "代理 ×1.8，半步 1 N",
+            "en": "Proxy ×1.8, half step, 1 N"
+          },
+          "display": [
+            "2.972",
+            "0",
+            "6.414",
+            "0.0004",
+            "1.3e−6"
+          ]
+        },
+        {
+          "id": "proxy-mass/02d-m18-quarter",
+          "condition": {
+            "zh": "代理 ×1.8，四分之一步",
+            "en": "Proxy ×1.8, quarter step"
+          },
+          "display": [
+            "2.976",
+            "2",
+            "0.210",
+            "0.0001",
+            "4.4e−7"
+          ]
+        },
+        {
+          "id": "proxy-mass/02d-m3-quarter",
+          "condition": {
+            "zh": "代理 ×3，四分之一步",
+            "en": "Proxy ×3, quarter step"
+          },
+          "display": [
+            "2.976",
+            "0",
+            "0.198",
+            "0.0001",
+            "4.6e−7"
+          ]
+        },
+        {
+          "id": "proxy-mass/02d-unscaled-quarter",
+          "condition": {
+            "zh": "原比例，四分之一步",
+            "en": "Original ratio, quarter step"
+          },
+          "display": [
+            "2.975",
+            "6",
+            "0.207",
+            "0.0001",
+            "4.4e−7"
+          ]
+        },
+        {
+          "id": "proxy-mass/02d-unscaled-press-quarter",
+          "condition": {
+            "zh": "原比例，四分之一步 1 N",
+            "en": "Original ratio, quarter step, 1 N"
+          },
+          "display": [
+            "2.975",
+            "5",
+            "4.478",
+            "0.0002",
+            "8.3e−7"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "动壁同一时间步内重复交换 · 0.4 s",
+        "en": "Repeated exchanges within one moving-wall step · 0.4 s"
+      },
+      "caption": {
+        "zh": "每次交换都记录壳体收到的 A 和流体映出的 H。传递误差检查下一次收到的力是否等于 wH+(1−w)A。末窗逐点差先取逐点模再相加，合力差先求和再取模，均以水重归一化。末窗为 0.32–0.40 s。局部残差可能互相抵消。",
+        "en": "Record shell input A and mapped fluid load H at each exchange. The next input should equal wH+(1−w)A. Sum pointwise norms before normalization for the local gap. Take the norm after summation for the resultant gap. Both use water weight and the 0.32–0.40 s window. Local residuals may cancel."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "越界粒子",
+            "en": "Escaped particles"
+          },
+          "metric": "max_leak_count",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "末窗支承 / N",
+            "en": "Late support / N"
+          },
+          "metric": "mean_support_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "末窗液面变化 / mm",
+            "en": "Late level change / mm"
+          },
+          "metric": "late_level_change_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "传递误差 / %",
+            "en": "Transfer error / %"
+          },
+          "metric": "pass_transfer_defect",
+          "scale": 100,
+          "decimals": 5
+        },
+        {
+          "label": {
+            "zh": "末窗逐点差 / %",
+            "en": "Late pointwise difference / %"
+          },
+          "metric": "late_interface_imbalance",
+          "scale": 100,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "末窗合力差 / %",
+            "en": "Late resultant difference / %"
+          },
+          "metric": "late_net_imbalance",
+          "scale": 100,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "proxy-iteration/02e-once",
+          "condition": {
+            "zh": "1 次",
+            "en": "1 exchange"
+          },
+          "display": [
+            "0",
+            "2.982",
+            "3.706",
+            "1.5e−6",
+            "12.421",
+            "2.388"
+          ]
+        },
+        {
+          "id": "proxy-iteration/02e-once-half",
+          "condition": {
+            "zh": "1 次，半步",
+            "en": "1, half step"
+          },
+          "display": [
+            "3",
+            "2.974",
+            "7.769",
+            "8.2e−7",
+            "7.862",
+            "2.126"
+          ]
+        },
+        {
+          "id": "proxy-iteration/02e-nominal",
+          "condition": {
+            "zh": "2 次",
+            "en": "2 exchanges"
+          },
+          "display": [
+            "0",
+            "2.977",
+            "2.699",
+            "1.5e−6",
+            "2.999",
+            "0.621"
+          ]
+        },
+        {
+          "id": "proxy-iteration/02e-half",
+          "condition": {
+            "zh": "2 次，半步",
+            "en": "2, half step"
+          },
+          "display": [
+            "2",
+            "2.976",
+            "7.690",
+            "8.3e−7",
+            "3.990",
+            "1.519"
+          ]
+        },
+        {
+          "id": "proxy-iteration/02e-press",
+          "condition": {
+            "zh": "2 次，4 N",
+            "en": "2, 4 N"
+          },
+          "display": [
+            "0",
+            "3.679",
+            "17.572",
+            "4.9e−6",
+            "15.768",
+            "2.400"
+          ]
+        },
+        {
+          "id": "proxy-iteration/02e-press-half",
+          "condition": {
+            "zh": "2 次，4 N，半步",
+            "en": "2, 4 N, half step"
+          },
+          "display": [
+            "3",
+            "3.376",
+            "6.204",
+            "4.0e−6",
+            "7.144",
+            "1.159"
+          ]
+        },
+        {
+          "id": "proxy-iteration/02e-relax",
+          "condition": {
+            "zh": "2 次，松弛 0.5",
+            "en": "2, relaxation 0.5"
+          },
+          "display": [
+            "0",
+            "2.981",
+            "3.641",
+            "0.00001",
+            "6.159",
+            "0.473"
+          ]
+        },
+        {
+          "id": "proxy-iteration/02e-relax-half",
+          "condition": {
+            "zh": "2 次，松弛 0.5，半步",
+            "en": "2, relaxation 0.5, half step"
+          },
+          "display": [
+            "3",
+            "2.973",
+            "7.829",
+            "0.00001",
+            "5.407",
+            "0.795"
+          ]
+        },
+        {
+          "id": "proxy-iteration/02e-three-half",
+          "condition": {
+            "zh": "3 次，半步",
+            "en": "3, half step"
+          },
+          "display": [
+            "2",
+            "2.978",
+            "7.422",
+            "8.0e−7",
+            "3.379",
+            "1.266"
+          ]
+        },
+        {
+          "id": "proxy-iteration/02e-three-relax-half",
+          "condition": {
+            "zh": "3 次，松弛 0.5，半步",
+            "en": "3, relaxation 0.5, half step"
+          },
+          "display": [
+            "2",
+            "2.981",
+            "7.530",
+            "0.00001",
+            "3.686",
+            "0.581"
+          ]
+        },
+        {
+          "id": "proxy-iteration/02e-press-relax-half",
+          "condition": {
+            "zh": "2 次，松弛 0.5，4 N，半步",
+            "en": "2, relaxation 0.5, 4 N, half step"
+          },
+          "display": [
+            "3",
+            "3.409",
+            "6.370",
+            "0.00001",
+            "13.537",
+            "2.098"
+          ]
+        },
+        {
+          "id": "proxy-iteration/02e-one-way",
+          "condition": {
+            "zh": "停反馈",
+            "en": "Feedback off"
+          },
+          "display": [
+            "1985",
+            "2.976",
+            "48.577",
+            "0.00000",
+            "194.596",
+            "100.066"
+          ]
+        }
+      ]
+    }
+  ],
+  "C03": [
+    {
+      "title": {
+        "zh": "边界、离散与参数可辨识性",
+        "en": "Boundary conditions, discretization and identifiability"
+      },
+      "caption": {
+        "zh": "反推量来自自由段合动量与重力，不能拆成左右两夹具的独立测力。早期与改进边界分开列示。",
+        "en": "Infer the resultant from free-span momentum and weight. The two clamp loads cannot be separated this way. Early and fixed-grip boundaries are identified separately."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "起伏 / mm",
+            "en": "Low-point excursion / mm"
+          },
+          "metric": "bottom_excursion_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "最小净空 / mm",
+            "en": "Min clearance / mm"
+          },
+          "metric": "min_clearance_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "最大轴向应变 / %",
+            "en": "Max axial strain / %"
+          },
+          "metric": "max_edge_strain",
+          "scale": 100,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "末 0.5 s 合力 Z / N",
+            "en": "Last 0.5 s resultant Z / N"
+          },
+          "metric": "inferred_reaction_mean_z_N",
+          "scale": 1,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "rods-v1/03-nominal",
+          "condition": {
+            "zh": "初始基线",
+            "en": "Initial baseline"
+          },
+          "display": [
+            "300.385",
+            "201.995",
+            "0.343",
+            "—"
+          ]
+        },
+        {
+          "id": "rods-v1/03-hold",
+          "condition": {
+            "zh": "停滑台",
+            "en": "Stop carriage"
+          },
+          "display": [
+            "29.005",
+            "201.995",
+            "0.126",
+            "—"
+          ]
+        },
+        {
+          "id": "rod-boundary/03b-nominal",
+          "condition": {
+            "zh": "固定夹长，36 段",
+            "en": "Fixed grip, 36 segments"
+          },
+          "display": [
+            "302.969",
+            "209.016",
+            "0.252",
+            "1.617"
+          ]
+        },
+        {
+          "id": "rod-boundary/03b-n54-hz2304",
+          "condition": {
+            "zh": "固定夹长，54 段",
+            "en": "Fixed grip, 54 segments"
+          },
+          "display": [
+            "302.729",
+            "209.018",
+            "0.251",
+            "1.616"
+          ]
+        },
+        {
+          "id": "rod-boundary/03b-n72-hz2304",
+          "condition": {
+            "zh": "固定夹长，72 段",
+            "en": "Fixed grip, 72 segments"
+          },
+          "display": [
+            "301.953",
+            "208.950",
+            "0.249",
+            "1.609"
+          ]
+        },
+        {
+          "id": "rod-boundary/03b-n108-hz2304",
+          "condition": {
+            "zh": "固定夹长，108 段",
+            "en": "Fixed grip, 108 segments"
+          },
+          "display": [
+            "299.575",
+            "208.375",
+            "0.271",
+            "1.612"
+          ]
+        },
+        {
+          "id": "rod-boundary/03b-n108-hz4608",
+          "condition": {
+            "zh": "固定夹长，108 段",
+            "en": "Fixed grip, 108 segments"
+          },
+          "display": [
+            "300.692",
+            "208.497",
+            "0.261",
+            "1.613"
+          ]
+        },
+        {
+          "id": "rod-boundary/03b-n144-hz2304",
+          "condition": {
+            "zh": "固定夹长，144 段",
+            "en": "Fixed grip, 144 segments"
+          },
+          "display": [
+            "298.852",
+            "206.846",
+            "0.355",
+            "1.610"
+          ]
+        },
+        {
+          "id": "rod-boundary/03b-n144-hz4608",
+          "condition": {
+            "zh": "固定夹长，144 段",
+            "en": "Fixed grip, 144 segments"
+          },
+          "display": [
+            "297.165",
+            "208.277",
+            "0.324",
+            "1.610"
+          ]
+        },
+        {
+          "id": "rod-boundary/03b-EI-0.5",
+          "condition": {
+            "zh": "弯曲刚度减半",
+            "en": "Half bending stiffness"
+          },
+          "display": [
+            "308.236",
+            "199.372",
+            "0.257",
+            "1.613"
+          ]
+        },
+        {
+          "id": "rod-boundary/03b-EI-2.0",
+          "condition": {
+            "zh": "弯曲刚度加倍",
+            "en": "Double bending stiffness"
+          },
+          "display": [
+            "296.546",
+            "217.161",
+            "0.338",
+            "1.608"
+          ]
+        },
+        {
+          "id": "rod-boundary/03b-GJ-2.0",
+          "condition": {
+            "zh": "扭转刚度加倍",
+            "en": "Double torsional stiffness"
+          },
+          "display": [
+            "302.969",
+            "209.016",
+            "0.252",
+            "1.617"
+          ]
+        },
+        {
+          "id": "rod-boundary/03b-similar-0.5",
+          "condition": {
+            "zh": "质量与刚度减半",
+            "en": "Half mass and stiffness"
+          },
+          "display": [
+            "302.969",
+            "209.016",
+            "0.252",
+            "0.809"
+          ]
+        },
+        {
+          "id": "rod-boundary/03b-similar-2.0",
+          "condition": {
+            "zh": "质量与刚度加倍",
+            "en": "Double mass and stiffness"
+          },
+          "display": [
+            "302.969",
+            "209.016",
+            "0.252",
+            "3.235"
+          ]
+        }
+      ]
+    }
+  ],
+  "C04": [
+    {
+      "title": {
+        "zh": "三柱首次受载与保持窗合力",
+        "en": "First loading and mean hold forces on three posts"
+      },
+      "caption": {
+        "zh": "索引净空来自初始评分，保留原判。材料弧长筛选另见独立诊断。保持窗从 6.5 s 至 7 s。",
+        "en": "The index-based clearance retains the initial verdict. Material-arc filtering is a separate diagnostic. The hold runs from 6.5 to 7 s."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "首次受载 1 / 2 / 3 / s",
+            "en": "First load on 1 / 2 / 3 in s"
+          },
+          "metric": "first_load_s",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "平均合力 1 / 2 / 3（N）",
+            "en": "Mean force on 1 / 2 / 3 in N"
+          },
+          "metric": "hold_mean_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "原索引净空 / mm",
+            "en": "Original index clearance / mm"
+          },
+          "metric": "nonadjacent_gap_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "穿柱 / mm",
+            "en": "Post penetration / mm"
+          },
+          "metric": "peg_penetration_m",
+          "scale": 1000,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "rods-v1/04-nominal",
+          "condition": {
+            "zh": "36 段基线",
+            "en": "36-segment baseline"
+          },
+          "display": [
+            "1.707 / 3.123 / 4.382",
+            "6.583 / 7.390 / 6.519",
+            "8.363",
+            "0.021"
+          ]
+        },
+        {
+          "id": "rods-v1/04-half",
+          "condition": {
+            "zh": "半步长",
+            "en": "Half step"
+          },
+          "display": [
+            "1.668 / 3.093 / 4.359",
+            "6.529 / 7.449 / 6.465",
+            "8.382",
+            "0.022"
+          ]
+        },
+        {
+          "id": "rod-grid/04-n36-hz2304-i40",
+          "condition": {
+            "zh": "36 段",
+            "en": "36 segments"
+          },
+          "display": [
+            "1.667 / 3.093 / 4.362",
+            "6.526 / 7.452 / 6.462",
+            "8.381",
+            "0.022"
+          ]
+        },
+        {
+          "id": "rod-grid/04-n54-hz2304-i40",
+          "condition": {
+            "zh": "54 段",
+            "en": "54 segments"
+          },
+          "display": [
+            "1.668 / 3.092 / 4.358",
+            "5.280 / 5.983 / 5.230",
+            "1.587",
+            "0.015"
+          ]
+        },
+        {
+          "id": "rod-grid/04-n72-hz2304-i40",
+          "condition": {
+            "zh": "72 段",
+            "en": "72 segments"
+          },
+          "display": [
+            "1.672 / 3.076 / 4.347",
+            "4.883 / 5.466 / 4.835",
+            "−1.811",
+            "0.010"
+          ]
+        },
+        {
+          "id": "stage3/04-n96-hz2304-i40",
+          "condition": {
+            "zh": "96 段",
+            "en": "96 segments"
+          },
+          "display": [
+            "1.678 / 3.086 / 4.334",
+            "4.608 / 5.113 / 4.563",
+            "−4.359",
+            "0.010"
+          ]
+        },
+        {
+          "id": "stage3/04-n144-hz4608-i80",
+          "condition": {
+            "zh": "144 段，细步",
+            "en": "144 segments, fine step"
+          },
+          "display": [
+            "1.690 / 3.114 / 4.329",
+            "4.449 / 4.896 / 4.407",
+            "−6.907",
+            "0.008"
+          ]
+        },
+        {
+          "id": "rods-v1/04-no_pegs",
+          "condition": {
+            "zh": "无柱接触",
+            "en": "No post contact"
+          },
+          "display": [
+            "— / — / —",
+            "0.000 / 0.000 / 0.000",
+            "8.363",
+            "27.000"
+          ]
+        }
+      ]
+    }
+  ],
+  "C05": [
+    {
+      "title": {
+        "zh": "压入、限位与撤离",
+        "en": "Insertion, end stops and withdrawal"
+      },
+      "caption": {
+        "zh": "底隙按 µm 报告以展示符号。开角、限位超调、过口和撤手后保持相互独立。",
+        "en": "The gap is in micrometers to expose its sign. Opening angle, stop overshoot, throat clearance and retention after release are independent checks."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "护套全过喉 / s",
+            "en": "Jacket through throat / s"
+          },
+          "metric": "clear_s",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "峰角 / °",
+            "en": "Peak angle / °"
+          },
+          "metric": "peak_flap_deg",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "压头峰力 / N",
+            "en": "Peak tool force / N"
+          },
+          "metric": "peak_tool_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "脱离保持 / s",
+            "en": "Free hold / s"
+          },
+          "metric": "after_release_s",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "末段底隙 / µm",
+            "en": "Final bottom gap / µm"
+          },
+          "metric": "final_base_gap_m",
+          "scale": 1000000.0,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "clip-v1/05-nominal",
+          "condition": {
+            "zh": "原参数",
+            "en": "Original parameters"
+          },
+          "display": [
+            "0.479",
+            "92.034",
+            "0.619",
+            "1.273",
+            "−0.041"
+          ]
+        },
+        {
+          "id": "clip-v1/05-half",
+          "condition": {
+            "zh": "半步长",
+            "en": "Half step"
+          },
+          "display": [
+            "0.406",
+            "93.305",
+            "0.878",
+            "1.265",
+            "−0.054"
+          ]
+        },
+        {
+          "id": "clip-v1/05-stiff_stop",
+          "condition": {
+            "zh": "硬限位",
+            "en": "Hard stop"
+          },
+          "display": [
+            "0.458",
+            "91.474",
+            "0.610",
+            "1.273",
+            "−0.040"
+          ]
+        },
+        {
+          "id": "clip-v1/05-no_spring",
+          "condition": {
+            "zh": "取消回簧",
+            "en": "Remove return spring"
+          },
+          "display": [
+            "—",
+            "92.093",
+            "0.610",
+            "1.272",
+            "−0.042"
+          ]
+        },
+        {
+          "id": "clip-v1/05-tool_off",
+          "condition": {
+            "zh": "取消压头接触",
+            "en": "Remove tool contact"
+          },
+          "display": [
+            "—",
+            "92.037",
+            "0.000",
+            "0.000",
+            "−0.024"
+          ]
+        },
+        {
+          "id": "stage3/05-hz2400-i64",
+          "condition": {
+            "zh": "细步",
+            "en": "Fine step"
+          },
+          "display": [
+            "0.398",
+            "93.344",
+            "0.989",
+            "1.256",
+            "−0.074"
+          ]
+        },
+        {
+          "id": "stage3/05-hz4800-i64",
+          "condition": {
+            "zh": "再减半",
+            "en": "Halve again"
+          },
+          "display": [
+            "0.396",
+            "94.053",
+            "1.501",
+            "1.250",
+            "−0.047"
+          ]
+        },
+        {
+          "id": "stage3/05-hz9600-i64",
+          "condition": {
+            "zh": "再减半",
+            "en": "Halve again"
+          },
+          "display": [
+            "0.415",
+            "94.770",
+            "2.124",
+            "1.262",
+            "−0.090"
+          ]
+        },
+        {
+          "id": "stage3/05-hz4800-no-press",
+          "condition": {
+            "zh": "细步无压头",
+            "en": "Fine step, no tool"
+          },
+          "display": [
+            "—",
+            "94.473",
+            "0.000",
+            "0.000",
+            "−0.122"
+          ]
+        },
+        {
+          "id": "stage3/05-hz4800-free",
+          "condition": {
+            "zh": "细步无簧",
+            "en": "Fine step, no spring"
+          },
+          "display": [
+            "—",
+            "94.099",
+            "1.501",
+            "1.263",
+            "−0.048"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "等长装配与铰链限位复核",
+        "en": "Equal-length assembly and hinge-stop review"
+      },
+      "caption": {
+        "zh": "远端峰力是全部非目标导件合力模的峰值。初始全域检查包括每段、导件、压头与板。强止挡组采用 1 N·m/rad 与 64 次迭代。首帧位置和材料的无应力参考为两个独立量。",
+        "en": "Remote force is the peak resultant magnitude over all non-target guides. The initial global check covers all segments, guides, the tool and plate. The strong stop uses 1 N·m/rad and 64 iterations. Initial position and stress-free geometry are independent."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "初始最小间隙 / mm",
+            "en": "Initial min gap / mm"
+          },
+          "metric": "all_initial_gap_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "远端峰力 / N",
+            "en": "Remote peak / N"
+          },
+          "metric": "guide_peak_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "首 10 ms 峰速 / (m/s)",
+            "en": "Peak speed in first 10 ms / (m/s)"
+          },
+          "metric": "max_speed_first10ms_m_s",
+          "scale": 1,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "过喉 / s",
+            "en": "Through throat / s"
+          },
+          "metric": "clear_s",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "峰角 / °",
+            "en": "Peak angle / °"
+          },
+          "metric": "peak_flap_deg",
+          "scale": 1,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "压头峰 / N",
+            "en": "Peak tool force / N"
+          },
+          "metric": "peak_tool_N",
+          "scale": 1,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "clip-placed/05p-original",
+          "condition": {
+            "zh": "公开起点，复检",
+            "en": "Recheck published start"
+          },
+          "display": [
+            "−3.455",
+            "74.983",
+            "10.96",
+            "0.397",
+            "94.05",
+            "1.496"
+          ]
+        },
+        {
+          "id": "clip-placed/05p-nominal",
+          "condition": {
+            "zh": "改初态",
+            "en": "Change start"
+          },
+          "display": [
+            "0.190",
+            "0.826",
+            "1.35",
+            "0.424",
+            "91.66",
+            "0.568"
+          ]
+        },
+        {
+          "id": "clip-placed/05p-hz2400",
+          "condition": {
+            "zh": "半步长",
+            "en": "Half step"
+          },
+          "display": [
+            "0.190",
+            "1.278",
+            "1.59",
+            "0.430",
+            "92.38",
+            "0.641"
+          ]
+        },
+        {
+          "id": "clip-placed/05p-hz4800",
+          "condition": {
+            "zh": "再减半",
+            "en": "Halve again"
+          },
+          "display": [
+            "0.190",
+            "1.905",
+            "1.76",
+            "0.448",
+            "92.81",
+            "0.724"
+          ]
+        },
+        {
+          "id": "clip-placed/05p-hz9600",
+          "condition": {
+            "zh": "再减半",
+            "en": "Halve again"
+          },
+          "display": [
+            "0.190",
+            "2.673",
+            "1.90",
+            "0.439",
+            "93.13",
+            "1.101"
+          ]
+        },
+        {
+          "id": "clip-placed/05p-hz2400-strong",
+          "condition": {
+            "zh": "加硬止挡",
+            "en": "Stiffen stop"
+          },
+          "display": [
+            "0.190",
+            "1.278",
+            "1.59",
+            "0.456",
+            "90.50",
+            "0.644"
+          ]
+        },
+        {
+          "id": "clip-placed/05p-hz4800-strong",
+          "condition": {
+            "zh": "加硬止挡",
+            "en": "Stiffen stop"
+          },
+          "display": [
+            "0.190",
+            "1.905",
+            "1.76",
+            "0.452",
+            "90.71",
+            "0.724"
+          ]
+        },
+        {
+          "id": "clip-placed/05p-hz9600-strong",
+          "condition": {
+            "zh": "加硬止挡",
+            "en": "Stiffen stop"
+          },
+          "display": [
+            "0.190",
+            "2.673",
+            "1.90",
+            "0.524",
+            "90.92",
+            "1.101"
+          ]
+        },
+        {
+          "id": "clip-placed/05p-no-press",
+          "condition": {
+            "zh": "改初态，无压",
+            "en": "New start, no press"
+          },
+          "display": [
+            "0.190",
+            "1.905",
+            "1.76",
+            "—",
+            "92.01",
+            "0.000"
+          ]
+        },
+        {
+          "id": "clip-placed/05p-no-spring",
+          "condition": {
+            "zh": "改初态，无簧",
+            "en": "New start, no spring"
+          },
+          "display": [
+            "0.190",
+            "1.905",
+            "1.76",
+            "—",
+            "92.88",
+            "0.724"
+          ]
+        },
+        {
+          "id": "clip-placed/05p-reform",
+          "condition": {
+            "zh": "改初态和参考曲率",
+            "en": "New start and rest curvature"
+          },
+          "display": [
+            "0.190",
+            "0.946",
+            "0.31",
+            "0.448",
+            "91.82",
+            "0.724"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "自然形状不同的对照 · 只用于判断初始预应力影响",
+        "en": "Different rest shape · effect of initial prestress only"
+      },
+      "caption": {
+        "zh": "先观察第一组改参考曲率试验，再设计本组敏感性对照，保留全部原有判据。仅在具有这条无应力曲线时适用。",
+        "en": "These sensitivity controls were designed after the first rest-curvature run. All original gates are retained. Findings apply only to the specified stress-free curve."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "护套全过喉 / s",
+            "en": "Jacket through throat / s"
+          },
+          "metric": "clear_s",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "峰角 / °",
+            "en": "Peak angle / °"
+          },
+          "metric": "peak_flap_deg",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "压头峰力 / N",
+            "en": "Peak tool force / N"
+          },
+          "metric": "peak_tool_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "脱离保持 / s",
+            "en": "Free hold / s"
+          },
+          "metric": "after_release_s",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "末底隙 / mm",
+            "en": "Final bottom gap / mm"
+          },
+          "metric": "final_base_gap_m",
+          "scale": 1000,
+          "decimals": 4
+        }
+      ],
+      "rows": [
+        {
+          "id": "clip-rest/05p-nominal",
+          "condition": {
+            "zh": "重排走线为自然形状",
+            "en": "Rerouted rest shape"
+          },
+          "display": [
+            "0.448",
+            "91.822",
+            "0.724",
+            "1.241",
+            "1.1757"
+          ]
+        },
+        {
+          "id": "clip-rest/05p-half",
+          "condition": {
+            "zh": "步长减半",
+            "en": "Half step"
+          },
+          "display": [
+            "0.492",
+            "91.904",
+            "1.101",
+            "1.245",
+            "2.3247"
+          ]
+        },
+        {
+          "id": "clip-rest/05p-it",
+          "condition": {
+            "zh": "增加迭代",
+            "en": "More iterations"
+          },
+          "display": [
+            "0.448",
+            "91.822",
+            "0.724",
+            "1.241",
+            "1.2004"
+          ]
+        },
+        {
+          "id": "clip-rest/05p-it-half",
+          "condition": {
+            "zh": "增迭代，半步",
+            "en": "More iterations, half step"
+          },
+          "display": [
+            "0.451",
+            "91.904",
+            "1.101",
+            "1.230",
+            "2.4330"
+          ]
+        },
+        {
+          "id": "clip-rest/05p-stop",
+          "condition": {
+            "zh": "加硬止挡",
+            "en": "Stiffen stop"
+          },
+          "display": [
+            "0.428",
+            "90.462",
+            "0.724",
+            "1.255",
+            "1.1591"
+          ]
+        },
+        {
+          "id": "clip-rest/05p-stop-half",
+          "condition": {
+            "zh": "硬止挡，半步",
+            "en": "Hard stop, half step"
+          },
+          "display": [
+            "0.422",
+            "90.559",
+            "1.101",
+            "1.234",
+            "1.7534"
+          ]
+        },
+        {
+          "id": "clip-rest/05p-stop-it",
+          "condition": {
+            "zh": "硬止挡，增迭代",
+            "en": "Hard stop, more iterations"
+          },
+          "display": [
+            "0.430",
+            "90.462",
+            "0.724",
+            "1.255",
+            "1.1764"
+          ]
+        },
+        {
+          "id": "clip-rest/05p-stop-it-half",
+          "condition": {
+            "zh": "硬止挡，增迭代，半步",
+            "en": "Hard stop, more iterations, half step"
+          },
+          "display": [
+            "0.421",
+            "90.559",
+            "1.101",
+            "1.234",
+            "1.8143"
+          ]
+        },
+        {
+          "id": "clip-rest/05p-no-press",
+          "condition": {
+            "zh": "不下压",
+            "en": "No press"
+          },
+          "display": [
+            "—",
+            "91.764",
+            "0.000",
+            "0.000",
+            "1.6713"
+          ]
+        },
+        {
+          "id": "clip-rest/05p-no-tool",
+          "condition": {
+            "zh": "取消压头接触",
+            "en": "Remove tool contact"
+          },
+          "display": [
+            "—",
+            "91.764",
+            "0.000",
+            "0.000",
+            "1.6655"
+          ]
+        },
+        {
+          "id": "clip-rest/05p-no-spring",
+          "condition": {
+            "zh": "取消回簧",
+            "en": "Remove return spring"
+          },
+          "display": [
+            "—",
+            "91.905",
+            "0.724",
+            "1.227",
+            "1.5635"
+          ]
+        },
+        {
+          "id": "clip-band/05p-nominal",
+          "condition": {
+            "zh": "细化峰力时间步",
+            "en": "Refine step for peak load"
+          },
+          "display": [
+            "0.456",
+            "91.848",
+            "1.254",
+            "1.257",
+            "1.6449"
+          ]
+        },
+        {
+          "id": "clip-band/05p-half",
+          "condition": {
+            "zh": "再细化时间步",
+            "en": "Refine step again"
+          },
+          "display": [
+            "0.438",
+            "91.929",
+            "1.487",
+            "1.243",
+            "1.9574"
+          ]
+        },
+        {
+          "id": "clip-band/05p-it",
+          "condition": {
+            "zh": "细步，加倍迭代",
+            "en": "Fine step, double iterations"
+          },
+          "display": [
+            "0.457",
+            "91.836",
+            "1.254",
+            "1.256",
+            "1.6760"
+          ]
+        },
+        {
+          "id": "clip-band/05p-low-contact",
+          "condition": {
+            "zh": "细步，接触刚度减半",
+            "en": "Fine step, half contact stiffness"
+          },
+          "display": [
+            "0.460",
+            "91.837",
+            "1.222",
+            "1.252",
+            "1.5805"
+          ]
+        },
+        {
+          "id": "clip-band/05p-high-contact",
+          "condition": {
+            "zh": "细步，接触刚度加倍",
+            "en": "Fine step, double contact stiffness"
+          },
+          "display": [
+            "0.449",
+            "91.879",
+            "1.313",
+            "1.257",
+            "1.6329"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "单独改变压头起步轨迹",
+        "en": "Isolate the initial tool trajectory"
+      },
+      "caption": {
+        "zh": "原压头有非零初速。平滑组在 105 ms 内按五次多项式走完前 12.8 mm，减速组为 150 ms。随后有压组指令一致。以同一条重排自然线形、同一组过喉和回闭判据比较。",
+        "en": "The original tool starts at nonzero speed. The smooth start travels 12.8 mm in 105 ms using a quintic, or 150 ms at reduced speed. Subsequent pressing commands match. The rerouted rest curve and throat and reclosure gates stay fixed."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "护套全过喉 / s",
+            "en": "Jacket through throat / s"
+          },
+          "metric": "clear_s",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "峰角 / °",
+            "en": "Peak angle / °"
+          },
+          "metric": "peak_flap_deg",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "压头峰力 / N",
+            "en": "Peak tool force / N"
+          },
+          "metric": "peak_tool_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "脱离保持 / s",
+            "en": "Free hold / s"
+          },
+          "metric": "after_release_s",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "末底隙 / mm",
+            "en": "Final bottom gap / mm"
+          },
+          "metric": "final_base_gap_m",
+          "scale": 1000,
+          "decimals": 4
+        }
+      ],
+      "rows": [
+        {
+          "id": "clip-rise/05v-original",
+          "condition": {
+            "zh": "原起步，9.6 kHz",
+            "en": "Original start, 9.6 kHz"
+          },
+          "display": [
+            "0.454",
+            "91.904",
+            "1.101",
+            "1.230",
+            "2.2416"
+          ]
+        },
+        {
+          "id": "clip-rise/05v-coarse",
+          "condition": {
+            "zh": "平滑，4.8 kHz",
+            "en": "Smooth, 4.8 kHz"
+          },
+          "display": [
+            "0.439",
+            "91.764",
+            "0.615",
+            "1.235",
+            "2.5736"
+          ]
+        },
+        {
+          "id": "clip-rise/05v-nominal",
+          "condition": {
+            "zh": "平滑，9.6 kHz",
+            "en": "Smooth, 9.6 kHz"
+          },
+          "display": [
+            "0.444",
+            "91.862",
+            "0.574",
+            "1.239",
+            "2.5427"
+          ]
+        },
+        {
+          "id": "clip-rise/05v-half",
+          "condition": {
+            "zh": "平滑，19.2 kHz",
+            "en": "Smooth, 19.2 kHz"
+          },
+          "display": [
+            "0.454",
+            "91.897",
+            "0.724",
+            "1.252",
+            "1.4300"
+          ]
+        },
+        {
+          "id": "clip-rise/05v-slow",
+          "condition": {
+            "zh": "平滑减速，9.6 kHz",
+            "en": "Smooth and slow, 9.6 kHz"
+          },
+          "display": [
+            "0.438",
+            "91.862",
+            "0.614",
+            "1.238",
+            "2.5324"
+          ]
+        },
+        {
+          "id": "clip-rise/05v-no-press",
+          "condition": {
+            "zh": "不下压",
+            "en": "No press"
+          },
+          "display": [
+            "—",
+            "91.862",
+            "0.000",
+            "0.000",
+            "1.8091"
+          ]
+        },
+        {
+          "id": "clip-rise/05v-no-spring",
+          "condition": {
+            "zh": "平滑，去回簧",
+            "en": "Smooth, no spring"
+          },
+          "display": [
+            "—",
+            "91.964",
+            "0.681",
+            "1.238",
+            "2.3645"
+          ]
+        }
+      ]
+    }
+  ],
+  "C06": [
+    {
+      "title": {
+        "zh": "从规定夹距到受力退让",
+        "en": "From commanded gap to compliant finger motion"
+      },
+      "caption": {
+        "zh": "近面率按参考三角形面积加权，每片用三点积分。中区时刻为按 24 Hz 取样连续三帧达到 20% 的首帧。未记录的中位数用横杠。",
+        "en": "Near-surface fraction uses reference area and three-point quadrature per triangle. Center onset is the first of three consecutive frames at 24 Hz above the 20% threshold. A dash marks an unrecorded median."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "2 mm 近面率 / %",
+            "en": "Area within 2 mm / %"
+          },
+          "metric": "near_end",
+          "scale": 100,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "弱侧中位 / N",
+            "en": "Weak-side median / N"
+          },
+          "metric": "grip_median_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "弱侧最小 / N",
+            "en": "Weak-side minimum / N"
+          },
+          "metric": "min_opposing_jaw_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "中区起始 / s",
+            "en": "Center onset / s"
+          },
+          "metric": "first_20pct_3frames_s.middle",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "合力偏差 / 自重 / %",
+            "en": "Resultant error / weight / %"
+          },
+          "metric": "hold_force_error_over_weight",
+          "scale": 100,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "soft-refine/06-direct-hz2304-k0.0013",
+          "condition": {
+            "zh": "规定开度，直接",
+            "en": "Prescribed gap, direct"
+          },
+          "display": [
+            "68.92",
+            "—",
+            "3.665",
+            "1.375",
+            "0.015"
+          ]
+        },
+        {
+          "id": "soft-refine/06-progressive-hz2304-k0.0013",
+          "condition": {
+            "zh": "规定开度，分区",
+            "en": "Prescribed gap, partitioned"
+          },
+          "display": [
+            "68.46",
+            "—",
+            "3.666",
+            "0.833",
+            "0.003"
+          ]
+        },
+        {
+          "id": "cloth-drive/06j-nominal",
+          "condition": {
+            "zh": "滑指，直接",
+            "en": "Sliding fingers, direct"
+          },
+          "display": [
+            "68.11",
+            "1.121",
+            "0.875",
+            "1.333",
+            "0.455"
+          ]
+        },
+        {
+          "id": "cloth-drive/06j-progressive",
+          "condition": {
+            "zh": "滑指，分区",
+            "en": "Sliding fingers, partitioned"
+          },
+          "display": [
+            "68.17",
+            "1.126",
+            "0.451",
+            "0.875",
+            "0.472"
+          ]
+        },
+        {
+          "id": "cloth-drive/06j-half",
+          "condition": {
+            "zh": "直接，半步长",
+            "en": "Direct, half step"
+          },
+          "display": [
+            "68.34",
+            "1.116",
+            "0.877",
+            "1.333",
+            "0.007"
+          ]
+        },
+        {
+          "id": "cloth-drive/06j-prog-half",
+          "condition": {
+            "zh": "分区，半步长",
+            "en": "Partitioned, half step"
+          },
+          "display": [
+            "68.52",
+            "1.121",
+            "0.357",
+            "0.833",
+            "0.017"
+          ]
+        },
+        {
+          "id": "cloth-drive/06j-mu0",
+          "condition": {
+            "zh": "指面无摩擦",
+            "en": "Frictionless pads"
+          },
+          "display": [
+            "68.87",
+            "0.000",
+            "−0.003",
+            "0.167",
+            "0.462"
+          ]
+        },
+        {
+          "id": "cloth-drive/06j-zero-kp",
+          "condition": {
+            "zh": "取消位置增益",
+            "en": "Zero position gain"
+          },
+          "display": [
+            "61.28",
+            "0.000",
+            "−0.004",
+            "0.167",
+            "0.340"
+          ]
+        },
+        {
+          "id": "cloth-drive/06j-mesh-fixed",
+          "condition": {
+            "zh": "细网格，边参数固定",
+            "en": "Fine mesh, fixed edge parameter"
+          },
+          "display": [
+            "74.13",
+            "1.138",
+            "0.247",
+            "1.333",
+            "0.809"
+          ]
+        },
+        {
+          "id": "cloth-drive/06j-mesh-scaled",
+          "condition": {
+            "zh": "细网格，边系数加倍",
+            "en": "Fine mesh, doubled edge coefficient"
+          },
+          "display": [
+            "67.58",
+            "1.138",
+            "0.369",
+            "1.333",
+            "0.614"
+          ]
+        },
+        {
+          "id": "cloth-drive/06j-mesh-scaled-prog",
+          "condition": {
+            "zh": "细网格，加倍，分区",
+            "en": "Fine mesh, doubled, partitioned"
+          },
+          "display": [
+            "67.94",
+            "1.153",
+            "0.159",
+            "0.875",
+            "0.576"
+          ]
+        }
+      ]
+    }
+  ],
+  "C07": [
+    {
+      "title": {
+        "zh": "周向入槽与接触离散",
+        "en": "Circumferential seating and contact discretization"
+      },
+      "caption": {
+        "zh": "关注撤具后的全周最差值。第一轮未把合力偏差纳入判分，后续试验新增 ≤10% 的工程筛查。该筛查不等于网格收敛。",
+        "en": "Use the worst circumferential value after withdrawal. The first series omitted resultant error in scoring. Later runs added a ≤10% engineering screen. This leaves mesh convergence unproven."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "最少截面",
+            "en": "Min seated sections"
+          },
+          "metric": "captured_min",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "峰值伸长 / %",
+            "en": "Peak stretch / %"
+          },
+          "metric": "stretch_peak",
+          "scale": 100,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "下沿余量 / mm",
+            "en": "Lower margin / mm"
+          },
+          "metric": "lower_margin_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "推力峰 / N",
+            "en": "Peak push / N"
+          },
+          "metric": "peak_push_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "合力偏差 / 自重 / %",
+            "en": "Resultant error / weight / %"
+          },
+          "metric": "hold_force_error_over_weight",
+          "scale": 100,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "solid-v1/07-nominal",
+          "condition": {
+            "zh": "初始基线",
+            "en": "Initial baseline"
+          },
+          "display": [
+            "0",
+            "20.93",
+            "−0.210",
+            "12.706",
+            "226.438"
+          ]
+        },
+        {
+          "id": "soft-refine/07-hz1440-i40",
+          "condition": {
+            "zh": "加密",
+            "en": "Refined"
+          },
+          "display": [
+            "0",
+            "20.84",
+            "−0.143",
+            "6.273",
+            "21.362"
+          ]
+        },
+        {
+          "id": "soft-refine/07-hz2880-i40",
+          "condition": {
+            "zh": "100 µm",
+            "en": "100 µm"
+          },
+          "display": [
+            "48",
+            "20.84",
+            "0.023",
+            "6.025",
+            "0.083"
+          ]
+        },
+        {
+          "id": "soft-refine/07-hz5760-i40",
+          "condition": {
+            "zh": "100 µm，半步长",
+            "en": "100 µm, half step"
+          },
+          "display": [
+            "48",
+            "20.84",
+            "1.389",
+            "5.993",
+            "0.319"
+          ]
+        },
+        {
+          "id": "soft-refine/07-hz2880-p50",
+          "condition": {
+            "zh": "50 µm",
+            "en": "50 µm"
+          },
+          "display": [
+            "0",
+            "20.66",
+            "−0.170",
+            "6.372",
+            "0.180"
+          ]
+        },
+        {
+          "id": "stage3/07-hz5760-r50",
+          "condition": {
+            "zh": "50 µm，半步长",
+            "en": "50 µm, half step"
+          },
+          "display": [
+            "48",
+            "20.66",
+            "0.684",
+            "6.382",
+            "0.354"
+          ]
+        },
+        {
+          "id": "stage3/07-hz11520-i40",
+          "condition": {
+            "zh": "更细时间步",
+            "en": "Finer step"
+          },
+          "display": [
+            "48",
+            "20.83",
+            "1.133",
+            "6.006",
+            "0.648"
+          ]
+        },
+        {
+          "id": "stage3/07-hz11520-i80",
+          "condition": {
+            "zh": "加倍迭代",
+            "en": "Double iterations"
+          },
+          "display": [
+            "48",
+            "20.83",
+            "1.200",
+            "6.010",
+            "0.981"
+          ]
+        },
+        {
+          "id": "soft-refine/07-hz2880-nopress",
+          "condition": {
+            "zh": "无推压",
+            "en": "No push"
+          },
+          "display": [
+            "0",
+            "2.03",
+            "32.628",
+            "0.000",
+            "0.120"
+          ]
+        },
+        {
+          "id": "stage3/07-hz2880-i80",
+          "condition": {
+            "zh": "100 µm，80 次迭代",
+            "en": "100 µm, 80 iterations"
+          },
+          "display": [
+            "32",
+            "20.84",
+            "−0.022",
+            "6.047",
+            "0.621"
+          ]
+        },
+        {
+          "id": "stage3/07-hz5760-i80",
+          "condition": {
+            "zh": "100 µm，80 次迭代",
+            "en": "100 µm, 80 iterations"
+          },
+          "display": [
+            "48",
+            "20.84",
+            "1.575",
+            "5.991",
+            "0.304"
+          ]
+        },
+        {
+          "id": "stage3/07-hz5760-r75",
+          "condition": {
+            "zh": "75 µm",
+            "en": "75 µm"
+          },
+          "display": [
+            "48",
+            "20.75",
+            "1.617",
+            "6.553",
+            "0.237"
+          ]
+        },
+        {
+          "id": "stage3/07-hz5760-r125",
+          "condition": {
+            "zh": "125 µm",
+            "en": "125 µm"
+          },
+          "display": [
+            "48",
+            "20.94",
+            "0.796",
+            "5.954",
+            "0.049"
+          ]
+        },
+        {
+          "id": "stage3/07-hz5760-r150",
+          "condition": {
+            "zh": "150 µm",
+            "en": "150 µm"
+          },
+          "display": [
+            "48",
+            "21.03",
+            "0.242",
+            "5.929",
+            "0.040"
+          ]
+        },
+        {
+          "id": "stage3/07-hz5760-mesh48",
+          "condition": {
+            "zh": "活塞周向 48 段",
+            "en": "Piston with 48 facets"
+          },
+          "display": [
+            "48",
+            "20.67",
+            "1.597",
+            "5.643",
+            "0.442"
+          ]
+        },
+        {
+          "id": "stage3/07-hz5760-mesh192",
+          "condition": {
+            "zh": "活塞周向 192 段",
+            "en": "Piston with 192 facets"
+          },
+          "display": [
+            "48",
+            "21.15",
+            "0.541",
+            "7.839",
+            "1.762"
+          ]
+        },
+        {
+          "id": "stage3/07-hz2880-r50",
+          "condition": {
+            "zh": "50 µm 重测",
+            "en": "Repeat 50 µm"
+          },
+          "display": [
+            "0",
+            "20.66",
+            "−0.150",
+            "6.375",
+            "0.003"
+          ]
+        },
+        {
+          "id": "stage3/07-hz2880-r75",
+          "condition": {
+            "zh": "75 µm",
+            "en": "75 µm"
+          },
+          "display": [
+            "12",
+            "20.75",
+            "−0.127",
+            "6.168",
+            "0.096"
+          ]
+        },
+        {
+          "id": "stage3/07-hz2880-r125",
+          "condition": {
+            "zh": "125 µm",
+            "en": "125 µm"
+          },
+          "display": [
+            "48",
+            "20.93",
+            "0.379",
+            "5.961",
+            "0.118"
+          ]
+        },
+        {
+          "id": "stage3/07-hz2880-r150",
+          "condition": {
+            "zh": "150 µm",
+            "en": "150 µm"
+          },
+          "display": [
+            "48",
+            "21.03",
+            "0.416",
+            "5.912",
+            "0.090"
+          ]
+        },
+        {
+          "id": "stage3/07-hz5760-nopress",
+          "condition": {
+            "zh": "推套不动",
+            "en": "Stationary sleeve"
+          },
+          "display": [
+            "0",
+            "2.08",
+            "32.625",
+            "0.000",
+            "0.775"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "扩容后的工装与胶圈网格对照",
+        "en": "Tool and ring meshes after increasing contact capacity"
+      },
+      "caption": {
+        "zh": "胶圈网格用周向截面数乘截面边数表示。胶料密度与解析直径保持不变，多面体质量随几何离散略变。截面判定包含全部建模截面。最初 192 面工装耗尽 16,384 条接触容量的记录只作诊断。",
+        "en": "Ring resolution is circumferential sections × cross-section edges. Density and analytic diameter stay fixed. Polyhedral mass varies slightly with discretization. All modeled sections are scored. The first 192-facet run exhausted 16,384 contacts and serves as a diagnostic only."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "周向截面",
+            "en": "Circumferential sections"
+          },
+          "metric": "sect_count",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "到位最少",
+            "en": "Min seated"
+          },
+          "metric": "captured_min",
+          "scale": 1,
+          "decimals": 0
+        },
+        {
+          "label": {
+            "zh": "下沿余量 / mm",
+            "en": "Lower margin / mm"
+          },
+          "metric": "lower_margin_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "峰值推力 / N",
+            "en": "Peak push / N"
+          },
+          "metric": "peak_push_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "10 ms 峰 / N",
+            "en": "10 ms peak / N"
+          },
+          "metric": "peak_push_10ms_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "多面体质量 / 解析质量 / %",
+            "en": "Polyhedral / analytic mass / %"
+          },
+          "metric": "mass_fraction",
+          "scale": 100,
+          "decimals": 2
+        },
+        {
+          "label": {
+            "zh": "容量触顶",
+            "en": "At capacity"
+          },
+          "metric": "capacity_hit",
+          "scale": 1,
+          "decimals": 0
+        }
+      ],
+      "rows": [
+        {
+          "id": "ring-refine/07m-nominal",
+          "condition": {
+            "zh": "96 面工装与 48×10 胶圈",
+            "en": "96-facet tool, 48×10 ring"
+          },
+          "display": [
+            "48",
+            "48",
+            "1.318",
+            "5.992",
+            "5.432",
+            "93.28",
+            "0"
+          ]
+        },
+        {
+          "id": "ring-refine/07m-tool192",
+          "condition": {
+            "zh": "工装 192，容量 32768",
+            "en": "192 facets, capacity 32768"
+          },
+          "display": [
+            "48",
+            "48",
+            "1.585",
+            "5.885",
+            "5.403",
+            "93.28",
+            "0"
+          ]
+        },
+        {
+          "id": "ring-refine/07m-tool192-64k",
+          "condition": {
+            "zh": "工装 192，容量 65536",
+            "en": "192 facets, capacity 65536"
+          },
+          "display": [
+            "48",
+            "48",
+            "1.585",
+            "5.886",
+            "5.402",
+            "93.28",
+            "0"
+          ]
+        },
+        {
+          "id": "ring-refine/07m-tool192-lo",
+          "condition": {
+            "zh": "工装 192，粗时间步",
+            "en": "192 facets, coarse step"
+          },
+          "display": [
+            "48",
+            "48",
+            "0.048",
+            "6.340",
+            "5.418",
+            "93.28",
+            "0"
+          ]
+        },
+        {
+          "id": "ring-refine/07m-tool48",
+          "condition": {
+            "zh": "工装 48",
+            "en": "48 facets"
+          },
+          "display": [
+            "48",
+            "48",
+            "1.596",
+            "5.643",
+            "5.240",
+            "93.28",
+            "0"
+          ]
+        },
+        {
+          "id": "ring-refine/07m-phase",
+          "condition": {
+            "zh": "胶圈相对工装转半格",
+            "en": "Ring offset half a cell"
+          },
+          "display": [
+            "48",
+            "48",
+            "1.581",
+            "5.817",
+            "5.351",
+            "93.28",
+            "0"
+          ]
+        },
+        {
+          "id": "ring-refine/07m-phase-lo",
+          "condition": {
+            "zh": "转相，粗时间步",
+            "en": "Offset, coarse step"
+          },
+          "display": [
+            "48",
+            "40",
+            "−0.010",
+            "5.853",
+            "5.396",
+            "93.28",
+            "0"
+          ]
+        },
+        {
+          "id": "ring-refine/07m-ring96",
+          "condition": {
+            "zh": "胶圈 96×10",
+            "en": "96×10 ring"
+          },
+          "display": [
+            "96",
+            "96",
+            "1.604",
+            "5.451",
+            "5.293",
+            "93.48",
+            "0"
+          ]
+        },
+        {
+          "id": "ring-refine/07m-ring96-lo",
+          "condition": {
+            "zh": "胶圈 96×10，粗时间步",
+            "en": "96×10 ring, coarse step"
+          },
+          "display": [
+            "96",
+            "78",
+            "−0.024",
+            "5.555",
+            "5.298",
+            "93.48",
+            "0"
+          ]
+        },
+        {
+          "id": "ring-refine/07m-cross16",
+          "condition": {
+            "zh": "胶圈 48×16",
+            "en": "48×16 ring"
+          },
+          "display": [
+            "48",
+            "48",
+            "1.308",
+            "5.889",
+            "5.625",
+            "97.17",
+            "0"
+          ]
+        },
+        {
+          "id": "ring-refine/07m-both",
+          "condition": {
+            "zh": "胶圈 96×16",
+            "en": "96×16 ring"
+          },
+          "display": [
+            "96",
+            "96",
+            "0.333",
+            "5.630",
+            "5.557",
+            "97.38",
+            "0"
+          ]
+        },
+        {
+          "id": "ring-refine/07m-both-lo",
+          "condition": {
+            "zh": "胶圈 96×16，粗时间步",
+            "en": "96×16 ring, coarse step"
+          },
+          "display": [
+            "96",
+            "47",
+            "−0.162",
+            "5.745",
+            "5.555",
+            "97.38",
+            "0"
+          ]
+        },
+        {
+          "id": "ring-refine/07m-nopress",
+          "condition": {
+            "zh": "无下压",
+            "en": "No push"
+          },
+          "display": [
+            "48",
+            "0",
+            "32.625",
+            "0.000",
+            "0.000",
+            "93.28",
+            "0"
+          ]
+        }
+      ]
+    }
+  ],
+  "C08": [
+    {
+      "title": {
+        "zh": "按近端夹点选参，再冻结到远端",
+        "en": "Fit at the near grip and freeze for the far grip"
+      },
+      "caption": {
+        "zh": "每行按“推到位”评判，远端未到位是原对照期望观察到的现象。μ=0.16 时两组都到位，反而不能解释夹点差异。",
+        "en": "Every row is scored for full seating. Failure at the far grip is an expected control. Both grips seat at μ=0.16, which fails to explain their difference."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "保持窗最差间隙 / mm",
+            "en": "Worst hold gap / mm"
+          },
+          "metric": "hold_max_gap_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "峰推力 / N",
+            "en": "Peak push / N"
+          },
+          "metric": "peak_push_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "最大滑移 / mm",
+            "en": "Max slip / mm"
+          },
+          "metric": "max_slip_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "最大弓曲 / mm",
+            "en": "Max bow / mm"
+          },
+          "metric": "max_bow_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "合力偏差 / 自重 / %",
+            "en": "Resultant error / weight / %"
+          },
+          "metric": "hold_force_error_over_weight",
+          "scale": 100,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "soft-refine/08-hz1920-i48",
+          "condition": {
+            "zh": "规定开度，近",
+            "en": "Prescribed gap, near"
+          },
+          "display": [
+            "2.922",
+            "15.232",
+            "3.598",
+            "0.421",
+            "6.669"
+          ]
+        },
+        {
+          "id": "soft-refine/08-hz1920-far",
+          "condition": {
+            "zh": "规定开度，远",
+            "en": "Prescribed gap, far"
+          },
+          "display": [
+            "8.059",
+            "14.427",
+            "1.255",
+            "1.756",
+            "7.107"
+          ]
+        },
+        {
+          "id": "hose-drive/08j-nominal",
+          "condition": {
+            "zh": "力控，原摩擦，近",
+            "en": "Force control, original friction, near"
+          },
+          "display": [
+            "7.588",
+            "13.982",
+            "8.704",
+            "0.374",
+            "6.849"
+          ]
+        },
+        {
+          "id": "hose-drive/08j-fit16-near",
+          "condition": {
+            "zh": "μ=0.16，近",
+            "en": "μ=0.16, near"
+          },
+          "display": [
+            "0.486",
+            "9.376",
+            "1.889",
+            "0.274",
+            "6.663"
+          ]
+        },
+        {
+          "id": "hose-drive/08j-fit16-far",
+          "condition": {
+            "zh": "μ=0.16，远",
+            "en": "μ=0.16, far"
+          },
+          "display": [
+            "0.624",
+            "7.699",
+            "0.243",
+            "1.099",
+            "6.757"
+          ]
+        },
+        {
+          "id": "hose-drive/08j-fit24-near",
+          "condition": {
+            "zh": "μ=0.24，近",
+            "en": "μ=0.24, near"
+          },
+          "display": [
+            "0.494",
+            "9.472",
+            "2.146",
+            "0.296",
+            "6.844"
+          ]
+        },
+        {
+          "id": "hose-drive/08j-fit24-far",
+          "condition": {
+            "zh": "μ=0.24，远",
+            "en": "μ=0.24, far"
+          },
+          "display": [
+            "2.992",
+            "9.363",
+            "0.474",
+            "1.262",
+            "6.799"
+          ]
+        },
+        {
+          "id": "hose-transfer/08j-nominal",
+          "condition": {
+            "zh": "μ=0.24，近，半步长",
+            "en": "μ=0.24, near, half step"
+          },
+          "display": [
+            "0.487",
+            "9.508",
+            "2.098",
+            "0.304",
+            "1.631"
+          ]
+        },
+        {
+          "id": "hose-transfer/08j-far",
+          "condition": {
+            "zh": "μ=0.24，远，半步长",
+            "en": "μ=0.24, far, half step"
+          },
+          "display": [
+            "2.987",
+            "9.384",
+            "0.472",
+            "1.215",
+            "1.382"
+          ]
+        },
+        {
+          "id": "hose-drive/08j-gripless",
+          "condition": {
+            "zh": "无夹持对照",
+            "en": "No grip control"
+          },
+          "display": [
+            "29.665",
+            "3.184",
+            "33.418",
+            "0.494",
+            "7.937"
+          ]
+        }
+      ]
+    }
+  ],
+  "C09": [
+    {
+      "title": {
+        "zh": "轻拉、合盖与力平衡",
+        "en": "Light pull, latch closure and balance"
+      },
+      "caption": {
+        "zh": "开盖与无送料按合盖任务评分。禁止送料仍能压闭空盖，因此必须同时检查最浅深度和盖对排线的支承。",
+        "en": "Open-latch and no-feed controls use the closed-task verdict. The empty latch can close without feeding, so both shallowest insertion depth and latch support on the cable must be checked."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "撤手后最浅 / mm",
+            "en": "Shallowest after release / mm"
+          },
+          "metric": "free_depth_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "偏斜 / mm",
+            "en": "Skew / mm"
+          },
+          "metric": "skew_press_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "角度 / °",
+            "en": "Angle / °"
+          },
+          "metric": "free_angle_deg",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "最小盖反力 / N",
+            "en": "Min latch reaction / N"
+          },
+          "metric": "lid_min_reaction_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "合力偏差 / 自重 / %",
+            "en": "Resultant error / weight / %"
+          },
+          "metric": "hold_force_error_over_weight",
+          "scale": 100,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "ffc-v1/09-nominal",
+          "condition": {
+            "zh": "初始基线",
+            "en": "Initial baseline"
+          },
+          "display": [
+            "7.193",
+            "0.147",
+            "1.403",
+            "0.141",
+            "2022.498"
+          ]
+        },
+        {
+          "id": "ffc-v1/09-no_grip_mu",
+          "condition": {
+            "zh": "无摩擦",
+            "en": "No friction"
+          },
+          "display": [
+            "−5.789",
+            "0.020",
+            "1.442",
+            "0.000",
+            "2201.050"
+          ]
+        },
+        {
+          "id": "stage3/09-hz3840-i64",
+          "condition": {
+            "zh": "细步",
+            "en": "Fine step"
+          },
+          "display": [
+            "7.152",
+            "0.488",
+            "1.488",
+            "0.167",
+            "53.995"
+          ]
+        },
+        {
+          "id": "stage3/09-hz3840-i128",
+          "condition": {
+            "zh": "增加迭代",
+            "en": "More iterations"
+          },
+          "display": [
+            "7.151",
+            "0.488",
+            "1.491",
+            "0.167",
+            "18.723"
+          ]
+        },
+        {
+          "id": "stage3/09-hz7680-i32",
+          "condition": {
+            "zh": "超细步，低迭代",
+            "en": "Very fine step, few iterations"
+          },
+          "display": [
+            "7.527",
+            "0.086",
+            "1.665",
+            "0.173",
+            "20.977"
+          ]
+        },
+        {
+          "id": "stage3/09-hz7680-i64",
+          "condition": {
+            "zh": "超细步",
+            "en": "Very fine step"
+          },
+          "display": [
+            "7.514",
+            "0.061",
+            "1.663",
+            "0.174",
+            "4.940"
+          ]
+        },
+        {
+          "id": "stage3/09-hz3840-open",
+          "condition": {
+            "zh": "开盖对照",
+            "en": "Open control"
+          },
+          "display": [
+            "6.930",
+            "0.489",
+            "55.013",
+            "0.000",
+            "53.552"
+          ]
+        },
+        {
+          "id": "stage3/09-hz3840-nofeed",
+          "condition": {
+            "zh": "禁止送料",
+            "en": "No feed"
+          },
+          "display": [
+            "−5.576",
+            "0.084",
+            "1.442",
+            "0.000",
+            "64.966"
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "相同夹持指轨迹 · 独立压力与回退量",
+        "en": "Matched finger paths · independent pressure and retreat"
+      },
+      "caption": {
+        "zh": "开盖对照在主规则下应未过。压指峰仅取刚体接触，保持条反力只取排线施加的 +Z 分量。回拉取指垫平均，退量取前缘 11 点平均。",
+        "en": "The open-latch control should fail the main rule. Peak finger load includes rigid contact only. Retainer reaction uses only the +Z cable load. Average pull over the pads and retreat over 11 leading-edge points."
+      },
+      "columns": [
+        {
+          "label": {
+            "zh": "实际回拉 / mm",
+            "en": "Actual pull / mm"
+          },
+          "metric": "actual_pad_pull_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "平均回退 / mm",
+            "en": "Mean retreat / mm"
+          },
+          "metric": "retreat_under_pull_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "压指峰 / N",
+            "en": "Peak finger force / N"
+          },
+          "metric": "index_peak_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "最小盖反力 / N",
+            "en": "Min latch reaction / N"
+          },
+          "metric": "lid_min_reaction_N",
+          "scale": 1,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "最浅插深 / mm",
+            "en": "Shallowest depth / mm"
+          },
+          "metric": "free_depth_m",
+          "scale": 1000,
+          "decimals": 3
+        },
+        {
+          "label": {
+            "zh": "合力偏差 / 自重 / %",
+            "en": "Resultant error / weight / %"
+          },
+          "metric": "hold_force_error_over_weight",
+          "scale": 100,
+          "decimals": 3
+        }
+      ],
+      "rows": [
+        {
+          "id": "ffc-fine/09-nominal",
+          "condition": {
+            "zh": "合盖",
+            "en": "Close latch"
+          },
+          "display": [
+            "0.449",
+            "0.253",
+            "0.405",
+            "0.175",
+            "7.513",
+            "4.943"
+          ]
+        },
+        {
+          "id": "ffc-fine/09-open",
+          "condition": {
+            "zh": "开盖对照",
+            "en": "Open control"
+          },
+          "display": [
+            "0.449",
+            "0.316",
+            "0.000",
+            "0.000",
+            "7.445",
+            "5.011"
+          ]
+        },
+        {
+          "id": "ffc-fine/09-nofeed",
+          "condition": {
+            "zh": "取消送料",
+            "en": "No feed"
+          },
+          "display": [
+            "0.000",
+            "−0.004",
+            "0.185",
+            "0.000",
+            "−5.498",
+            "6.904"
+          ]
+        },
+        {
+          "id": "ffc-fine/09-half",
+          "condition": {
+            "zh": "合盖，半步",
+            "en": "Close, half step"
+          },
+          "display": [
+            "0.449",
+            "0.253",
+            "0.405",
+            "0.172",
+            "7.500",
+            "0.073"
+          ]
+        },
+        {
+          "id": "ffc-fine/09-half-open",
+          "condition": {
+            "zh": "开盖，半步",
+            "en": "Open, half step"
+          },
+          "display": [
+            "0.449",
+            "0.316",
+            "0.000",
+            "0.000",
+            "7.441",
+            "0.028"
+          ]
+        },
+        {
+          "id": "ffc-fine/09-more",
+          "condition": {
+            "zh": "合盖，增迭代",
+            "en": "Close, more iterations"
+          },
+          "display": [
+            "0.449",
+            "0.253",
+            "0.405",
+            "0.175",
+            "7.509",
+            "0.603"
+          ]
+        },
+        {
+          "id": "ffc-fine/09-no-detent",
+          "condition": {
+            "zh": "去双稳矩",
+            "en": "Remove bistable torque"
+          },
+          "display": [
+            "0.449",
+            "0.303",
+            "0.407",
+            "0.034",
+            "7.447",
+            "5.262"
+          ]
+        },
+        {
+          "id": "ffc-fine/09-no-grip",
+          "condition": {
+            "zh": "去夹持摩擦",
+            "en": "Remove grip friction"
+          },
+          "display": [
+            "0.449",
+            "0.417",
+            "0.173",
+            "0.000",
+            "−1.204",
+            "6.354"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "id": "06",
+  "task": "dual-franka-cloth-drape",
+  "scope_commit": "09c621d9a5ac47813a9ad2ca3f83d899c3292358",
+  "sources": [
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/clearance.json",
+      "sha256": "3418c20a0e4af80b8ab890bc0b71c9ed1b338e4506cbc270966bcaaf89356341",
+      "bytes": 1513,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/comparison.json",
+      "sha256": "2f4bbae45842c006240d554db5efce095cfb480fb1d5f0b8b173aa5b97044c5e",
+      "bytes": 1403,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/direct.json",
+      "sha256": "a0590f7c67eb7d3e2dc5de015115ee9c39e4584f0fa1403ce84ab23deda0f10b",
+      "bytes": 507,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/direct.npz",
+      "sha256": "cdafec0ccba93efcce38c16599f0745aef3bbce078c9b5b121ce5911651e9565",
+      "bytes": 2373949,
+      "matches_ref": true,
+      "fields": {
+        "t": [
+          "float64",
+          [
+            103
+          ]
+        ],
+        "rest": [
+          "float64",
+          [
+            325,
+            3
+          ]
+        ],
+        "faces": [
+          "int32",
+          [
+            576,
+            3
+          ]
+        ],
+        "x": [
+          "float32",
+          [
+            103,
+            325,
+            3
+          ]
+        ],
+        "q": [
+          "float32",
+          [
+            103,
+            18
+          ]
+        ],
+        "targets": [
+          "float64",
+          [
+            103,
+            18
+          ]
+        ],
+        "links": [
+          "<U15",
+          [
+            11
+          ]
+        ],
+        "poses": [
+          "float64",
+          [
+            103,
+            2,
+            11,
+            7
+          ]
+        ],
+        "jaw_z_N": [
+          "float64",
+          [
+            103,
+            4
+          ]
+        ],
+        "x_steps": [
+          "float32",
+          [
+            613,
+            325,
+            3
+          ]
+        ],
+        "q_steps": [
+          "float32",
+          [
+            613,
+            18
+          ]
+        ],
+        "jaw_z_N_steps": [
+          "float64",
+          [
+            613,
+            4
+          ]
+        ],
+        "publication": [
+          "<U16",
+          [
+            613
+          ]
+        ],
+        "dt": [
+          "float64",
+          []
+        ],
+        "deck_half": [
+          "float64",
+          [
+            3
+          ]
+        ],
+        "max_cloth_speed_m_s": [
+          "float32",
+          [
+            103
+          ]
+        ],
+        "pad_local": [
+          "float64",
+          [
+            3
+          ]
+        ],
+        "pad_half": [
+          "float64",
+          [
+            3
+          ]
+        ],
+        "sphere": [
+          "float64",
+          [
+            4
+          ]
+        ],
+        "deck": [
+          "float64",
+          []
+        ]
+      }
+    },
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/higher-deck.json",
+      "sha256": "bd81c66650bf1fcd7f681c96ec9dc06e3a024e64542ad3dd17cc72e0f6f301cc",
+      "bytes": 1265,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/progressive.json",
+      "sha256": "d5579f6c23ced0a6e65314ca328d2222a570410cdd48ced987a29182ff539f0c",
+      "bytes": 512,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/dual-franka-cloth-drape/evidence/progressive.npz",
+      "sha256": "f57ba6b4fc854fc2307833365f3517038e36ae6a7c0b1f53e0bf75fd003173e2",
+      "bytes": 2494068,
+      "matches_ref": true,
+      "fields": {
+        "t": [
+          "float64",
+          [
+            103
+          ]
+        ],
+        "rest": [
+          "float64",
+          [
+            325,
+            3
+          ]
+        ],
+        "faces": [
+          "int32",
+          [
+            576,
+            3
+          ]
+        ],
+        "x": [
+          "float32",
+          [
+            103,
+            325,
+            3
+          ]
+        ],
+        "q": [
+          "float32",
+          [
+            103,
+            18
+          ]
+        ],
+        "targets": [
+          "float64",
+          [
+            103,
+            18
+          ]
+        ],
+        "links": [
+          "<U15",
+          [
+            11
+          ]
+        ],
+        "poses": [
+          "float64",
+          [
+            103,
+            2,
+            11,
+            7
+          ]
+        ],
+        "jaw_z_N": [
+          "float64",
+          [
+            103,
+            4
+          ]
+        ],
+        "x_steps": [
+          "float32",
+          [
+            613,
+            325,
+            3
+          ]
+        ],
+        "q_steps": [
+          "float32",
+          [
+            613,
+            18
+          ]
+        ],
+        "jaw_z_N_steps": [
+          "float64",
+          [
+            613,
+            4
+          ]
+        ],
+        "publication": [
+          "<U16",
+          [
+            613
+          ]
+        ],
+        "dt": [
+          "float64",
+          []
+        ],
+        "deck_half": [
+          "float64",
+          [
+            3
+          ]
+        ],
+        "max_cloth_speed_m_s": [
+          "float32",
+          [
+            103
+          ]
+        ],
+        "pad_local": [
+          "float64",
+          [
+            3
+          ]
+        ],
+        "pad_half": [
+          "float64",
+          [
+            3
+          ]
+        ],
+        "sphere": [
+          "float64",
+          [
+            4
+          ]
+        ],
+        "deck": [
+          "float64",
+          []
+        ]
+      }
+    }
+  ],
+  "video": {
+    "path": "tasks/dual-franka-cloth-drape/media/dual-franka-cloth-drape.mp4",
+    "sha256": "ee7f794e1a26ab7983e951b7f62ca70a6c97f82cba717782528a2220f9a73106",
+    "bytes": 1455880,
+    "matches_ref": true,
+    "frames": 242,
+    "duration_s": 10.08,
+    "fps": 24.0,
+    "size": [
+      1376,
+      966
+    ]
+  }
+}

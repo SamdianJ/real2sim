@@ -1,0 +1,591 @@
+{
+  "id": "C01",
+  "source_id": "MNT-01",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "monolithic-nine",
+  "scenario": "bag-bottle",
+  "title": "Travel bag zipper and bottle placement",
+  "task": {
+    "description": "An FR3 grips the upright pull tab, opens every tooth station around both rounded shoulders and switches to the rim tab. It lifts the bottle from its stand, passes it fully through the mouth and releases it onto the floor. The arm closes the rim, pulls the slider back and withdraws. The teeth must then carry transverse load while the bottle stays inside.",
+    "initial": "The bag base is fixed. The rim starts closed and the sample bottle stands on its rack. The full scene has 103 teeth, 51 staggered engagement sites and 224.67 mm of travel. The independent 13-site rig has its own dimensions and clock.",
+    "boundary": "The full scene uses two R25 mm shoulders, hardware at 0.82 scale and a pivoting rim. The single R25 bend with 20° twist has 13+14 teeth. The two-shoulder rig retains 51+52 teeth and tests both the published and a collision-free assembly with fixed rim, limited pull and passive end stops. Both rigs omit gravity and replace the bag with compliant supports. A seated restart tests retention only."
+  },
+  "entities": [
+    {
+      "id": "ent-01",
+      "class": "articulated",
+      "name": "FR3 and gripper",
+      "state": "Track joint angles and rates, tool pose, jaw opening and, where instrumented, drive and external loads.",
+      "standardization": "Production arm with station-specific tooling.",
+      "geometry_evidence": "FR3 assets or kinematics are available. Station extrinsics and fit tolerances are missing.",
+      "material_hypothesis": "Rigid links. Pad material and coating need inspection.",
+      "unresolved": "Wrist compliance, payload, servo bandwidth and pad friction."
+    },
+    {
+      "id": "ent-02",
+      "class": "rigid",
+      "name": "Slider, upright pull tab and stops",
+      "state": "Track seam arc length, pose, tab force, stop error and tooth contacts inside the Y-channel.",
+      "standardization": "Custom design with no commercial model specified.",
+      "geometry_evidence": "Five-part slider geometry, analytical track frame and display assets exist. Physical tolerances are missing.",
+      "material_hypothesis": "Treat as rigid metal or engineering plastic.",
+      "unresolved": "Tab play, channel roughness, cast chamfers and wear."
+    },
+    {
+      "id": "ent-03",
+      "class": "rigid",
+      "name": "Two staggered rows of teeth",
+      "state": "Record independent poses, undercut overlap, contact reactions and release order.",
+      "standardization": "Custom tooth form without a public part number.",
+      "geometry_evidence": "Closed STL mesh. Pitch is 4.6 mm on the coupon and about 3.772 mm on the bag after 41/50 scaling.",
+      "material_hypothesis": "Hard molded polymer or metal is plausible. Check the actual teeth.",
+      "unresolved": "Elasticity, undercut tolerances, local fracture and permanent set."
+    },
+    {
+      "id": "ent-04",
+      "class": "deformable_1d",
+      "name": "Tapes, stitches and tooth roots",
+      "state": "Resolve root translation, rotation, tension and end constraints along the seam.",
+      "standardization": "Sewn assembly.",
+      "geometry_evidence": "Discrete elastic supports and neighbor relations are known. Tape cross-section is missing.",
+      "material_hypothesis": "Use distributed compliance along the seam.",
+      "unresolved": "Stitch slack, directional stretch, torsion and friction."
+    },
+    {
+      "id": "ent-05",
+      "class": "articulated",
+      "name": "Movable rim and lifting tab",
+      "state": "Measure opening angle, angular velocity, tab pinch and opening or closing moment.",
+      "standardization": "Equivalent fixture mechanism.",
+      "geometry_evidence": "A pivot and target of about 19° are defined. A real bag may bend continuously.",
+      "material_hypothesis": "Rigid rim with a resisting torque and stops.",
+      "unresolved": "Buckling, zipper resistance and return hysteresis."
+    },
+    {
+      "id": "ent-06",
+      "class": "shell_2d",
+      "name": "Bag body and liner",
+      "state": "Track moving surfaces, mouth width, bottle clearance and contact.",
+      "standardization": "Custom soft bag.",
+      "geometry_evidence": "Skin, inspection surfaces and simplified liner are available. Cutting patterns, layup and seam drawings are missing.",
+      "material_hypothesis": "A fabric shell is a future model. The visual skin carries no independent cloth solution.",
+      "unresolved": "Padding compression, folds, self-contact and floor friction."
+    },
+    {
+      "id": "ent-07",
+      "class": "rigid",
+      "name": "Sample bottle, stand and bag floor",
+      "state": "Bottle height 26 mm, maximum diameter 10.8 mm, mass 4 g. Track center of mass, tilt, both pad loads and stand and floor reactions.",
+      "standardization": "Demonstration bottle and fixtures with no confirmed part numbers.",
+      "geometry_evidence": "The axisymmetric profile, stand and target are defined in fixture.py. No production drawing.",
+      "material_hypothesis": "Sealed rigid body. The render cannot distinguish glass from plastic.",
+      "unresolved": "Friction, mass distribution, slosh and impact cushioning."
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-01",
+      "window_s": [
+        0,
+        4.32
+      ],
+      "phase": "Grip and unzip",
+      "command": "Pinch both sides of the tab and pull along the curve to the far stop.",
+      "interaction_force": "Pad normals limit tangential traction through friction. The channel separates the teeth against the roots.",
+      "expected_response": "Release sites in sequence from 51→0 before opening the rim.",
+      "readout": "Separate the weaker pad normal from track traction. Log each unlock time, loaded travel and slip."
+    },
+    {
+      "id": "stage-02",
+      "window_s": [
+        4.32,
+        6.98
+      ],
+      "phase": "Regrasp and spread the rim",
+      "command": "Release the tab, clear the shoulder, grasp the rim tab and open during 6.172–6.648 s.",
+      "interaction_force": "Tangential tab load generates an opening moment against damping, tape tension and stops.",
+      "expected_response": "Release at about 19° with the rows fully separated.",
+      "readout": "Measure both pad loads, angle, minimum inner tooth clearance and palm clearance."
+    },
+    {
+      "id": "stage-03",
+      "window_s": [
+        6.98,
+        8.632
+      ],
+      "phase": "Pick, lift and transfer",
+      "command": "Approach the stand, grip from 7.684 s and move the bottle above the mouth.",
+      "interaction_force": "Weight is about 0.03924 N. Pad compression and friction prevent slip as the stand unloads.",
+      "expected_response": "Lift clear of the stand and maintain position relative to the fingers.",
+      "readout": "Separate normal grip, vertical transfer and support. Record actual forces."
+    },
+    {
+      "id": "stage-04",
+      "window_s": [
+        8.632,
+        9.744
+      ],
+      "phase": "Insert, release and settle",
+      "command": "Lower the bottle, open the jaws and withdraw.",
+      "interaction_force": "Possible rim or liner contact precedes weight transfer to the floor.",
+      "expected_response": "Both ends cross the open mouth. The bottle finishes upright and free.",
+      "readout": "Check minimum surface clearance at every crossing sample, unloading to zero, floor force and settlement."
+    },
+    {
+      "id": "stage-05",
+      "window_s": [
+        9.744,
+        12.616
+      ],
+      "phase": "Close rim and regrasp",
+      "command": "Regrip the lifting tab, reverse the rim motion and return to the slider.",
+      "interaction_force": "Grip and closing moment overcome root and liner resistance.",
+      "expected_response": "Rows realign without lifting or trapping the bottle.",
+      "readout": "Check grip windows, rim angle, hand and bottle clearances to the bag."
+    },
+    {
+      "id": "stage-06",
+      "window_s": [
+        12.616,
+        17.257
+      ],
+      "phase": "Rezip under load and withdraw",
+      "command": "Reverse around both shoulders. Release after 16.768 s and withdraw.",
+      "interaction_force": "Tangential pull overcomes channel friction and tooth interference. The undercuts take transverse load after exit.",
+      "expected_response": "Engage 0→51 in order. All sites hold after grip vanishes and the floor still supports the bottle.",
+      "readout": "Check 51 sites in the last 0.1 s. Test the separate 13-site coupon under 0.06 N per tooth on its own clock."
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-01",
+      "unit": "m, rad",
+      "parameter": "Pitch, undercut and channel clearance",
+      "prior_source": "Microscopy, fit measurements and the STL profile.",
+      "response": "First jam, feeding order, shoulder pose and retention after release.",
+      "video_constraint": "Visible slider travel and opening length constrain motion. Submillimeter undercuts are poorly resolved.",
+      "additional_test": "Use straight and R25 coupons with 1, 3 and 13 sites. Compare intact and flattened shoulders.",
+      "reject_if": "Small mesh or margin changes reorder engagement, teeth pass through one another, or flattened shoulders still hold."
+    },
+    {
+      "id": "cal-02",
+      "unit": "N/m, N·m/rad, N·s/m",
+      "parameter": "Root translation and rotation stiffness and dissipation",
+      "prior_source": "Apply known lateral forces and moments with the slider removed.",
+      "response": "Root deflection, free recovery and normal misalignment.",
+      "video_constraint": "Root markers give motion. Unknown applied load confounds weak support with low traction.",
+      "additional_test": "Stretch tapes and twist or bend roots at several arc positions, then reinstall the slider.",
+      "reject_if": "Springs force engagement directly or fail to transfer across pulling speeds."
+    },
+    {
+      "id": "cal-03",
+      "unit": "1, N/m",
+      "parameter": "Channel friction, drive compliance and finger friction",
+      "prior_source": "Tab extraction, empty slider cycles and loaded closure curves.",
+      "response": "Track force, speed drops, pad slip and work per pitch.",
+      "video_constraint": "A scale establishes travel and stalls. Closure length alone gives no force.",
+      "additional_test": "Vary grip normal, direction, speed and transverse preload. Synchronize a load cell, pose and tooth close-ups.",
+      "reject_if": "Mean travel matches while peaks or jam locations disagree, or traction persists without pinch."
+    },
+    {
+      "id": "cal-04",
+      "unit": "N·m, 1, N/m",
+      "parameter": "Rim moment, bottle grip friction and liner stiffness",
+      "prior_source": "Empty bag cycles, known hanging masses and floor indentation.",
+      "response": "Opening, drop onset, mouth clearance, final support and residual speed.",
+      "video_constraint": "Visible outlines constrain opening and bottle pose. Hidden overlap and floor load remain unknown.",
+      "additional_test": "Test rim movement, several masses, offset insertion and landing on a scale separately.",
+      "reject_if": "The bottle jumps inside, follows the released tool or its weight cannot be reconciled with support."
+    }
+  ],
+  "physics": {
+    "behavior": "Grip friction and compliant traction move the slider around the shoulders. The Y-channel separates or merges the rows in sequence. Undercuts carry transverse load once the slider clears. The tape loads the rim during regrasp. Finger friction lifts the bottle against gravity before the floor takes its weight.",
+    "proposed_model": "Preserve three-dimensional undercuts, elastic roots and a free slider. Classify each site from geometry and load. The source approximates grip by opposing compression and limited torque, the rim by a revolute joint and the liner by simplified contact. Test feeding, static retention and reverse release separately before adding the instrumented tool and bottle.",
+    "omissions": "The full two-shoulder stroke was tested. The rigs omit the complete FR3, continuous tapes, mouth and liner dynamics and the regrasp sequence. Tooth plasticity, seam and yarn damage need separate coupons. A discrete latch model cannot establish physical undercut strength."
+  },
+  "acceptance": {
+    "task": "Apply the original 18 full-task checks. Require >98% loaded travel each way, stop error ≤1 mm, ordered 51→0→51, tab pinch >0.08 N, lift >90 mm with weaker pad >0.1 N in transit, and mouth clearance >0.4 mm. Final floor load must be 0.85–1.15 times bottle weight. Check placement, velocity, withdrawal and arm clearance.",
+    "physics": {
+      "verification": "Check undercut sections and single-tooth normals before straight, curved, loaded reverse and full-bag tests. A seated restart verifies holding only. Inspect penetration, root jumps, capacity, paired reactions and momentum each step. Vary step, contact density and distance-field resolution separately.",
+      "validation": "Compare intact and flattened teeth from the same batch for closure, transverse opening and cyclic force versus travel. Then measure bottle placement with synchronized pinch, angle, engagement, pose and scale data. Until then, compare only visible timing and appearance to renders.",
+      "uncertainty_quantification": "Jointly sample accumulated pitch error, shoulder height, channel width, local friction and tape stiffness. Summarize first jam, completion and weakest-site strength per zipper. Teeth from a shared batch are correlated, so 51 sites do not yield 51 independent trials.",
+      "dynamics": "Integrate traction over each pitch. Reconcile input work, elastic storage and friction. Measure transverse resistance after the slider clears the teeth. Check vertical bottle impulse and final support separately."
+    },
+    "anti_cheat": [
+      {
+        "path": "Switch a latch flag by arc length, weld teeth or snap visual teeth onto a rail.",
+        "check": "Recompute overlap from poses under the same transverse load after exit. Flattened shoulders or disabled tooth contact should lose retention."
+      },
+      {
+        "path": "Count a pre-engaged restart as a complete cycle.",
+        "check": "Score initial state, feeding, exit, loading, reverse and release separately. Exclude static restarts from feeding."
+      },
+      {
+        "path": "Keep the bottle bound after release or hide penetration under a skin.",
+        "check": "Check weaker-pad force, continuous crossing, floor reaction and final motion. Inspect palm, links, fingers and bottle against bag geometry."
+      }
+    ],
+    "calibration": "A zipper engineer can review undercuts, transverse strength and cycling resistance. A luggage specialist can inspect stitching and support. The 0.06 N load is specific to the coupon. Manufacturer protocols inform future tests.",
+    "mechanisms": {
+      "success": "The slider splits and merges the rows in order, undercuts carry load independently and the open rim gives the bottle a clear passage.",
+      "failure": "A jam, skipped tooth, overtight tape, flattened shoulder, dropped bottle or liner pinch breaks the sequence.",
+      "counterfactual": "Remove shoulders or tooth contact at matched load and compare retention. Test feeding from fully open independently."
+    },
+    "rl": {
+      "observation": "Wrist force, visible slider and seam, jaw opening and bottle pose. Reserve latent engagement for scoring.",
+      "action": "Command seam speed, orientation and grip. Permit a short retreat and realignment after a jam.",
+      "reward_constraints": "Score opening, grasp, stable placement and closure by phase. Reject skipped teeth, overload, failed crossing or hidden latch dependence.",
+      "evaluation": "Compare with a force-limited retreat controller. Hold out radii, pitch and transverse loads. Report recovery, drop rate and complete-task success. Retest accelerated policies on explicit teeth and hardware.",
+      "status": "No policy trained or evaluated."
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "Configuration",
+      "target": "Undercut meshes and VBD contact",
+      "change": "Check positive hardware clearances and both margins. Keep nonconvex shoulders and Y-channel geometry. Vary distance fields, contact reduction and root compliance independently. Isolate single-tooth, empty guide and seated restarts.",
+      "regression": "Feed from open, hold after exit, open fully on reverse and lose retention after flattening."
+    },
+    {
+      "layer": "Adapter",
+      "target": "Pair-resolved forces and local substeps",
+      "change": "Separate slider–tooth, tooth–tooth and root forces. Refine on approach speed and available clearance. Trace guide work and shoulder loads to the first jammed pairs.",
+      "regression": "Change speed and phase on straight and curved tracks. First jam, resultant and work should survive irrelevant sampling changes."
+    },
+    {
+      "layer": "Conditional kernel work",
+      "target": "Nonconvex narrow phase and contact solve",
+      "change": "If contacts disappear, normals jump or loads duplicate, integrate signed gap over area and track local features and friction history. Add continuous sweeps and rejected-step retries for fast crossings.",
+      "regression": "Refine one tooth until the resultant converges, impulses oppose and undercuts block crossing. Progress from 13 sites to two shoulders with 51 sites and then the bag."
+    },
+    {
+      "layer": "Adapter",
+      "target": "Full task and training approximation",
+      "change": "After explicit verification, fit hysteresis and failure boundaries from coupons. Check liner, rim, regrasp and bottle separately. Keep explicit teeth interchangeable.",
+      "regression": "Compare approximate and explicit failure boundaries on held-out transverse, oblique and jammed pulls. Validate geometry independently."
+    }
+  ],
+  "channels": [
+    {
+      "key": "slider_m",
+      "label": "Slider arc length",
+      "unit": "m",
+      "instrument": "Calibrated stereo or seam encoder",
+      "proposed_min_hz": 500,
+      "definition": "Signed projection onto the track centerline. Zero the bag and coupon independently."
+    },
+    {
+      "key": "pull_N",
+      "label": "Tangential traction",
+      "unit": "N",
+      "instrument": "Six-axis load cell with pose",
+      "proposed_min_hz": 2000,
+      "definition": "Project tab force onto the local tangent, positive along increasing arc. Exclude stop load and correct for tab inertia when comparing to rig drive. Store total magnitude and pad normals separately."
+    },
+    {
+      "key": "sites",
+      "label": "Engaged sites",
+      "unit": "count",
+      "instrument": "Close-up or tomographic inspection",
+      "proposed_min_hz": 500,
+      "definition": "Inspect overlap with both adjacent shoulders at 51 bag sites or 13 coupon sites. Mark hidden sites missing."
+    },
+    {
+      "key": "opening_deg",
+      "label": "Mouth angle",
+      "unit": "deg",
+      "instrument": "Rim markers and angular measurement",
+      "proposed_min_hz": 240,
+      "definition": "Equivalent rim angle relative to the bag floor."
+    },
+    {
+      "key": "vial_bottom_z_m",
+      "label": "Bottle base height",
+      "unit": "m",
+      "instrument": "Multiview markers",
+      "proposed_min_hz": 240,
+      "definition": "Recover the bottom center from bottle pose. Cap height alone is insufficient."
+    },
+    {
+      "key": "floor_N",
+      "label": "Floor support",
+      "unit": "N",
+      "instrument": "Separate thin force plate",
+      "proposed_min_hz": 1000,
+      "definition": "Tare the empty bag. Up is positive. Separate stand loads."
+    }
+  ],
+  "protocols": [
+    {
+      "id": "01",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/01.json",
+      "sha256": "b2232bc6637ceb92f370488342192d95b55cccf5019f69ecd6a7e81e0befe681"
+    },
+    {
+      "id": "01a",
+      "solver": "SolverVBD + local area adapter",
+      "href": "evidence/protocols/01a.json",
+      "sha256": "1f376ed572c2ad0cda4e0665cba6f46e43382a6b668fdce0d5b99730940bd920"
+    },
+    {
+      "id": "01b",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/01b.json",
+      "sha256": "b9fed76133860b8d3cc18053a8560c52df5410f2ebf64fd08e7cca7b341714d1"
+    },
+    {
+      "id": "01c",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/01c.json",
+      "sha256": "3f9b1799d8d7110db5c08610c04185875116a5f7605fbc2e48516f1c9cbe96a9"
+    },
+    {
+      "id": "01-grid",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/01-grid.json",
+      "sha256": "d3193f391c53abaa9ebf099eed17793bb993736ed652c12561d1776453206894"
+    },
+    {
+      "id": "01-hold",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/01-hold.json",
+      "sha256": "498e61a2b23b425ab62962fbae8ea9aa0771cc4a948c31192d3c108e677ee4a2"
+    },
+    {
+      "id": "01a-capacity",
+      "solver": "SolverVBD + local area adapter",
+      "href": "evidence/protocols/01a-capacity.json",
+      "sha256": "507cd2853327cab6e7898f213a2a1b84b7feb1b1e367859e0056e4046409771d"
+    },
+    {
+      "id": "01a-hold",
+      "solver": "SolverVBD + local area adapter",
+      "href": "evidence/protocols/01a-hold.json",
+      "sha256": "d61f241b49fa233c64a4dc0dcc45a68bac9ca087ad93b82028f9c175525c15f6"
+    },
+    {
+      "id": "01b-area",
+      "solver": "SolverVBD + local area adapter",
+      "href": "evidence/protocols/01b-area.json",
+      "sha256": "068466fe6f755dc4201f5841d3a03bac4121e5d6b3b2c8e6e0c87fce1ed028f2"
+    },
+    {
+      "id": "01c-area",
+      "solver": "SolverVBD + local area adapter",
+      "href": "evidence/protocols/01c-area.json",
+      "sha256": "de660bd8cc181ec6948f6aeaf625a75a888d2add3947b6cc88c8cf6e02db6789"
+    }
+  ],
+  "decision": {
+    "priority": "split_and_integrate",
+    "native": "VBD retains a seated 13-site coupon. Stock contact did not complete the two-shoulder cycle.",
+    "blocker": "Hard teeth overlap. The Newton rig omits rim actuation, bottle handling and regrasp.",
+    "witness": "The local adapter reaches 51→0→51. Even at half step the intersection is about 12% of a tooth.",
+    "first_test": "Single-tooth insertion and a loaded zipper cycle"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 75
+  },
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C01.mp4",
+    "sha256": "b5cc2bcd967bc48bcca9649dad0d2aeaed1add854ae2ff203dca3f9182099a94",
+    "duration_s": 20.2,
+    "fps": 24.0,
+    "release_item": 1,
+    "clock": "evidence/video/C01-clock.csv",
+    "thumbnail": "evidence/video/C01.jpg",
+    "clock_scope": "Windows use source simulation seconds. Gaps and overlaps are intentional. Each rig starts a separate clock. Use the frame map for slow motion and edits.",
+    "projection_scope": "Only the 103 tooth centers during opening and closure. Align the return by start time. Slider, rim and bottle are excluded."
+  },
+  "evidence": [
+    {
+      "id": "mono-inputs",
+      "kind": "simulation_source",
+      "href": "evidence/monolithic/C01.json",
+      "label": "Source artifact manifest",
+      "note": "Original simulation file names and SHA-256 hashes."
+    },
+    {
+      "id": "mono-task",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/bag-bottle",
+      "label": "Source task and trajectories",
+      "note": "Access to the source repository is required."
+    },
+    {
+      "id": "newton-runs",
+      "kind": "simulation_result",
+      "href": "evidence/newton/C01.json",
+      "label": "Newton trial records",
+      "note": "Includes controls and repeats scored under local rules."
+    },
+    {
+      "id": "newton-source",
+      "kind": "code",
+      "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+      "label": "Newton release source",
+      "note": "Pinned upstream baseline."
+    },
+    {
+      "id": "projection",
+      "kind": "simulation_result",
+      "href": "evidence/projection/C01.json",
+      "label": "Frame-by-frame projection",
+      "note": "Only the 103 tooth centers during opening and closure. Align the return by start time. Slider, rim and bottle are excluded."
+    },
+    {
+      "id": "method-1",
+      "kind": "method_reference",
+      "href": "https://ykkamericas.com/sustainability/governance/product-testing-methods/",
+      "label": "YKK product testing methods",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "method-2",
+      "kind": "method_reference",
+      "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+      "label": "Franka Research 3 operating manual",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "audit-initial",
+      "kind": "simulation_result",
+      "href": "evidence/newton/seating.json",
+      "label": "Initial assembly",
+      "note": "Geometric audit of closed hard meshes."
+    },
+    {
+      "id": "audit-stock",
+      "kind": "simulation_result",
+      "href": "evidence/newton/hard-zipper-seated--01c-nominal.json",
+      "label": "Realigned stock contact",
+      "note": "Geometric audit of closed hard meshes."
+    },
+    {
+      "id": "audit-area",
+      "kind": "simulation_result",
+      "href": "evidence/newton/hard-zipper-seated-area--01c-nominal.json",
+      "label": "Area adapter",
+      "note": "Geometric audit of closed hard meshes."
+    },
+    {
+      "id": "audit-half",
+      "kind": "simulation_result",
+      "href": "evidence/newton/hard-zipper-seated-area--01c-half.json",
+      "label": "Area adapter, half step",
+      "note": "Geometric audit of closed hard meshes."
+    },
+    {
+      "id": "mj-runs",
+      "kind": "simulation_result",
+      "href": "evidence/mujoco/C01.json",
+      "label": "Independent MuJoCo runs and controls",
+      "note": "Archived 4.0.1 results based on 9589fcc. Recorded separately from Newton."
+    },
+    {
+      "id": "mono-film",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/demos/zipper/bag-bottle.mp4",
+      "label": "Original video location",
+      "note": "Source access is restricted. A byte-identical video is included here."
+    },
+    {
+      "id": "contact-impl",
+      "kind": "code",
+      "href": "runners/newton/bench/area_contact.py",
+      "label": "VBD contact row adapter",
+      "note": "Writes area-weighted contact stiffness for this diagnostic only."
+    },
+    {
+      "id": "seating-impl",
+      "kind": "code",
+      "href": "runners/newton/scripts/fit_seam.py",
+      "label": "Initial assembly fitting",
+      "note": "Fits the initial clearances. This script rewrites inputs. Use the frozen 01c input for reproduction."
+    }
+  ],
+  "engines": [
+    {
+      "id": "monolithic",
+      "engine": "Newton Monolithic",
+      "version": "026f3881",
+      "revision": "026f388102eba1cf5712d1b68f148724f94a9391",
+      "status": "source_task",
+      "components": [
+        "Monolithic"
+      ],
+      "evidence_ids": [
+        "mono-task",
+        "mono-inputs",
+        "mono-film"
+      ],
+      "scope": "Published reference process and its original scoring conventions.",
+      "result": "51 sites, 224.67 mm loaded travel each way, 19.01° peak rim angle and 0.03924 N floor support.",
+      "local_changes": "Dedicated Monolithic fork of Newton."
+    },
+    {
+      "id": "vbd",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverVBD"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "A 13-site bend and the 103-tooth two-shoulder mechanism with fixed rim and limited pull.",
+      "result": "VBD retains a seated 13-site coupon. Stock contact did not complete the two-shoulder cycle.",
+      "local_changes": "Track original and realigned starts separately. Stock contact on the realigned rig gives 51→45→40 and 44.07% peak overlap."
+    },
+    {
+      "id": "vbd-area",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "diagnostic",
+      "components": [
+        "SolverVBD",
+        "AreaSolver"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source",
+        "audit-initial",
+        "audit-stock",
+        "audit-area",
+        "audit-half",
+        "contact-impl",
+        "seating-impl"
+      ],
+      "scope": "Two-shoulder 103-tooth rig. Initial realignment removes all 102 intersecting pairs.",
+      "result": "At 1 and 0.5 ms both runs give 51→0→51. Peak intersection is still 13.66% and 12.23% of one tooth. Reject physical acceptance.",
+      "local_changes": "Local AreaSolver overrides row stiffness with bidirectional three-point quadrature, kᵢ = 0.5 K Aᵢ gᵢ. Search gap changes from 0.12 to 0.20 mm and damping from 0.08 to 0 N·s/m. Effects are confounded."
+    },
+    {
+      "id": "mujoco",
+      "engine": "MuJoCo",
+      "version": "4.0.1",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "Rigid contact",
+        "friction"
+      ],
+      "evidence_ids": [
+        "mj-runs"
+      ],
+      "scope": "Baseline phase logic plus contact and friction zipper variants and a separate coupon.",
+      "result": "The friction variant travels 224.67 mm and relocks 51 sites. Simplified teeth require independent pull-force calibration.",
+      "local_changes": "Pad contact and friction pull a tab rigidly attached to the slider."
+    }
+  ]
+}

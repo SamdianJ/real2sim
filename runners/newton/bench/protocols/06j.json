@@ -1,0 +1,229 @@
+{
+  "id": "06j",
+  "rev": 3,
+  "kind": "mechanism_controller",
+  "source": "09c621d:tasks/dual-franka-cloth-drape/{run.py::command,measure.py,evidence/direct.npz and progressive.npz}. Both groups use the original grid, same two arms' commanded centers and moving finite jaws.",
+  "motion": "Analytic left/right carriers and four free Z prismatic pad coordinates with independent PD, gravity compensation and contact. Initial open space exactly 0.5 mm. Desired centre-to-carrier distance uses 2 mm offset plus the original jaw command. A negative unloaded clearance is a target in the motor, never applied as the actual pose.",
+  "nominal": {
+    "steps_per_s": 1152,
+    "duration_s": 4.25,
+    "iterations": 32,
+    "mode": "direct",
+    "drive": "command",
+    "open_gap_m": 0.03,
+    "closed_gap_m": 0.0004,
+    "density_kg_m2": 0.24,
+    "thick_m": 0.0005,
+    "tri_ke_N_m": 110,
+    "tri_ka_N_m": 75,
+    "edge_ke_N": 0.0013,
+    "tri_kd": 0.0,
+    "edge_kd": 0.0,
+    "mu": 0.6,
+    "jaw_mu": 0.6,
+    "eps_m_s": 0.008,
+    "gap_m": 0.001,
+    "contact_ke_N_m": 1150,
+    "contact_kd_Ns_m": 0.025,
+    "full_surface": true,
+    "jaws": true,
+    "capacity": 16384,
+    "initial_gap_m": 0.0005,
+    "kp_N_m": 2400.0,
+    "kd_Ns_m": 5.0,
+    "finger_mass_kg": 0.018,
+    "carrier_k": 1000000.0,
+    "carrier_ka": 100.0,
+    "feedforward": false,
+    "grip_m": 0.00075,
+    "refine_mesh": false
+  },
+  "design_assumptions": [
+    "Finger plus pad 18 g is a prior, diagonal box inertia. Approach starts at physical contact. Position-only target and zero target velocity. Original 2400 N/m and 5 N s/m servo parameters and 0.75 to 16 mm aperture command are preserved. Mesh refinement splits each triangle into four."
+  ],
+  "variations": {
+    "progressive": {
+      "mode": "progressive"
+    },
+    "half": {
+      "steps_per_s": 2304
+    },
+    "prog-half": {
+      "mode": "progressive",
+      "steps_per_s": 2304
+    },
+    "zero-kp": {
+      "kp_N_m": 0.0
+    },
+    "mu0": {
+      "jaw_mu": 0.0
+    },
+    "kp1200": {
+      "kp_N_m": 1200.0
+    },
+    "kp4800": {
+      "kp_N_m": 4800.0
+    },
+    "weak": {
+      "grip_m": 0.00115
+    },
+    "stiff": {
+      "edge_ke_N": 0.0026
+    },
+    "soft": {
+      "edge_ke_N": 0.00065
+    },
+    "iter64": {
+      "iterations": 64
+    },
+    "repeat": {},
+    "mesh-fixed": {
+      "refine_mesh": true,
+      "steps_per_s": 2304
+    },
+    "mesh-scaled": {
+      "refine_mesh": true,
+      "edge_ke_N": 0.0026,
+      "steps_per_s": 2304
+    },
+    "mesh-scaled-prog": {
+      "refine_mesh": true,
+      "edge_ke_N": 0.0026,
+      "steps_per_s": 2304,
+      "mode": "progressive"
+    }
+  },
+  "windows_s": {
+    "hold": [
+      0.15,
+      2.35
+    ],
+    "release": [
+      2.4,
+      2.78
+    ],
+    "withdraw": [
+      2.78,
+      3.28
+    ],
+    "free": [
+      3.28,
+      4.25
+    ]
+  },
+  "rules": [
+    [
+      "protocol",
+      "min_pad_gap_m",
+      ">",
+      0
+    ],
+    [
+      "behavior",
+      "min_opposing_jaw_N",
+      ">",
+      0.02
+    ],
+    [
+      "behavior",
+      "min_edge_retained",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "middle_confirmed",
+      "==",
+      1
+    ],
+    [
+      "behavior",
+      "near_end",
+      ">=",
+      0.55
+    ],
+    [
+      "behavior",
+      "release_force_N",
+      "<",
+      0.01
+    ],
+    [
+      "behavior",
+      "release_clearance_m",
+      ">",
+      0.01
+    ],
+    [
+      "numerical_guard",
+      "min_signed_area_ratio",
+      ">",
+      0
+    ],
+    [
+      "numerical_guard",
+      "tool_overlap_m",
+      "<",
+      0.00055
+    ],
+    [
+      "numerical_guard",
+      "last_max_speed_m_s",
+      "<",
+      0.05
+    ],
+    [
+      "numerical_guard",
+      "outside_platen",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "capacity_hit",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "hold_force_error_over_weight",
+      "<=",
+      0.1
+    ],
+    [
+      "protocol",
+      "physical_min_gap_m",
+      ">",
+      0.0
+    ],
+    [
+      "numerical_guard",
+      "max_axis_error_m",
+      "<",
+      0.0001
+    ],
+    [
+      "numerical_guard",
+      "max_pad_angle_deg",
+      "<",
+      1.0
+    ],
+    [
+      "numerical_guard",
+      "list_overflow",
+      "==",
+      0
+    ]
+  ],
+  "rule_source": "原 measure.py 的初始面积加权、3 点/片、2 mm、分区 ≥20% 连续 3 帧。其余为新增设计拒绝线，需专家和实物试验定值。相同指标评价两组，另比较分区顺序和自由保持，不预设最佳策略。 第二轮独立加测末段动量平衡，平均外力残差 / 自重 ≤ 10% 是工程筛查值，并非实物容差。 另查实际姿态下最小开度、脱轴 0.1 mm、姿态 1° 和接触溢出，均为设计筛查。",
+  "sensitivity_screen": "Within imposed reference: force median within 15%, coverage within 5 points and onset error no more than 0.10 s for middle, left and right. Same demands for leave-condition-out transfer. Follow numerical gates in all cases.",
+  "negative": "Set effective gripping friction or proportional drive to zero. If retention becomes independent of both, inspect contact or unexpected constraints.",
+  "not_tested": [
+    "arm torques",
+    "real material",
+    "yarn migration and lock",
+    "multi-ply layup",
+    "resin"
+  ],
+  "followup": "After a geometry-only fit to the direct mode at nominal edge_ke 0.0013 N, compare weaker-pad signed normal statistic (median across 0.15–2.35 s of minimum signed Z force of four pads), gap, zone timing and coverage without re-tuning for the opposite mode. Additional step and mesh controls. Known legacy data, not blind."
+}

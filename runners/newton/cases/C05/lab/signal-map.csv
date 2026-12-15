@@ -1,0 +1,16 @@
+﻿probe,signal,unit,simulation_column,scope_zh
+05,tool_z_m,m,tool_z_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05,tool_N,N,tool_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05,angle1_deg,deg,angle1_deg,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05,angle2_deg,deg,angle2_deg,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05,throat_m,m,throat_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05p,tool_z_m,m,tool_z_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05p,tool_N,N,tool_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05p,angle1_deg,deg,angle1_deg,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05p,angle2_deg,deg,angle2_deg,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05p,throat_m,m,throat_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05v,tool_z_m,m,tool_z_m,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05v,tool_N,N,tool_N,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05v,angle1_deg,deg,angle1_deg,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05v,angle2_deg,deg,angle2_deg,同名列。按采样定义核对正方向、工装坐标和时间零点。
+05v,throat_m,m,throat_m,同名列。按采样定义核对正方向、工装坐标和时间零点。

@@ -1,0 +1,1319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:monolithic:newton:field-notes:1.0",
+  "title": "九案现场试验单草稿",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "planning_notes_only"
+    },
+    "version": {
+      "const": "1.0"
+    },
+    "cases_sha256": {
+      "const": "1c6dc37bee58add1643554f4aec18835b3bf07d2b04384d3b2b6287d2527b742"
+    },
+    "cards": {
+      "type": "object",
+      "properties": {
+        "MNT-01": {
+          "type": "object",
+          "properties": {
+            "batch": {
+              "type": "string",
+              "title": "批次 / 材料",
+              "maxLength": 14
+            },
+            "fixture": {
+              "type": "string",
+              "title": "工装编号",
+              "maxLength": 14
+            },
+            "operator": {
+              "type": "string",
+              "title": "记录人",
+              "maxLength": 12
+            },
+            "date": {
+              "type": "string",
+              "title": "试验日期",
+              "maxLength": 12
+            },
+            "ref__pull_N": {
+              "type": "string",
+              "title": "切向牵引 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__pull_N": {
+              "type": "string",
+              "title": "切向牵引 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__pull_N": {
+              "type": "string",
+              "title": "切向牵引 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__sites": {
+              "type": "string",
+              "title": "实际啮合位数 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__sites": {
+              "type": "string",
+              "title": "实际啮合位数 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__sites": {
+              "type": "string",
+              "title": "实际啮合位数 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__slider_m": {
+              "type": "string",
+              "title": "拉头弧长 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__slider_m": {
+              "type": "string",
+              "title": "拉头弧长 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__slider_m": {
+              "type": "string",
+              "title": "拉头弧长 标准不确定度",
+              "maxLength": 8
+            },
+            "fit_id": {
+              "type": "string",
+              "title": "拟合试件 / 工况号",
+              "maxLength": 22
+            },
+            "holdout_id": {
+              "type": "string",
+              "title": "留出试件 / 工况号",
+              "maxLength": 22
+            },
+            "sync_ms": {
+              "type": "string",
+              "title": "同步不确定度 / ms",
+              "maxLength": 10
+            },
+            "limits": {
+              "type": "string",
+              "title": "误差上限、单位与依据",
+              "maxLength": 39
+            },
+            "file": {
+              "type": "string",
+              "title": "原始记录编号",
+              "maxLength": 20
+            },
+            "remark": {
+              "type": "string",
+              "title": "异常、拒绝原因或补测",
+              "maxLength": 54
+            },
+            "review_id": {
+              "type": "string",
+              "title": "专家或量测依据编号",
+              "maxLength": 20
+            },
+            "holdout_state": {
+              "type": "string",
+              "title": "留出结果 / 待补证据",
+              "maxLength": 21
+            },
+            "revision": {
+              "type": "string",
+              "title": "判据版本",
+              "maxLength": 12
+            }
+          },
+          "required": [
+            "batch",
+            "fixture",
+            "operator",
+            "date",
+            "ref__pull_N",
+            "hz__pull_N",
+            "sigma__pull_N",
+            "ref__sites",
+            "hz__sites",
+            "sigma__sites",
+            "ref__slider_m",
+            "hz__slider_m",
+            "sigma__slider_m",
+            "fit_id",
+            "holdout_id",
+            "sync_ms",
+            "limits",
+            "file",
+            "remark",
+            "review_id",
+            "holdout_state",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "MNT-02": {
+          "type": "object",
+          "properties": {
+            "batch": {
+              "type": "string",
+              "title": "批次 / 材料",
+              "maxLength": 14
+            },
+            "fixture": {
+              "type": "string",
+              "title": "工装编号",
+              "maxLength": 14
+            },
+            "operator": {
+              "type": "string",
+              "title": "记录人",
+              "maxLength": 12
+            },
+            "date": {
+              "type": "string",
+              "title": "试验日期",
+              "maxLength": 12
+            },
+            "ref__cap_deg": {
+              "type": "string",
+              "title": "瓶盖相对转角 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__cap_deg": {
+              "type": "string",
+              "title": "瓶盖相对转角 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__cap_deg": {
+              "type": "string",
+              "title": "瓶盖相对转角 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__cap_lift_m": {
+              "type": "string",
+              "title": "瓶盖升程 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__cap_lift_m": {
+              "type": "string",
+              "title": "瓶盖升程 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__cap_lift_m": {
+              "type": "string",
+              "title": "瓶盖升程 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__thread_Nm": {
+              "type": "string",
+              "title": "螺旋反扭矩 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__thread_Nm": {
+              "type": "string",
+              "title": "螺旋反扭矩 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__thread_Nm": {
+              "type": "string",
+              "title": "螺旋反扭矩 标准不确定度",
+              "maxLength": 8
+            },
+            "fit_id": {
+              "type": "string",
+              "title": "拟合试件 / 工况号",
+              "maxLength": 22
+            },
+            "holdout_id": {
+              "type": "string",
+              "title": "留出试件 / 工况号",
+              "maxLength": 22
+            },
+            "sync_ms": {
+              "type": "string",
+              "title": "同步不确定度 / ms",
+              "maxLength": 10
+            },
+            "limits": {
+              "type": "string",
+              "title": "误差上限、单位与依据",
+              "maxLength": 39
+            },
+            "file": {
+              "type": "string",
+              "title": "原始记录编号",
+              "maxLength": 20
+            },
+            "remark": {
+              "type": "string",
+              "title": "异常、拒绝原因或补测",
+              "maxLength": 54
+            },
+            "review_id": {
+              "type": "string",
+              "title": "专家或量测依据编号",
+              "maxLength": 20
+            },
+            "holdout_state": {
+              "type": "string",
+              "title": "留出结果 / 待补证据",
+              "maxLength": 21
+            },
+            "revision": {
+              "type": "string",
+              "title": "判据版本",
+              "maxLength": 12
+            }
+          },
+          "required": [
+            "batch",
+            "fixture",
+            "operator",
+            "date",
+            "ref__cap_deg",
+            "hz__cap_deg",
+            "sigma__cap_deg",
+            "ref__cap_lift_m",
+            "hz__cap_lift_m",
+            "sigma__cap_lift_m",
+            "ref__thread_Nm",
+            "hz__thread_Nm",
+            "sigma__thread_Nm",
+            "fit_id",
+            "holdout_id",
+            "sync_ms",
+            "limits",
+            "file",
+            "remark",
+            "review_id",
+            "holdout_state",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "MNT-03": {
+          "type": "object",
+          "properties": {
+            "batch": {
+              "type": "string",
+              "title": "批次 / 材料",
+              "maxLength": 14
+            },
+            "fixture": {
+              "type": "string",
+              "title": "工装编号",
+              "maxLength": 14
+            },
+            "operator": {
+              "type": "string",
+              "title": "记录人",
+              "maxLength": 12
+            },
+            "date": {
+              "type": "string",
+              "title": "试验日期",
+              "maxLength": 12
+            },
+            "ref__lowest_m": {
+              "type": "string",
+              "title": "护套最低点 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__lowest_m": {
+              "type": "string",
+              "title": "护套最低点 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__lowest_m": {
+              "type": "string",
+              "title": "护套最低点 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__joint_pair_z_N": {
+              "type": "string",
+              "title": "双端竖向合力 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__joint_pair_z_N": {
+              "type": "string",
+              "title": "双端竖向合力 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__joint_pair_z_N": {
+              "type": "string",
+              "title": "双端竖向合力 标准不确定度",
+              "maxLength": 8
+            },
+            "fit_id": {
+              "type": "string",
+              "title": "拟合试件 / 工况号",
+              "maxLength": 22
+            },
+            "holdout_id": {
+              "type": "string",
+              "title": "留出试件 / 工况号",
+              "maxLength": 22
+            },
+            "sync_ms": {
+              "type": "string",
+              "title": "同步不确定度 / ms",
+              "maxLength": 10
+            },
+            "limits": {
+              "type": "string",
+              "title": "误差上限、单位与依据",
+              "maxLength": 39
+            },
+            "file": {
+              "type": "string",
+              "title": "原始记录编号",
+              "maxLength": 20
+            },
+            "remark": {
+              "type": "string",
+              "title": "异常、拒绝原因或补测",
+              "maxLength": 54
+            },
+            "review_id": {
+              "type": "string",
+              "title": "专家或量测依据编号",
+              "maxLength": 20
+            },
+            "holdout_state": {
+              "type": "string",
+              "title": "留出结果 / 待补证据",
+              "maxLength": 21
+            },
+            "revision": {
+              "type": "string",
+              "title": "判据版本",
+              "maxLength": 12
+            }
+          },
+          "required": [
+            "batch",
+            "fixture",
+            "operator",
+            "date",
+            "ref__lowest_m",
+            "hz__lowest_m",
+            "sigma__lowest_m",
+            "ref__joint_pair_z_N",
+            "hz__joint_pair_z_N",
+            "sigma__joint_pair_z_N",
+            "fit_id",
+            "holdout_id",
+            "sync_ms",
+            "limits",
+            "file",
+            "remark",
+            "review_id",
+            "holdout_state",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "MNT-04": {
+          "type": "object",
+          "properties": {
+            "batch": {
+              "type": "string",
+              "title": "批次 / 材料",
+              "maxLength": 14
+            },
+            "fixture": {
+              "type": "string",
+              "title": "工装编号",
+              "maxLength": 14
+            },
+            "operator": {
+              "type": "string",
+              "title": "记录人",
+              "maxLength": 12
+            },
+            "date": {
+              "type": "string",
+              "title": "试验日期",
+              "maxLength": 12
+            },
+            "ref__load_1_N": {
+              "type": "string",
+              "title": "第一柱合载 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__load_1_N": {
+              "type": "string",
+              "title": "第一柱合载 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__load_1_N": {
+              "type": "string",
+              "title": "第一柱合载 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__load_2_N": {
+              "type": "string",
+              "title": "第二柱合载 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__load_2_N": {
+              "type": "string",
+              "title": "第二柱合载 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__load_2_N": {
+              "type": "string",
+              "title": "第二柱合载 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__load_3_N": {
+              "type": "string",
+              "title": "第三柱合载 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__load_3_N": {
+              "type": "string",
+              "title": "第三柱合载 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__load_3_N": {
+              "type": "string",
+              "title": "第三柱合载 标准不确定度",
+              "maxLength": 8
+            },
+            "fit_id": {
+              "type": "string",
+              "title": "拟合试件 / 工况号",
+              "maxLength": 22
+            },
+            "holdout_id": {
+              "type": "string",
+              "title": "留出试件 / 工况号",
+              "maxLength": 22
+            },
+            "sync_ms": {
+              "type": "string",
+              "title": "同步不确定度 / ms",
+              "maxLength": 10
+            },
+            "limits": {
+              "type": "string",
+              "title": "误差上限、单位与依据",
+              "maxLength": 39
+            },
+            "file": {
+              "type": "string",
+              "title": "原始记录编号",
+              "maxLength": 20
+            },
+            "remark": {
+              "type": "string",
+              "title": "异常、拒绝原因或补测",
+              "maxLength": 54
+            },
+            "review_id": {
+              "type": "string",
+              "title": "专家或量测依据编号",
+              "maxLength": 20
+            },
+            "holdout_state": {
+              "type": "string",
+              "title": "留出结果 / 待补证据",
+              "maxLength": 21
+            },
+            "revision": {
+              "type": "string",
+              "title": "判据版本",
+              "maxLength": 12
+            }
+          },
+          "required": [
+            "batch",
+            "fixture",
+            "operator",
+            "date",
+            "ref__load_1_N",
+            "hz__load_1_N",
+            "sigma__load_1_N",
+            "ref__load_2_N",
+            "hz__load_2_N",
+            "sigma__load_2_N",
+            "ref__load_3_N",
+            "hz__load_3_N",
+            "sigma__load_3_N",
+            "fit_id",
+            "holdout_id",
+            "sync_ms",
+            "limits",
+            "file",
+            "remark",
+            "review_id",
+            "holdout_state",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "MNT-05": {
+          "type": "object",
+          "properties": {
+            "batch": {
+              "type": "string",
+              "title": "批次 / 材料",
+              "maxLength": 14
+            },
+            "fixture": {
+              "type": "string",
+              "title": "工装编号",
+              "maxLength": 14
+            },
+            "operator": {
+              "type": "string",
+              "title": "记录人",
+              "maxLength": 12
+            },
+            "date": {
+              "type": "string",
+              "title": "试验日期",
+              "maxLength": 12
+            },
+            "ref__tool_N": {
+              "type": "string",
+              "title": "压头反力 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__tool_N": {
+              "type": "string",
+              "title": "压头反力 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__tool_N": {
+              "type": "string",
+              "title": "压头反力 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__angle1_deg": {
+              "type": "string",
+              "title": "第一瓣角度 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__angle1_deg": {
+              "type": "string",
+              "title": "第一瓣角度 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__angle1_deg": {
+              "type": "string",
+              "title": "第一瓣角度 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__angle2_deg": {
+              "type": "string",
+              "title": "第二瓣角度 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__angle2_deg": {
+              "type": "string",
+              "title": "第二瓣角度 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__angle2_deg": {
+              "type": "string",
+              "title": "第二瓣角度 标准不确定度",
+              "maxLength": 8
+            },
+            "fit_id": {
+              "type": "string",
+              "title": "拟合试件 / 工况号",
+              "maxLength": 22
+            },
+            "holdout_id": {
+              "type": "string",
+              "title": "留出试件 / 工况号",
+              "maxLength": 22
+            },
+            "sync_ms": {
+              "type": "string",
+              "title": "同步不确定度 / ms",
+              "maxLength": 10
+            },
+            "limits": {
+              "type": "string",
+              "title": "误差上限、单位与依据",
+              "maxLength": 39
+            },
+            "file": {
+              "type": "string",
+              "title": "原始记录编号",
+              "maxLength": 20
+            },
+            "remark": {
+              "type": "string",
+              "title": "异常、拒绝原因或补测",
+              "maxLength": 54
+            },
+            "review_id": {
+              "type": "string",
+              "title": "专家或量测依据编号",
+              "maxLength": 20
+            },
+            "holdout_state": {
+              "type": "string",
+              "title": "留出结果 / 待补证据",
+              "maxLength": 21
+            },
+            "revision": {
+              "type": "string",
+              "title": "判据版本",
+              "maxLength": 12
+            }
+          },
+          "required": [
+            "batch",
+            "fixture",
+            "operator",
+            "date",
+            "ref__tool_N",
+            "hz__tool_N",
+            "sigma__tool_N",
+            "ref__angle1_deg",
+            "hz__angle1_deg",
+            "sigma__angle1_deg",
+            "ref__angle2_deg",
+            "hz__angle2_deg",
+            "sigma__angle2_deg",
+            "fit_id",
+            "holdout_id",
+            "sync_ms",
+            "limits",
+            "file",
+            "remark",
+            "review_id",
+            "holdout_state",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "MNT-06": {
+          "type": "object",
+          "properties": {
+            "batch": {
+              "type": "string",
+              "title": "批次 / 材料",
+              "maxLength": 14
+            },
+            "fixture": {
+              "type": "string",
+              "title": "工装编号",
+              "maxLength": 14
+            },
+            "operator": {
+              "type": "string",
+              "title": "记录人",
+              "maxLength": 12
+            },
+            "date": {
+              "type": "string",
+              "title": "试验日期",
+              "maxLength": 12
+            },
+            "ref__all": {
+              "type": "string",
+              "title": "全片近面率 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__all": {
+              "type": "string",
+              "title": "全片近面率 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__all": {
+              "type": "string",
+              "title": "全片近面率 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__opposing_min_N": {
+              "type": "string",
+              "title": "最弱夹面反力 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__opposing_min_N": {
+              "type": "string",
+              "title": "最弱夹面反力 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__opposing_min_N": {
+              "type": "string",
+              "title": "最弱夹面反力 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__gap_m": {
+              "type": "string",
+              "title": "平均正间隙 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__gap_m": {
+              "type": "string",
+              "title": "平均正间隙 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__gap_m": {
+              "type": "string",
+              "title": "平均正间隙 标准不确定度",
+              "maxLength": 8
+            },
+            "fit_id": {
+              "type": "string",
+              "title": "拟合试件 / 工况号",
+              "maxLength": 22
+            },
+            "holdout_id": {
+              "type": "string",
+              "title": "留出试件 / 工况号",
+              "maxLength": 22
+            },
+            "sync_ms": {
+              "type": "string",
+              "title": "同步不确定度 / ms",
+              "maxLength": 10
+            },
+            "limits": {
+              "type": "string",
+              "title": "误差上限、单位与依据",
+              "maxLength": 39
+            },
+            "file": {
+              "type": "string",
+              "title": "原始记录编号",
+              "maxLength": 20
+            },
+            "remark": {
+              "type": "string",
+              "title": "异常、拒绝原因或补测",
+              "maxLength": 54
+            },
+            "review_id": {
+              "type": "string",
+              "title": "专家或量测依据编号",
+              "maxLength": 20
+            },
+            "holdout_state": {
+              "type": "string",
+              "title": "留出结果 / 待补证据",
+              "maxLength": 21
+            },
+            "revision": {
+              "type": "string",
+              "title": "判据版本",
+              "maxLength": 12
+            }
+          },
+          "required": [
+            "batch",
+            "fixture",
+            "operator",
+            "date",
+            "ref__all",
+            "hz__all",
+            "sigma__all",
+            "ref__opposing_min_N",
+            "hz__opposing_min_N",
+            "sigma__opposing_min_N",
+            "ref__gap_m",
+            "hz__gap_m",
+            "sigma__gap_m",
+            "fit_id",
+            "holdout_id",
+            "sync_ms",
+            "limits",
+            "file",
+            "remark",
+            "review_id",
+            "holdout_state",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "MNT-07": {
+          "type": "object",
+          "properties": {
+            "batch": {
+              "type": "string",
+              "title": "批次 / 材料",
+              "maxLength": 14
+            },
+            "fixture": {
+              "type": "string",
+              "title": "工装编号",
+              "maxLength": 14
+            },
+            "operator": {
+              "type": "string",
+              "title": "记录人",
+              "maxLength": 12
+            },
+            "date": {
+              "type": "string",
+              "title": "试验日期",
+              "maxLength": 12
+            },
+            "ref__sections": {
+              "type": "string",
+              "title": "持续到位截面数 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__sections": {
+              "type": "string",
+              "title": "持续到位截面数 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__sections": {
+              "type": "string",
+              "title": "持续到位截面数 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__push_N": {
+              "type": "string",
+              "title": "轴向反力 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__push_N": {
+              "type": "string",
+              "title": "轴向反力 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__push_N": {
+              "type": "string",
+              "title": "轴向反力 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__stretch": {
+              "type": "string",
+              "title": "中心周长应变 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__stretch": {
+              "type": "string",
+              "title": "中心周长应变 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__stretch": {
+              "type": "string",
+              "title": "中心周长应变 标准不确定度",
+              "maxLength": 8
+            },
+            "fit_id": {
+              "type": "string",
+              "title": "拟合试件 / 工况号",
+              "maxLength": 22
+            },
+            "holdout_id": {
+              "type": "string",
+              "title": "留出试件 / 工况号",
+              "maxLength": 22
+            },
+            "sync_ms": {
+              "type": "string",
+              "title": "同步不确定度 / ms",
+              "maxLength": 10
+            },
+            "limits": {
+              "type": "string",
+              "title": "误差上限、单位与依据",
+              "maxLength": 39
+            },
+            "file": {
+              "type": "string",
+              "title": "原始记录编号",
+              "maxLength": 20
+            },
+            "remark": {
+              "type": "string",
+              "title": "异常、拒绝原因或补测",
+              "maxLength": 54
+            },
+            "review_id": {
+              "type": "string",
+              "title": "专家或量测依据编号",
+              "maxLength": 20
+            },
+            "holdout_state": {
+              "type": "string",
+              "title": "留出结果 / 待补证据",
+              "maxLength": 21
+            },
+            "revision": {
+              "type": "string",
+              "title": "判据版本",
+              "maxLength": 12
+            }
+          },
+          "required": [
+            "batch",
+            "fixture",
+            "operator",
+            "date",
+            "ref__sections",
+            "hz__sections",
+            "sigma__sections",
+            "ref__push_N",
+            "hz__push_N",
+            "sigma__push_N",
+            "ref__stretch",
+            "hz__stretch",
+            "sigma__stretch",
+            "fit_id",
+            "holdout_id",
+            "sync_ms",
+            "limits",
+            "file",
+            "remark",
+            "review_id",
+            "holdout_state",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "MNT-08": {
+          "type": "object",
+          "properties": {
+            "batch": {
+              "type": "string",
+              "title": "批次 / 材料",
+              "maxLength": 14
+            },
+            "fixture": {
+              "type": "string",
+              "title": "工装编号",
+              "maxLength": 14
+            },
+            "operator": {
+              "type": "string",
+              "title": "记录人",
+              "maxLength": 12
+            },
+            "date": {
+              "type": "string",
+              "title": "试验日期",
+              "maxLength": 12
+            },
+            "ref__gap_max_m": {
+              "type": "string",
+              "title": "管口最差止挡间隙 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__gap_max_m": {
+              "type": "string",
+              "title": "管口最差止挡间隙 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__gap_max_m": {
+              "type": "string",
+              "title": "管口最差止挡间隙 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__axial_N": {
+              "type": "string",
+              "title": "四指轴向推进力 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__axial_N": {
+              "type": "string",
+              "title": "四指轴向推进力 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__axial_N": {
+              "type": "string",
+              "title": "四指轴向推进力 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__slip_m": {
+              "type": "string",
+              "title": "前爪内材料滑移 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__slip_m": {
+              "type": "string",
+              "title": "前爪内材料滑移 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__slip_m": {
+              "type": "string",
+              "title": "前爪内材料滑移 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__min_grip_N": {
+              "type": "string",
+              "title": "最弱指侧向夹力 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__min_grip_N": {
+              "type": "string",
+              "title": "最弱指侧向夹力 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__min_grip_N": {
+              "type": "string",
+              "title": "最弱指侧向夹力 标准不确定度",
+              "maxLength": 8
+            },
+            "fit_id": {
+              "type": "string",
+              "title": "拟合试件 / 工况号",
+              "maxLength": 22
+            },
+            "holdout_id": {
+              "type": "string",
+              "title": "留出试件 / 工况号",
+              "maxLength": 22
+            },
+            "sync_ms": {
+              "type": "string",
+              "title": "同步不确定度 / ms",
+              "maxLength": 10
+            },
+            "limits": {
+              "type": "string",
+              "title": "误差上限、单位与依据",
+              "maxLength": 39
+            },
+            "file": {
+              "type": "string",
+              "title": "原始记录编号",
+              "maxLength": 20
+            },
+            "remark": {
+              "type": "string",
+              "title": "异常、拒绝原因或补测",
+              "maxLength": 54
+            },
+            "review_id": {
+              "type": "string",
+              "title": "专家或量测依据编号",
+              "maxLength": 20
+            },
+            "holdout_state": {
+              "type": "string",
+              "title": "留出结果 / 待补证据",
+              "maxLength": 21
+            },
+            "revision": {
+              "type": "string",
+              "title": "判据版本",
+              "maxLength": 12
+            }
+          },
+          "required": [
+            "batch",
+            "fixture",
+            "operator",
+            "date",
+            "ref__gap_max_m",
+            "hz__gap_max_m",
+            "sigma__gap_max_m",
+            "ref__axial_N",
+            "hz__axial_N",
+            "sigma__axial_N",
+            "ref__slip_m",
+            "hz__slip_m",
+            "sigma__slip_m",
+            "ref__min_grip_N",
+            "hz__min_grip_N",
+            "sigma__min_grip_N",
+            "fit_id",
+            "holdout_id",
+            "sync_ms",
+            "limits",
+            "file",
+            "remark",
+            "review_id",
+            "holdout_state",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "MNT-09": {
+          "type": "object",
+          "properties": {
+            "batch": {
+              "type": "string",
+              "title": "批次 / 材料",
+              "maxLength": 14
+            },
+            "fixture": {
+              "type": "string",
+              "title": "工装编号",
+              "maxLength": 14
+            },
+            "operator": {
+              "type": "string",
+              "title": "记录人",
+              "maxLength": 12
+            },
+            "date": {
+              "type": "string",
+              "title": "试验日期",
+              "maxLength": 12
+            },
+            "ref__min_depth_m": {
+              "type": "string",
+              "title": "最浅插深 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__min_depth_m": {
+              "type": "string",
+              "title": "最浅插深 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__min_depth_m": {
+              "type": "string",
+              "title": "最浅插深 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__lid_angle_deg": {
+              "type": "string",
+              "title": "翻盖转角 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__lid_angle_deg": {
+              "type": "string",
+              "title": "翻盖转角 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__lid_angle_deg": {
+              "type": "string",
+              "title": "翻盖转角 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__lid_sheet_z_N": {
+              "type": "string",
+              "title": "压条保持反力 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__lid_sheet_z_N": {
+              "type": "string",
+              "title": "压条保持反力 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__lid_sheet_z_N": {
+              "type": "string",
+              "title": "压条保持反力 标准不确定度",
+              "maxLength": 8
+            },
+            "ref__left_pair_x_N": {
+              "type": "string",
+              "title": "轻拉时两指轴向总反力 仪器或证书号",
+              "maxLength": 10
+            },
+            "hz__left_pair_x_N": {
+              "type": "string",
+              "title": "轻拉时两指轴向总反力 实际采样率",
+              "maxLength": 8
+            },
+            "sigma__left_pair_x_N": {
+              "type": "string",
+              "title": "轻拉时两指轴向总反力 标准不确定度",
+              "maxLength": 8
+            },
+            "fit_id": {
+              "type": "string",
+              "title": "拟合试件 / 工况号",
+              "maxLength": 22
+            },
+            "holdout_id": {
+              "type": "string",
+              "title": "留出试件 / 工况号",
+              "maxLength": 22
+            },
+            "sync_ms": {
+              "type": "string",
+              "title": "同步不确定度 / ms",
+              "maxLength": 10
+            },
+            "limits": {
+              "type": "string",
+              "title": "误差上限、单位与依据",
+              "maxLength": 39
+            },
+            "file": {
+              "type": "string",
+              "title": "原始记录编号",
+              "maxLength": 20
+            },
+            "remark": {
+              "type": "string",
+              "title": "异常、拒绝原因或补测",
+              "maxLength": 54
+            },
+            "review_id": {
+              "type": "string",
+              "title": "专家或量测依据编号",
+              "maxLength": 20
+            },
+            "holdout_state": {
+              "type": "string",
+              "title": "留出结果 / 待补证据",
+              "maxLength": 21
+            },
+            "revision": {
+              "type": "string",
+              "title": "判据版本",
+              "maxLength": 12
+            }
+          },
+          "required": [
+            "batch",
+            "fixture",
+            "operator",
+            "date",
+            "ref__min_depth_m",
+            "hz__min_depth_m",
+            "sigma__min_depth_m",
+            "ref__lid_angle_deg",
+            "hz__lid_angle_deg",
+            "sigma__lid_angle_deg",
+            "ref__lid_sheet_z_N",
+            "hz__lid_sheet_z_N",
+            "sigma__lid_sheet_z_N",
+            "ref__left_pair_x_N",
+            "hz__left_pair_x_N",
+            "sigma__left_pair_x_N",
+            "fit_id",
+            "holdout_id",
+            "sync_ms",
+            "limits",
+            "file",
+            "remark",
+            "review_id",
+            "holdout_state",
+            "revision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "MNT-01",
+        "MNT-02",
+        "MNT-03",
+        "MNT-04",
+        "MNT-05",
+        "MNT-06",
+        "MNT-07",
+        "MNT-08",
+        "MNT-09"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "kind",
+    "version",
+    "cases_sha256",
+    "cards"
+  ],
+  "additionalProperties": false
+}

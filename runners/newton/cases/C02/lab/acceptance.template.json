@@ -1,0 +1,230 @@
+{
+  "case_id": "MNT-02",
+  "status": "draft",
+  "reviewed_by": null,
+  "source_kind": "physical_measurement",
+  "purpose": null,
+  "protocol": null,
+  "observable_limits": [
+    {
+      "signal": "dent_m@0",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "dent_m@1",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "dent_m@2",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "dent_m@3",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "pad_N@0",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "pad_N@1",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "pad_N@2",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "pad_N@3",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "pad_radial_N@0",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "pad_radial_N@1",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "pad_radial_N@2",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "pad_radial_N@3",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "wall_max_m",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "liquid_support_N",
+      "unit": "N",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "cap_deg",
+      "unit": "deg",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "cap_lift_m",
+      "unit": "m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "thread_Nm",
+      "unit": "N·m",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "tilt_deg",
+      "unit": "deg",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "cup_fraction",
+      "unit": "1",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "retained_fraction",
+      "unit": "1",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    },
+    {
+      "signal": "spill_fraction",
+      "unit": "1",
+      "start_s": null,
+      "end_s": null,
+      "max_dt_s": null,
+      "rmse_limit": null,
+      "peak_abs_error_limit": null,
+      "limit_basis": null
+    }
+  ],
+  "fit_conditions": [],
+  "holdout_conditions": [],
+  "condition_fields": [],
+  "fit_fields": [],
+  "candidates": [
+    {
+      "label": "A",
+      "runs": {}
+    }
+  ]
+}

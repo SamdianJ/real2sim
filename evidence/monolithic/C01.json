@@ -1,0 +1,141 @@
+{
+  "id": "01",
+  "task": "bag-bottle",
+  "scope_commit": "09c621d9a5ac47813a9ad2ca3f83d899c3292358",
+  "sources": [
+    {
+      "path": "tasks/bag-bottle/evidence/compact-shoulder-fp32/acceptance.json",
+      "sha256": "7e5d159ff94db33890707796a664ff5d79c9719b09da52e6ac42670129935fbb",
+      "bytes": 3956,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/bag-bottle/evidence/compact-shoulder-fp32/episode.npz",
+      "sha256": "a155b3d1bbd51c5f7a8d9078d73e49e729b39af8886d6297e637f8508b6ec054",
+      "bytes": 14141190,
+      "matches_ref": true,
+      "fields": {
+        "time": [
+          "float64",
+          [
+            4316
+          ]
+        ],
+        "poses": [
+          "float64",
+          [
+            4316,
+            106,
+            7
+          ]
+        ],
+        "velocities": [
+          "float64",
+          [
+            4316,
+            106,
+            6
+          ]
+        ],
+        "joints": [
+          "float64",
+          [
+            4316,
+            7
+          ]
+        ],
+        "tip": [
+          "float64",
+          [
+            4316,
+            3
+          ]
+        ],
+        "hand": [
+          "float64",
+          [
+            4316,
+            3,
+            3
+          ]
+        ],
+        "width": [
+          "float64",
+          [
+            4316
+          ]
+        ],
+        "phase": [
+          "<U17",
+          [
+            4316
+          ]
+        ],
+        "pads": [
+          "float64",
+          [
+            4316,
+            3,
+            2
+          ]
+        ],
+        "floor_force": [
+          "float64",
+          [
+            4316,
+            2
+          ]
+        ],
+        "liner_force": [
+          "float64",
+          [
+            4316
+          ]
+        ]
+      }
+    },
+    {
+      "path": "tasks/bag-bottle/evidence/compact-shoulder-fp32/producer.json",
+      "sha256": "454cebee23a1a1976a081fccb509824329a7c25a53eeba534611dce810baa0ca",
+      "bytes": 4906,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/bag-bottle/evidence/compact-shoulder-fp32/skin-clearance.json",
+      "sha256": "e7dfe06dd514dc17bbf68fe0510139f07084096fcd0bb568edc969f96787e26a",
+      "bytes": 839,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/bag-bottle/evidence/compact-shoulder-fp32/slot-fit/fit-area.json",
+      "sha256": "987b4ae0463a7a99ad4e5aaa02d4558d7b3183b678cb3128c953a7d5cf302f88",
+      "bytes": 1400,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/bag-bottle/evidence/compact-shoulder-fp32/slot-fit/skin-clearance.json",
+      "sha256": "99a4b1ffacc6a42447f0cc11f2f690796716c9a5c1205965312c1769edb89853",
+      "bytes": 1088,
+      "matches_ref": true
+    },
+    {
+      "path": "tasks/bag-bottle/evidence/weekender-precision-comparison.json",
+      "sha256": "eb184f3fb317f0dcdc27bc3db0b40c6b3d21a4199505041c3598b8e69f66fbec",
+      "bytes": 4175,
+      "matches_ref": true
+    }
+  ],
+  "video": {
+    "path": "demos/zipper/bag-bottle.mp4",
+    "sha256": "b5cc2bcd967bc48bcca9649dad0d2aeaed1add854ae2ff203dca3f9182099a94",
+    "bytes": 5100041,
+    "matches_ref": true,
+    "frames": 485,
+    "duration_s": 20.2,
+    "fps": 24.0,
+    "size": [
+      1024,
+      640
+    ]
+  }
+}

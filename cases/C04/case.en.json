@@ -1,0 +1,424 @@
+{
+  "id": "C04",
+  "source_id": "MNT-04",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "monolithic-nine",
+  "scenario": "dual-franka-wire-routing",
+  "title": "Dual-arm cable routing around three posts",
+  "task": {
+    "description": "Two FR3 arms start with one end each. The left pays out cable. The right routes it over the first post, under the second and over the third. The left takes up slack. All three posts must stay loaded simultaneously with both arms holding.",
+    "initial": "A 735 mm length of 12 mm cable lies in front of a vertical board. The board plane is XZ with center plane y=−66 mm. Use the first forward-kinematics sample for the clamped endpoints and distribute interior points uniformly on a straight line.",
+    "boundary": "Drive only endpoint positions. Ball joints allow free rotation. Disable self-contact and check crossings independently. Shoulders are fixed and frictionless at baseline. Both ends remain held. Retention after release is untested."
+  },
+  "entities": [
+    {
+      "id": "ent-01",
+      "class": "articulated",
+      "name": "Two FR3 arms and terminal clamps",
+      "state": "Joint angles and rates, tool pose and aperture, drive and external loads when measured.",
+      "standardization": "Production arms with station-specific tooling.",
+      "geometry_evidence": "FR3 assets or kinematics exist. Station extrinsics and fit tolerances are missing.",
+      "material_hypothesis": "Rigid links. Verify pad material and coating.",
+      "unresolved": "Wrist compliance, payload, bandwidth and pad friction."
+    },
+    {
+      "id": "ent-02",
+      "class": "deformable_1d",
+      "name": "Flexible round cable and jacket",
+      "state": "Track material centerline, twist, stretch, tension and moving material contact points.",
+      "standardization": "Round section with no part number.",
+      "geometry_evidence": "Scripts and endpoint records give length, radius and inputs. No conductor or strand drawings.",
+      "material_hypothesis": "Demo values are 0.085 kg/m, EA=350 N, EI=0.00065 N·m² and GJ=0.0005 N·m². These need measurement.",
+      "unresolved": "Directional bending, core friction, terminal rotation, buckling and plasticity."
+    },
+    {
+      "id": "ent-03",
+      "class": "rigid",
+      "name": "Two end adapters",
+      "state": "Track tension, orientation and slip relative to jaws.",
+      "standardization": "Demo fixtures with unspecified terminals.",
+      "geometry_evidence": "Two 288 Hz endpoint traces exist. Grip length and stiffness drawings are missing.",
+      "material_hypothesis": "Approximate as rigid with a grip layer to characterize.",
+      "unresolved": "End moment transmission, friction cone and strain relief."
+    },
+    {
+      "id": "ent-04",
+      "class": "rigid",
+      "name": "Vertical board and three double-shoulder guides",
+      "state": "Contact point, normal and three-axis reaction on each spherical shoulder.",
+      "standardization": "Custom fixtures.",
+      "geometry_evidence": "Radius 39 mm. Centers offset ±18 mm in Y from the midplane. Post X locations are −145, 0, 145 mm and Z locations 659, 609, 659 mm. No tolerance drawings.",
+      "material_hypothesis": "Smooth rigid posts at baseline. Coating or padding unknown.",
+      "unresolved": "Roughness, fillets, eccentricity, friction and bracket compliance."
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-01",
+      "window_s": [
+        0,
+        1.5
+      ],
+      "phase": "Preposition and feed",
+      "command": "Reserve slack on the left and approach post 1 on the right.",
+      "interaction_force": "End traction, gravity and bending.",
+      "expected_response": "A natural arc forms without prescribing the S shape.",
+      "readout": "Record terminal and material paths. Add terminal tension sensors."
+    },
+    {
+      "id": "stage-02",
+      "window_s": [
+        1.5,
+        2.8
+      ],
+      "phase": "Over post 1",
+      "command": "Move the right end over post 1 while paying out on the left.",
+      "interaction_force": "Normal support from post 1 and terminal traction.",
+      "expected_response": "Post 1 loads first.",
+      "readout": "Track the first crossing of 0.05 N by ‖F_A+F_B‖ at every step, using cable-on-post force."
+    },
+    {
+      "id": "stage-03",
+      "window_s": [
+        2.8,
+        4.0
+      ],
+      "phase": "Under post 2",
+      "command": "Adjust slack to pass below post 2.",
+      "interaction_force": "Reversed normal support and restoring bending. Measure tangential force if friction is present.",
+      "expected_response": "Post 2 loads next without shoulder escape.",
+      "readout": "Measure post 2 load, local arc length, routing sign and out-of-plane drift."
+    },
+    {
+      "id": "stage-04",
+      "window_s": [
+        4.0,
+        5.3
+      ],
+      "phase": "Over post 3",
+      "command": "Route the right end over post 3 as the left follows.",
+      "interaction_force": "Reaction at post 3 redistributes tension across spans.",
+      "expected_response": "Establish the over–under–over topology.",
+      "readout": "Track paid-out length, all post loads and material correspondence through occlusion."
+    },
+    {
+      "id": "stage-05",
+      "window_s": [
+        5.3,
+        7.0
+      ],
+      "phase": "Take up slack and hold",
+      "command": "Retract slack and hold both ends.",
+      "interaction_force": "End tension balances supports and weight.",
+      "expected_response": "All posts load together through the final 0.5 s as motion settles.",
+      "readout": "Compute minimum, mean and variation per post plus vector balance with end forces. Windows guide inspection. Loads trigger events."
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-01",
+      "unit": "m, N/m",
+      "parameter": "Effective free length and terminal compliance",
+      "prior_source": "Connector clamp datum and tension tests.",
+      "response": "Three first-load times, final post loads and end forces.",
+      "video_constraint": "Video resolves endpoints and midspan sag. Hidden clamp length can mimic axial stiffness error.",
+      "additional_test": "Zero clamps and retension at two slack settings. Synchronize end and base forces.",
+      "reject_if": "Adjusting length fits one post but leaves directional bias on the others."
+    },
+    {
+      "id": "cal-02",
+      "unit": "N, N·m²",
+      "parameter": "Axial EA and bending EI",
+      "prior_source": "Straight tension and three-point bending coupons.",
+      "response": "Tension increments, midspan deflection and local curvature under varied take-up.",
+      "video_constraint": "Calibrated images constrain arc and event order. Straight axial strain is often below resolution.",
+      "additional_test": "Test tension and bending separately, then apply several tension levels at fixed friction.",
+      "reject_if": "Load varies strongly with segmentation or a change in slack requires refitting EI."
+    },
+    {
+      "id": "cal-03",
+      "unit": "1, N·m/rad",
+      "parameter": "Groove friction and twist constraint",
+      "prior_source": "Single-post pulls and striped cable torsion. Baseline friction is zero.",
+      "response": "Differential end tension, slip and hysteresis on reversal.",
+      "video_constraint": "Markers distinguish material slip from shape change. One view cannot infer pressure.",
+      "additional_test": "Vary wrap angle, speed and direction while measuring both tensions and base wrench.",
+      "reject_if": "Inferring a unique friction coefficient below incipient slip or treating out-of-plane escape as planar sliding."
+    }
+  ],
+  "physics": {
+    "behavior": "Feed controls slack and tension. Bending, gravity and shoulder normals shape the route. Groove friction changes tension across a contact with direction. Static friction can make the response path dependent.",
+    "proposed_model": "Use VBD rods, paired spherical shoulders and ball-jointed ends. Allow interior segments to move in three dimensions. At each substep sum the two reaction vectors per post before taking the norm. Record side, plane offset and holding load. Grasp studies require explicit adapters and compliant jaws.",
+    "omissions": "Grasp acquisition, loss, arm dynamics and shape after release are excluded. Disabling self-contact applies only to routes without crossing. Friction, end moments and routing behind the board can redistribute tension."
+  },
+  "acceptance": {
+    "task": "First loading must follow 1→2→3. Every post must exceed 0.05 N at every step of 6.5–7 s. Preserve over–under–over with endpoint error <0.1 mm, plane error <2 mm, penetration <3 mm, reconstructed strain <5% and no distant-segment crossings.",
+    "physics": {
+      "verification": "Verify straight tensile response and symmetric frictionless single-post reactions. Sum shoulder vectors per post. Compare index-based exclusion to material arc-length exclusion in projected segment spacing. Inspect gaps and local folds independently.",
+      "validation": "Hold out one slack condition and pulling direction. Align endpoint commands and compare first contacts, holding loads, sides, midspans and lateral escape. Current force references come from historical simulation.",
+      "uncertainty_quantification": "Jointly vary length, post location, terminal compliance, EA and friction. Report simultaneous holding probability and a lower quantile of minimum load. Track plane and camera uncertainty separately from discretization bias.",
+      "dynamics": "For low friction, negligible bending and similar tensions, check one support against 2T sin(Δθ/2). In the full case balance endpoint forces, post loads and gravity with momentum. Opposing shoulder forces can cancel."
+    },
+    "anti_cheat": [
+      {
+        "path": "Pick each post peak at a different time.",
+        "check": "Require concurrent thresholds at every substep in the common final window."
+      },
+      {
+        "path": "Pin interior nodes, assign reactions directly or route behind the board.",
+        "check": "Drive only endpoints. Removing posts must eliminate their loads. Check offset and route signs."
+      },
+      {
+        "path": "Count opposing shoulder forces or adjacent capsule overlaps as independent evidence.",
+        "check": "Sum vectors, then inspect arc-filtered projected segment distances, strain and solid geometry."
+      }
+    ],
+    "calibration": "Fixture engineers can review groove shape, pitch and tolerances. Wiring specialists set tensile and bend limits. Measure post bases and terminals before interpreting absolute tension.",
+    "mechanisms": {
+      "success": "Enough feed allows routing. Take-up transfers tension through all deflections during the final hold.",
+      "failure": "Insufficient feed overloads an end or skips a post. Too much slack unloads the middle. Lateral drift escapes a shoulder. Excess static friction isolates tension.",
+      "counterfactual": "Remove post geometry to test zero load. Reverse final take-up with ends held and check loss of load after slackening."
+    },
+    "rl": {
+      "observation": "Visible end poses, partial cable shape, three post locations and available end forces.",
+      "action": "Command end velocities, feed increments and limited take-up force.",
+      "reward_constraints": "Score ordered routing and require sustained simultaneous loading. Reject overload, penetration and wrong sides. Excess tension earns no bonus.",
+      "evaluation": "Compare fixed feed and arc-length controllers. Hold out post pitch, friction, spare length and initial offset. Report route accuracy, minimum hold and peak end force.",
+      "status": "No policy trained or evaluated."
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "Configuration",
+      "target": "Rods, double shoulders and end ball joints",
+      "change": "Retain both shoulder reactions. Fix joint compliance during refinement. Record length error separately from axial stiffness.",
+      "regression": "Add zero, one and three posts in order. Require event order, force scale and sides to agree at two discretizations."
+    },
+    {
+      "layer": "Adapter",
+      "target": "Material arc and contact observations",
+      "change": "Store each capsule interval [s0,s1]. Apply nonlocal gap tests beyond one diameter of rest separation. Check local folds by curvature, strain and reversal. Record post and terminal resultants.",
+      "regression": "Straight 36, 72 and 144 segment lines should be clear. A deliberately introduced distant crossing must be detected at all three resolutions."
+    },
+    {
+      "layer": "Conditional kernel work",
+      "target": "Rod-to-post contact allocation and friction history",
+      "change": "If forces still jump at segment boundaries after material and refinement checks, group patches by arc and retain tangential history. Enable distant self-contact before studying crossings.",
+      "regression": "Drag slowly over a seam. Compare integrated impulse and maximum tension jump. Friction must oppose both directions without double counting."
+    }
+  ],
+  "channels": [
+    {
+      "key": "feed_m",
+      "label": "Left feed",
+      "unit": "m",
+      "instrument": "Endpoint encoder and material markers",
+      "proposed_min_hz": 240,
+      "definition": "Reference the physical adapter. Feeding toward the part is positive."
+    },
+    {
+      "key": "left_terminal_x_m",
+      "label": "Left horizontal coordinate",
+      "unit": "m",
+      "instrument": "Stereo and center marker",
+      "proposed_min_hz": 240,
+      "definition": "World X of the left adapter ball center. Right is positive. This checks boundary motion. X alone does not measure feed."
+    },
+    {
+      "key": "load_1_N",
+      "label": "Post 1 resultant",
+      "unit": "N",
+      "instrument": "Base load cell",
+      "proposed_min_hz": 1000,
+      "definition": "Norm of the vector sum on both shoulders of post 1 after static tare."
+    },
+    {
+      "key": "load_2_N",
+      "label": "Post 2 resultant",
+      "unit": "N",
+      "instrument": "Base load cell",
+      "proposed_min_hz": 1000,
+      "definition": "Norm of the vector sum on both shoulders of post 2 after static tare."
+    },
+    {
+      "key": "load_3_N",
+      "label": "Post 3 resultant",
+      "unit": "N",
+      "instrument": "Base load cell",
+      "proposed_min_hz": 1000,
+      "definition": "Norm of the vector sum on both shoulders of post 3 after static tare."
+    },
+    {
+      "key": "out_of_plane_m",
+      "label": "Maximum plane error",
+      "unit": "m",
+      "instrument": "Synchronized stereo",
+      "proposed_min_hz": 240,
+      "definition": "Maximum absolute centerline distance from y=−66 mm."
+    }
+  ],
+  "protocols": [
+    {
+      "id": "04",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/04.json",
+      "sha256": "92122a8a5425d5cc3ee6adecf3a6324bbdcdb3c214b583966efa27e5c2a821fa"
+    },
+    {
+      "id": "04-grid",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/04-grid.json",
+      "sha256": "77943162dad5530c2b4011bb0213c421149e13a7674103bdf27c7ab69a035c6a"
+    },
+    {
+      "id": "04-stage3",
+      "solver": "SolverVBD",
+      "href": "evidence/protocols/04-stage3.json",
+      "sha256": "9c04da4a0d38d94393063bce5885b27490955d5f751711f6a8bfde6c6dcbb4e2"
+    }
+  ],
+  "decision": {
+    "priority": "early_migration",
+    "native": "VBD rods reproduce routing order and holding with endpoint inputs only.",
+    "blocker": "Segmentation changes reactions and crossing checks. Full-arm grasp dynamics are outside the rig.",
+    "witness": "The middle post holds 7.45 N at 36 segments and 5.47 N at 72, versus 5.09 N in the archive.",
+    "first_test": "Reverse around one post and measure all three supports independently"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 37
+  },
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C04.mp4",
+    "sha256": "26e4720a657862b4e62069e1bb6e44b4f714c50a9c551a260373e767082a012a",
+    "duration_s": 7.0,
+    "fps": 24.0,
+    "release_item": 5,
+    "clock": "evidence/video/C04-clock.csv",
+    "thumbnail": "evidence/video/C04.jpg",
+    "clock_scope": "Windows use source simulation seconds. Gaps and overlaps are intentional. Each rig starts a separate clock. Use the frame map for slow motion and edits.",
+    "projection_scope": "Left main view, 37 rest-coordinate samples between terminals. The no-post control keeps the commanded grips."
+  },
+  "evidence": [
+    {
+      "id": "mono-inputs",
+      "kind": "simulation_source",
+      "href": "evidence/monolithic/C04.json",
+      "label": "Source artifact manifest",
+      "note": "Original simulation file names and SHA-256 hashes."
+    },
+    {
+      "id": "mono-task",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-wire-routing",
+      "label": "Source task and trajectories",
+      "note": "Access to the source repository is required."
+    },
+    {
+      "id": "newton-runs",
+      "kind": "simulation_result",
+      "href": "evidence/newton/C04.json",
+      "label": "Newton trial records",
+      "note": "Includes controls and repeats scored under local rules."
+    },
+    {
+      "id": "newton-source",
+      "kind": "code",
+      "href": "https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea",
+      "label": "Newton release source",
+      "note": "Pinned upstream baseline."
+    },
+    {
+      "id": "projection",
+      "kind": "simulation_result",
+      "href": "evidence/projection/C04.json",
+      "label": "Frame-by-frame projection",
+      "note": "Left main view, 37 rest-coordinate samples between terminals. The no-post control keeps the commanded grips."
+    },
+    {
+      "id": "method-1",
+      "kind": "method_reference",
+      "href": "https://www.igus.com/_wpck/pdf/US_en/TechTalk-How-To-Select-The-Bend-Radius-Of-A-Cable-Carrier.pdf#page=2",
+      "label": "igus cable carrier bend radius guidance",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "method-2",
+      "kind": "method_reference",
+      "href": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+      "label": "Franka Research 3 operating manual",
+      "note": "Guidance for test design. The actual part awaits physical review."
+    },
+    {
+      "id": "mj-runs",
+      "kind": "simulation_result",
+      "href": "evidence/mujoco/C04.json",
+      "label": "Independent MuJoCo runs and controls",
+      "note": "Archived 4.0.1 results based on 9589fcc. Recorded separately from Newton."
+    },
+    {
+      "id": "mono-film",
+      "kind": "simulation_source",
+      "href": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-wire-routing/media/dual-franka-routing.mp4",
+      "label": "Original video location",
+      "note": "Source access is restricted. A byte-identical video is included here."
+    }
+  ],
+  "engines": [
+    {
+      "id": "monolithic",
+      "engine": "Newton Monolithic",
+      "version": "d50ead9b",
+      "revision": "d50ead9b627ca511da98370a1771c26f3aa0edb6",
+      "status": "source_task",
+      "components": [
+        "Monolithic"
+      ],
+      "evidence_ids": [
+        "mono-task",
+        "mono-inputs",
+        "mono-film"
+      ],
+      "scope": "Published reference process and its original scoring conventions.",
+      "result": "First loads at 1.705, 3.101 and 4.351 s. Mean post resultants in the last 0.5 s are 4.554, 5.086 and 4.513 N with both ends held.",
+      "local_changes": "Dedicated Monolithic fork of Newton."
+    },
+    {
+      "id": "vbd",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": "56dd2bfd51de05685693de631222687bfb5676ea",
+      "status": "tested_subtask",
+      "components": [
+        "SolverVBD"
+      ],
+      "evidence_ids": [
+        "newton-runs",
+        "newton-source"
+      ],
+      "scope": "Elastic rods, paired spherical shoulders and swiveling ends. Frictionless baseline with per-post vector sums.",
+      "result": "VBD rods reproduce routing order and holding with endpoint inputs only.",
+      "local_changes": "Audit non-neighbor distances by material arc and loads by post. Retain historical index-based scores."
+    },
+    {
+      "id": "mujoco",
+      "engine": "MuJoCo",
+      "version": "4.0.1",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "MuJoCo flex 1D"
+      ],
+      "evidence_ids": [
+        "mj-runs"
+      ],
+      "scope": "36-segment elastic rod in contact with three posts.",
+      "result": "Loading at 1.58, 3.13 and 4.48 s. Audit plane error reaches 15.37 mm against a 2 mm limit.",
+      "local_changes": "Ideal terminal holds. Distinguish sums of contact magnitudes from vector resultants."
+    }
+  ]
+}

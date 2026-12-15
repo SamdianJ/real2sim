@@ -1,0 +1,13 @@
+_site/
+work/
+runners/newton/work/
+.coverage
+.ruff_cache/
+.playwright/
+.draft/
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+Thumbs.db

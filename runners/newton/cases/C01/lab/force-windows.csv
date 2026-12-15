@@ -1,0 +1,10 @@
+﻿stage,phase,source_kind,source_file,trace_sha256,nominal_hz,start_exclusive_s,end_inclusive_s,samples,mean_width_samples,signal,channel,display_unit,multiplier,median,signed_abs_peak,peak_s,min,max,end
+1,抓片并开链,legacy,evidence/legacy/recomputed/01.csv,96feb47ed0de99993f4b979535213e80fe37991acd76ebe767f9abdfc1032aea,250.0,0,4.32,1080,1,拉片弱侧,tab_weaker_N,N,1.0,5.061997107,5.073198839,4.08,0.0,5.073198839,5.073182842
+2,换抓并展开包边,legacy,evidence/legacy/recomputed/01.csv,96feb47ed0de99993f4b979535213e80fe37991acd76ebe767f9abdfc1032aea,250.0,4.32,6.98,665,1,提耳弱侧,rim_weaker_N,N,1.0,0.0,9.338328203,6.436,0.0,9.338328203,0.0
+3,抓瓶、抬升、转移,legacy,evidence/legacy/recomputed/01.csv,96feb47ed0de99993f4b979535213e80fe37991acd76ebe767f9abdfc1032aea,250.0,6.98,8.632,413,1,瓶体弱侧,vial_weaker_N,N,1.0,3.368011825,7.699995919,7.812,0.0,7.699995919,7.59342856
+4,穿口、释放与落底,legacy,evidence/legacy/recomputed/01.csv,96feb47ed0de99993f4b979535213e80fe37991acd76ebe767f9abdfc1032aea,250.0,8.632,9.744,278,1,瓶体弱侧,vial_weaker_N,N,1.0,7.6869185065,7.699987933,9.204,0.0,7.699987933,0.0
+4,穿口、释放与落底,legacy,evidence/legacy/recomputed/01.csv,96feb47ed0de99993f4b979535213e80fe37991acd76ebe767f9abdfc1032aea,250.0,8.632,9.744,278,1,瓶底支承,floor_N,N,1.0,0.0,0.2367651001,9.288,0.0,0.2367651001,0.03924
+5,合拢包边并回抓,legacy,evidence/legacy/recomputed/01.csv,96feb47ed0de99993f4b979535213e80fe37991acd76ebe767f9abdfc1032aea,250.0,9.744,12.616,718,1,提耳弱侧,rim_weaker_N,N,1.0,0.0,9.347205361,10.572,0.0,9.347205361,0.0
+5,合拢包边并回抓,legacy,evidence/legacy/recomputed/01.csv,96feb47ed0de99993f4b979535213e80fe37991acd76ebe767f9abdfc1032aea,250.0,9.744,12.616,718,1,瓶底支承,floor_N,N,1.0,0.03924,0.03924,9.748,0.03924,0.03924,0.03924
+6,带载复链与撤手,legacy,evidence/legacy/recomputed/01.csv,96feb47ed0de99993f4b979535213e80fe37991acd76ebe767f9abdfc1032aea,250.0,12.616,17.257,1161,1,拉片弱侧,tab_weaker_N,N,1.0,5.057895608,5.073199986,16.66,0.0,5.073199986,0.0
+6,带载复链与撤手,legacy,evidence/legacy/recomputed/01.csv,96feb47ed0de99993f4b979535213e80fe37991acd76ebe767f9abdfc1032aea,250.0,12.616,17.257,1161,1,瓶底支承,floor_N,N,1.0,0.03924,0.03924,12.62,0.03924,0.03924,0.03924

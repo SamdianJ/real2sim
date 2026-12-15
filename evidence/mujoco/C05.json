@@ -1,0 +1,496 @@
+{
+  "case": "C05",
+  "version": "4.0.1",
+  "reference_commit": "9589fcc10e9b6746814bb89e703dfd560623fcbd",
+  "sources": [
+    {
+      "source": "outputs/franka-cable-clip/summary.json",
+      "sha256": "03e689cab701c3b018b94d9ecd732ac68c50045a4c1952da0a2847fe05392056",
+      "record": {
+        "task": "franka-cable-clip",
+        "variant": null,
+        "engine": "4.0.1",
+        "dt_s": 0.0005,
+        "steps": 5700,
+        "duration_s": 2.850000000000119,
+        "metrics": {
+          "initial_length_m": 0.7960644629584295,
+          "peak_gate_deg": [
+            66.57696374721766,
+            67.51668924648202
+          ],
+          "final_gate_deg": [
+            -1.5352230820081187e-18,
+            1.521481981754079e-18
+          ],
+          "initial_center_m": [
+            -6.93889390391e-18,
+            0.0,
+            0.0191928334534
+          ],
+          "final_center_m": [
+            0.00028596787948365944,
+            0.0011711732655101804,
+            0.0028616240084427917
+          ],
+          "peak_tool_N": 0.8375337507621545,
+          "post_release_tool_N": 0.0
+        },
+        "checks": {
+          "tool_contact": true,
+          "both_gates_open": true,
+          "clears_throat": true,
+          "retained": true,
+          "gates_return": true,
+          "retracted": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "source": "validation/clip.json",
+      "sha256": "dc7297687b364c8f86158bce1306256b0731c8bff5820a66e4f4d97a84ca813f",
+      "record": {
+        "engine": "4.0.1",
+        "experiment": "clip",
+        "result": {
+          "nominal": {
+            "dt_s": 0.0005,
+            "task_metrics": {
+              "initial_length_m": 0.7960644629584295,
+              "peak_gate_deg": [
+                66.57696374721766,
+                67.51668924648202
+              ],
+              "final_gate_deg": [
+                -1.5352230820081187e-18,
+                1.521481981754079e-18
+              ],
+              "initial_center_m": [
+                -6.93889390391e-18,
+                0.0,
+                0.0191928334534
+              ],
+              "final_center_m": [
+                0.00028596787948365944,
+                0.0011711732655101804,
+                0.0028616240084427917
+              ],
+              "peak_tool_N": 0.8375337507621545,
+              "post_release_tool_N": 0.0
+            },
+            "task_gates": {
+              "tool_contact": true,
+              "both_gates_open": true,
+              "clears_throat": true,
+              "retained": true,
+              "gates_return": true,
+              "retracted": true
+            },
+            "fr3": {
+              "joints": [
+                "arm_fr3_joint1",
+                "arm_fr3_joint2",
+                "arm_fr3_joint3",
+                "arm_fr3_joint4",
+                "arm_fr3_joint5",
+                "arm_fr3_joint6",
+                "arm_fr3_joint7"
+              ],
+              "peak_speed_rad_s": [
+                0.031511877144674315,
+                0.5564851031371927,
+                0.04657539967846738,
+                0.11248285125594626,
+                0.15801497859637462,
+                0.613550054926992,
+                0.11376717093230396
+              ],
+              "peak_accel_rad_s2": [
+                36.07687836059629,
+                60.16536007430481,
+                50.29001157350361,
+                46.97020895667713,
+                156.84551581677061,
+                611.8256012941583,
+                160.0483845305992
+              ],
+              "peak_effort_including_gravcomp_Nm": [
+                2.7118916074482513,
+                50.46686685817878,
+                4.680189359489138,
+                27.989430069873546,
+                15.94917199853939,
+                60.677287151966034,
+                11.077033776917311
+              ],
+              "seconds_over_speed_accel_effort": [
+                0.0,
+                0.056,
+                0.0015
+              ],
+              "seconds_over_directional_speed": 0.0,
+              "seconds_outside_position_range": 0.0
+            },
+            "peak_abs_segment_strain_pct": 6.604498826722239,
+            "peak_whole_length_change_pct": 0.5034596034246386,
+            "peak_flex_contact_overlap_mm": 3.4545961570781913,
+            "peak_overlap_time_s": 0.0,
+            "deepest_overlaps_by_part": {
+              "CableHolder002_03_CableHolder002_1": {
+                "depth_mm": 0.20101420951668406,
+                "time_s": 0.0
+              },
+              "CableHolder002_03_CableHolder002_Prop_0": {
+                "depth_mm": 3.4545961570781913,
+                "time_s": 0.0
+              },
+              "CableHolder002_03_CableHolder002_Prop_3": {
+                "depth_mm": 1.3193483145475873,
+                "time_s": 0.0
+              },
+              "CableHolder002_03_CableHolder002_Prop_8": {
+                "depth_mm": 1.5526839101552579,
+                "time_s": 0.0
+              },
+              "CableHolder001_02_CableHolder001_1": {
+                "depth_mm": 0.30093988868390686,
+                "time_s": 0.03350000000000002
+              },
+              "CableHolder001_03_CableHolder001_1": {
+                "depth_mm": 0.2451605651544135,
+                "time_s": 0.03350000000000002
+              },
+              "CableHolder001_03_CableHolder001_14": {
+                "depth_mm": 0.05724292109851299,
+                "time_s": 0.03350000000000002
+              },
+              "CableHolder001_03_CableHolder001_18": {
+                "depth_mm": 0.11484480962627688,
+                "time_s": 0.03350000000000002
+              },
+              "CableHolder002_CableHolder002_9": {
+                "depth_mm": 0.2344611569472124,
+                "time_s": 0.03350000000000002
+              },
+              "CableHolder002_03_CableHolder002_7": {
+                "depth_mm": 0.16516585930471492,
+                "time_s": 0.03350000000000002
+              },
+              "CableHolder001_01_CableHolder001_Prop001_0": {
+                "depth_mm": 0.39280906309471225,
+                "time_s": 0.06650000000000005
+              },
+              "CableHolder001_01_CableHolder001_Prop002_1": {
+                "depth_mm": 0.5358736739861454,
+                "time_s": 0.08350000000000006
+              },
+              "shoe1": {
+                "depth_mm": 0.14199427905886705,
+                "time_s": 0.08350000000000006
+              },
+              "CableHolder001_02_CableHolder001_3": {
+                "depth_mm": 0.04655825396344015,
+                "time_s": 0.33350000000000024
+              },
+              "shoe-1": {
+                "depth_mm": 0.1303114784011617,
+                "time_s": 0.33350000000000024
+              },
+              "board": {
+                "depth_mm": 0.09913431850632881,
+                "time_s": 0.11650000000000009
+              },
+              "shoe1_1": {
+                "depth_mm": 0.11794067154322248,
+                "time_s": 0.36650000000000027
+              },
+              "CableHolder001_01_CableHolder001_18": {
+                "depth_mm": 0.10491229593825284,
+                "time_s": 0.45000000000000034
+              },
+              "CableHolder001_01_CableHolder001_14": {
+                "depth_mm": 0.015258154396682462,
+                "time_s": 0.45000000000000034
+              },
+              "CableHolder001_01_CableHolder001_3": {
+                "depth_mm": 0.005832233432125149,
+                "time_s": 0.8999999999999563
+              },
+              "CableHolder001_02_CableHolder001_14": {
+                "depth_mm": 0.03234624970650534,
+                "time_s": 1.5834999999998811
+              }
+            },
+            "substep_peak_tool_normal_N": 0.8564304947303831,
+            "substep_peak_tool_time_s": 0.2735000000000002
+          },
+          "half": {
+            "dt_s": 0.00025,
+            "task_metrics": {
+              "initial_length_m": 0.7960644629584295,
+              "peak_gate_deg": [
+                66.120118588842,
+                67.77794379946647
+              ],
+              "final_gate_deg": [
+                -4.2066462365098176e-20,
+                -3.910903443667328e-18
+              ],
+              "initial_center_m": [
+                -6.93889390391e-18,
+                0.0,
+                0.0191928334534
+              ],
+              "final_center_m": [
+                0.0002624528619386296,
+                0.0011982051306579985,
+                0.0028624797424601917
+              ],
+              "peak_tool_N": 0.840284543792054,
+              "post_release_tool_N": 0.0
+            },
+            "task_gates": {
+              "tool_contact": true,
+              "both_gates_open": true,
+              "clears_throat": true,
+              "retained": true,
+              "gates_return": true,
+              "retracted": true
+            },
+            "peak_abs_segment_strain_pct": 6.128150436784685,
+            "peak_whole_length_change_pct": 0.5056426250095392,
+            "peak_flex_contact_overlap_mm": 3.4545961570781913,
+            "peak_overlap_time_s": 0.0,
+            "deepest_overlaps_by_part": {
+              "CableHolder002_03_CableHolder002_1": {
+                "depth_mm": 0.20101420951668406,
+                "time_s": 0.0
+              },
+              "CableHolder002_03_CableHolder002_Prop_0": {
+                "depth_mm": 3.4545961570781913,
+                "time_s": 0.0
+              },
+              "CableHolder002_03_CableHolder002_Prop_3": {
+                "depth_mm": 1.3193483145475873,
+                "time_s": 0.0
+              },
+              "CableHolder002_03_CableHolder002_Prop_8": {
+                "depth_mm": 1.5526839101552579,
+                "time_s": 0.0
+              },
+              "CableHolder001_02_CableHolder001_1": {
+                "depth_mm": 0.18423358356378663,
+                "time_s": 0.03325000000000002
+              },
+              "CableHolder001_03_CableHolder001_1": {
+                "depth_mm": 0.24758934466815719,
+                "time_s": 0.03325000000000002
+              },
+              "CableHolder001_03_CableHolder001_14": {
+                "depth_mm": 0.05790193634533718,
+                "time_s": 0.03325000000000002
+              },
+              "CableHolder001_03_CableHolder001_18": {
+                "depth_mm": 0.1163900006632165,
+                "time_s": 0.03325000000000002
+              },
+              "CableHolder002_CableHolder002_9": {
+                "depth_mm": 0.24535545399738298,
+                "time_s": 0.03325000000000002
+              },
+              "CableHolder002_03_CableHolder002_7": {
+                "depth_mm": 0.11747294246246591,
+                "time_s": 0.03325000000000002
+              },
+              "CableHolder001_01_CableHolder001_Prop001_0": {
+                "depth_mm": 0.138636117710457,
+                "time_s": 0.05000000000000004
+              },
+              "CableHolder001_01_CableHolder001_Prop002_1": {
+                "depth_mm": 0.230244390422303,
+                "time_s": 0.08325000000000006
+              },
+              "shoe1": {
+                "depth_mm": 0.14824311389176986,
+                "time_s": 0.08325000000000006
+              },
+              "CableHolder001_02_CableHolder001_3": {
+                "depth_mm": 0.046044027452862256,
+                "time_s": 0.333249999999991
+              },
+              "shoe-1": {
+                "depth_mm": 0.13236197842220535,
+                "time_s": 0.333249999999991
+              },
+              "board": {
+                "depth_mm": 0.09263721272349204,
+                "time_s": 0.11675000000000009
+              },
+              "shoe1_1": {
+                "depth_mm": 0.062188535802343375,
+                "time_s": 0.3667499999999873
+              },
+              "CableHolder001_01_CableHolder001_18": {
+                "depth_mm": 0.09914403657467001,
+                "time_s": 0.44999999999997814
+              },
+              "CableHolder001_01_CableHolder001_14": {
+                "depth_mm": 9.679095738444737e-05,
+                "time_s": 0.44999999999997814
+              },
+              "CableHolder001_01_CableHolder001_3": {
+                "depth_mm": 0.006006477991926354,
+                "time_s": 0.8499999999999341
+              },
+              "CableHolder001_02_CableHolder001_14": {
+                "depth_mm": 0.03258843250652656,
+                "time_s": 1.5832500000001124
+              }
+            },
+            "substep_peak_tool_normal_N": 0.9499546253351321,
+            "substep_peak_tool_time_s": 0.07725000000000005
+          },
+          "control": {
+            "dt_s": 0.0005,
+            "task_metrics": {
+              "initial_length_m": 0.7960644629584295,
+              "peak_gate_deg": [
+                14.096407728750103,
+                12.881365458668352
+              ],
+              "final_gate_deg": [
+                12.622772374046106,
+                -7.366994447794968
+              ],
+              "initial_center_m": [
+                -6.93889390391e-18,
+                0.0,
+                0.0191928334534
+              ],
+              "final_center_m": [
+                -7.81843538360317e-05,
+                0.0015341846207549755,
+                0.013597844375010418
+              ],
+              "peak_tool_N": 0.0,
+              "post_release_tool_N": 0.0
+            },
+            "task_gates": {
+              "tool_contact": false,
+              "both_gates_open": true,
+              "clears_throat": false,
+              "retained": true,
+              "gates_return": false,
+              "retracted": false
+            },
+            "peak_abs_segment_strain_pct": 6.183807382075801,
+            "peak_whole_length_change_pct": 0.650078759156969,
+            "peak_flex_contact_overlap_mm": 3.4545961570781913,
+            "peak_overlap_time_s": 0.0,
+            "deepest_overlaps_by_part": {
+              "CableHolder002_03_CableHolder002_1": {
+                "depth_mm": 0.20101420951668406,
+                "time_s": 0.0
+              },
+              "CableHolder002_03_CableHolder002_Prop_0": {
+                "depth_mm": 3.4545961570781913,
+                "time_s": 0.0
+              },
+              "CableHolder002_03_CableHolder002_Prop_3": {
+                "depth_mm": 1.3193483145475873,
+                "time_s": 0.0
+              },
+              "CableHolder002_03_CableHolder002_Prop_8": {
+                "depth_mm": 1.5526839101552579,
+                "time_s": 0.0
+              },
+              "CableHolder001_02_CableHolder001_1": {
+                "depth_mm": 0.3009398886839231,
+                "time_s": 0.03350000000000002
+              },
+              "CableHolder001_03_CableHolder001_1": {
+                "depth_mm": 0.24516056515441242,
+                "time_s": 0.03350000000000002
+              },
+              "CableHolder001_03_CableHolder001_14": {
+                "depth_mm": 0.057242921098512284,
+                "time_s": 0.03350000000000002
+              },
+              "CableHolder001_03_CableHolder001_18": {
+                "depth_mm": 0.11484480962626811,
+                "time_s": 0.03350000000000002
+              },
+              "CableHolder002_CableHolder002_9": {
+                "depth_mm": 0.23446115694721378,
+                "time_s": 0.03350000000000002
+              },
+              "CableHolder002_03_CableHolder002_7": {
+                "depth_mm": 0.16516585930468639,
+                "time_s": 0.03350000000000002
+              },
+              "CableHolder001_01_CableHolder001_Prop001_0": {
+                "depth_mm": 0.0747282405610808,
+                "time_s": 0.03350000000000002
+              },
+              "CableHolder001_01_CableHolder001_Prop002_1": {
+                "depth_mm": 0.036418029009728556,
+                "time_s": 0.05000000000000004
+              },
+              "CableHolder001_02_CableHolder001_3": {
+                "depth_mm": 0.010012487673789499,
+                "time_s": 0.05000000000000004
+              },
+              "CableHolder001_02_CableHolder001_14": {
+                "depth_mm": 0.000784875679762576,
+                "time_s": 2.850000000000119
+              }
+            },
+            "substep_peak_tool_normal_N": 0.0,
+            "substep_peak_tool_time_s": 0.0
+          }
+        }
+      }
+    },
+    {
+      "source": "validation/clip-pull.json",
+      "sha256": "cd8e88e7c9988451f9d6eb7564a58d7d9f97bdba058e5dbc7c495ae10b7dd182",
+      "record": {
+        "engine": "4.0.1",
+        "experiment": "clip-pull",
+        "result": {
+          "nominal": {
+            "dt_s": 0.0005,
+            "maximum_applied_force_N": 0.8,
+            "upward_ramp_N_s": 1.0,
+            "initial_mouth_height_mm": 9.0,
+            "center_crossing_load_N": 0.33350000000028057,
+            "entire_jacket_above_mouth_load_N": 0.5835000000003641,
+            "highest_center_mm": 140.12731607882924,
+            "final_center_mm": [
+              37.430854585489385,
+              14.723890981927969,
+              126.24906576801214
+            ],
+            "maximum_fork_load_during_pull_N": 0.0
+          },
+          "half": {
+            "dt_s": 0.00025,
+            "maximum_applied_force_N": 0.8,
+            "upward_ramp_N_s": 1.0,
+            "initial_mouth_height_mm": 9.0,
+            "center_crossing_load_N": 0.33324999999951244,
+            "entire_jacket_above_mouth_load_N": 0.566749999999383,
+            "highest_center_mm": 140.55018518921705,
+            "final_center_mm": [
+              35.59579820932017,
+              12.677064991956735,
+              124.68236233430413
+            ],
+            "maximum_fork_load_during_pull_N": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

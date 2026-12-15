@@ -1,0 +1,1009 @@
+{
+  "id": "MNT-04",
+  "version": "1.0.0",
+  "kind": "derived_probe",
+  "title": "双臂绕三柱布线",
+  "scenario": "dual-franka-wire-routing",
+  "source": {
+    "path": "tasks/dual-franka-wire-routing/media/dual-franka-routing.mp4",
+    "sha256": "26e4720a657862b4e62069e1bb6e44b4f714c50a9c551a260373e767082a012a",
+    "duration_s": 7.0,
+    "fps": 24.0,
+    "segment_s": [
+      0.0,
+      7.0
+    ],
+    "origin": "archived_simulation_video",
+    "pts_map": "evidence/video/04-clock.csv",
+    "reviewed_frames": [
+      "evidence/video/04-overview.jpg",
+      "evidence/video/04-events.jpg"
+    ],
+    "observations": [
+      "1.50–1.92 s 绕 1 号柱上侧，2.96–3.33 s 从 2 号柱下侧走，4.21–4.63 s 越过 3 号柱上侧。",
+      "5.33–6.92 s 左端调整拉紧，末段三柱均有载荷条，两臂仍持端。"
+    ],
+    "limits": "俯视轨迹和力条为同源绘图，不能代替独立力传感器。局部过柱会被腕部遮挡。",
+    "review_samples": [
+      {
+        "video_s": 1.5,
+        "simulation_s": 1.5
+      },
+      {
+        "video_s": 1.708333,
+        "simulation_s": 1.7083333333333333
+      },
+      {
+        "video_s": 1.916667,
+        "simulation_s": 1.9166666666666667
+      },
+      {
+        "video_s": 2.958333,
+        "simulation_s": 2.9583333333333335
+      },
+      {
+        "video_s": 3.166667,
+        "simulation_s": 3.1666666666666665
+      },
+      {
+        "video_s": 3.333333,
+        "simulation_s": 3.3333333333333335
+      },
+      {
+        "video_s": 4.208333,
+        "simulation_s": 4.208333333333333
+      },
+      {
+        "video_s": 4.416667,
+        "simulation_s": 4.416666666666667
+      },
+      {
+        "video_s": 4.625,
+        "simulation_s": 4.625
+      },
+      {
+        "video_s": 5.333333,
+        "simulation_s": 5.333333333333333
+      },
+      {
+        "video_s": 6.208333,
+        "simulation_s": 6.208333333333333
+      },
+      {
+        "video_s": 6.916667,
+        "simulation_s": 6.916666666666667
+      }
+    ]
+  },
+  "task": "两台 FR3 已经各握住一端。左手供线，右手依次从第一柱上方、第二柱下方和第三柱上方绕过，最后左手收紧余量。在双手继续持线时，三柱必须同时持续受载。",
+  "initial": "直径 12 mm 的 735 mm 线段在立板前，端头预先夹紧。立板面内为 XZ，中心面 y=−66 mm。初始端点取自首个 FK 控制样本，内部等距直线布置。",
+  "boundary": "只把双手拉线头位置作为驱动。球关节允许自由转角，关闭线缆自接触且独立检查自交。柱肩固定，基准摩擦为零。终止时不松手，不能据此给出松手留形结论。",
+  "entities": [
+    {
+      "name": "两台 FR3 与端头夹具",
+      "classification": "刚体铰链",
+      "state": "关节角、速度、末端位姿及夹具开度，若带测力再记驱动与外力。",
+      "standardization": "量产机械臂，末端工装以现场装配为准。",
+      "geometry_evidence": "原案例使用 FR3 资产或运动学，缺本工位的校准外参和装配公差。",
+      "material_hypothesis": "连杆按刚体，指垫材质与涂层待核。",
+      "unresolved": "腕部柔顺、载荷、伺服带宽、指面摩擦。"
+    },
+    {
+      "name": "柔性圆缆与护套",
+      "classification": "1D deformable",
+      "state": "材料中心线、扭角、轴伸、张力与沿材质移动的柱接触点。",
+      "standardization": "无料号，按圆截面线缆建模。",
+      "geometry_evidence": "route.py、run.py 和端点记录给出长度、半径及驱动，无导体与绞层图纸。",
+      "material_hypothesis": "原等效线密度 0.085 kg/m，EA=350 N，EI=0.00065 N·m²，GJ=0.0005 N·m²。非实测。",
+      "unresolved": "弯曲各向异性、芯线摩擦、端头转角、屈曲与塑性。"
+    },
+    {
+      "name": "两端转接头",
+      "classification": "纯刚体",
+      "state": "两端拉力、方向和相对夹爪滑移。",
+      "standardization": "演示专用，端头规格未定。",
+      "geometry_evidence": "有两条 288 Hz 端点轨迹。没有接头夹紧长度和刚度图。",
+      "material_hypothesis": "近似刚性端头，夹持层待测。",
+      "unresolved": "是否传递端矩、摩擦锥和防拔结构。"
+    },
+    {
+      "name": "立式底板及三根双肩导向柱",
+      "classification": "纯刚体",
+      "state": "各柱两侧球肩接触点、法向和三向反力。",
+      "standardization": "双肩工装属自定义几何。",
+      "geometry_evidence": "球半径 39 mm，两球心沿 Y 偏离中面 ±18 mm。柱中心 X 为 −145、0、145 mm，Z 为 659、609、659 mm。无公差图。",
+      "material_hypothesis": "光滑硬柱为基准假设，镀层或软包未知。",
+      "unresolved": "粗糙度、槽底倒角、偏心、摩擦和支架柔度。"
+    }
+  ],
+  "physics": {
+    "behavior": "供线量决定松弛和张力。线材弯曲、重力及柱肩法向力共同决定过柱路径。真实槽面若有摩擦，收线方向会改变两侧张力，静摩擦还会产生路径依赖。",
+    "proposed_model": "VBD 杆配双球肩和端部球铰。内部杆段三维自由，逐子步累加同一柱两球肩上的矢量反力后取模，同时量过柱侧别、偏面量与留载。需研究夹持时，另建显式转接头和有顺应性的夹爪。",
+    "omissions": "本轮不评价抓取建立、失握、整臂动力学及松手留形。关闭自碰撞只适用于无交叉工况。摩擦、扭矩传递和绕到板后方会改变张力分配。"
+  },
+  "stages": [
+    {
+      "phase": "供线预定位",
+      "window_s": [
+        0,
+        1.5
+      ],
+      "command": "左端预留长度，右端靠近第一柱。",
+      "interaction_force": "两端牵引、重力和弯曲内力。",
+      "expected_response": "初弧形成，不能预置中间 S 形。",
+      "readout": "端头坐标与材料点轨迹，端头传感器另采张力。"
+    },
+    {
+      "phase": "上绕第一柱",
+      "window_s": [
+        1.5,
+        2.8
+      ],
+      "command": "右端跨过第一柱，左端同步放线。",
+      "interaction_force": "柱 1 给线的法向支承和端头牵引。",
+      "expected_response": "首次有效柱载发生于 1 号。",
+      "readout": "逐步监测 ‖F肩A+F肩B‖ 首过 0.05 N 的时刻，力方向规定为线对柱。"
+    },
+    {
+      "phase": "下绕第二柱",
+      "window_s": [
+        2.8,
+        4.0
+      ],
+      "command": "控制两端余量使线从柱 2 下方通过。",
+      "interaction_force": "反向法向支承和弯曲回复力，若有摩擦则测切向分量。",
+      "expected_response": "出现第二个受载事件，不从槽肩上方跳脱。",
+      "readout": "测柱 2 载荷、局部弧长和过柱符号，检查出平面漂移。"
+    },
+    {
+      "phase": "上绕第三柱",
+      "window_s": [
+        4.0,
+        5.3
+      ],
+      "command": "右端绕过第三柱，左端跟进。",
+      "interaction_force": "柱 3 反力与各跨张力重新分配。",
+      "expected_response": "过柱拓扑成为上、下、上。",
+      "readout": "送线长度、三柱载荷与遮挡后的材料点对应。"
+    },
+    {
+      "phase": "收余量并持载",
+      "window_s": [
+        5.3,
+        7.0
+      ],
+      "command": "收回松弛量，两端继续保持。",
+      "interaction_force": "端头张力平衡三柱支承和自重。",
+      "expected_response": "末 0.5 s 三柱同时加载，运动趋稳。",
+      "readout": "检查每柱窗口最小、均值和波动，另查端头与柱反力矢量收支。阶段区间用于读图，事件由实际载荷触发。"
+    }
+  ],
+  "calibration": [
+    {
+      "parameter": "有效自由长度和端部顺应",
+      "unit": "m，N/m",
+      "prior_source": "接头夹持基准及拉伸试验。",
+      "response": "三次首次受载时间、终态柱载和端力。",
+      "video_constraint": "可看端头轨迹和跨中弧高。隐藏的夹持长度误差容易伪装成轴向刚度偏差。",
+      "additional_test": "测夹具零位，以两种余长重新收紧，端头和柱底同步测力。",
+      "reject_if": "只调整长度就能匹配一根柱，另外两根柱的偏差仍有方向性。"
+    },
+    {
+      "parameter": "轴向 EA 和弯曲 EI",
+      "unit": "N，N·m²",
+      "prior_source": "直拉与三点弯试片。",
+      "response": "不同收线量下的张力增量、跨中挠度及过柱曲率。",
+      "video_constraint": "经校正可约束弧形和接触顺序，直杆轴伸通常分辨率不足。",
+      "additional_test": "先离线拉伸、弯曲，再固定摩擦做多档收紧力。",
+      "reject_if": "力高度依赖离散段数，或换余长后需更改 EI 才能通过。"
+    },
+    {
+      "parameter": "槽面摩擦及扭转约束",
+      "unit": "1，N·m/rad",
+      "prior_source": "独立单柱牵引、带色条扭转试验。基准无摩擦。",
+      "response": "正反拖动的端张力差、绕柱滑移、卸载滞回。",
+      "video_constraint": "表面标记可分辨材料滑移与几何绕行，单视角无法反演接触压力。",
+      "additional_test": "改变包角、速度和牵引方向，同时测两端张力和柱底六维力。",
+      "reject_if": "未达临界滑动就用张力比反推唯一摩擦系数，或把三维脱槽当作面内滑移。"
+    }
+  ],
+  "channels": [
+    {
+      "key": "feed_m",
+      "label": "左端放线量",
+      "unit": "m",
+      "instrument": "端部编码与材料标记",
+      "proposed_min_hz": 240,
+      "definition": "以实体转接头为基准，朝工件供线为正。"
+    },
+    {
+      "key": "left_terminal_x_m",
+      "label": "左端头水平位置",
+      "unit": "m",
+      "instrument": "接头中心标记与双目",
+      "proposed_min_hz": 240,
+      "definition": "左侧转接头球心的实际世界 X 坐标，向右为正。用于核实工装边界。不能用单一 X 位移当作放线量。"
+    },
+    {
+      "key": "load_1_N",
+      "label": "第一柱合载",
+      "unit": "N",
+      "instrument": "柱底测力台",
+      "proposed_min_hz": 1000,
+      "definition": "柱 1 双肩合力的范数，扣除静态偏置。"
+    },
+    {
+      "key": "load_2_N",
+      "label": "第二柱合载",
+      "unit": "N",
+      "instrument": "柱底测力台",
+      "proposed_min_hz": 1000,
+      "definition": "柱 2 双肩合力的范数，扣除静态偏置。"
+    },
+    {
+      "key": "load_3_N",
+      "label": "第三柱合载",
+      "unit": "N",
+      "instrument": "柱底测力台",
+      "proposed_min_hz": 1000,
+      "definition": "柱 3 双肩合力的范数，扣除静态偏置。"
+    },
+    {
+      "key": "out_of_plane_m",
+      "label": "最大偏面量",
+      "unit": "m",
+      "instrument": "同步双目",
+      "proposed_min_hz": 240,
+      "definition": "中心线到 y=−66 mm 平面的最大绝对距离。"
+    }
+  ],
+  "acceptance": {
+    "task": "三柱首次受载须严格按 1→2→3 排列，末 6.5–7 s 每根柱每步 >0.05 N。路线保持上、下、上，端点误差 <0.1 mm、出平面 <2 mm、柱穿透 <3 mm、重建应变 <5%，远离的材料段互不穿越。",
+    "physics": {
+      "verification": "核验直杆拉伸和无摩擦单柱对称反力。对每个柱合并两侧矢量。把投影段间距检查分为原始索引版、按静止弧长排除近邻版。记录段间隙和内段折叠，不能用增大跳过范围掩盖真实自交。",
+      "validation": "留出没有参与调参的一种余量与牵引方向。对齐端部命令，比较三个首触时间、每柱持力、过柱侧别、跨中位置和横向脱槽。没有实测力时仅能比较旧仿真的载荷记录。",
+      "uncertainty_quantification": "联动采样自由长度、柱中心偏差、端部柔度、EA 与槽摩擦，输出三柱同时持载的联合概率和最小持力的低分位。标记出平面误差和视角不确定度，另报段数造成的系统性偏差。",
+      "dynamics": "低摩擦、忽略弯刚度且两端张力近相等时，转向角 Δθ 对应支承量约 2T sin(Δθ/2)，只作单柱校核。完整工况用端力、柱载、重力与总动量检查。有双肩抵消时，切忌把法向力模长直接相加。"
+    },
+    "anti_cheat": [
+      {
+        "path": "分别挑三个不同时刻的载荷峰。",
+        "check": "要求末段同一时间轴、每个子步同时超过门槛。"
+      },
+      {
+        "path": "钉住中间节点、直接赋柱载或让线缆绕到板后。",
+        "check": "白名单只含两端，清除所有柱后应无柱载，检查偏面量和路径绕向。"
+      },
+      {
+        "path": "把两球的相抵接触力或相邻胶囊相交当作有效证据。",
+        "check": "逐柱先矢量合成，再与静止弧长筛选后的精确投影段距、应变和实体几何联合判定。"
+      }
+    ],
+    "calibration": "工装工程师可核对槽形、中心距和公差。布线工艺人员定义允许拉力和弯曲半径。柱底测力和端头标定可替代视频力条，缺少实物记录时不给绝对张力背书。",
+    "mechanisms": {
+      "success": "供线足够形成绕向，收线张力经三个偏转点传递，末段同时持载。",
+      "failure": "供线不足导致臂端过载或跨柱，余量过多使中柱卸载，偏面使线越肩，过度静摩擦使张力隔断。",
+      "counterfactual": "移除柱几何应出现零柱载。反转尾段收线并保留端头约束，检查松弛后是否掉载。"
+    },
+    "rl": {
+      "observation": "可见端位姿、分段线形、三根柱位置及硬件可用的端力。",
+      "action": "双端速度、供线增量和受限收紧力。",
+      "reward_constraints": "按过柱顺序给稀疏进度，持续同时持载才完成。超力、穿透和错侧为失败条件，过大张力不增加奖励。",
+      "evaluation": "对比固定供线表和基于弧长的控制器。留出柱间距、摩擦、余长与初始偏面，报告正确绕向率、最小持载和端力峰值。",
+      "status": "未训练或验证策略"
+    }
+  },
+  "solver_plan": [
+    {
+      "layer": "配置",
+      "target": "Rod、双球肩碰撞和端部球铰",
+      "change": "保留双球肩真实反力，关节柔度固定后细化杆。把自由长度误差与拉伸刚度分开记录。",
+      "regression": "无柱、单柱及三柱测试逐步加入。只有两种离散下同时维持受力顺序、量级和侧别才能回归。"
+    },
+    {
+      "layer": "适配层",
+      "target": "弧长与接触观测",
+      "change": "为胶囊登记 [s0,s1]。最短静止材料间距达到一根线径才纳入非局部间距检查。短程折叠另查曲率、局部应变和方向反转。采集分柱接触合力以及端部反力。",
+      "regression": "在相同平直线段做 36、72、144 段离散，均不报自交，再人工引入一个远端交叉，应全部检出。"
+    },
+    {
+      "layer": "有条件改内核",
+      "target": "杆与导向柱的接触分配、摩擦历史",
+      "change": "若材料和细分均经核验后，接触力随分段边界跳变，按弧长合并同一物理触斑并保存切向历史。进入交叉任务前只排除材料近邻，激活远段自接触。",
+      "regression": "缓慢拖过一段接缝，比较积分冲量和张力最大跳变。正反牵引须反向耗散，不得重复计力。"
+    }
+  ],
+  "probes": [
+    {
+      "key": "04",
+      "engine": "SolverVBD",
+      "study": "",
+      "config_path": "bench/protocols/04.json",
+      "sha256": "92122a8a5425d5cc3ee6adecf3a6324bbdcdb3c214b583966efa27e5c2a821fa",
+      "source": "09c621d:tasks/dual-franka-wire-routing/{run.py,route.py,audit.py,evidence/cable.npz::controls}. Roles of pre-gripped endpoints preserved.",
+      "representation": "Interpolate the two FK end positions, ball-joint anchors, no orientation control of the wire and no projection of the interior onto the board. Six fixed sphere cheeks. Zero friction. Rod self collisions disabled and spacing checked independently.",
+      "nominal": {
+        "steps_per_s": 576,
+        "duration_s": 7,
+        "iterations": 20,
+        "segments": 36,
+        "gravity_m_s2": 9.81,
+        "rhoL_kg_m": 0.085,
+        "radius_m": 0.006,
+        "EA_N": 350,
+        "kGA_N": 350,
+        "EI_Nm2": 0.00065,
+        "GJ_Nm2": 0.0005,
+        "peg_radius_m": 0.039,
+        "waist_m": 0.018,
+        "contact_ke_N_m": 100000,
+        "joint_ke_N_m": 1000000,
+        "mu": 0.0,
+        "guides": true
+      },
+      "variants": [
+        "nominal",
+        "half",
+        "no_pegs",
+        "soft",
+        "stiff",
+        "fine",
+        "repeat",
+        "iter",
+        "friction"
+      ],
+      "windows_s": {
+        "hold": [
+          6.5,
+          7.0
+        ]
+      },
+      "hypothesis": [
+        "Use kGA=EA as prior, 1 MN/m for endpoint ball joints. Contact stiffness belongs to the VBD law and is not the fork's penalty coefficient.",
+        "Forces are the norm of the vector sum on both cheeks of a pin, never a product of grip force and friction."
+      ],
+      "not_tested": [
+        "free release stability",
+        "finite jaw friction",
+        "closed loop robot dynamics",
+        "real grip load",
+        "physical calibration"
+      ],
+      "negative": "no_pegs must remove all pin loads and fail ordered loading",
+      "sensitivity": "Provisional: half dt leaves ordered loading unchanged, first-hit times within 50 ms, all three mean hold loads within 10% or 0.1 N and no guard changes.",
+      "metrics_code": "bench/metrics_rods.py",
+      "criteria": [
+        {
+          "id": "04-R01",
+          "group": "protocol",
+          "metric": "anchor_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04.json#/rules/0",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-R02",
+          "group": "behavior",
+          "metric": "min_hold_N",
+          "op": ">=",
+          "threshold": 0.05000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04.json#/rules/1",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-R03",
+          "group": "behavior",
+          "metric": "ordered",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04.json#/rules/2",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-R04",
+          "group": "behavior",
+          "metric": "side_margin_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04.json#/rules/3",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-R05",
+          "group": "numerical_guard",
+          "metric": "peg_penetration_m",
+          "op": "<=",
+          "threshold": 0.0029999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.003,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04.json#/rules/4",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-R06",
+          "group": "numerical_guard",
+          "metric": "out_of_plane_m",
+          "op": "<=",
+          "threshold": 0.0019999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04.json#/rules/5",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-R07",
+          "group": "numerical_guard",
+          "metric": "max_edge_strain",
+          "op": "<=",
+          "threshold": 0.049999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04.json#/rules/6",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-R08",
+          "group": "numerical_guard",
+          "metric": "max_joint_jump_ratio",
+          "op": "<=",
+          "threshold": 0.049999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04.json#/rules/7",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-R09",
+          "group": "numerical_guard",
+          "metric": "nonadjacent_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04.json#/rules/8",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-R10",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04.json#/rules/9",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "04",
+      "engine": "SolverVBD",
+      "study": "-grid",
+      "config_path": "bench/protocols/04-grid.json",
+      "sha256": "77943162dad5530c2b4011bb0213c421149e13a7674103bdf27c7ab69a035c6a",
+      "source": "09c621d:tasks/dual-franka-wire-routing/{run.py,route.py,audit.py,evidence/cable.npz::controls}. Roles of pre-gripped endpoints preserved.",
+      "representation": "Interpolate the two FK end positions, ball-joint anchors, no orientation control of the wire and no projection of the interior onto the board. Six fixed sphere cheeks. Zero friction. Rod self collisions disabled and spacing checked independently.",
+      "nominal": {
+        "steps_per_s": 576,
+        "duration_s": 7,
+        "iterations": 20,
+        "segments": 36,
+        "gravity_m_s2": 9.81,
+        "rhoL_kg_m": 0.085,
+        "radius_m": 0.006,
+        "EA_N": 350,
+        "kGA_N": 350,
+        "EI_Nm2": 0.00065,
+        "GJ_Nm2": 0.0005,
+        "peg_radius_m": 0.039,
+        "waist_m": 0.018,
+        "contact_ke_N_m": 100000,
+        "joint_ke_N_m": 1000000,
+        "mu": 0.0,
+        "guides": true
+      },
+      "variants": [
+        "nominal",
+        "n36-hz576-i80",
+        "n36-hz1152-i40",
+        "n36-hz1152-i80",
+        "n36-hz2304-i40",
+        "n36-hz2304-i80",
+        "n36-hz4608-i40",
+        "n54-hz576-i80",
+        "n54-hz1152-i40",
+        "n54-hz1152-i80",
+        "n54-hz2304-i40",
+        "n54-hz2304-i80",
+        "n54-hz4608-i40",
+        "n72-hz576-i80",
+        "n72-hz1152-i40",
+        "n72-hz1152-i80",
+        "n72-hz2304-i40",
+        "n72-hz2304-i80",
+        "n72-hz4608-i40"
+      ],
+      "windows_s": {
+        "hold": [
+          6.5,
+          7.0
+        ]
+      },
+      "hypothesis": [
+        "Use kGA=EA as prior, 1 MN/m for endpoint ball joints. Contact stiffness belongs to the VBD law and is not the fork's penalty coefficient.",
+        "Forces are the norm of the vector sum on both cheeks of a pin, never a product of grip force and friction."
+      ],
+      "not_tested": [
+        "free release stability",
+        "finite jaw friction",
+        "closed loop robot dynamics",
+        "real grip load",
+        "physical calibration"
+      ],
+      "negative": "no_pegs must remove all pin loads and fail ordered loading",
+      "sensitivity": "Provisional: half dt leaves ordered loading unchanged, first-hit times within 50 ms, all three mean hold loads within 10% or 0.1 N and no guard changes.",
+      "metrics_code": "bench/metrics_rods.py",
+      "criteria": [
+        {
+          "id": "04-grid-R01",
+          "group": "protocol",
+          "metric": "anchor_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-grid.json#/rules/0",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-grid-R02",
+          "group": "behavior",
+          "metric": "min_hold_N",
+          "op": ">=",
+          "threshold": 0.05000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-grid.json#/rules/1",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-grid-R03",
+          "group": "behavior",
+          "metric": "ordered",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-grid.json#/rules/2",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-grid-R04",
+          "group": "behavior",
+          "metric": "side_margin_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-grid.json#/rules/3",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-grid-R05",
+          "group": "numerical_guard",
+          "metric": "peg_penetration_m",
+          "op": "<=",
+          "threshold": 0.0029999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.003,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-grid.json#/rules/4",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-grid-R06",
+          "group": "numerical_guard",
+          "metric": "out_of_plane_m",
+          "op": "<=",
+          "threshold": 0.0019999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-grid.json#/rules/5",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-grid-R07",
+          "group": "numerical_guard",
+          "metric": "max_edge_strain",
+          "op": "<=",
+          "threshold": 0.049999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-grid.json#/rules/6",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-grid-R08",
+          "group": "numerical_guard",
+          "metric": "max_joint_jump_ratio",
+          "op": "<=",
+          "threshold": 0.049999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-grid.json#/rules/7",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-grid-R09",
+          "group": "numerical_guard",
+          "metric": "nonadjacent_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-grid.json#/rules/8",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-grid-R10",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-grid.json#/rules/9",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        }
+      ]
+    },
+    {
+      "key": "04",
+      "engine": "SolverVBD",
+      "study": "-stage3",
+      "config_path": "bench/protocols/04-stage3.json",
+      "sha256": "9c04da4a0d38d94393063bce5885b27490955d5f751711f6a8bfde6c6dcbb4e2",
+      "source": "09c621d:tasks/dual-franka-wire-routing/{run.py,route.py,audit.py,evidence/cable.npz::controls}. Roles of pre-gripped endpoints preserved.",
+      "representation": "Interpolate the two FK end positions, ball-joint anchors, no orientation control of the wire and no projection of the interior onto the board. Six fixed sphere cheeks. Zero friction. Rod self collisions disabled and spacing checked independently.",
+      "nominal": {
+        "steps_per_s": 576,
+        "duration_s": 7,
+        "iterations": 20,
+        "segments": 36,
+        "gravity_m_s2": 9.81,
+        "rhoL_kg_m": 0.085,
+        "radius_m": 0.006,
+        "EA_N": 350,
+        "kGA_N": 350,
+        "EI_Nm2": 0.00065,
+        "GJ_Nm2": 0.0005,
+        "peg_radius_m": 0.039,
+        "waist_m": 0.018,
+        "contact_ke_N_m": 100000,
+        "joint_ke_N_m": 1000000,
+        "mu": 0.0,
+        "guides": true
+      },
+      "variants": [
+        "nominal",
+        "n96-hz2304-i40",
+        "n96-hz4608-i40",
+        "n96-hz4608-i80",
+        "n108-hz2304-i40",
+        "n108-hz4608-i40",
+        "n108-hz4608-i80",
+        "n144-hz2304-i40",
+        "n144-hz4608-i40",
+        "n144-hz4608-i80"
+      ],
+      "windows_s": {
+        "hold": [
+          6.5,
+          7.0
+        ]
+      },
+      "hypothesis": [
+        "Use kGA=EA as prior, 1 MN/m for endpoint ball joints. Contact stiffness belongs to the VBD law and is not the fork's penalty coefficient.",
+        "Forces are the norm of the vector sum on both cheeks of a pin, never a product of grip force and friction."
+      ],
+      "not_tested": [
+        "free release stability",
+        "finite jaw friction",
+        "closed loop robot dynamics",
+        "real grip load",
+        "physical calibration"
+      ],
+      "negative": "no_pegs must remove all pin loads and fail ordered loading",
+      "sensitivity": "Provisional: half dt leaves ordered loading unchanged, first-hit times within 50 ms, all three mean hold loads within 10% or 0.1 N and no guard changes.",
+      "metrics_code": "bench/metrics_rods.py",
+      "criteria": [
+        {
+          "id": "04-stage3-R01",
+          "group": "protocol",
+          "metric": "anchor_error_m",
+          "op": "<=",
+          "threshold": 9.999999999999999e-05,
+          "original_op": "<",
+          "original_threshold": 0.0001,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-stage3.json#/rules/0",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-stage3-R02",
+          "group": "behavior",
+          "metric": "min_hold_N",
+          "op": ">=",
+          "threshold": 0.05000000000000001,
+          "original_op": ">",
+          "original_threshold": 0.05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-stage3.json#/rules/1",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-stage3-R03",
+          "group": "behavior",
+          "metric": "ordered",
+          "op": "==",
+          "threshold": 1,
+          "original_op": "==",
+          "original_threshold": 1,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-stage3.json#/rules/2",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-stage3-R04",
+          "group": "behavior",
+          "metric": "side_margin_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-stage3.json#/rules/3",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-stage3-R05",
+          "group": "numerical_guard",
+          "metric": "peg_penetration_m",
+          "op": "<=",
+          "threshold": 0.0029999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.003,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-stage3.json#/rules/4",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-stage3-R06",
+          "group": "numerical_guard",
+          "metric": "out_of_plane_m",
+          "op": "<=",
+          "threshold": 0.0019999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.002,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-stage3.json#/rules/5",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-stage3-R07",
+          "group": "numerical_guard",
+          "metric": "max_edge_strain",
+          "op": "<=",
+          "threshold": 0.049999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-stage3.json#/rules/6",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-stage3-R08",
+          "group": "numerical_guard",
+          "metric": "max_joint_jump_ratio",
+          "op": "<=",
+          "threshold": 0.049999999999999996,
+          "original_op": "<",
+          "original_threshold": 0.05,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-stage3.json#/rules/7",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-stage3-R09",
+          "group": "numerical_guard",
+          "metric": "nonadjacent_gap_m",
+          "op": ">=",
+          "threshold": 5e-324,
+          "original_op": ">",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-stage3.json#/rules/8",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        },
+        {
+          "id": "04-stage3-R10",
+          "group": "numerical_guard",
+          "metric": "capacity_hit",
+          "op": "==",
+          "threshold": 0,
+          "original_op": "==",
+          "original_threshold": 0,
+          "evidence": {
+            "kind": "design_assumption",
+            "ref": "bench/protocols/04-stage3.json#/rules/9",
+            "scope": "原 audit.py 的 0.05 N、末 0.5 s、柱肩位置、穿透、端点、平面、应变及非邻段间距检查。加测接缝/对偶长度与接触容量。固定迭代无原分支的严格收敛证书。"
+          }
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "time_base": "stages 为原工序仿真秒的观测窗口，可有间隔或重叠。精确时刻看事件记录。独立台架的时钟从零开始。视频片时通过 pts_map 映射，不能将慢动作时长当物理时间。",
+    "coordinates": "局部工装基准和正方向见阶段、读数与对应实现。长度、质量、力和时间默认 m、kg、N、s，带 deg 或 mm 时按显式单位。刚体四元数 xyzw。",
+    "force_convention": "每路力先明确施加方和受力方。接触对按同一观测边合成。位置命令、关节目标、接触反力与推断量分列，零时刻没有接触积分。",
+    "rule_scope": "每份台架只按自身 criteria 判分。original_op 保留严格开区间，op 对浮点数使用相邻可表示边界，未知阈值一律待定。负对照按主任务判失败可能是正确结果。完整任务以 acceptance 另验。",
+    "parameter_policy": "来源程序和初态是演示先验，碰撞皮层、间距、罚刚度、迭代和扫参网格均为试验设计。未经实物测量不得改写为实测参数。模型缺陷与传感器误差不得由调参相互抵消。",
+    "calibration_policy": "先几何与单位、质量和工具，再静态、本构与接触，最后速率和耦合。只在拟合集上选参数，按整件与工况分组留出，冻结参数后再确认。缺实物证据时只能给出计算检验或同源参照误差。",
+    "measurement_policy": "channels 是建议采购或采集的信号和起步采样率。接触峰值先做带宽试验，记录实际采样、校准和同步误差。缺测填空并标记，绝不补零。单一接触统计量不可替代完整任务。"
+  },
+  "references": [
+    {
+      "title": "igus 电缆弯曲半径选用说明",
+      "url": "https://www.igus.com/_wpck/pdf/US_en/TechTalk-How-To-Select-The-Bend-Radius-Of-A-Cable-Carrier.pdf#page=2",
+      "scope": "说明应按实际电缆与应用查弯曲半径。这里不借用拖链倍率做线材刚度或寿命判据。"
+    },
+    {
+      "title": "Franka Research 3 操作手册，关节扭矩传感器",
+      "url": "https://franka.de/hubfs/Operating%20Manual%20Franka%20Research%203_5.9.0_5.9.1_R02216_1.2.1_EN.pdf?hsLang=en#page=115",
+      "scope": "说明关节扭矩传感和标定背景。不能从关节读数直接获得多接触点独立反力。"
+    },
+    {
+      "title": "原案例说明与实现",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-wire-routing",
+      "scope": "该版本正好九项。这里的数字和模型属于原仿真。"
+    },
+    {
+      "title": "run.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-wire-routing/run.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "route.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-wire-routing/route.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "audit.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-wire-routing/audit.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "arms.py",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-wire-routing/arms.py",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "README.md",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-wire-routing/README.md",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "evidence/routing.json",
+      "url": "https://github.com/SamdianJ/monolithic-solver-demos/blob/09c621d9a5ac47813a9ad2ca3f83d899c3292358/tasks/dual-franka-wire-routing/evidence/routing.json",
+      "scope": "原始工序、几何、判据或结果。"
+    },
+    {
+      "title": "Newton v1.9.0 正式版",
+      "url": "https://github.com/newton-physics/newton/releases/tag/v1.9.0",
+      "scope": "代码、安装版本和设备运行采用同一正式标签。"
+    },
+    {
+      "title": "VBD 求解器说明",
+      "url": "https://github.com/newton-physics/newton/blob/56dd2bfd51de05685693de631222687bfb5676ea/docs/solvers/vbd.rst",
+      "scope": "刚体、杆、三角壳、四面体和接触的能力及边界。"
+    },
+    {
+      "title": "求解器观测接口",
+      "url": "https://github.com/newton-physics/newton/blob/56dd2bfd51de05685693de631222687bfb5676ea/docs/concepts/solver_observables.rst",
+      "scope": "接触力方向、行号布局和残差量纲。"
+    }
+  ],
+  "evidence_path": "cases/C04/evidence.json",
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0
+  }
+}

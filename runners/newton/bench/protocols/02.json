@@ -1,0 +1,14 @@
+{
+ "id":"02","rev":1,"kind":"mechanism_coupon",
+ "source":"09c621d:tasks/cola-pour-bimanual/{scene.py,shell_bottle.py,check.py,evidence/episode.npz}. Geometry, shell rest and prescribed local URDF tips from 0 to 4.40 s.",
+ "motion":"336-node 624-triangle bottle-frame shell, 96 base and neck nodes fixed, four moving spherical tips. Local gravity plus hydrostatic pressure on the deformed triangles. Additional release and recovery until 5.40 s. No measured indentation or fluid forces supplied.",
+ "nominal":{"duration_s":5.4,"steps_per_s":800,"iterations":48,"E_Pa":1400000000,"nu":0.36,"thick_m":0.0007,"rho_kg_m3":1380,"gamma_s":3200,"fluid_rho_kg_m3":1030,"mu":0,"gap_m":0.001,"contact_ke_N_m":12000,"contact_kd_Ns_m":0.1,"capacity":4096,"full_surface":true,"bend_scale":1.0,"extra":true,"pads":true},
+ "design_assumptions":["Plane-stress membrane and D/10mm hinge prior. Numerical contact coefficient per candidate not equated to the previous area-integrated force.","Backward Euler mass-proportional damping as M_eff=M(1+dt*gamma), with F_ext=gravity + pressure - M*gamma*v_previous and no extra world gravity. Pinned edges transmit unknown reactions.","Static liquid pressure p=rho*g*max(0,z_fill-z) evaluated on current triangles, constant liquid level from the initial fill. Does not simulate a free surface, head pressure or tilting."],
+ "variations":{"empty":{"fluid_rho_kg_m3":0},"no_pads":{"pads":false},"no_extra":{"extra":false},"half":{"steps_per_s":1600},"iter":{"iterations":96},"low_E":{"E_Pa":700000000},"high_ke":{"contact_ke_N_m":24000},"vertices":{"full_surface":false},"no_bend":{"bend_scale":0.0},"repeat":{}},
+ "windows_s":{"gentle":[1.20,1.40],"firm":[2.10,2.90],"eased":[3.66,4.40],"released":[5.05,5.40]},
+ "rules":[["protocol","fixed_err_m","<",1e-7],["protocol","tip_margin_m",">",0],["behavior","min_firm_N",">",0.12],["behavior","min_added_dent_m",">",0.0001],["behavior","recovery_vs_gentle_m","<",0.0003],["behavior","released_N","<",0.004],["behavior","release_rest_err_m","<",0.0003],["numerical_guard","area_ratio_min",">",0.2],["numerical_guard","orientation_min",">",0],["numerical_guard","max_overlap_m","<",0.002],["numerical_guard","max_step_m","<",0.001],["numerical_guard","capacity_hit","==",0],["numerical_guard","list_overflow","==",0]],
+ "rule_source":"旧 check.py 的固定端、面积与朝向、2 mm 抽检重叠、0.3 mm 回弹与指垫力下限。新增 0.1 mm 压痕增量、单步跳变、释放力、中心高度与缓存预筛。完整 29 项仍须另外验收。",
+ "sensitivity_screen":"No extrapolation from static pressure to flow. Provisional: step halving changes median firm indentation <0.30 mm per finger, firm normal reaction <15%, no change of sign or verdict.",
+ "negative":"No extra squeeze and fully open pads must fail the indentation contrast.",
+ "not_tested":["liquid motion in this shell coupon","torque closure","rigid-body carrier acceleration","stop-on-half feedback","dynamic hand joints","gas or bubbles"]
+}

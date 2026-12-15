@@ -1,0 +1,174 @@
+{
+  "case": "C01",
+  "id": "01a-hold",
+  "source_sha256": "d61f241b49fa233c64a4dc0dcc45a68bac9ca087ad93b82028f9c175525c15f6",
+  "solver": "SolverVBD + local area adapter",
+  "representation": "Only 1.290 s reference poses to initialize a static loaded R25 restart. 27 teeth and slider always free, all initial velocities zero. No feed credit. Hold the same proof force for 0.2 s. Independent directional P1Q3 per triangle, paired half area, closest point on closed opposing mesh, first-order contact planes held over one VBD step. VBD cached contact stiffness overridden per row. No change to saved trajectories.",
+  "nominal": {
+    "steps_per_s": 1000,
+    "duration_s": 0.2,
+    "iterations": 32,
+    "mu": 0.08,
+    "gap_m": 0.0002,
+    "margin_m": 1.5e-05,
+    "kd_Ns_m": 0.0,
+    "proof_N": 0.06,
+    "tape_ky_scale": 1.0,
+    "pull_limit_N": 7.0,
+    "plain": false,
+    "tooth_contact": true,
+    "capacity": 8192,
+    "per_body": 2048,
+    "area_k_N_m3": 600000000.0,
+    "gate": 0.08,
+    "tooth_subdiv": 0,
+    "tool_subdiv": 0,
+    "loaded_restart": true
+  },
+  "variants": [
+    "nominal",
+    "half",
+    "quarter",
+    "iter",
+    "plain",
+    "no_teeth",
+    "no_pull",
+    "mu0",
+    "no-margin",
+    "low",
+    "high",
+    "repeat",
+    "tooth-fine",
+    "tooth-tool-fine",
+    "fine-half"
+  ],
+  "windows_s": {
+    "source_equivalent": [
+      0.0,
+      0.05
+    ],
+    "hold": [
+      0.1,
+      0.2
+    ]
+  },
+  "rules": [
+    {
+      "id": "01a-hold-R01",
+      "group": "protocol",
+      "metric": "initial_engaged",
+      "original_op": "==",
+      "original_threshold": 13,
+      "op": "==",
+      "threshold": 13
+    },
+    {
+      "id": "01a-hold-R02",
+      "group": "protocol",
+      "metric": "proof_ok",
+      "original_op": "==",
+      "original_threshold": 1,
+      "op": "==",
+      "threshold": 1
+    },
+    {
+      "id": "01a-hold-R03",
+      "group": "behavior",
+      "metric": "first50_min",
+      "original_op": "==",
+      "original_threshold": 13,
+      "op": "==",
+      "threshold": 13
+    },
+    {
+      "id": "01a-hold-R04",
+      "group": "behavior",
+      "metric": "min_hold",
+      "original_op": "==",
+      "original_threshold": 13,
+      "op": "==",
+      "threshold": 13
+    },
+    {
+      "id": "01a-hold-R05",
+      "group": "behavior",
+      "metric": "weakest_mean_N",
+      "original_op": ">",
+      "original_threshold": 0.009,
+      "op": ">=",
+      "threshold": 0.009000000000000001
+    },
+    {
+      "id": "01a-hold-R06",
+      "group": "behavior",
+      "metric": "slider_hold_peak_N",
+      "original_op": "<",
+      "original_threshold": 0.002,
+      "op": "<=",
+      "threshold": 0.0019999999999999996
+    },
+    {
+      "id": "01a-hold-R07",
+      "group": "behavior",
+      "metric": "min_exit_m",
+      "original_op": ">",
+      "original_threshold": 0.014,
+      "op": ">=",
+      "threshold": 0.014000000000000002
+    },
+    {
+      "id": "01a-hold-R08",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01a-hold-R09",
+      "group": "numerical_guard",
+      "metric": "list_overflow",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "01a-hold-R10",
+      "group": "numerical_guard",
+      "metric": "hold_defect_over_proof",
+      "original_op": "<",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.09999999999999999
+    },
+    {
+      "id": "01a-hold-R11",
+      "group": "numerical_guard",
+      "metric": "max_tooth_step_m",
+      "original_op": "<",
+      "original_threshold": 0.001,
+      "op": "<=",
+      "threshold": 0.0009999999999999998
+    },
+    {
+      "id": "01a-hold-R12",
+      "group": "numerical_guard",
+      "metric": "force_pair_error_N",
+      "original_op": "<",
+      "original_threshold": 0.0001,
+      "op": "<=",
+      "threshold": 9.999999999999999e-05
+    },
+    {
+      "id": "01a-hold-R13",
+      "group": "numerical_guard",
+      "metric": "area_override_failures",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    }
+  ]
+}

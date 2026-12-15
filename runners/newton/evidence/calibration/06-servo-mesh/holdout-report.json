@@ -1,0 +1,147 @@
+{
+  "binding": {
+    "case_id": "MNT-06",
+    "case_sha": "474356d00eede8a5f248e9dd81c5eca83eb73d047ae7d9e3f7a751dfb91b7324",
+    "plan_sha": "09eea6034fc45eb7145f42bceb02c5dc8512ac87c3e5c282c45fde242d263b09",
+    "protocol_sha": "c68240bd6af4c076dd731a29fb4b73345345e013c7f4d8bb49ec57315a7431c2",
+    "protocol": "06j",
+    "source_kind": "archived_simulation",
+    "software": {
+      "calibration/__init__.py": "142904ba17f65aa9f5f37f0713f821bc9bd12b93782165fd206c073b5d074240",
+      "calibration/compare.py": "26b4eb7fe47c62ba0844d6ee3819cb7a4f05658ccec2979845d16c7dd49499db",
+      "calibration/derived.py": "1ab1df1b895cd1310f692cd20b5eece1bf075848e8abdead2b06b88e73364df3",
+      "calibration/fit.py": "28b355fb71051e29c8719f4b9ed2e04a350850be07125e237cdc3baad1d2dbba",
+      "calibration/mapping.py": "fbbd99b8b019cc8aaeecbe0a924368ac5b5ca834b5c4bd56e1652696536a10b0",
+      "calibration/series.py": "b4f8b6716e4a7b9cffa270fafe79f1b5ab410f2fc62c5b1b6dddca98450a0e52",
+      "bench/score.py": "e52f5481c363bee83b6f595b1a8f81dab27fee2b9f7db7c40f22017b96f714a7",
+      "bench/case_io.py": "04bb063bd6d94365585c23126a4c959e723790ac28f1a17eed4c4b2431e175be",
+      "bench/metrics_rods.py": "d74551b7fa94c18a2592f8428d0e3e8103476eeda1d64224d029eb1d768418ae"
+    },
+    "purpose": "可动指面的同一组冻结参数。无同组候选排序，检验持布与跨动作响应。"
+  },
+  "stage": "holdout",
+  "groups": {
+    "trial_ids": [
+      "archive-06-progressive"
+    ],
+    "specimen_ids": [
+      "archive-object-06-progressive"
+    ],
+    "conditions": [
+      "progressive"
+    ]
+  },
+  "selection_sha": "fe37b728b38f31f9278ef2a038c32971b34770121cbf6642e89f1f3c4a5ea32c",
+  "holdout_sha": "b115004934c50613964006cc9d7bc60d518f481bb594e564991d801e88a5d818",
+  "candidate": {
+    "label": "compliant",
+    "runs": {
+      "progressive": {
+        "raw_sha": "3ab578c9613fd8ec1c679a6d33532f82d27b9f531a2d89a338df84ec593e2be1",
+        "overflow_max": 0,
+        "run_sha": "588419169ec3365da5d2101567b81d3fda03edba21fc47976ebfe840c739661a",
+        "trace_sha": "a6e41fa7f03ed6e6e7c916b86b8778aaf6b1aa15cc0c41d7c37cf6c8d43b051e",
+        "score_sha": "604ef65ecb5c0892f61f3805913c75d7fc3ae92aebc2e5a853b3eefdad9846ee",
+        "ref": "archive:cloth-drive/06j-mesh-scaled-prog",
+        "condition": "mesh-scaled-prog",
+        "protocol": "pass",
+        "numerical": "pass",
+        "behavior": "pass",
+        "eligible": true,
+        "stopped_by": []
+      }
+    },
+    "frozen_sha": "6e6ecb76a528b615d4e5148a5829eb1be9ced3d680f699f10e9e0fcba232de41",
+    "remaining_sha": "35686b5fdc6914bfe350ae9eb1c28a0fe19ce233c27f991d4c4c53d0efacff32",
+    "parameters": {
+      "edge_ke_N": 0.0026
+    },
+    "inputs": {
+      "progressive": {
+        "mode": "progressive"
+      }
+    },
+    "eligible": true,
+    "mean_error_score": 0.1745754514951318,
+    "all_within_limits": true,
+    "records": [
+      {
+        "trial": "archive-06-progressive",
+        "specimen": "archive-object-06-progressive",
+        "condition": "progressive",
+        "values": {
+          "all": {
+            "weighted_mse": 0.08647541310033659,
+            "bias": -0.005730300328320287,
+            "mae": 0.0103202150772843,
+            "rmse": 0.014703351072148194,
+            "peak_abs_error": 0.0475983841,
+            "rmse_sync_three_points": 0.014703351072148194,
+            "peak_abs_sync_three_points": 0.0475983841,
+            "rows": 103,
+            "t0_s": 0.0,
+            "t1_s": 4.25,
+            "sync_uncertainty_s": 0.0,
+            "unit": "1",
+            "rmse_limit": 0.05,
+            "peak_abs_error_limit": 0.1,
+            "rmse_sync_envelope": 0.014703351072148194,
+            "peak_abs_sync_envelope": 0.0475983841,
+            "within_limits": true
+          },
+          "gap_m": {
+            "weighted_mse": 0.0037936144115254616,
+            "bias": 1.0819257108399937e-05,
+            "mae": 2.6318467554369042e-05,
+            "rmse": 3.0796162145328524e-05,
+            "peak_abs_error": 7.221371800000039e-05,
+            "rmse_sync_three_points": 3.0796162145328524e-05,
+            "peak_abs_sync_three_points": 7.221371800000039e-05,
+            "rows": 24,
+            "t0_s": 3.291666667,
+            "t1_s": 4.25,
+            "sync_uncertainty_s": 0.0,
+            "unit": "m",
+            "rmse_limit": 0.0005,
+            "peak_abs_error_limit": 0.001,
+            "rmse_sync_envelope": 3.0796162145328524e-05,
+            "peak_abs_sync_envelope": 7.221371800000039e-05,
+            "within_limits": true
+          },
+          "opposing_min_N": {
+            "weighted_mse": 0.4334573269735333,
+            "bias": 0.09463977563963653,
+            "mae": 0.09675307283013027,
+            "rmse": 0.10533996188779667,
+            "peak_abs_error": 0.4321007707213511,
+            "rmse_sync_three_points": 0.10533996188779667,
+            "peak_abs_sync_three_points": 0.4321007707213511,
+            "rows": 317,
+            "t0_s": 0.152777777778,
+            "t1_s": 2.34722222222,
+            "sync_uncertainty_s": 0.0,
+            "unit": "N",
+            "rmse_limit": 0.16,
+            "peak_abs_error_limit": 0.45,
+            "rmse_sync_envelope": 0.10533996188779667,
+            "peak_abs_sync_envelope": 0.4321007707213511,
+            "within_limits": true
+          }
+        },
+        "score": 0.1745754514951318,
+        "within_limits": true
+      }
+    ],
+    "uncertainty": {
+      "n": 1,
+      "limits": null,
+      "reason": "仅实物且至少五件独立试件时给出探索性重抽样区间。"
+    }
+  },
+  "fit_status": "rejected",
+  "comparison": "rejected",
+  "physical_measurement_declared": false,
+  "real_validation": "inconclusive",
+  "rl": "not_tested",
+  "scope": "只判登记通道的时窗误差。实物来源、测量系统、工况有效域与专家签核需独立复核。没有完整任务或实机自动通过。"
+}

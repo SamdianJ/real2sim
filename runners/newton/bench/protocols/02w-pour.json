@@ -1,0 +1,189 @@
+{
+  "id": "02w",
+  "rev": 3,
+  "kind": "mechanism_coupon",
+  "solver": "SolverImplicitMPM",
+  "source": "09c621d:tasks/cola-pour/fluid.py profile, original 3973 equal-mass initial particles, Newton examples/mpm/example_mpm_water_dam_break.py water settings.",
+  "motion": "0.5 s static, then original double-smooth tilt command with its clock shifted to t=0.5. Tilt back over 0.72 s if a measured cumulative neck crossing plus 0.185 s times smoothed rate exceeds 0.5. No scripted stop time, region label or projection. Rigid bottle body prescribed. No liquid mass reset.",
+  "nominal": {
+    "steps_per_s": 400,
+    "duration_s": 10.5,
+    "iterations": 50,
+    "tolerance": 0.001,
+    "spacing_m": 0.0042,
+    "density_kg_m3": 1030,
+    "viscosity": 0.0,
+    "wall_mu": 0.0,
+    "wall_m": 0.008,
+    "drain": false,
+    "voxel_m": 0.0126,
+    "sectors": 64,
+    "recovery_s": null,
+    "project": false,
+    "projection_threshold_m": 0.0,
+    "tilt": true,
+    "feedback": true,
+    "cup_x_m": 0.211
+  },
+  "variations": {
+    "recovery": {
+      "recovery_s": 0.025
+    },
+    "thin": {
+      "wall_m": 0.0007
+    },
+    "ppc2": {
+      "voxel_m": 0.0084
+    },
+    "no_tilt": {
+      "tilt": false,
+      "feedback": false
+    },
+    "offset": {
+      "cup_x_m": 0.33
+    },
+    "half": {
+      "steps_per_s": 800
+    }
+  },
+  "windows_s": {
+    "static": [
+      0.25,
+      0.5
+    ],
+    "tilt_start_s": 0.5,
+    "stop": "event conditional",
+    "end_s": 10.5
+  },
+  "design_assumptions": [
+    "Original fill and profile. Thick outside band 8 mm as numerical collider, separately test the 0.7 mm skin. No projection or scene clamp in nominal.",
+    "MPM yield/viscosity settings follow official water example. No claim of calibrated beverage behavior."
+  ],
+  "rules": [
+    [
+      "protocol",
+      "particle_count",
+      "==",
+      3973
+    ],
+    [
+      "protocol",
+      "initial_inside",
+      "==",
+      3973
+    ],
+    [
+      "behavior",
+      "min_inside_static",
+      "==",
+      3973
+    ],
+    [
+      "behavior",
+      "vertical_support_error",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "momentum_defect_over_weight",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "peak_position_edit_m",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "rest_level_change_m",
+      "<",
+      0.0084
+    ],
+    [
+      "behavior",
+      "max_tilt_deg",
+      ">",
+      80.0
+    ],
+    [
+      "behavior",
+      "stop_s",
+      ">",
+      0.5
+    ],
+    [
+      "behavior",
+      "end_tilt_deg",
+      "<",
+      0.5
+    ],
+    [
+      "behavior",
+      "end_cup_fraction",
+      ">=",
+      0.48
+    ],
+    [
+      "behavior",
+      "end_cup_fraction",
+      "<=",
+      0.52
+    ],
+    [
+      "behavior",
+      "end_retained_fraction",
+      ">=",
+      0.48
+    ],
+    [
+      "behavior",
+      "end_retained_fraction",
+      "<=",
+      0.52
+    ],
+    [
+      "behavior",
+      "end_other_fraction",
+      "<",
+      0.01
+    ],
+    [
+      "numerical_guard",
+      "episode_defect_over_weight",
+      "<",
+      0.1
+    ],
+    [
+      "numerical_guard",
+      "duplicate_max",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "inv_sum_error",
+      "==",
+      0
+    ],
+    [
+      "numerical_guard",
+      "max_unexplained_outside",
+      "<",
+      0.01
+    ]
+  ],
+  "rule_source": "原 check.py 依据最终几何位置重算 48%–52% 入杯与保留、其他 <1%、倾角与回正。新增静置液面、力、收支、口外粒子路径检查。液体落在杯外时仍保留并积分。",
+  "negative": "Move receiving cup laterally or do not tilt. A fall outside the cup must not be counted as received.",
+  "sensitivity_screen": "Hold particle quadrature fixed for half-step and wall-thickness tests. Moving the receiver should change caught fraction, not the volume at rest.",
+  "not_tested": [
+    "gas",
+    "free bottle and gripper trajectories",
+    "thread",
+    "cap",
+    "deformable walls",
+    "wetting and fluid surface tension"
+  ]
+}

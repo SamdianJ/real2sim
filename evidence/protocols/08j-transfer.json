@@ -1,0 +1,220 @@
+{
+  "case": "C08",
+  "id": "08j-transfer",
+  "source_sha256": "9a06ab1a9753f46c137ce68bbbb16bec7b6540bd8ebd1244c1253d67a09e10ce",
+  "solver": "SolverVBD",
+  "representation": "Two programmed XYZ carriages. Four independently dynamic lateral prismatic fingers with two tilted pads each. Position drives blend into 7 N per finger via live q minus F/k with damping. No archived tool, actuator response or hose motion.",
+  "nominal": {
+    "steps_per_s": 3840,
+    "duration_s": 2.75,
+    "iterations": 48,
+    "E_Pa": 450000,
+    "nu": 0.39,
+    "rho_kg_m3": 1100,
+    "mu": 0.24,
+    "eps_m_s": 0.001,
+    "radius_m": 0.0001,
+    "gap_m": 0.0009,
+    "contact_ke_N_m": 3000,
+    "contact_kd_Ns_m": 0.05,
+    "tet_damping": 0,
+    "mesh_sectors": 80,
+    "full_surface": true,
+    "mode": "near",
+    "jaws": true,
+    "capacity": 32768,
+    "jaw_mu": 0.48,
+    "deck_mu": 0.48,
+    "carrier_k": 1000000.0,
+    "carrier_ka": 100.0,
+    "kp_N_m": 2700.0,
+    "kd_Ns_m": 6.0,
+    "pinch_N": 7.0,
+    "finger_mass_kg": 0.018
+  },
+  "variants": [
+    "nominal",
+    "far",
+    "near-rpt",
+    "near-fine",
+    "far-fine",
+    "weak-near",
+    "strong-near",
+    "jawless-near",
+    "low-jaw-mu",
+    "high-jaw-mu",
+    "mid-iter",
+    "high-iter",
+    "skin-50",
+    "skin-150"
+  ],
+  "windows_s": {
+    "push": [
+      0.32,
+      1.53
+    ],
+    "pull": [
+      1.53,
+      1.7
+    ],
+    "hold": [
+      2.38,
+      2.75
+    ]
+  },
+  "rules": [
+    {
+      "id": "08j-transfer-R01",
+      "group": "protocol",
+      "metric": "jaw_deck_clearance_m",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "08j-transfer-R02",
+      "group": "behavior",
+      "metric": "best_push_gap_m",
+      "original_op": "<=",
+      "original_threshold": 0.0015,
+      "op": "<=",
+      "threshold": 0.0015
+    },
+    {
+      "id": "08j-transfer-R03",
+      "group": "behavior",
+      "metric": "hold_max_gap_m",
+      "original_op": "<=",
+      "original_threshold": 0.002,
+      "op": "<=",
+      "threshold": 0.002
+    },
+    {
+      "id": "08j-transfer-R04",
+      "group": "behavior",
+      "metric": "barbs_held",
+      "original_op": "==",
+      "original_threshold": 2,
+      "op": "==",
+      "threshold": 2
+    },
+    {
+      "id": "08j-transfer-R05",
+      "group": "behavior",
+      "metric": "crest_margin_m",
+      "original_op": ">",
+      "original_threshold": -0.00055,
+      "op": ">=",
+      "threshold": -0.0005499999999999999
+    },
+    {
+      "id": "08j-transfer-R06",
+      "group": "behavior",
+      "metric": "free_jaw_N",
+      "original_op": "<",
+      "original_threshold": 0.02,
+      "op": "<=",
+      "threshold": 0.019999999999999997
+    },
+    {
+      "id": "08j-transfer-R07",
+      "group": "numerical_guard",
+      "metric": "J_min",
+      "original_op": ">",
+      "original_threshold": 0.2,
+      "op": ">=",
+      "threshold": 0.20000000000000004
+    },
+    {
+      "id": "08j-transfer-R08",
+      "group": "numerical_guard",
+      "metric": "fit_overlap_m",
+      "original_op": "<",
+      "original_threshold": 0.0006,
+      "op": "<=",
+      "threshold": 0.0005999999999999998
+    },
+    {
+      "id": "08j-transfer-R09",
+      "group": "numerical_guard",
+      "metric": "floor_overlap_m",
+      "original_op": "<",
+      "original_threshold": 0.0006,
+      "op": "<=",
+      "threshold": 0.0005999999999999998
+    },
+    {
+      "id": "08j-transfer-R10",
+      "group": "numerical_guard",
+      "metric": "pad_overlap_m",
+      "original_op": "<",
+      "original_threshold": 0.001,
+      "op": "<=",
+      "threshold": 0.0009999999999999998
+    },
+    {
+      "id": "08j-transfer-R11",
+      "group": "numerical_guard",
+      "metric": "capacity_hit",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "08j-transfer-R12",
+      "group": "numerical_guard",
+      "metric": "hold_force_error_over_weight",
+      "original_op": "<=",
+      "original_threshold": 0.1,
+      "op": "<=",
+      "threshold": 0.1
+    },
+    {
+      "id": "08j-transfer-R13",
+      "group": "numerical_guard",
+      "metric": "list_overflow",
+      "original_op": "==",
+      "original_threshold": 0,
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "id": "08j-transfer-R14",
+      "group": "numerical_guard",
+      "metric": "max_servo_axis_error_m",
+      "original_op": "<",
+      "original_threshold": 0.0001,
+      "op": "<=",
+      "threshold": 9.999999999999999e-05
+    },
+    {
+      "id": "08j-transfer-R15",
+      "group": "numerical_guard",
+      "metric": "max_jaw_angular_error_deg",
+      "original_op": "<",
+      "original_threshold": 1.0,
+      "op": "<=",
+      "threshold": 0.9999999999999999
+    },
+    {
+      "id": "08j-transfer-R16",
+      "group": "protocol",
+      "metric": "min_opening_m",
+      "original_op": ">",
+      "original_threshold": 0.0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "08j-transfer-R17",
+      "group": "protocol",
+      "metric": "grip_relative_error",
+      "original_op": "<",
+      "original_threshold": 0.15,
+      "op": "<=",
+      "threshold": 0.14999999999999997
+    }
+  ]
+}

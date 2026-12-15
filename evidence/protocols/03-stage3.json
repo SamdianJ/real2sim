@@ -1,0 +1,112 @@
+{
+  "case": "C03",
+  "id": "03-stage3",
+  "source_sha256": "c26b266023b19cbea36802cae727aeeda7aa9ddbd680b1962a5a83089725f661",
+  "solver": "SolverVBD",
+  "representation": "Only the first/last segment pose is prescribed. Travel x(t) from the same C2 ramp. No guidance of internal nodes.",
+  "nominal": {
+    "steps_per_s": 576,
+    "duration_s": 6,
+    "iterations": 20,
+    "segments": 36,
+    "stroke_m": 0.58,
+    "gravity_m_s2": 9.81,
+    "rhoL_kg_m": 0.16,
+    "radius_m": 0.009,
+    "EA_N": 1200,
+    "kGA_N": 1200,
+    "EI_Nm2": 0.006,
+    "GJ_Nm2": 0.003,
+    "deck_z_m": 0.045
+  },
+  "variants": [
+    "nominal",
+    "n96-hz2304-i40",
+    "n96-hz4608-i40",
+    "n96-hz4608-i80",
+    "n108-hz2304-i40",
+    "n108-hz4608-i40",
+    "n108-hz4608-i80",
+    "n144-hz2304-i40",
+    "n144-hz4608-i40",
+    "n144-hz4608-i80"
+  ],
+  "windows_s": {
+    "start_settle": [
+      0,
+      0.6
+    ],
+    "out": [
+      0.6,
+      2.65
+    ],
+    "turn": [
+      2.65,
+      3.25
+    ],
+    "back": [
+      3.25,
+      5.3
+    ],
+    "tail": [
+      5.3,
+      6
+    ]
+  },
+  "rules": [
+    {
+      "id": "03-stage3-R01",
+      "group": "protocol",
+      "metric": "anchor_error_m",
+      "original_op": "<=",
+      "original_threshold": 1e-05,
+      "op": "<=",
+      "threshold": 1e-05
+    },
+    {
+      "id": "03-stage3-R02",
+      "group": "behavior",
+      "metric": "stroke_error_m",
+      "original_op": "<=",
+      "original_threshold": 1e-05,
+      "op": "<=",
+      "threshold": 1e-05
+    },
+    {
+      "id": "03-stage3-R03",
+      "group": "behavior",
+      "metric": "bottom_excursion_m",
+      "original_op": ">",
+      "original_threshold": 0.08,
+      "op": ">=",
+      "threshold": 0.08000000000000002
+    },
+    {
+      "id": "03-stage3-R04",
+      "group": "numerical_guard",
+      "metric": "min_clearance_m",
+      "original_op": ">",
+      "original_threshold": 0,
+      "op": ">=",
+      "threshold": 5e-324
+    },
+    {
+      "id": "03-stage3-R05",
+      "group": "numerical_guard",
+      "metric": "max_edge_strain",
+      "original_op": "<",
+      "original_threshold": 0.02,
+      "op": "<=",
+      "threshold": 0.019999999999999997
+    },
+    {
+      "id": "03-stage3-R06",
+      "group": "numerical_guard",
+      "metric": "max_joint_jump_ratio",
+      "original_op": "<",
+      "original_threshold": 0.02,
+      "op": "<=",
+      "threshold": 0.019999999999999997
+    }
+  ]
+}
