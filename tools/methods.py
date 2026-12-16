@@ -11,18 +11,18 @@ def method_sections(lang, archive, entries):
     start = ("README.zh.md" if lang=="zh" else "README.md")
     case_links = lambda n, suffix: [link(x["id"], "#"+x["id"]+"-"+suffix) for x in entries if x["id"] in n]
     sources = lambda names: " · ".join(link(t(zh,en), path) for zh,en,path in names)
-    scope = t("本批以 2026-12-15 冻结的源和协议为准。Monolithic 指 Newton 专用分支。独立 MuJoCo 4.0.1 与 Newton 内部的 MuJoCo CPU 后端分别记录。",
-              "This batch uses sources and protocols frozen on 15 December 2026. Monolithic is a dedicated Newton fork. Standalone MuJoCo 4.0.1 and the MuJoCo CPU backend inside Newton have separate records.")
+    scope = t("C01–C09 以 2026-12-15 冻结的源和协议为准。Monolithic 指 Newton 专用分支。独立 MuJoCo 4.0.1 与 Newton 内部的 MuJoCo CPU 后端分别记录。",
+              "C01–C09 use sources and protocols frozen on 15 December 2026. Monolithic is a dedicated Newton fork. Standalone MuJoCo 4.0.1 and the MuJoCo CPU backend inside Newton have separate records.")
     engine_matrix = table(t(["案例","原任务","正式版局部试验与诊断","独立 MuJoCo"],["Case","Source","Release trials and diagnostics","Standalone MuJoCo"]),
         ((link(k,"#"+k+"-engines"),
           " · ".join(e["engine"]+" "+e["version"] for e in c["engines"] if e["status"]=="source_task") or "—",
-          "<br>".join(dict.fromkeys(" + ".join(e["components"]) for e in c["engines"] if e["engine"]=="Newton")),
+          "<br>".join(dict.fromkeys(" + ".join(e["components"]) for e in c["engines"] if e["engine"]=="Newton")) or "—",
           " · ".join(e["version"]+" · "+", ".join(e["components"]) for e in c["engines"] if e["engine"]=="MuJoCo") or t("无归档","No archive"))
-         for k,c in by_id.items() if k in archive.tables))
+         for k,c in by_id.items()))
     notes = [
         (t("引擎证据矩阵","Engine evidence"),join(scope,engine_matrix,
-            t("C02 的原任务和独立 MuJoCo 版本都调用外部 Warp PBF。Newton 1.9.0 的 89 次旋盖试验使用 mujoco-core 4.1.0，只覆盖同轴啮合段。47 次独立液体试验与 54 次动壁耦合试验另计。",
-              "C02 uses external Warp PBF in the source and standalone MuJoCo versions. The 89 Newton 1.9.0 cap runs use mujoco-core 4.1.0 for coaxial engagement only. There are 47 separate fluid runs and 54 moving-wall coupling runs."))),
+            t("C10 采用 MuJoCo 3.17.0，另列外部子步调度。C02 的原任务和独立 MuJoCo 版本都调用外部 Warp PBF。Newton 1.9.0 的 89 次旋盖试验使用 mujoco-core 4.1.0，只覆盖同轴啮合段。47 次独立液体试验与 54 次动壁耦合试验另计。",
+              "C10 uses MuJoCo 3.17.0 with a separate diagnostic for external substepping. C02 uses external Warp PBF in the source and standalone MuJoCo versions. The 89 Newton 1.9.0 cap runs use mujoco-core 4.1.0 for coaxial engagement only. There are 47 separate fluid runs and 54 moving-wall coupling runs."))),
         (t("公共接口","Shared interfaces"),t(
             "把夹具行程、接触模型、材料本构和传感器算子分开。输入记录 SI 单位、无应力状态、装配初态与坐标变换。输出记录成对反力、冲量、能量、容量上限和溢出。使用独立几何和动量核算阻止同源误差自证。",
             "Separate fixture motion, contact, material response and sensor models. Record SI units, stress-free and assembled states, and frame transforms. Export paired reactions, impulse, work, capacity and overflow. Reconstruct geometry and momentum independently of the solver.")),
@@ -123,4 +123,4 @@ def method_sections(lang, archive, entries):
         (t("引擎证据级别","Engine evidence levels"),table(["ID",t("含义","Meaning")],[(code(key),t(*value)) for key,value in ENGINES.items()])),
         (t("新增案例","Add a case"), join(
             t("脚本仅搭建双语字段。填写两份记录、加入证据并通过检查后再提交。","The scaffold creates both field sets. Complete the records, add supporting evidence and pass the checks before submitting."),
-            "```shell\npython tools/new_case.py C10 --scenario example-process --source-id EX-10\npython tools/build.py\npython tools/check.py\n```",link(t("阅读完整规范","Read the full standard"), REPO+"/blob/main/"+methods)))]
+            "```shell\npython tools/new_case.py C11 --scenario example-process --source-id EX-11\npython tools/build.py\npython tools/check.py\n```",link(t("阅读完整规范","Read the full standard"), REPO+"/blob/main/"+methods)))]

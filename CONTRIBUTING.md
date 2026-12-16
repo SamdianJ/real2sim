@@ -50,7 +50,7 @@ Use Python 3.11 or later at repository root.
 
 ```sh
 python -m pip install -r requirements.txt
-python tools/new_case.py C10 --scenario example-process --source-id EX-10
+python tools/new_case.py C11 --scenario example-process --source-id EX-11
 ```
 
 1. Choose an unused stable ID. The scaffold never overwrites an existing directory. Fill in both records and replace placeholders, default classifications, zero sample rates and example evidence links. See C03 in [English](cases/C03/case.en.json) and [Chinese](cases/C03/case.zh.json).

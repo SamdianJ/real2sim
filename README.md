@@ -6,7 +6,7 @@ A bilingual reference library for robotic manipulation simulation and calibratio
 
 The first batch contains nine Monolithic reference cases, evaluated using pinned Newton and standalone MuJoCo versions. Reports describe what was exercised, how the solver could be improved, which responses are identifiable and how to test failure mechanisms.
 
-## Reference cases
+## Ten reference cases
 
 Each row links a full technical report. [Catalog and SHA-256 hashes](schema/catalog.json) · [All English records](schema/records.en.json) · [All Chinese records](schema/records.zh.json).
 
@@ -21,10 +21,17 @@ Each row links a full technical report. [Catalog and SHA-256 hashes](schema/cata
 | C07 | [O-ring installation in an external groove](cases/C07/REPORT.en.md) | Newton Monolithic, Newton 1.9.0 VBD tets |
 | C08 | [Hose installation over two barbs](cases/C08/REPORT.en.md) | Newton Monolithic, Newton 1.9.0 VBD tets |
 | C09 | [Flat cable insertion and latch closure](cases/C09/REPORT.en.md) | Newton Monolithic, Newton 1.9.0 VBD shell and articulated latch |
+| C10 | [Stone · Opening a folded tray and packing six cartons](cases/C10/REPORT.en.md) | MuJoCo 3.17.0, Gymnasium 1.4.0, passive gussets, compliant walls and an opening policy |
 
 Newton 1.9.0 tests are **local rigs and phases**. The source Monolithic tasks and six standalone MuJoCo archives have different constraints and scoring. The C02 Newton MuJoCo CPU backend uses `mujoco-core 4.1.0` and covers the engaged cap only. C02's PBF is external. See each engine entry for scope, local changes and limitations.
 
-## Evidence and limitations
+## C10 · Stone training environment
+
+[Run and train](runners/stone/README.md) · [Technical report](cases/C10/REPORT.en.md) · [Case schema](cases/C10/case.en.schema.json) · [Full rollout](evidence/video/C10.mp4) · [Corner comparison](evidence/stone/corner.mp4)
+
+The separate Stone batch includes five Gymnasium interfaces, 23 stage starts, two related successful references and three failures. The learned opening policy succeeds on 60 of 64 paired held-out starts, the best fixed pair on 40 and random actions on 6. A reference controller completes the six-carton task. Real footage is private and measured forces remain unavailable. The [C10 protocol](evidence/stone/protocol.json) has its own counts outside the Newton ledger.
+
+## Evidence and limitations of the first nine cases
 
 - The source batch is [`09c621d9`](https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358). It corresponds to nine of the [ten release items](https://github.com/SamdianJ/monolithic-solver-demos/tree/3662c4b0a13ce13a2f8a90a555c8a4aa67d036ac). **Excluded item 3 is the transparent slider bag with hex nuts.**
 - The Monolithic fork is `026f3881` for C01–C02 and `d50ead9b` for C03–C09. Newton release is [`1.9.0 / 56dd2bfd`](https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea). Standalone MuJoCo evidence is version 4.0.1 for C01–C06, from a separate archive.
@@ -62,7 +69,7 @@ The check recomputes all 9,017 individual gates, validates both editions and cas
 **Every case must include English and Chinese technical reports, JSON Schemas and structured records.** Follow [the case standard](CONTRIBUTING.md). [C03](cases/C03/REPORT.en.md) is a complete example. The site discovers case directories automatically. Engines are explicitly versioned and need evidence for every tested claim.
 
 ```sh
-python tools/new_case.py C10 --scenario example-process --source-id EX-10
+python tools/new_case.py C11 --scenario example-process --source-id EX-11
 ```
 
 Fill both records and add evidence before building. Blank planning forms are never physical data.
@@ -71,10 +78,11 @@ Fill both records and add evidence before building. Blank planning forms are nev
 
 | Directory | Content |
 | --- | --- |
-| `cases/` | Nine bilingual case packages, reports, schemas and acquisition sheets |
+| `cases/` | Ten bilingual case packages, reports, schemas and acquisition sheets |
 | `schema/` | Shared schemas, full records and catalog |
 | `evidence/` | Trial readings, source manifests, comparisons, full videos, keyframes and clocks |
 | `runners/newton/` | Pinned executable rigs, scorers, calibration tools and test fixtures |
+| [`runners/stone/`](runners/stone/README.md) | C10 Gym environments, scenes, meshes, policy, training data and replay tools |
 | `tools/` and `tests/` | Offline build, semantic checks and regression tests |
 | `web/`, `index.html` and `en.html` | Static bilingual viewer, derived from the original Newton nine-case page |
 
