@@ -1,5 +1,7 @@
 * text=auto eol=lf
 *.npz binary
+*.stl binary
+runners/stone/stone/assets/** -text whitespace=cr-at-eol
 *.mp4 binary
 *.jpg binary
 *.png binary

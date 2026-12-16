@@ -1,7 +1,7 @@
 """One rendering of the six case sections for GitHub and the website."""
 from html import escape
 
-from common import CLASSES, ENGINES, PRIORITY, VERDICT, translator, playable
+from common import CLASSES, ENGINES, PRIORITY, VERDICT, translator, playable, parse
 
 
 def plain(value):
@@ -195,6 +195,55 @@ def case_sections(c, archive, *, web=False):
                   ((code(k), number(old["metrics"][k]), number(rerun["metrics"][k])) for k in rerun["sample_keys"])),
             source(t("复跑的指标与哈希", "Rerun metrics and hashes"), "evidence/newton/reproduction.json") + " · " +
             t("新增复跑单独计数。相同总判定允许逐项差异。", "Reruns are counted separately. Identical verdicts can hide metric differences."))
+    elif cid == "C10" and c["batch"] == "stone":
+        protocol = parse(c["protocols"][0]["href"])
+        clips = parse(evidence["media"]["href"])["clips"]
+        metrics = parse(evidence["rl"]["href"])["metrics"]
+        guide = "runners/stone/" + t("README.zh.md", "README.md")
+        def clip_links(name):
+            row = clips[name]
+            return " · ".join(source(label, row[key]) for key, label in (
+                ("source", "MP4"), ("thumbnail", t("关键帧", "Still")), ("clock", "CSV")))
+        def trial(x):
+            label = x["id"]
+            status = x["gym_outcome"] + (" · " + t("截断", "cut") if x["demonstration_cut"] else "")
+            return (code(label), x["steps"], number(x["duration_s"]), x["packed"],
+                    source(x["outcome"], x["result"]), status,
+                    source(f'{x["peak_balance_residual_N"]*1000:.3f}', x["balance"]))
+        corner = clips["corner"]["simulations"]
+        old, new = (corner[key]["crossings"]["40"][3] for key in ("old", "new"))
+        yield "results", t("轨迹、对照与策略评估", "Rollouts, controls and policy evaluation"), join(
+            t("五条参考共享模型和初态。最后一列为独立 XML 重算的单轴等效力残差峰值。点击事件和残差查看原记录。",
+              "The five references share a model and initial state. The last column shows peak per-axis equivalent force residuals from independent XML integration. Events and residuals link to the records."),
+            table(t(["轨迹", "步数", "时长 / s", "合格盒数", "事件", "Gym 末态", "残差 / mN"],
+                    ["Trace", "Steps", "Time / s", "Accepted", "Event", "Gym status", "Residual / mN"]),
+                  map(trial, protocol["references"])),
+            "### " + t("斜折翼如何改变展开顺序", "How gussets change the opening sequence"),
+            t(f"匹配短端约 40° 的时刻，旧四板模型的长边为 {old:.1f}°，带斜折翼的模型为 {new:.1f}°。两版腕动作不同，画面只比较响应。左右源时钟分别保存在 CSV 中。",
+              f"At a short-end angle near 40°, the long wall is at {old:.1f}° with four panels and {new:.1f}° with gussets. Wrist commands differ, so compare responses only. The CSV retains both source clocks."),
+            "!" + source(t("短端折角匹配的角部特写", "Corner at matched end angle"), clips["corner"]["thumbnail"]),
+            clip_links("corner"),
+            "### " + t("只改腕动作的对照", "Intervening on wrist commands"),
+            t("左为原轨，右为对照。每帧推进一个 40 ms 控制窗，按 10 fps 慢放。掉落原轨在越桌后定格，右侧再运行 2 s。CSV 标出定格帧。",
+              "The original runs on the left and the control on the right. Each frame advances 40 ms at 10 fps playback. The drop freezes at off-table termination while its control continues for 2 s. Held frames are flagged in the CSV."),
+            table(t(["原轨", "动作修改", "仿真对照与读数"], ["Trace", "Command edit", "Simulation and readings"]),
+                  ((source(name, f"evidence/stone/{name}-controls.json"), code(protocol["controls"][name]), clip_links(name))
+                   for name in ("tip", "bridge", "drop"))),
+            "### " + t("双腕撑开子任务", "Two-handed opening subtask"),
+            table(t(["策略", "成功", "越界", "其他失败", "平均回报"], ["Policy", "Success", "Invalid", "Other misses", "Mean return"]),
+                  ((label, f'{m["success"]}/{m["episodes"]}', m["invalid"], m["clean_miss"], f'{m["mean_return"]:.3f}')
+                   for key, label in [("policy", t("拟合 Q 迭代", "Fitted Q iteration")), ("blind", t("固定动作", "Fixed pair")), ("random", t("随机动作", "Random"))]
+                   for m in [metrics[key]])),
+            t("脚本接近后只学习深度和跟随弧长。开盘验收要求松手后空盘持续自立至少 0.5 s。六盒主片由参考控制器生成。",
+              "After a scripted approach the policy learns depth and arc length. The empty tray must remain open for at least 0.5 s after release. The six-carton film uses a reference controller."))
+        yield "reproduce", t("从初态复现", "Reproduce from reset"), join(
+            source(t("安装、训练与复现指南", "Setup, training and replay"), guide) + " · " +
+            source(t("五次复跑与四组动作干预", "Five reruns and four interventions"), evidence["reruns"]["href"]),
+            t("使用独立的 Python 3.14 环境，从仓库根目录运行。每次复算指定新输出目录。只回放腕动作，不读入物体状态。",
+              "Use a dedicated Python 3.14 environment at the repository root. Choose a new output folder for each integration. Replay wrist commands only, without loading object states."),
+            "```shell\ncd runners/stone\npython -m pip install -r requirements.txt\n" +
+            "\n".join(protocol["reproduction"][:3]) + "\n```",
+            plain(video["projection_scope"]))
     protocols = " · ".join(source(x["id"], x["href"]) for x in c["protocols"])
     yield "references", t("协议与证据索引", "Protocols and evidence"), join(
         protocols,

@@ -32,6 +32,7 @@
 <a href="#C07"><span class="serial">C07</span><span>O-ring installation</span></a>
 <a href="#C08"><span class="serial">C08</span><span>Hose on barbs</span></a>
 <a href="#C09"><span class="serial">C09</span><span>Flat cable insertion</span></a>
+<a href="#C10"><span class="serial">C10</span><span>Stone tray packing</span></a>
 <div class="eyebrow">METHODS &amp; STANDARD</div>
 <a href="#solver"><span class="serial">01</span><span>Solver changes</span></a>
 <a href="#lab"><span class="serial">02</span><span>Calibration</span></a>
@@ -47,7 +48,7 @@
 <select id="jump" aria-label="Jump to">
 <option value="overview">Case catalog</option>
 <option value="ledger">Trial explorer</option>
-<option value="C01">C01 · Bag zipper and bottle</option><option value="C02">C02 · Open, pour, recap</option><option value="C03">C03 · Gantry cable</option><option value="C04">C04 · Three-post routing</option><option value="C05">C05 · Cable clip</option><option value="C06">C06 · Carbon fabric</option><option value="C07">C07 · O-ring installation</option><option value="C08">C08 · Hose on barbs</option><option value="C09">C09 · Flat cable insertion</option><option value="solver">Solver changes</option><option value="lab">Calibration</option><option value="vv">VVUQ and dynamics</option><option value="repro">Reproduction</option><option value="standard">Case standard</option></select>
+<option value="C01">C01 · Bag zipper and bottle</option><option value="C02">C02 · Open, pour, recap</option><option value="C03">C03 · Gantry cable</option><option value="C04">C04 · Three-post routing</option><option value="C05">C05 · Cable clip</option><option value="C06">C06 · Carbon fabric</option><option value="C07">C07 · O-ring installation</option><option value="C08">C08 · Hose on barbs</option><option value="C09">C09 · Flat cable insertion</option><option value="C10">C10 · Stone tray packing</option><option value="solver">Solver changes</option><option value="lab">Calibration</option><option value="vv">VVUQ and dynamics</option><option value="repro">Reproduction</option><option value="standard">Case standard</option></select>
 <div class="actions"><a id="lang" lang="zh-Hans" href="index.html">简体中文</a>
 <a href="https://github.com/SamdianJ/real2sim" aria-label="GitHub · SamdianJ/real2sim">GitHub ↗</a>
 <button id="print">Print / PDF</button></div>
@@ -61,10 +62,10 @@
 <div class="linkline"><a href="#solver">Engine coverage</a><a href="#lab">Calibration signals</a><a href="#standard">Case standard</a></div>
 </div>
 <div class="signal-box">
-<div><strong>9</strong><b>cases</b></div>
+<div><strong>10</strong><b>cases</b></div>
 <div><a href="#ledger"><b>597</b> Newton trials</a>
 <small>49 protocols · 18,941 metrics</small></div>
-<small>The first batch uses simulation evidence. Physical validation and RL evaluation are pending.</small>
+<small>C01–C09 have simulation evidence only. C10 evaluates an opening policy. Physical validation is pending.</small>
 </div>
 </div>
 <div class="sectionhead"><h2>Reference cases</h2>
@@ -75,7 +76,7 @@
 <input type="search" id="query" aria-label="Search cases" placeholder="Search tasks, objects or components, e.g. zipper, tet, SolverVBD">
 <select id="engine" aria-label="Filter by engine">
 <option value="">All engines and components</option>
-<option value="Newton Monolithic">Newton Monolithic (9)</option><option value="Newton">Newton (9)</option><option value="MuJoCo">MuJoCo (6)</option><option value="Warp PBF">Warp PBF (1)</option></select>
+<option value="Newton Monolithic">Newton Monolithic (9)</option><option value="Newton">Newton (9)</option><option value="MuJoCo">MuJoCo (7)</option><option value="Warp PBF">Warp PBF (1)</option></select>
 <span class="cnt" id="visible-cases" aria-live="polite"></span>
 <button id="reset">Reset</button>
 </div>
@@ -206,6 +207,20 @@
 <div class="follow"><b>Measure first</b>Measure the detent torque loop and matched-load extraction
 <a class="cta" href="#C09">Open case →</a>
 <a class="trial-link" href="#ledger?case=C09">31 trials</a></div>
+</article>
+<article class="case-row" data-rank="targeted_validation" data-engines="MuJoCo" data-tags="Stone 双腕撑开折叠纸托并装入六盒 Stone · Opening a folded tray and packing six cartons with two grippers stone-tray-packing STONE-01 双腕与两套夹爪 articulated 刚体铰链／关节 Articulated rigid 四片指垫 tet_3d 3D 可变形体（四面体） 3D tet 目标纸托和主折痕 shell_2d 2D 可变形体（壳） 2D shell 四角斜折翼 shell_2d 2D 可变形体（壳） 2D shell 两条长侧壁 shell_2d 2D 可变形体（壳） 2D shell 下方 10 个备用折托 shell_2d 2D 可变形体（壳） 2D shell 10 个带载商品盒 shell_2d 2D 可变形体（壳） 2D shell 工作台和近沿 rigid 纯刚体 Rigid Two wrists and gripper linkages articulated 刚体铰链／关节 Articulated rigid Four finger pads tet_3d 3D 可变形体（四面体） 3D tet Target tray and primary creases shell_2d 2D 可变形体（壳） 2D shell Four diagonal gussets shell_2d 2D 可变形体（壳） 2D shell Two long walls shell_2d 2D 可变形体（壳） 2D shell 10 reserve trays shell_2d 2D 可变形体（壳） 2D shell 10 loaded cartons shell_2d 2D 可变形体（壳） 2D shell Bench and near edge rigid 纯刚体 Rigid MuJoCo 3.17.0 Newton elliptic implicitfast Gymnasium 1.4.0 MuJoCo 3.17.0 hold2 global substepping">
+<div>
+<span class="mono">C10</span> <span class="mark B">Targeted checks</span>
+<a class="case-title" href="#C10">Stone · Opening a folded tray and packing six cartons with two grippers</a>
+<a class="tile tile-C10 playable" href="#C10-video" aria-label="Watch video · Stone · Opening a folded tray and packing six cartons with two grippers"><img src="evidence/video/C10.jpg" alt="" loading="lazy"></a>
+</div>
+<div>MuJoCo 3.17.0 reproduces tray opening and six handoffs using passive gussets and contacts. RL evaluation covers opening.
+<a class="grouptext" href="#C10-engines">MuJoCo 3.17.0</a>
+</div>
+<div>Two related successes and three failures replay. The opening policy succeeds on 60/64 held-out starts.<span class="lim">Die line and measured loads are missing. The final row spreads too little and bridge compression approaches the limit.</span></div>
+<div class="follow"><b>Measure first</b>Inspect a flattened tray for diagonals and glue lines, then synchronize fold angles, opening loads and residual deflection.
+<a class="cta" href="#C10">Open case →</a>
+</div>
 </article>
 <p id="zero" hidden>No cases match. Clear the filters to start again.</p>
 </div>
@@ -7993,6 +8008,754 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <div class="foot">
 <a href="#C08">← Hose on barbs</a>
 <a href="#overview">Case catalog</a>
+<a href="#C10">Stone tray packing →</a>
+</div>
+</section>
+<section id="C10" class="panel case-panel" data-title="Stone tray packing" hidden>
+<div class="casehead">
+<div><span class="serial">C10</span>　<span class="mark B">Targeted checks</span>
+</div>
+</div>
+<h1>Stone · Opening a folded tray and packing six cartons with two grippers</h1>
+<div class="linkline"><a href="cases/C10/REPORT.en.md" download>Report · MD</a>
+<a href="cases/C10/case.en.schema.json" download>JSON Schema</a>
+<a href="cases/C10/case.en.json" download>Record · JSON</a><a href="cases/C10/signals.en.csv" download>Signals · CSV</a><a href="cases/C10/observations.csv" download>Observation sheet · CSV</a></div>
+<nav class="jumpbar" aria-label="Stone · Opening a folded tray and packing six cartons with two grippers">
+<a href="#C10-video">Video</a><a href="#C10-1">Task</a><a href="#C10-2">Entities</a><a href="#C10-3">Physics</a><a href="#C10-4">Forces</a><a href="#C10-5">Calibration</a><a href="#C10-6">Acceptance</a><a href="#C10-engines">Engines</a><a href="#C10-results">Results</a><a href="#C10-7">Rerun</a><a href="#C10-8">Sources</a></nav>
+<div class="doc">
+<div class="summary" id="C10-summary"><p><strong>Targeted checks</strong>　MuJoCo 3.17.0 reproduces tray opening and six handoffs using passive gussets and contacts. RL evaluation covers opening.</p>
+<p><strong>Key evidence</strong>　Two related successes and three failures replay. The opening policy succeeds on 60/64 held-out starts.</p>
+<p><strong>Current limitation</strong>　Die line and measured loads are missing. The final row spreads too little and bridge compression approaches the limit.</p>
+<p><strong>First measurement</strong>　Inspect a flattened tray for diagonals and glue lines, then synchronize fold angles, opening loads and residual deflection.</p>
+<blockquote>
+<p>Physical validation inconclusive, real samples 0, RL tested.</p>
+</blockquote></div>
+<section class="film" id="C10-video" data-fps="12.5" aria-label="Source simulation video">
+<div class="film-title"><h2>Source simulation video</h2>
+<a href="evidence/video/C10.mp4" download>Download MP4 · 159.2 s</a></div>
+<div class="film-layout">
+<div class="playback"><video controls playsinline preload="none" aria-label="Stone · Opening a folded tray and packing six cartons with two grippers" src="evidence/video/C10.mp4">
+<track label="中文" kind="subtitles" srclang="zh" data-src="evidence/video/C10.zh.vtt">
+<track label="English" kind="subtitles" srclang="en" data-src="evidence/video/C10.en.vtt">
+<a href="evidence/video/C10.mp4">MP4</a></video>
+<p class="movie-clock"><span>Playback <b class="pt">0.000</b> s</span>
+<span>Simulation <b class="st">0.000</b> s</span>
+<span>Frame <b class="frame">0</b></span></p>
+<p class="active-phases"></p></div>
+<div class="segments"><strong>Jump to a stage</strong><button data-frame="0" data-a="0" data-b="6.68" data-end="0">
+<span>0.00 s</span><span>Draw the top tray</span></button>
+<button data-frame="84" data-a="6.68" data-b="18.28" data-end="0">
+<span>6.72 s</span><span>Transfer and set down</span></button>
+<button data-frame="229" data-a="18.28" data-b="23.24" data-end="0">
+<span>18.32 s</span><span>Spread the ends</span></button>
+<button data-frame="291" data-a="23.24" data-b="39.6" data-end="0">
+<span>23.28 s</span><span>Bow the sides and release</span></button>
+<button data-frame="495" data-a="39.6" data-b="55" data-end="0">
+<span>39.60 s</span><span>First handoff</span></button>
+<button data-frame="688" data-a="55" data-b="124.88" data-end="0">
+<span>55.04 s</span><span>Place four more</span></button>
+<button data-frame="1561" data-a="124.88" data-b="130.4" data-end="0">
+<span>124.88 s</span><span>Widen the gap</span></button>
+<button data-frame="1630" data-a="130.4" data-b="148.24" data-end="0">
+<span>130.40 s</span><span>Insert the last carton</span></button>
+<button data-frame="1853" data-a="148.24" data-b="159.08" data-end="1">
+<span>148.24 s</span><span>Straighten and withdraw</span></button>
+</div></div>
+<small>The success rollout has 1,990 frames at 12.5 fps. Frame i maps to control step min(2i,3977). Time starts after settling. The final frame at 159.12 s shows simulation time 159.08 s.</small>
+<script type="application/json" class="source-clock">[0.0, 0.08, 0.16, 0.24, 0.32, 0.4, 0.48, 0.56, 0.64, 0.72, 0.8, 0.88, 0.96, 1.04, 1.12, 1.2, 1.28, 1.36, 1.44, 1.52, 1.6, 1.68, 1.76, 1.84, 1.92, 2.0, 2.08, 2.16, 2.24, 2.32, 2.4, 2.48, 2.56, 2.64, 2.72, 2.8, 2.88, 2.96, 3.04, 3.12, 3.2, 3.28, 3.36, 3.44, 3.52, 3.6, 3.68, 3.76, 3.84, 3.92, 4.0, 4.08, 4.16, 4.24, 4.32, 4.4, 4.48, 4.56, 4.64, 4.72, 4.8, 4.88, 4.96, 5.04, 5.12, 5.2, 5.28, 5.36, 5.44, 5.52, 5.6, 5.68, 5.76, 5.84, 5.92, 6.0, 6.08, 6.16, 6.24, 6.32, 6.4, 6.48, 6.56, 6.64, 6.72, 6.8, 6.88, 6.96, 7.04, 7.12, 7.2, 7.28, 7.36, 7.44, 7.52, 7.6, 7.68, 7.76, 7.84, 7.92, 8.0, 8.08, 8.16, 8.24, 8.32, 8.4, 8.48, 8.56, 8.64, 8.72, 8.8, 8.88, 8.96, 9.04, 9.12, 9.2, 9.28, 9.36, 9.44, 9.52, 9.6, 9.68, 9.76, 9.84, 9.92, 10.0, 10.08, 10.16, 10.24, 10.32, 10.4, 10.48, 10.56, 10.64, 10.72, 10.8, 10.88, 10.96, 11.04, 11.12, 11.2, 11.28, 11.36, 11.44, 11.52, 11.6, 11.68, 11.76, 11.84, 11.92, 12.0, 12.08, 12.16, 12.24, 12.32, 12.4, 12.48, 12.56, 12.64, 12.72, 12.8, 12.88, 12.96, 13.04, 13.12, 13.2, 13.28, 13.36, 13.44, 13.52, 13.6, 13.68, 13.76, 13.84, 13.92, 14.0, 14.08, 14.16, 14.24, 14.32, 14.4, 14.48, 14.56, 14.64, 14.72, 14.8, 14.88, 14.96, 15.04, 15.12, 15.2, 15.28, 15.36, 15.44, 15.52, 15.6, 15.68, 15.76, 15.84, 15.92, 16.0, 16.08, 16.16, 16.24, 16.32, 16.4, 16.48, 16.56, 16.64, 16.72, 16.8, 16.88, 16.96, 17.04, 17.12, 17.2, 17.28, 17.36, 17.44, 17.52, 17.6, 17.68, 17.76, 17.84, 17.92, 18.0, 18.08, 18.16, 18.24, 18.32, 18.4, 18.48, 18.56, 18.64, 18.72, 18.8, 18.88, 18.96, 19.04, 19.12, 19.2, 19.28, 19.36, 19.44, 19.52, 19.6, 19.68, 19.76, 19.84, 19.92, 20.0, 20.08, 20.16, 20.24, 20.32, 20.4, 20.48, 20.56, 20.64, 20.72, 20.8, 20.88, 20.96, 21.04, 21.12, 21.2, 21.28, 21.36, 21.44, 21.52, 21.6, 21.68, 21.76, 21.84, 21.92, 22.0, 22.08, 22.16, 22.24, 22.32, 22.4, 22.48, 22.56, 22.64, 22.72, 22.8, 22.88, 22.96, 23.04, 23.12, 23.2, 23.28, 23.36, 23.44, 23.52, 23.6, 23.68, 23.76, 23.84, 23.92, 24.0, 24.08, 24.16, 24.24, 24.32, 24.4, 24.48, 24.56, 24.64, 24.72, 24.8, 24.88, 24.96, 25.04, 25.12, 25.2, 25.28, 25.36, 25.44, 25.52, 25.6, 25.68, 25.76, 25.84, 25.92, 26.0, 26.08, 26.16, 26.24, 26.32, 26.4, 26.48, 26.56, 26.64, 26.72, 26.8, 26.88, 26.96, 27.04, 27.12, 27.2, 27.28, 27.36, 27.44, 27.52, 27.6, 27.68, 27.76, 27.84, 27.92, 28.0, 28.08, 28.16, 28.24, 28.32, 28.4, 28.48, 28.56, 28.64, 28.72, 28.8, 28.88, 28.96, 29.04, 29.12, 29.2, 29.28, 29.36, 29.44, 29.52, 29.6, 29.68, 29.76, 29.84, 29.92, 30.0, 30.08, 30.16, 30.24, 30.32, 30.4, 30.48, 30.56, 30.64, 30.72, 30.8, 30.88, 30.96, 31.04, 31.12, 31.2, 31.28, 31.36, 31.44, 31.52, 31.6, 31.68, 31.76, 31.84, 31.92, 32.0, 32.08, 32.16, 32.24, 32.32, 32.4, 32.48, 32.56, 32.64, 32.72, 32.8, 32.88, 32.96, 33.04, 33.12, 33.2, 33.28, 33.36, 33.44, 33.52, 33.6, 33.68, 33.76, 33.84, 33.92, 34.0, 34.08, 34.16, 34.24, 34.32, 34.4, 34.48, 34.56, 34.64, 34.72, 34.8, 34.88, 34.96, 35.04, 35.12, 35.2, 35.28, 35.36, 35.44, 35.52, 35.6, 35.68, 35.76, 35.84, 35.92, 36.0, 36.08, 36.16, 36.24, 36.32, 36.4, 36.48, 36.56, 36.64, 36.72, 36.8, 36.88, 36.96, 37.04, 37.12, 37.2, 37.28, 37.36, 37.44, 37.52, 37.6, 37.68, 37.76, 37.84, 37.92, 38.0, 38.08, 38.16, 38.24, 38.32, 38.4, 38.48, 38.56, 38.64, 38.72, 38.8, 38.88, 38.96, 39.04, 39.12, 39.2, 39.28, 39.36, 39.44, 39.52, 39.6, 39.68, 39.76, 39.84, 39.92, 40.0, 40.08, 40.16, 40.24, 40.32, 40.4, 40.48, 40.56, 40.64, 40.72, 40.8, 40.88, 40.96, 41.04, 41.12, 41.2, 41.28, 41.36, 41.44, 41.52, 41.6, 41.68, 41.76, 41.84, 41.92, 42.0, 42.08, 42.16, 42.24, 42.32, 42.4, 42.48, 42.56, 42.64, 42.72, 42.8, 42.88, 42.96, 43.04, 43.12, 43.2, 43.28, 43.36, 43.44, 43.52, 43.6, 43.68, 43.76, 43.84, 43.92, 44.0, 44.08, 44.16, 44.24, 44.32, 44.4, 44.48, 44.56, 44.64, 44.72, 44.8, 44.88, 44.96, 45.04, 45.12, 45.2, 45.28, 45.36, 45.44, 45.52, 45.6, 45.68, 45.76, 45.84, 45.92, 46.0, 46.08, 46.16, 46.24, 46.32, 46.4, 46.48, 46.56, 46.64, 46.72, 46.8, 46.88, 46.96, 47.04, 47.12, 47.2, 47.28, 47.36, 47.44, 47.52, 47.6, 47.68, 47.76, 47.84, 47.92, 48.0, 48.08, 48.16, 48.24, 48.32, 48.4, 48.48, 48.56, 48.64, 48.72, 48.8, 48.88, 48.96, 49.04, 49.12, 49.2, 49.28, 49.36, 49.44, 49.52, 49.6, 49.68, 49.76, 49.84, 49.92, 50.0, 50.08, 50.16, 50.24, 50.32, 50.4, 50.48, 50.56, 50.64, 50.72, 50.8, 50.88, 50.96, 51.04, 51.12, 51.2, 51.28, 51.36, 51.44, 51.52, 51.6, 51.68, 51.76, 51.84, 51.92, 52.0, 52.08, 52.16, 52.24, 52.32, 52.4, 52.48, 52.56, 52.64, 52.72, 52.8, 52.88, 52.96, 53.04, 53.12, 53.2, 53.28, 53.36, 53.44, 53.52, 53.6, 53.68, 53.76, 53.84, 53.92, 54.0, 54.08, 54.16, 54.24, 54.32, 54.4, 54.48, 54.56, 54.64, 54.72, 54.8, 54.88, 54.96, 55.04, 55.12, 55.2, 55.28, 55.36, 55.44, 55.52, 55.6, 55.68, 55.76, 55.84, 55.92, 56.0, 56.08, 56.16, 56.24, 56.32, 56.4, 56.48, 56.56, 56.64, 56.72, 56.8, 56.88, 56.96, 57.04, 57.12, 57.2, 57.28, 57.36, 57.44, 57.52, 57.6, 57.68, 57.76, 57.84, 57.92, 58.0, 58.08, 58.16, 58.24, 58.32, 58.4, 58.48, 58.56, 58.64, 58.72, 58.8, 58.88, 58.96, 59.04, 59.12, 59.2, 59.28, 59.36, 59.44, 59.52, 59.6, 59.68, 59.76, 59.84, 59.92, 60.0, 60.08, 60.16, 60.24, 60.32, 60.4, 60.48, 60.56, 60.64, 60.72, 60.8, 60.88, 60.96, 61.04, 61.12, 61.2, 61.28, 61.36, 61.44, 61.52, 61.6, 61.68, 61.76, 61.84, 61.92, 62.0, 62.08, 62.16, 62.24, 62.32, 62.4, 62.48, 62.56, 62.64, 62.72, 62.8, 62.88, 62.96, 63.04, 63.12, 63.2, 63.28, 63.36, 63.44, 63.52, 63.6, 63.68, 63.76, 63.84, 63.92, 64.0, 64.08, 64.16, 64.24, 64.32, 64.4, 64.48, 64.56, 64.64, 64.72, 64.8, 64.88, 64.96, 65.04, 65.12, 65.2, 65.28, 65.36, 65.44, 65.52, 65.6, 65.68, 65.76, 65.84, 65.92, 66.0, 66.08, 66.16, 66.24, 66.32, 66.4, 66.48, 66.56, 66.64, 66.72, 66.8, 66.88, 66.96, 67.04, 67.12, 67.2, 67.28, 67.36, 67.44, 67.52, 67.6, 67.68, 67.76, 67.84, 67.92, 68.0, 68.08, 68.16, 68.24, 68.32, 68.4, 68.48, 68.56, 68.64, 68.72, 68.8, 68.88, 68.96, 69.04, 69.12, 69.2, 69.28, 69.36, 69.44, 69.52, 69.6, 69.68, 69.76, 69.84, 69.92, 70.0, 70.08, 70.16, 70.24, 70.32, 70.4, 70.48, 70.56, 70.64, 70.72, 70.8, 70.88, 70.96, 71.04, 71.12, 71.2, 71.28, 71.36, 71.44, 71.52, 71.6, 71.68, 71.76, 71.84, 71.92, 72.0, 72.08, 72.16, 72.24, 72.32, 72.4, 72.48, 72.56, 72.64, 72.72, 72.8, 72.88, 72.96, 73.04, 73.12, 73.2, 73.28, 73.36, 73.44, 73.52, 73.6, 73.68, 73.76, 73.84, 73.92, 74.0, 74.08, 74.16, 74.24, 74.32, 74.4, 74.48, 74.56, 74.64, 74.72, 74.8, 74.88, 74.96, 75.04, 75.12, 75.2, 75.28, 75.36, 75.44, 75.52, 75.6, 75.68, 75.76, 75.84, 75.92, 76.0, 76.08, 76.16, 76.24, 76.32, 76.4, 76.48, 76.56, 76.64, 76.72, 76.8, 76.88, 76.96, 77.04, 77.12, 77.2, 77.28, 77.36, 77.44, 77.52, 77.6, 77.68, 77.76, 77.84, 77.92, 78.0, 78.08, 78.16, 78.24, 78.32, 78.4, 78.48, 78.56, 78.64, 78.72, 78.8, 78.88, 78.96, 79.04, 79.12, 79.2, 79.28, 79.36, 79.44, 79.52, 79.6, 79.68, 79.76, 79.84, 79.92, 80.0, 80.08, 80.16, 80.24, 80.32, 80.4, 80.48, 80.56, 80.64, 80.72, 80.8, 80.88, 80.96, 81.04, 81.12, 81.2, 81.28, 81.36, 81.44, 81.52, 81.6, 81.68, 81.76, 81.84, 81.92, 82.0, 82.08, 82.16, 82.24, 82.32, 82.4, 82.48, 82.56, 82.64, 82.72, 82.8, 82.88, 82.96, 83.04, 83.12, 83.2, 83.28, 83.36, 83.44, 83.52, 83.6, 83.68, 83.76, 83.84, 83.92, 84.0, 84.08, 84.16, 84.24, 84.32, 84.4, 84.48, 84.56, 84.64, 84.72, 84.8, 84.88, 84.96, 85.04, 85.12, 85.2, 85.28, 85.36, 85.44, 85.52, 85.6, 85.68, 85.76, 85.84, 85.92, 86.0, 86.08, 86.16, 86.24, 86.32, 86.4, 86.48, 86.56, 86.64, 86.72, 86.8, 86.88, 86.96, 87.04, 87.12, 87.2, 87.28, 87.36, 87.44, 87.52, 87.6, 87.68, 87.76, 87.84, 87.92, 88.0, 88.08, 88.16, 88.24, 88.32, 88.4, 88.48, 88.56, 88.64, 88.72, 88.8, 88.88, 88.96, 89.04, 89.12, 89.2, 89.28, 89.36, 89.44, 89.52, 89.6, 89.68, 89.76, 89.84, 89.92, 90.0, 90.08, 90.16, 90.24, 90.32, 90.4, 90.48, 90.56, 90.64, 90.72, 90.8, 90.88, 90.96, 91.04, 91.12, 91.2, 91.28, 91.36, 91.44, 91.52, 91.6, 91.68, 91.76, 91.84, 91.92, 92.0, 92.08, 92.16, 92.24, 92.32, 92.4, 92.48, 92.56, 92.64, 92.72, 92.8, 92.88, 92.96, 93.04, 93.12, 93.2, 93.28, 93.36, 93.44, 93.52, 93.6, 93.68, 93.76, 93.84, 93.92, 94.0, 94.08, 94.16, 94.24, 94.32, 94.4, 94.48, 94.56, 94.64, 94.72, 94.8, 94.88, 94.96, 95.04, 95.12, 95.2, 95.28, 95.36, 95.44, 95.52, 95.6, 95.68, 95.76, 95.84, 95.92, 96.0, 96.08, 96.16, 96.24, 96.32, 96.4, 96.48, 96.56, 96.64, 96.72, 96.8, 96.88, 96.96, 97.04, 97.12, 97.2, 97.28, 97.36, 97.44, 97.52, 97.6, 97.68, 97.76, 97.84, 97.92, 98.0, 98.08, 98.16, 98.24, 98.32, 98.4, 98.48, 98.56, 98.64, 98.72, 98.8, 98.88, 98.96, 99.04, 99.12, 99.2, 99.28, 99.36, 99.44, 99.52, 99.6, 99.68, 99.76, 99.84, 99.92, 100.0, 100.08, 100.16, 100.24, 100.32, 100.4, 100.48, 100.56, 100.64, 100.72, 100.8, 100.88, 100.96, 101.04, 101.12, 101.2, 101.28, 101.36, 101.44, 101.52, 101.6, 101.68, 101.76, 101.84, 101.92, 102.0, 102.08, 102.16, 102.24, 102.32, 102.4, 102.48, 102.56, 102.64, 102.72, 102.8, 102.88, 102.96, 103.04, 103.12, 103.2, 103.28, 103.36, 103.44, 103.52, 103.6, 103.68, 103.76, 103.84, 103.92, 104.0, 104.08, 104.16, 104.24, 104.32, 104.4, 104.48, 104.56, 104.64, 104.72, 104.8, 104.88, 104.96, 105.04, 105.12, 105.2, 105.28, 105.36, 105.44, 105.52, 105.6, 105.68, 105.76, 105.84, 105.92, 106.0, 106.08, 106.16, 106.24, 106.32, 106.4, 106.48, 106.56, 106.64, 106.72, 106.8, 106.88, 106.96, 107.04, 107.12, 107.2, 107.28, 107.36, 107.44, 107.52, 107.6, 107.68, 107.76, 107.84, 107.92, 108.0, 108.08, 108.16, 108.24, 108.32, 108.4, 108.48, 108.56, 108.64, 108.72, 108.8, 108.88, 108.96, 109.04, 109.12, 109.2, 109.28, 109.36, 109.44, 109.52, 109.6, 109.68, 109.76, 109.84, 109.92, 110.0, 110.08, 110.16, 110.24, 110.32, 110.4, 110.48, 110.56, 110.64, 110.72, 110.8, 110.88, 110.96, 111.04, 111.12, 111.2, 111.28, 111.36, 111.44, 111.52, 111.6, 111.68, 111.76, 111.84, 111.92, 112.0, 112.08, 112.16, 112.24, 112.32, 112.4, 112.48, 112.56, 112.64, 112.72, 112.8, 112.88, 112.96, 113.04, 113.12, 113.2, 113.28, 113.36, 113.44, 113.52, 113.6, 113.68, 113.76, 113.84, 113.92, 114.0, 114.08, 114.16, 114.24, 114.32, 114.4, 114.48, 114.56, 114.64, 114.72, 114.8, 114.88, 114.96, 115.04, 115.12, 115.2, 115.28, 115.36, 115.44, 115.52, 115.6, 115.68, 115.76, 115.84, 115.92, 116.0, 116.08, 116.16, 116.24, 116.32, 116.4, 116.48, 116.56, 116.64, 116.72, 116.8, 116.88, 116.96, 117.04, 117.12, 117.2, 117.28, 117.36, 117.44, 117.52, 117.6, 117.68, 117.76, 117.84, 117.92, 118.0, 118.08, 118.16, 118.24, 118.32, 118.4, 118.48, 118.56, 118.64, 118.72, 118.8, 118.88, 118.96, 119.04, 119.12, 119.2, 119.28, 119.36, 119.44, 119.52, 119.6, 119.68, 119.76, 119.84, 119.92, 120.0, 120.08, 120.16, 120.24, 120.32, 120.4, 120.48, 120.56, 120.64, 120.72, 120.8, 120.88, 120.96, 121.04, 121.12, 121.2, 121.28, 121.36, 121.44, 121.52, 121.6, 121.68, 121.76, 121.84, 121.92, 122.0, 122.08, 122.16, 122.24, 122.32, 122.4, 122.48, 122.56, 122.64, 122.72, 122.8, 122.88, 122.96, 123.04, 123.12, 123.2, 123.28, 123.36, 123.44, 123.52, 123.6, 123.68, 123.76, 123.84, 123.92, 124.0, 124.08, 124.16, 124.24, 124.32, 124.4, 124.48, 124.56, 124.64, 124.72, 124.8, 124.88, 124.96, 125.04, 125.12, 125.2, 125.28, 125.36, 125.44, 125.52, 125.6, 125.68, 125.76, 125.84, 125.92, 126.0, 126.08, 126.16, 126.24, 126.32, 126.4, 126.48, 126.56, 126.64, 126.72, 126.8, 126.88, 126.96, 127.04, 127.12, 127.2, 127.28, 127.36, 127.44, 127.52, 127.6, 127.68, 127.76, 127.84, 127.92, 128.0, 128.08, 128.16, 128.24, 128.32, 128.4, 128.48, 128.56, 128.64, 128.72, 128.8, 128.88, 128.96, 129.04, 129.12, 129.2, 129.28, 129.36, 129.44, 129.52, 129.6, 129.68, 129.76, 129.84, 129.92, 130.0, 130.08, 130.16, 130.24, 130.32, 130.4, 130.48, 130.56, 130.64, 130.72, 130.8, 130.88, 130.96, 131.04, 131.12, 131.2, 131.28, 131.36, 131.44, 131.52, 131.6, 131.68, 131.76, 131.84, 131.92, 132.0, 132.08, 132.16, 132.24, 132.32, 132.4, 132.48, 132.56, 132.64, 132.72, 132.8, 132.88, 132.96, 133.04, 133.12, 133.2, 133.28, 133.36, 133.44, 133.52, 133.6, 133.68, 133.76, 133.84, 133.92, 134.0, 134.08, 134.16, 134.24, 134.32, 134.4, 134.48, 134.56, 134.64, 134.72, 134.8, 134.88, 134.96, 135.04, 135.12, 135.2, 135.28, 135.36, 135.44, 135.52, 135.6, 135.68, 135.76, 135.84, 135.92, 136.0, 136.08, 136.16, 136.24, 136.32, 136.4, 136.48, 136.56, 136.64, 136.72, 136.8, 136.88, 136.96, 137.04, 137.12, 137.2, 137.28, 137.36, 137.44, 137.52, 137.6, 137.68, 137.76, 137.84, 137.92, 138.0, 138.08, 138.16, 138.24, 138.32, 138.4, 138.48, 138.56, 138.64, 138.72, 138.8, 138.88, 138.96, 139.04, 139.12, 139.2, 139.28, 139.36, 139.44, 139.52, 139.6, 139.68, 139.76, 139.84, 139.92, 140.0, 140.08, 140.16, 140.24, 140.32, 140.4, 140.48, 140.56, 140.64, 140.72, 140.8, 140.88, 140.96, 141.04, 141.12, 141.2, 141.28, 141.36, 141.44, 141.52, 141.6, 141.68, 141.76, 141.84, 141.92, 142.0, 142.08, 142.16, 142.24, 142.32, 142.4, 142.48, 142.56, 142.64, 142.72, 142.8, 142.88, 142.96, 143.04, 143.12, 143.2, 143.28, 143.36, 143.44, 143.52, 143.6, 143.68, 143.76, 143.84, 143.92, 144.0, 144.08, 144.16, 144.24, 144.32, 144.4, 144.48, 144.56, 144.64, 144.72, 144.8, 144.88, 144.96, 145.04, 145.12, 145.2, 145.28, 145.36, 145.44, 145.52, 145.6, 145.68, 145.76, 145.84, 145.92, 146.0, 146.08, 146.16, 146.24, 146.32, 146.4, 146.48, 146.56, 146.64, 146.72, 146.8, 146.88, 146.96, 147.04, 147.12, 147.2, 147.28, 147.36, 147.44, 147.52, 147.6, 147.68, 147.76, 147.84, 147.92, 148.0, 148.08, 148.16, 148.24, 148.32, 148.4, 148.48, 148.56, 148.64, 148.72, 148.8, 148.88, 148.96, 149.04, 149.12, 149.2, 149.28, 149.36, 149.44, 149.52, 149.6, 149.68, 149.76, 149.84, 149.92, 150.0, 150.08, 150.16, 150.24, 150.32, 150.4, 150.48, 150.56, 150.64, 150.72, 150.8, 150.88, 150.96, 151.04, 151.12, 151.2, 151.28, 151.36, 151.44, 151.52, 151.6, 151.68, 151.76, 151.84, 151.92, 152.0, 152.08, 152.16, 152.24, 152.32, 152.4, 152.48, 152.56, 152.64, 152.72, 152.8, 152.88, 152.96, 153.04, 153.12, 153.2, 153.28, 153.36, 153.44, 153.52, 153.6, 153.68, 153.76, 153.84, 153.92, 154.0, 154.08, 154.16, 154.24, 154.32, 154.4, 154.48, 154.56, 154.64, 154.72, 154.8, 154.88, 154.96, 155.04, 155.12, 155.2, 155.28, 155.36, 155.44, 155.52, 155.6, 155.68, 155.76, 155.84, 155.92, 156.0, 156.08, 156.16, 156.24, 156.32, 156.4, 156.48, 156.56, 156.64, 156.72, 156.8, 156.88, 156.96, 157.04, 157.12, 157.2, 157.28, 157.36, 157.44, 157.52, 157.6, 157.68, 157.76, 157.84, 157.92, 158.0, 158.08, 158.16, 158.24, 158.32, 158.4, 158.48, 158.56, 158.64, 158.72, 158.8, 158.88, 158.96, 159.04, 159.08]</script>
+</section><h2 id="C10-1">1 Task</h2>
+<p>Draw the top folded tray from the stack and move it to the work area. Spread the short ends from inside. Observe the corners unfolding, the long sides rising first and the rebound on release. Place five cartons, make a gap, then insert the sixth at an angle. Straighten the row and withdraw both hands. The cartons must stand unsupported by the hands.</p>
+<p><strong>Initial conditions</strong>　The tabletop is z=0. Positive x points right and positive y away from the operator. There are 11 folded trays on the left and two rows of 5 cartons on the right. Time starts after 0.48 s of settling. Five references share seed 0 and one initial pose. The film shows success. The other references are the related timing fit paced and three failure demonstrations. The successful pick order is 0, 5, 1, 6, 2, 7 with zero-based indices.</p>
+<p><strong>Boundary and actuation</strong>　Each wrist has three translations, three rotations and a gap command. Only wrist and gripper increments enter at 25 Hz. Integration determines the actual gap, contact loads, wall angles and carton poses. Proxy geometry checks reach. The white arms in the film are illustrative. Timeout is 200 s. All trays and cartons have free roots. The table is finite and gravity acts along −z.</p>
+<p><img alt="Archived simulation keyframes" decoding="async" loading="lazy" src="evidence/video/C10.jpg"/></p>
+<p><a href="evidence/video/C10.mp4">Video source</a> · <a href="evidence/stone/success-clock.csv">Frame clock</a> · 159.2 s · 12.5 fps · Included video</p>
+<p>The success rollout has 1,990 frames at 12.5 fps. Frame i maps to control step min(2i,3977). Time starts after settling. The final frame at 159.12 s shows simulation time 159.08 s.</p>
+<p><a href="evidence/video/C10.zh.vtt">Chinese stage subtitles</a> · <a href="evidence/video/C10.en.vtt">English stage subtitles</a></p>
+<h2 id="C10-2">2 Entities and state</h2>
+<div aria-label="Data table" class="tbl" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Entity and state</th>
+<th scope="col">Class</th>
+<th scope="col">Standardization, drawings, material and unknowns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Two wrists and gripper linkages</strong><br/>Wrist pose, rate, driver angle, actual gap and torque</td>
+<td>Articulated rigid</td>
+<td><strong>Model</strong>　2F-85 is a candidate standard part Public linkage meshes and reconstructed wrist limits, with an 85 mm maximum gap<br/><strong>Physics</strong>　Rigid links and torque-limited closed chains<br/><strong>Open</strong>　Hardware identity, full arm motion and backlash</td>
+</tr>
+<tr>
+<td><strong>Four finger pads</strong><br/>Normal load, slip and contact patch</td>
+<td>3D tet</td>
+<td><strong>Model</strong>　Replaceable parts on the jaws Approximately 37.5 × 22 × 8 mm without measured drawings<br/><strong>Physics</strong>　Presumed compliant grip layer approximated with finite pads and soft contact<br/><strong>Open</strong>　Texture, wear and pressure distribution. No tetrahedral mesh is solved</td>
+</tr>
+<tr>
+<td><strong>Target tray and primary creases</strong><br/>Free pose, four fold angles, aperture and deck reactions</td>
+<td>2D shell</td>
+<td><strong>Model</strong>　Custom die-cut tray Assumed crease spacing of 450 × 250 mm, height 52 mm, walls 3 mm and deck 4 mm<br/><strong>Physics</strong>　Printed board with a rigid deck and passive folds<br/><strong>Open</strong>　Die line, grain, moisture and deck warp</td>
+</tr>
+<tr>
+<td><strong>Four diagonal gussets</strong><br/>Diagonal angle, seam extension and self-contact</td>
+<td>2D shell</td>
+<td><strong>Model</strong>　Integral corner pieces Corner pieces are visible in wrist views. Triangular flaps are modeled at 1.5 mm thickness<br/><strong>Physics</strong>　Folded board transferring load through compliant seams<br/><strong>Open</strong>　Glue lines, tab layout and peel strength</td>
+</tr>
+<tr>
+<td><strong>Two long walls</strong><br/>Local rotations, midpoint bow and residual deflection</td>
+<td>2D shell</td>
+<td><strong>Model</strong>　Part of the tray Per wall the lower 24% is continuous, with 6 upper cells and 13 massive triangular collision facets<br/><strong>Physics</strong>　Elastic root and bending between neighboring facets<br/><strong>Open</strong>　Local buckling and permanent dents</td>
+</tr>
+<tr>
+<td><strong>10 reserve trays</strong><br/>Settling, entrainment and relative slip</td>
+<td>2D shell</td>
+<td><strong>Model</strong>　Stack of similar trays Estimated stack count. Each reserve tray uses four hinges<br/><strong>Physics</strong>　Board-to-board frictional contact<br/><strong>Open</strong>　Preload, thickness variation and compaction</td>
+</tr>
+<tr>
+<td><strong>10 loaded cartons</strong><br/>Pose, tilt, upper and lower compression and handoff history</td>
+<td>2D shell</td>
+<td><strong>Model</strong>　Unconfirmed product size Assumed envelope of 78.74 × 238.76 × 344.17 mm and mass of 0.84 kg per carton<br/><strong>Physics</strong>　Combined shell and payload inertia with four passive sliding surfaces for compression<br/><strong>Open</strong>　Fill state, center of mass, crushing and bag movement</td>
+</tr>
+<tr>
+<td><strong>Bench and near edge</strong><br/>Support loads, moments and edge clearance</td>
+<td>Rigid</td>
+<td><strong>Model</strong>　Fixed fixture 1.8 × 0.736 m with the near edge at y=−0.350 m<br/><strong>Physics</strong>　Assumed rigid surface and dry friction<br/><strong>Open</strong>　Flatness, surface coating and friction</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="C10-3">3 Physics and response</h2>
+<p><strong>Action, loads and response</strong>　Interlayer friction controls whether lower trays follow the draw. Outward pad forces on the ends tension the gussets and raise the long walls. Their midpoints bow under load and rebound. Pad friction carries each carton until its load transfers to the deck. Six nominal widths total 472.44 mm against about 447 mm of clear span. The 25.44 mm difference depends on assumed dimensions. Insertion involves wall bow, rotation of adjacent cartons and side compression. After loss of grip, the remaining supports determine tipping, bridging or a fall.</p>
+<p><strong>Model</strong>　The earlier four panels had springs on differences between adjacent fold angles, favoring synchronous rotation. Trapezoidal ends now transfer force through diagonal flaps and zero-rest-length seams at 1800 N/m and 0.55 N·s/m, with passive restraint near 1.2 mm. For angular offset u about the midpoint of two wells and half-spacing h, V=k(u²−h²)²/(4h²). Add viscous damping, dry friction and overfold resistance. Facets along the upper walls have internal ties with restraint near 0.9 mm. Upper and lower carton travel is 16.5/11 mm with stiffness 2200/1700 N/m and damping 9/12 N·s/m.</p>
+<p><strong>Omitted effects</strong>　Entity classes describe the dominant physical response. The solver uses reduced facets, hinges and contacts. The deck can slide and rotate as a rigid body. Grain, plastic damage, moisture, glue failure, contents shifting, pad aging and arm servo delay are omitted. Damage limits and long-term creep remain unknown.</p>
+<h3>Proposed solver work</h3>
+<div aria-label="Data table" class="tbl" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Layer</th>
+<th scope="col">Target</th>
+<th scope="col">Proposed change</th>
+<th scope="col">Regression check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configuration · implemented</td>
+<td>Gussets, wall bending and pad friction</td>
+<td>Use native Newton, elliptic cones and implicitfast. Replace adjacent-angle coupling with internal ties and passive folds. Control at 25 Hz and integrate at 0.5 ms.</td>
+<td>Check 38 local conditions, seven step sizes for four traces, opening work and six handoffs. Keep friction fixed across trajectories.</td>
+</tr>
+<tr>
+<td>External adapter · diagnostic</td>
+<td>Rapid contact and peak seam stretch</td>
+<td>The hold2 rule samples speed each control interval. If estimated step travel exceeds 1/8 of board thickness, the whole system switches to 0.25 ms. Return after three low-speed intervals with identical wrist targets and gates.</td>
+<td>Compare seam errors, impulse, events and extra substeps for identical commands. Published transitions use fixed steps.</td>
+</tr>
+<tr>
+<td>Kernel · conditional proposal</td>
+<td>History-dependent creasing and anisotropy</td>
+<td>Use cyclic loading to separate geometry and elastic error. If residual angles persist, try a history-dependent passive law. Consider kernel changes only if existing interfaces cannot integrate it stably.</td>
+<td>Check loop area, residual angle, unloading work and mesh refinement on the same coupon, then rerun the three failures and their controls.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="C10-4">4 Interaction stages and forces</h2>
+<div aria-label="Data table" class="tbl" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Stage and source clock</th>
+<th scope="col">Command</th>
+<th scope="col">Interaction force</th>
+<th scope="col">Expected response and readout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Draw the top tray</strong><br/>0–6.68 s</td>
+<td>Engage the lip and pull toward the near edge</td>
+<td>Left pad pulls toward −y against friction and support from the stack</td>
+<td>Expose the lip with little entrainment<br/>97.1 mm loaded draw, nearest reserve moves at most 0.35 mm</td>
+</tr>
+<tr>
+<td><strong>Transfer and set down</strong><br/>6.68–18.28 s</td>
+<td>Pinch the rim, lift, turn and lower</td>
+<td>Tangential pad forces oppose gravity until the table takes the load</td>
+<td>Tray clears the stack and lies flat<br/>About 0.613 m carried with 2.48 s of continuous airborne support</td>
+</tr>
+<tr>
+<td><strong>Spread the ends</strong><br/>18.28–23.24 s</td>
+<td>Insert both hands and follow outward arcs</td>
+<td>Opposing horizontal loads tension the flaps and rotate the long sides</td>
+<td>Long walls rise first, then the ends cross the barrier<br/>Audit records 2.512 s of simultaneous loading and a peak 26.37° lead of mean long-wall angle</td>
+</tr>
+<tr>
+<td><strong>Bow the sides and release</strong><br/>23.24–39.6 s</td>
+<td>Press the middle of both long walls from inside, then back off</td>
+<td>Outward pad forces oppose elastic root moments</td>
+<td>Centers bow outward and rebound. Empty tray stays open<br/>Peak bow 12.40/12.41 mm, longest hands-free open interval 10.8 s</td>
+</tr>
+<tr>
+<td><strong>First handoff</strong><br/>39.6–55 s</td>
+<td>Lift the first carton and release it onto the deck</td>
+<td>Upward friction gives way to deck support while lateral reaction moves the tray</td>
+<td>Carton seats while the tray can slide<br/>Lift at 44.46 s, handoff at 53.21 s and about 44.5 mm of tray travel</td>
+</tr>
+<tr>
+<td><strong>Place four more</strong><br/>55–124.88 s</td>
+<td>Alternate stock rows and unload one at a time</td>
+<td>Pad support, lateral compression and upward deck reactions</td>
+<td>Keep earlier cartons upright through five handoffs<br/>Further handoffs at 69.31, 90.26, 103.41 and 123.28 s</td>
+</tr>
+<tr>
+<td><strong>Widen the gap</strong><br/>124.88–130.4 s</td>
+<td>Push the upper parts of the first two cartons with the left hand</td>
+<td>A lateral push creates a moment about the foot, opposed by gravity and friction</td>
+<td>Top clearance increases and may close on release<br/>Nominal top gap grows from 38.51 to 135.57 mm before local compression corrections</td>
+</tr>
+<tr>
+<td><strong>Insert the last carton</strong><br/>130.4–148.24 s</td>
+<td>Lift the sixth carton, tilt into the gap and lower</td>
+<td>Neighbors and rim compress the sides. Tangential friction opposes insertion</td>
+<td>Mouth compresses as weight transfers onto the deck<br/>Lift at 135.34 s and sixth handoff at 145.23 s</td>
+</tr>
+<tr>
+<td><strong>Straighten and withdraw</strong><br/>148.24–159.08 s</td>
+<td>Straighten the row and wait with grippers clear</td>
+<td>The table carries gravity loads through the cartons and deck</td>
+<td>Stable stock and a compact upright row of six<br/>No hand contact for the final 0.8 s. Mean table support is 50.695 N</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="C10-5">5 Calibration and rejection</h2>
+<div aria-label="Data table" class="tbl" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Parameter and units</th>
+<th scope="col">Prior and response</th>
+<th scope="col">Video constraint</th>
+<th scope="col">Additional excitation</th>
+<th scope="col">Reject if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stack friction and preload</strong><br/>1, N</td>
+<td>Assume friction 0.48 with unknown preload<br/>Draw onset and entrainment</td>
+<td>Relative marks show slip. Preload and friction are confounded</td>
+<td>Weigh trays, vary preload and reserve a stack height for validation</td>
+<td>Slip trend or entrainment direction reverses in the held-out stack</td>
+</tr>
+<tr>
+<td><strong>Pad friction and grip force</strong><br/>1, N</td>
+<td>Pad coefficient 0.90 with unknown actual normal force<br/>Lift, slip and contact loss</td>
+<td>Gap and relative motion are visible. Mass and friction are inseparable</td>
+<td>Measure unloaded gap and reduce grip under known weights</td>
+<td>A shared grip curve fails to predict slip order on independent loads</td>
+</tr>
+<tr>
+<td><strong>Crease stiffness and loss</strong><br/>N·m/rad, N·m</td>
+<td>Short-end k=0.15, long walls scaled by 0.52, friction loss 0.012<br/>Breakover, refolding and self-holding</td>
+<td>Rebound is visible. Angular speed alone cannot identify torque</td>
+<td>Cycle a coupon at several speeds and measure residual angle</td>
+<td>Torque at fixed angle and speed depends systematically on history</td>
+</tr>
+<tr>
+<td><strong>Gusset layout and seam stiffness</strong><br/>mm, N/m</td>
+<td>Assume 1.5 mm tabs and 1800 N/m seams<br/>Lead of the long walls driven by the ends</td>
+<td>Blue-band visibility constrains order, with occlusion and camera pose effects</td>
+<td>Inspect a flattened tray and glue lines, then track both corners under measured load</td>
+<td>No corresponding load path or lead requires interpenetration</td>
+</tr>
+<tr>
+<td><strong>Wall bending and residual bow</strong><br/>N, mm</td>
+<td>Six-cell discretization with unknown board stiffness<br/>Midpoint bow under load</td>
+<td>Perspective and bending are mixed in a single view</td>
+<td>Clamp the deck and use stereo on centered and offset load cycles</td>
+<td>Bow fails to converge on refinement or measured rebound reverses</td>
+</tr>
+<tr>
+<td><strong>Table friction and tray mass</strong><br/>1, kg</td>
+<td>Assume surface coefficient 0.44 and deck mass 0.085 kg<br/>Tray displacement and yaw at first handoff</td>
+<td>Known mark spacing gives travel, with unknown impulse</td>
+<td>Measure tray drag, carton sliding and first handoff separately</td>
+<td>Matching the observations requires switching friction between phases</td>
+</tr>
+<tr>
+<td><strong>Carton thickness, weight and compression</strong><br/>mm, kg, N/m</td>
+<td>Assume width 78.74 mm, mass 0.84 kg and stiffness 2200/1700 N/m<br/>Gap, insertion force and closure</td>
+<td>Top gap is visible. Local crush and global tilt are hard to separate</td>
+<td>Weigh and compress both sections, holding out an insertion angle</td>
+<td>Insertion requires excess travel, deep penetration or hidden support</td>
+</tr>
+<tr>
+<td><strong>Drift after withdrawal</strong><br/>mm, s</td>
+<td>Score over 0.8 s and observe 30 s more<br/>Slow rebound and delayed instability</td>
+<td>Clip length limits drift estimates</td>
+<td>Extend recording with synchronized deck load</td>
+<td>Immediate collapse on withdrawal or sustained loss of deck support</td>
+</tr>
+<tr>
+<td><strong>Grip loss and secondary supports</strong><br/>s, N</td>
+<td>Simulated contact history and edge geometry<br/>Tipping, bridging and free flight</td>
+<td>Order is visible. Occlusion hides load paths</td>
+<td>Use a low catch fixture with synchronized images, wrist and bench reactions</td>
+<td>An integrity violation precedes the event, bridging lacks sustained support or contact remains in free flight</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Proposed acquisition channels</h3>
+<p>Use the proposed minima for planning. Set the actual sample rate after bandwidth, anti-aliasing and synchronization checks.</p>
+<div aria-label="Data table" class="tbl" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Signal</th>
+<th scope="col">Unit</th>
+<th scope="col">Min Hz</th>
+<th scope="col">Instrument</th>
+<th scope="col">Sign and definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draw displacement<br/><code>draw_y</code></td>
+<td>mm</td>
+<td>120</td>
+<td>Overhead markers and scale</td>
+<td>Top tray displacement toward the near edge relative to the next layer is positive</td>
+</tr>
+<tr>
+<td>Right jaw gap<br/><code>gap_r</code></td>
+<td>mm</td>
+<td>250</td>
+<td>Jaw encoder and gauge blocks</td>
+<td>Measured pad separation, positive on opening. Log the target separately</td>
+</tr>
+<tr>
+<td>Pad normal force<br/><code>pad_n</code></td>
+<td>N</td>
+<td>1000</td>
+<td>Thin force transducer</td>
+<td>Positive into the object, separate for each finger and wrist</td>
+</tr>
+<tr>
+<td>Wrist vertical force<br/><code>wrist_fz</code></td>
+<td>N</td>
+<td>1000</td>
+<td>Two six-axis wrist transducers</td>
+<td>Rotate into world axes, tare tool weight and count upward load on the object positive</td>
+</tr>
+<tr>
+<td>Wall fold angle<br/><code>fold_q</code></td>
+<td>deg</td>
+<td>240</td>
+<td>Stereo fiducials</td>
+<td>Zero when folded inward, increasing to 90° upright on each wall</td>
+</tr>
+<tr>
+<td>Crease torque<br/><code>fold_m</code></td>
+<td>N·m</td>
+<td>1000</td>
+<td>Torquemeter and angular encoder</td>
+<td>Subtract fixture gravity torque and count opening torque positive</td>
+</tr>
+<tr>
+<td>Short-strip delay<br/><code>lag</code></td>
+<td>s</td>
+<td>60</td>
+<td>Synchronized wrist RGB</td>
+<td>First sustained crossing at or below 20% for at least 0.12 s. Subtract long from short and flag censored events</td>
+</tr>
+<tr>
+<td>Midpoint bow<br/><code>bow</code></td>
+<td>mm</td>
+<td>240</td>
+<td>Three-point stereo tracking</td>
+<td>Project into the tray frame. Outward distance from the endpoint chord is positive</td>
+</tr>
+<tr>
+<td>Carton compression<br/><code>compression</code></td>
+<td>mm</td>
+<td>500</td>
+<td>Platen displacement gauge</td>
+<td>Unloaded minus current width for each upper and lower section</td>
+</tr>
+<tr>
+<td>Deck support<br/><code>deck_fz</code></td>
+<td>N</td>
+<td>1000</td>
+<td>Segmented force plate</td>
+<td>Upward reaction is positive. Tare the empty tray and synchronize with pad loads</td>
+</tr>
+<tr>
+<td>Carton tilt<br/><code>tilt</code></td>
+<td>deg</td>
+<td>240</td>
+<td>Synchronized multi-view markers</td>
+<td>Unsigned angle between carton axis and world up, zero when upright</td>
+</tr>
+<tr>
+<td>Edge clearance<br/><code>edge_y</code></td>
+<td>mm</td>
+<td>240</td>
+<td>High-speed side view</td>
+<td>Near-edge y minus carton-center y, positive beyond the edge</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="C10-6">6 Acceptance criteria</h2>
+<h3>6.1 Task feasibility</h3>
+<p>Integrate continuously from the same reset. Require a loaded draw exceeding 50 mm, at least 40 ms of opposing load and at least 160 ms of hands-free opening. Each carton needs grip, lift and carry, with both pads still contacting during at least 8 ms of deck support at 30% of weight or more. Six cartons must fit the deformed lower footprint, with gap below 1.5 mm, support above 45% of weight, tilt below 4° and walls within 8° of upright. Require alignment, compactness, low speeds, upright stock, a flat tray and clear hands for 20 consecutive steps.</p>
+<h3>6.2 Physical VVUQ and dynamics</h3>
+<div aria-label="Data table" class="tbl" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Dimension</th>
+<th scope="col">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verification</td>
+<td>Replay five references from normalized actions and check 15,301 transitions. Reintegrate independently from XML. Four primary traces retain their mechanisms in all 16 runs at 0.25, 0.3125, 0.4 and 0.5 ms. The falling carton center still differs by up to 47.01 mm from nominal. All four violate limits at 1 ms. Of 38 local tests, 5 violate limits. At 0.5 ms, refinement from 6 to 12 cells gives peak bow near 12.38–12.46 mm.</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Video supports part of the response. When the long blue strip reaches 20% of baseline in the template left wrist, remaining short-strip fractions are 75% in the recording, 0% in the older model and 78.3% with gussets. Lags are 0.90, 0 and 1.76 s. Of 97 additional recordings, all 38 with both wrists measurable show the long side first. The final top-to-rim span ratio of 1.025 falls below 1.119–1.276 in 12 held-out examples. Physical validation is inconclusive without bench loads, independent review and public source recordings.</td>
+</tr>
+<tr>
+<td>Uncertainty Quantification</td>
+<td>The project uses Uncertainty Qualification to bound applicability. Across 16 seeds with paired initial conditions and parameters, assumed ±1% and ±8% spreads give 96 runs, with 73 matches, 2 other valid outcomes and 21 rejections. At ±1% both fixed actions and feedback are tested. At ±8% only feedback is tested. Counts include all rejections and cannot establish production probabilities.</td>
+</tr>
+<tr>
+<td>Dynamics</td>
+<td>Subtract gravity and contact impulses from each free subtree’s momentum change. On the four primary traces, per-interval axis force residuals stay below 0.001 N and critical-window axis moment residuals at or below 0.00311 N·m. Final table load of 50.695 N agrees with the weight of tray and six cartons. The bridge exceeds the 11 mm lower soft stop by 0.287 mm, within the 0.5 mm allowance. This compression needs a bench test.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.3 Shortcut detection</h3>
+<div aria-label="Data table" class="tbl" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Potential shortcut</th>
+<th scope="col">Independent check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drive walls by frame or weld a carton to the hand</td>
+<td>Verify 14 wrist and gripper drives, 11 free trays and 10 free cartons. Reject external forces, mocap bodies and payload gravity compensation. Recompute state hashes from commands.</td>
+</tr>
+<tr>
+<td>Prop the tray with cartons or hold a carton at the end</td>
+<td>Require empty self-holding first. Audit handoff at substep resolution, exclude hand contacts in the final window and add a 30 s dwell.</td>
+</tr>
+<tr>
+<td>Exploit penetration, seam separation or excess compression</td>
+<td>Limit depth to 1.6 mm, corner seams to 3 mm, facet joins to 2.5 mm and compression to 17/11.5 mm. Preserve the first violation. Reject 9 of 23 command controls.</td>
+</tr>
+<tr>
+<td>Infer failure from script names or count checkpoint completion as a full run</td>
+<td>Reclassify from lift, contact, tilt and edge crossings. The tip and bridge recordings end at demonstration cuts while Gym remains recoverable. Full evaluation starts at reset.</td>
+</tr>
+<tr>
+<td>Leak privileged state or discard invalid attempts</td>
+<td>Supply only sensor observations. Exclude info, seeds, true fold angles and demonstration labels. Compare all three policies on paired held-out starts and count invalid attempts.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.4 Calibration basis and expert review</h3>
+<p>Reviewers should inspect die lines, glue, loading and cyclic fold curves before testing whether one parameter set explains sliding, rebound and insertion loads. There is no formal sign-off. Candidate gripper geometry and aggregate optical measurements guide the model. Strip clearance uses a sustained threshold against the median of five baseline samples. Occlusion, projection and wrist pose affect it. Only verifiable physical bench measurements count as real samples.</p>
+<h3>6.5 Success and failure mechanisms</h3>
+<p><strong>Success</strong>　Success and the timing fit paced each complete six handoffs in 3,977 steps over 159.08 s. They share the first 990 steps. Maximum center drift over 30 additional seconds is 0.520 and 0.681 mm respectively. Removing straightening leaves only 4 accepted cartons. Omitting just the final squeeze still succeeds.</p>
+<p><strong>Failure</strong>　In tip the right grip is lost at 50.12 s and tilt exceeds 62° at 50.36 s, followed by support from a left non-pad link. In bridge right contact loss is sampled at 98.64 s without a lift. The table and rim share load without hands for 2.2 s, ending at 4.224 and 4.016 N. In drop the grip is lost at 139.80 s. After 9 free intervals totaling 0.36 s, off-table termination occurs at 140.16 s. Landing is unobserved.</p>
+<p><strong>Counterfactual</strong>　Edit wrist commands only, keeping physical settings fixed. Removing horizontal push limits peak tilt to 40.56°. A vertical lift after the same shallow pinch gives 1.70°. Canceling pitch during the surge at a commanded gap of 71 mm preserves contact through the observation window. These tests ask whether the events disappear. They do not require full recovery.</p>
+<h3>6.6 RL effectiveness</h3>
+<p><strong>Status</strong>　Only two-handed opening has a policy evaluation. The full Gymnasium task provides demonstrations and 23 stage starts. A reference controller achieves six-carton completion. No end-to-end packing policy was trained.</p>
+<p><strong>Observations</strong>　The full task uses 54 proprioceptive values for position, velocity, control targets and two six-axis wrist wrenches, with optional head and wrist RGB. The 835-value state is diagnostic. Opening uses 34 values for stage, prior depth, wrist image features and wrenches.</p>
+<p><strong>Actions</strong>　Full actions are 14 normalized increments. For each wrist, left then right, use dx, dy, dz, yaw, pitch, gap and roll. After a scripted approach, opening makes two four-way decisions for finger depth and arc length.</p>
+<p><strong>Reward and constraints</strong>　Full-task reward uses potential differences for draw, opening, grasp, placement and dwell minus action cost. Add 12 for success, subtract 5 on terminal failure and cancel positive progress on integrity rejection. A sparse success reward is optional. Opening scores terminal success, invalid contact or ordinary failure with a peak pad load penalty.</p>
+<p><strong>Evaluation</strong>　Training seeds 1200–1263 cover 16 action pairs each for 1,024 records. On the same 64 held-out starts at 7200–7263, fitted Q iteration, the best fixed pair and random actions succeed 60, 40 and 6 times, with 4, 20 and 25 invalid attempts. Full policy testing still needs unseen layouts, materials and complete physical tasks.</p>
+<h2 id="C10-engines">Engine coverage and implemented changes</h2>
+<div aria-label="Data table" class="tbl" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Engine and components</th>
+<th scope="col">Evidence and scope</th>
+<th scope="col">Outcome</th>
+<th scope="col">Local changes and limits</th>
+<th scope="col">Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MuJoCo</strong> 3.17.0<br/>Newton · elliptic · implicitfast · Gymnasium 1.4.0</td>
+<td>Task archive<br/>Full bimanual task and opening training with free trays and cartons, closed-chain grippers and a fixed timestep.</td>
+<td>Two related successful references and three failure mechanisms. Policy evaluation covers opening only. Results are sensitive to timestep and materials.</td>
+<td>Release build with no kernel changes. Added gussets, faceted walls, rate-limited drives, contact auditing and Gym interfaces.</td>
+<td><a href="evidence/stone/mechanisms.json">Loads and failure events</a> · <a href="evidence/stone/paced-summary.json">Timing fit</a> · <a href="evidence/stone/steps.csv">Seven timestep settings</a> · <a href="evidence/stone/tests.json">Facet refinement and controls</a> · <a href="runners/stone/stone/reports/gusset/opening/metrics.json">Opening policy evaluation</a></td>
+</tr>
+<tr>
+<td><strong>MuJoCo</strong> 3.17.0<br/>hold2 · global substepping</td>
+<td>Diagnostic<br/>External speed-triggered global substeps. The 15 diagnostic combinations include changes to impedance ratio and a gentler bridge command.</td>
+<td>Fixed steps exceed facet-join limits at impratio 18 and 22 for bridging. Refinement retains the event within limits in both cases. Nominal bridging refines 15/2532 intervals.</td>
+<td>A Python scheduler changes step size, interpolation and audit duration together. The contact kernel is unchanged. Stability under arbitrary policies remains untested.</td>
+<td><a href="evidence/stone/adaptive.csv">Speed-triggered global substeps</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Actuation, degrees of freedom, controls and gates differ across engines. Compare within a protocol.</p>
+<h2 id="C10-results">Rollouts, controls and policy evaluation</h2>
+<p>The five references share a model and initial state. The last column shows peak per-axis equivalent force residuals from independent XML integration. Events and residuals link to the records.</p>
+<div aria-label="Data table" class="tbl wide" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Trace</th>
+<th scope="col">Steps</th>
+<th scope="col">Time / s</th>
+<th scope="col">Accepted</th>
+<th scope="col">Event</th>
+<th scope="col">Gym status</th>
+<th scope="col">Residual / mN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>success</code></td>
+<td>3977</td>
+<td>159.08</td>
+<td>6</td>
+<td><a href="runners/stone/stone/reports/gusset/success/result.json">success</a></td>
+<td>success</td>
+<td><a href="runners/stone/stone/reports/gusset/success/balance.json">0.117</a></td>
+</tr>
+<tr>
+<td><code>paced</code></td>
+<td>3977</td>
+<td>159.08</td>
+<td>6</td>
+<td><a href="runners/stone/stone/reports/gusset/paced/result.json">success</a></td>
+<td>success</td>
+<td><a href="runners/stone/stone/reports/gusset/paced/balance.json">0.120</a></td>
+</tr>
+<tr>
+<td><code>tip</code></td>
+<td>1311</td>
+<td>52.44</td>
+<td>0</td>
+<td><a href="runners/stone/stone/reports/gusset/tip/result.json">tip_over_rim</a></td>
+<td>running · cut</td>
+<td><a href="runners/stone/stone/reports/gusset/tip/balance.json">0.143</a></td>
+</tr>
+<tr>
+<td><code>bridge</code></td>
+<td>2532</td>
+<td>101.28</td>
+<td>3</td>
+<td><a href="runners/stone/stone/reports/gusset/bridge/result.json">bridge_from_stock</a></td>
+<td>running · cut</td>
+<td><a href="runners/stone/stone/reports/gusset/bridge/balance.json">0.452</a></td>
+</tr>
+<tr>
+<td><code>drop</code></td>
+<td>3504</td>
+<td>140.16</td>
+<td>3</td>
+<td><a href="runners/stone/stone/reports/gusset/drop/result.json">off_table</a></td>
+<td>off_table</td>
+<td><a href="runners/stone/stone/reports/gusset/drop/balance.json">0.117</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3>How gussets change the opening sequence</h3>
+<p>At a short-end angle near 40°, the long wall is at 34.9° with four panels and 65.7° with gussets. Wrist commands differ, so compare responses only. The CSV retains both source clocks.</p>
+<p><img alt="Corner at matched end angle" decoding="async" loading="lazy" src="evidence/stone/corner.jpg"/></p>
+<p><a href="evidence/stone/corner.mp4">MP4</a> · <a href="evidence/stone/corner.jpg">Still</a> · <a href="evidence/stone/corner-clock.csv">CSV</a></p>
+<h3>Intervening on wrist commands</h3>
+<p>The original runs on the left and the control on the right. Each frame advances 40 ms at 10 fps playback. The drop freezes at off-table termination while its control continues for 2 s. Held frames are flagged in the CSV.</p>
+<div aria-label="Data table" class="tbl wide" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Trace</th>
+<th scope="col">Command edit</th>
+<th scope="col">Simulation and readings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="evidence/stone/tip-controls.json">tip</a></td>
+<td><code>without_xy</code></td>
+<td><a href="evidence/stone/tip.mp4">MP4</a> · <a href="evidence/stone/tip.jpg">Still</a> · <a href="evidence/stone/tip-clock.csv">CSV</a></td>
+</tr>
+<tr>
+<td><a href="evidence/stone/bridge-controls.json">bridge</a></td>
+<td><code>vertical_pick</code></td>
+<td><a href="evidence/stone/bridge.mp4">MP4</a> · <a href="evidence/stone/bridge.jpg">Still</a> · <a href="evidence/stone/bridge-clock.csv">CSV</a></td>
+</tr>
+<tr>
+<td><a href="evidence/stone/drop-controls.json">drop</a></td>
+<td><code>pitch_0pct</code></td>
+<td><a href="evidence/stone/drop.mp4">MP4</a> · <a href="evidence/stone/drop.jpg">Still</a> · <a href="evidence/stone/drop-clock.csv">CSV</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Two-handed opening subtask</h3>
+<div aria-label="Data table" class="tbl wide" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Policy</th>
+<th scope="col">Success</th>
+<th scope="col">Invalid</th>
+<th scope="col">Other misses</th>
+<th scope="col">Mean return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fitted Q iteration</td>
+<td>60/64</td>
+<td>4</td>
+<td>0</td>
+<td>0.852</td>
+</tr>
+<tr>
+<td>Fixed pair</td>
+<td>40/64</td>
+<td>20</td>
+<td>4</td>
+<td>0.380</td>
+</tr>
+<tr>
+<td>Random</td>
+<td>6/64</td>
+<td>25</td>
+<td>33</td>
+<td>-0.257</td>
+</tr>
+</tbody>
+</table></div>
+<p>After a scripted approach the policy learns depth and arc length. The empty tray must remain open for at least 0.5 s after release. The six-carton film uses a reference controller.</p>
+<h2 id="C10-7">Reproduce from reset</h2>
+<p><a href="runners/stone/README.md">Setup, training and replay</a> · <a href="evidence/stone/reproduction.json">Five reruns and four interventions</a></p>
+<p>Use a dedicated Python 3.14 environment at the repository root. Choose a new output folder for each integration. Replay wrist commands only, without loading object states.</p>
+<pre><code class="language-shell">cd runners/stone
+python -m pip install -r requirements.txt
+python -m stone.paper_quickstart
+python -m stone.paper_gym success paced tip bridge drop --workers 5
+python -m stone.reproduce success --out ../../work/C10/success --balance
+</code></pre>
+<p>All public footage is simulated. The corner comparison matches short-end angle across different wrist paths. Physical footage is summarized only. Image geometry alone cannot identify forces.</p>
+<h2 id="C10-8">Protocols and evidence</h2>
+<p><a href="evidence/stone/protocol.json">stone-v1</a></p>
+<div aria-label="Data table" class="tbl" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Evidence</th>
+<th scope="col">Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="evidence/stone/reproduction.json">Independent reruns</a></td>
+<td>Five traces and four edits re-integrated from reset with full trajectory hashes.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/reproduce.py">Reproduction entry point</a></td>
+<td>Integrate normalized commands and optionally audit momentum using a separate XML load.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/scenes/gusset/full.xml">Full MJCF</a></td>
+<td>Gripper meshes use relative paths. See the protocol for model and action digests.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/assets/robotiq_2f85/provenance.json">Candidate gripper provenance</a></td>
+<td>ROS-Industrial license and individual hashes are preserved. Hardware identity remains open.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/reports/gusset/dataset/manifest.json">Commands and transitions</a></td>
+<td>11,324 steps in four primary traces with demonstration cut flags.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/reports/gusset/paced/manifest.json">Timing-fit actions</a></td>
+<td>3,977 additional steps under the success array key.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/reports/gusset/starts/verified.json">Stage starts</a></td>
+<td>Restore checks on 23 curriculum starts.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/mechanisms.json">Loads and failure events</a></td>
+<td>Interval dynamics, tilt, bridge support and free flight for the primary traces.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/handoffs.json">Handoffs and bow</a></td>
+<td>Six lift and deck transfer times, with peak long-wall bow at 30.92 s.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/paced-summary.json">Timing fit</a></td>
+<td>Grasp timing uses the same demonstration and is excluded from independent holdout counts.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/steps.csv">Seven timestep settings</a></td>
+<td>28 runs across four traces distinguish event matches, state matches and violations.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/tests.json">Facet refinement and controls</a></td>
+<td>38 local tests starting with a folded tray.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/interventions.csv">23 command interventions</a></td>
+<td>Edited axes, windows, failed gates and outcomes.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/perturbations.csv">96 perturbation trials</a></td>
+<td>Matched seeds with integrity rejections retained.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/validation.json">Grouped counts</a></td>
+<td>Includes rejected controls and the nominal upper gap at spreading.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/adaptive.csv">Speed-triggered global substeps</a></td>
+<td>Fixed-step and hold2 diagnostics. The light label denotes a gentler bridge command.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/energy_0.5ms.json">Opening energy</a></td>
+<td>Stage work and energy residuals over the first 990 steps.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/statics.json">Static feasibility</a></td>
+<td>Feasible contact loads on frozen geometry only test support plausibility.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/tempo.csv">Opening tempo</a></td>
+<td>Vary stroke duration and record strip clearance and gate failures.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/image-priors.json">Aggregate image constraints</a></td>
+<td>Optical diagnostics for a template, 97 further clips and 12 end poses. No raw footage, measured loads or sign-off.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/media.json">Simulated films and clocks</a></td>
+<td>Hashes, keyframes and clocks for five simulated clips. Only comparison data and digests remain for the older version.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/train_opening.py">Opening training</a></td>
+<td>Offline finite-horizon fitted Q iteration and paired evaluation.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/reports/gusset/opening/metrics.json">Opening policy evaluation</a></td>
+<td>64 held-out starts shared with fixed and random baselines.</td>
+</tr>
+<tr>
+<td><a href="evidence/stone/transfer.json">Opening policy sensitivity</a></td>
+<td>Frozen policy under timestep refinement and wider material variations.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Physical measurements and expert approval require separate records. Method references inform test design.</p>
+</div>
+<div class="foot">
+<a href="#C09">← Flat cable insertion</a>
+<a href="#overview">Case catalog</a>
 <a href="#solver">Solver changes →</a>
 </div>
 </section>
@@ -8010,7 +8773,7 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <div class="doc">
 <div class="summary"><p>Check which explanations the boundaries and measurements can exclude before changing the solver. Configuration, adapter and kernel proposals each have a regression target.</p></div>
 <h2 id="solver-1">Engine evidence</h2>
-<p>This batch uses sources and protocols frozen on 15 December 2026. Monolithic is a dedicated Newton fork. Standalone MuJoCo 4.0.1 and the MuJoCo CPU backend inside Newton have separate records.</p>
+<p>C01–C09 use sources and protocols frozen on 15 December 2026. Monolithic is a dedicated Newton fork. Standalone MuJoCo 4.0.1 and the MuJoCo CPU backend inside Newton have separate records.</p>
 <div aria-label="Data table" class="tbl" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -8075,9 +8838,15 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <td>SolverVBD</td>
 <td>No archive</td>
 </tr>
+<tr>
+<td><a href="#C10-engines">C10</a></td>
+<td>—</td>
+<td>—</td>
+<td>3.17.0 · Newton, elliptic, implicitfast, Gymnasium 1.4.0 · 3.17.0 · hold2, global substepping</td>
+</tr>
 </tbody>
 </table></div>
-<p>C02 uses external Warp PBF in the source and standalone MuJoCo versions. The 89 Newton 1.9.0 cap runs use mujoco-core 4.1.0 for coaxial engagement only. There are 47 separate fluid runs and 54 moving-wall coupling runs.</p>
+<p>C10 uses MuJoCo 3.17.0 with a separate diagnostic for external substepping. C02 uses external Warp PBF in the source and standalone MuJoCo versions. The 89 Newton 1.9.0 cap runs use mujoco-core 4.1.0 for coaxial engagement only. There are 47 separate fluid runs and 54 moving-wall coupling runs.</p>
 <h2 id="solver-2">Shared interfaces</h2>
 <p>Separate fixture motion, contact, material response and sensor models. Record SI units, stress-free and assembled states, and frame transforms. Export paired reactions, impulse, work, capacity and overflow. Reconstruct geometry and momentum independently of the solver.</p>
 <h2 id="solver-3">From coupons to tasks</h2>
@@ -8278,6 +9047,24 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <td>If residual bias persists after refinement, output endpoint impulses and audit duplicate sampling and static friction. Consider block contact solves or continuous lip collision. Electrical work requires separate terminal springs and a measured circuit model.</td>
 <td>Check static grip, calibrated extraction, terminal force–travel and shallow false locks. Prohibit direct angle or depth resets.</td>
 </tr>
+<tr>
+<td><a href="#C10-3">C10</a></td>
+<td>Configuration · implemented<br/>Gussets, wall bending and pad friction</td>
+<td>Use native Newton, elliptic cones and implicitfast. Replace adjacent-angle coupling with internal ties and passive folds. Control at 25 Hz and integrate at 0.5 ms.</td>
+<td>Check 38 local conditions, seven step sizes for four traces, opening work and six handoffs. Keep friction fixed across trajectories.</td>
+</tr>
+<tr>
+<td><a href="#C10-3">C10</a></td>
+<td>External adapter · diagnostic<br/>Rapid contact and peak seam stretch</td>
+<td>The hold2 rule samples speed each control interval. If estimated step travel exceeds 1/8 of board thickness, the whole system switches to 0.25 ms. Return after three low-speed intervals with identical wrist targets and gates.</td>
+<td>Compare seam errors, impulse, events and extra substeps for identical commands. Published transitions use fixed steps.</td>
+</tr>
+<tr>
+<td><a href="#C10-3">C10</a></td>
+<td>Kernel · conditional proposal<br/>History-dependent creasing and anisotropy</td>
+<td>Use cyclic loading to separate geometry and elastic error. If residual angles persist, try a history-dependent passive law. Consider kernel changes only if existing interfaces cannot integrate it stably.</td>
+<td>Check loop area, residual angle, unloading work and mesh refinement on the same coupon, then rerun the three failures and their controls.</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="solver-6">Integration order</h2>
@@ -8360,6 +9147,12 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <td>Measure the detent torque loop and matched-load extraction</td>
 <td>Retraction differs from the archive and electrical continuity is unverified.</td>
 <td>9</td>
+</tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td>Inspect a flattened tray for diagonals and glue lines, then synchronize fold angles, opening loads and residual deflection.</td>
+<td>Die line and measured loads are missing. The final row spreads too little and bridge compression approaches the limit.</td>
+<td>12</td>
 </tr>
 </tbody>
 </table></div>
@@ -8798,6 +9591,90 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <td>240</td>
 <td>Average depth of 11 points. Difference from pull onset at matched actual pad travel. Minimum depth is a separate gate.</td>
 </tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td><code>draw_y</code><br/>Draw displacement · mm</td>
+<td>Overhead markers and scale</td>
+<td>120</td>
+<td>Top tray displacement toward the near edge relative to the next layer is positive</td>
+</tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td><code>gap_r</code><br/>Right jaw gap · mm</td>
+<td>Jaw encoder and gauge blocks</td>
+<td>250</td>
+<td>Measured pad separation, positive on opening. Log the target separately</td>
+</tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td><code>pad_n</code><br/>Pad normal force · N</td>
+<td>Thin force transducer</td>
+<td>1000</td>
+<td>Positive into the object, separate for each finger and wrist</td>
+</tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td><code>wrist_fz</code><br/>Wrist vertical force · N</td>
+<td>Two six-axis wrist transducers</td>
+<td>1000</td>
+<td>Rotate into world axes, tare tool weight and count upward load on the object positive</td>
+</tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td><code>fold_q</code><br/>Wall fold angle · deg</td>
+<td>Stereo fiducials</td>
+<td>240</td>
+<td>Zero when folded inward, increasing to 90° upright on each wall</td>
+</tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td><code>fold_m</code><br/>Crease torque · N·m</td>
+<td>Torquemeter and angular encoder</td>
+<td>1000</td>
+<td>Subtract fixture gravity torque and count opening torque positive</td>
+</tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td><code>lag</code><br/>Short-strip delay · s</td>
+<td>Synchronized wrist RGB</td>
+<td>60</td>
+<td>First sustained crossing at or below 20% for at least 0.12 s. Subtract long from short and flag censored events</td>
+</tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td><code>bow</code><br/>Midpoint bow · mm</td>
+<td>Three-point stereo tracking</td>
+<td>240</td>
+<td>Project into the tray frame. Outward distance from the endpoint chord is positive</td>
+</tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td><code>compression</code><br/>Carton compression · mm</td>
+<td>Platen displacement gauge</td>
+<td>500</td>
+<td>Unloaded minus current width for each upper and lower section</td>
+</tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td><code>deck_fz</code><br/>Deck support · N</td>
+<td>Segmented force plate</td>
+<td>1000</td>
+<td>Upward reaction is positive. Tare the empty tray and synchronize with pad loads</td>
+</tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td><code>tilt</code><br/>Carton tilt · deg</td>
+<td>Synchronized multi-view markers</td>
+<td>240</td>
+<td>Unsigned angle between carton axis and world up, zero when upright</td>
+</tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td><code>edge_y</code><br/>Edge clearance · mm</td>
+<td>High-speed side view</td>
+<td>240</td>
+<td>Near-edge y minus carton-center y, positive beyond the edge</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="lab-4">Fitting and rejection</h2>
@@ -8868,6 +9745,12 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <td><a href="cases/C09/observations.csv">CSV</a></td>
 <td><a href="runners/newton/cases/C09/lab/acceptance.template.json">JSON</a></td>
 </tr>
+<tr>
+<td><a href="#C10-5">C10</a></td>
+<td><a href="cases/C10/signals.en.csv">CSV</a></td>
+<td><a href="cases/C10/observations.csv">CSV</a></td>
+<td>—</td>
+</tr>
 </tbody>
 </table></div>
 <p><a href="runners/newton/lab.html">Original field notes (Chinese)</a> · <a href="evidence/newton/sampling.csv">Sampling phase</a> · <a href="evidence/newton/sensitivity.csv">Sensitivity pairs</a></p>
@@ -8904,7 +9787,7 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <p>Hold out specimens, lots, speeds or grips. Estimate repeatability and sensor error before propagating correlated material, geometry, boundary and timing uncertainties. Compute extrema, quantile bands and exceedance rates per episode. Keep discretization bias separate from measurement noise and preserve frame correlation.</p>
 <h2 id="vv-7">Shortcut checks and RL</h2>
 <p>Disable drive, contact, friction or feed to expose exploitable scoring. Freeze policy observations and actions before training. Separate success conditions from reward. Report success intervals, cost and failure types over seeds and held-out conditions.</p>
-<p><a href="#C01-6">C01</a> · <a href="#C02-6">C02</a> · <a href="#C03-6">C03</a> · <a href="#C04-6">C04</a> · <a href="#C05-6">C05</a> · <a href="#C06-6">C06</a> · <a href="#C07-6">C07</a> · <a href="#C08-6">C08</a> · <a href="#C09-6">C09</a></p>
+<p><a href="#C01-6">C01</a> · <a href="#C02-6">C02</a> · <a href="#C03-6">C03</a> · <a href="#C04-6">C04</a> · <a href="#C05-6">C05</a> · <a href="#C06-6">C06</a> · <a href="#C07-6">C07</a> · <a href="#C08-6">C08</a> · <a href="#C09-6">C09</a> · <a href="#C10-6">C10</a></p>
 </div><div class="foot"><a href="#overview">← Case catalog</a><a href="#vv">Back to top ↑</a></div></section>
 <section class="panel method" id="repro" data-title="Reproduction" hidden>
 <div class="eyebrow">METHODS &amp; STANDARD　/　04</div>
@@ -9078,7 +9961,7 @@ python tools/check.py
 </table></div>
 <h2 id="standard-4">Add a case</h2>
 <p>The scaffold creates both field sets. Complete the records, add supporting evidence and pass the checks before submitting.</p>
-<pre><code class="language-shell">python tools/new_case.py C10 --scenario example-process --source-id EX-10
+<pre><code class="language-shell">python tools/new_case.py C11 --scenario example-process --source-id EX-11
 python tools/build.py
 python tools/check.py
 </code></pre>

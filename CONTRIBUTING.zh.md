@@ -50,7 +50,7 @@
 
 ```sh
 python -m pip install -r requirements.txt
-python tools/new_case.py C10 --scenario example-process --source-id EX-10
+python tools/new_case.py C11 --scenario example-process --source-id EX-11
 ```
 
 1. 将示例 ID 换成未使用的稳定编号。脚手架不会覆盖已有目录。补齐两份 JSON，替换所有占位文本、默认类型、零采样率和示例证据链接。可参考 [C03 中文记录](cases/C03/case.zh.json) 和 [英文记录](cases/C03/case.en.json)。

@@ -6,7 +6,7 @@
 
 首批九案来自 Monolithic 任务集，同时记录冻结版本的 Newton 与独立 MuJoCo 证据。逐案报告说明已测范围、求解器改造建议、可标定的响应及失败机理。
 
-## 九个参考案例
+## 十个参考案例
 
 每行均链接完整技术报告。[目录与 SHA-256](schema/catalog.json) · [中文实例合集](schema/records.zh.json) · [英文实例合集](schema/records.en.json)。
 
@@ -21,10 +21,17 @@
 | C07 | [O 形圈装入外槽](cases/C07/REPORT.zh.md) | Newton Monolithic、Newton 1.9.0 VBD 四面体 |
 | C08 | [冷却软管套双倒刺](cases/C08/REPORT.zh.md) | Newton Monolithic、Newton 1.9.0 VBD 四面体 |
 | C09 | [柔性排线插装与合盖](cases/C09/REPORT.zh.md) | Newton Monolithic、Newton 1.9.0 VBD 壳与刚体铰链 |
+| C10 | [Stone 双腕撑开折叠纸托并装入六盒](cases/C10/REPORT.zh.md) | MuJoCo 3.17.0、Gymnasium 1.4.0、折角与长边柔顺模型、开盘策略 |
 
 正式 Newton 1.9.0 验证的是**局部台架和阶段**。Monolithic 原任务与六项独立 MuJoCo 归档的约束及判据有区别。C02 的 Newton MuJoCo CPU 后端使用 `mujoco-core 4.1.0`，只测啮合期。PBF 是外部组件。详见各案的引擎范围、本地改动和限制。
 
-## 证据与局限
+## C10 · Stone 训练环境
+
+[运行与训练](runners/stone/README.zh.md) · [中文报告](cases/C10/REPORT.zh.md) · [专属 Schema](cases/C10/case.zh.schema.json) · [六盒主片](evidence/video/C10.mp4) · [新旧折角对照](evidence/stone/corner.mp4)
+
+独立的 Stone 批次提供五个 Gymnasium 接口、23 个阶段起点、两条同源成功参考和三种失败。双腕撑开策略在 64 个配对留出起点上成功 60 次，固定动作成功 40 次，随机动作成功 6 次。完整六盒任务由参考控制器完成。原始实拍未公开，尚无实物测力确认。C10 的[试验协议](evidence/stone/protocol.json)与首批 Newton 试验分别计数。
+
+## 首批九案的证据与限制
 
 - 来源快照为 [`09c621d9`](https://github.com/SamdianJ/monolithic-solver-demos/tree/09c621d9a5ac47813a9ad2ca3f83d899c3292358)，对应[十项发布页](https://github.com/SamdianJ/monolithic-solver-demos/tree/3662c4b0a13ce13a2f8a90a555c8a4aa67d036ac)中的九项。**排除第 3 项“透明滑扣袋装六角螺母”。**
 - C01–C02 使用 `026f3881`，C03–C09 使用 `d50ead9b` 的 Monolithic 分支。正式版基线为 [Newton 1.9.0 / 56dd2bfd](https://github.com/newton-physics/newton/tree/56dd2bfd51de05685693de631222687bfb5676ea)。独立 MuJoCo 4.0.1 仅 C01–C06 有归档。
@@ -62,7 +69,7 @@ python tools/build.py
 **每案必须具备中英文技术报告、中英文 JSON Schema 和双语结构化实例。** 详见[案例规范](CONTRIBUTING.zh.md)。[C03](cases/C03/REPORT.zh.md)可作完整模板。新目录自动纳入展示。每条已测引擎适配记录都需要版本和证据。
 
 ```sh
-python tools/new_case.py C10 --scenario example-process --source-id EX-10
+python tools/new_case.py C11 --scenario example-process --source-id EX-11
 ```
 
 补齐双语记录和证据后再生成。空白采集表与计划不能充当实测结果。
@@ -71,10 +78,11 @@ python tools/new_case.py C10 --scenario example-process --source-id EX-10
 
 | 目录 | 内容 |
 | --- | --- |
-| `cases/` | 九案的双语报告、Schema、实例与采集表 |
+| `cases/` | 十案的双语报告、Schema、实例与采集表 |
 | `schema/` | 共用格式、实例合集与目录 |
 | `evidence/` | 读数、原始清单、对照、成片、关键帧与时钟 |
 | `runners/newton/` | 冻结台架、评分器、标定工具与校验夹具 |
+| [`runners/stone/`](runners/stone/README.zh.md) | C10 环境、场景与网格、策略、训练数据和复现工具 |
 | `tools/` 和 `tests/` | 离线生成、语义检查与回归测试 |
 | `web/`、`index.html` 与 `en.html` | 以原 Newton 九案页为主体的双语静态站点 |
 

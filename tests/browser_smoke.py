@@ -9,6 +9,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 FIRST = [f"C{i:02d}" for i in range(1, 10)]
+FILMS = [*FIRST, "C10"]
 
 
 def navigate(page, route):
@@ -23,15 +24,18 @@ def exercise(page, base, lang):
     page.goto(url)
     elements = page.locator
     elements("#visible-cases").wait_for()
-    assert elements(".case-row:visible").count() >= len(FIRST)
+    assert elements(".case-row:visible").count() >= len(FILMS)
     for engine, n in (("MuJoCo", 6), ("Warp PBF", 1)):
         elements("#engine").select_option(engine)
+        assert elements(".tile-C10").is_visible() == (engine == "MuJoCo")
         for cid in FIRST:
             available = elements(".tile-" + cid).is_visible()
             assert available == (cid == "C02" if n == 1 else cid <= "C06"), (cid, engine)
     elements("#reset").click()
     elements("#query").fill("拉链" if lang == "zh" else "zipper")
     assert elements(".tile-C01").is_visible()
+    elements("#query").fill("斜折翼" if lang == "zh" else "gussets")
+    assert elements(".tile-C10").is_visible()
     elements("#query").fill("no-match-xyz123")
     assert elements("#zero").is_visible()
     elements("#reset").click()
@@ -42,7 +46,7 @@ def exercise(page, base, lang):
     assert elements(".film[data-loaded]").count() == 1
     previous = None
     plotted = 0
-    for cid in FIRST:
+    for cid in FILMS:
         navigate(page, cid + "-video")
         if previous:
             assert previous.evaluate("v=>v.paused"), cid
@@ -72,6 +76,13 @@ def exercise(page, base, lang):
         assert int(film.locator(".frame").inner_text()) > 0, cid
         if cid == "C07":
             assert film.locator("button[aria-pressed=true]").count() == 2
+        if cid == "C10":
+            assert film.locator(".segments button").count() == 9
+            assert film.locator(".segments button").nth(2).get_attribute("data-frame") == "229"
+            assert elements("#C10-7").is_visible()
+            for key in ("corner", "tip", "bridge", "drop"):
+                assert elements(f'#C10 a[href="evidence/stone/{key}.mp4"]').count() == 1
+            continue
         box = elements("#" + cid + " .trajectory")
         box.locator("summary").click()
         elements("#" + cid + ' .trajectory[data-active="yes"]').wait_for()
@@ -116,27 +127,35 @@ def exercise(page, base, lang):
     elements("#detail").wait_for()
     assert elements("#d-title").inner_text() == identity
     elements("#close").click()
-    navigate(page, "C03")
-    for name in (f"case.{lang}.json", f"case.{lang}.schema.json", f"REPORT.{lang}.md"):
-        link = elements(f'#C03 a[download][href="cases/C03/{name}"]').first
-        if base.startswith("file:"):
-            # A file URL can open as a document instead of triggering a download.
-            assert link.evaluate("a=>a.href") == (ROOT / "cases" / "C03" / name).as_uri()
-            continue
-        with page.expect_download() as dl:
-            link.click()
-        assert dl.value.path().read_bytes() == (ROOT / "cases" / "C03" / name).read_bytes()
+    for cid in ("C03", "C10"):
+        navigate(page, cid)
+        for name in (f"case.{lang}.json", f"case.{lang}.schema.json", f"REPORT.{lang}.md"):
+            link = elements(f'#{cid} a[download][href="cases/{cid}/{name}"]').first
+            if base.startswith("file:"):
+                # A file URL can open as a document instead of triggering a download.
+                assert link.evaluate("a=>a.href") == (ROOT / "cases" / cid / name).as_uri()
+                continue
+            with page.expect_download() as dl:
+                link.click()
+            assert dl.value.path().read_bytes() == (ROOT / "cases" / cid / name).read_bytes()
     page.set_viewport_size({"width": 390, "height": 844})
-    for key in ["overview", *FIRST, "ledger", "solver", "lab", "vv", "repro", "standard"]:
+    for key in ["overview", *FILMS, "ledger", "solver", "lab", "vv", "repro", "standard"]:
         navigate(page, key)
         width = page.evaluate("document.documentElement.scrollWidth")
         assert width <= 390, (lang, key, width)
+    navigate(page, "C10-7")
+    elements("#lang").click()
+    page.wait_for_function("lang=>!document.documentElement.lang.startsWith(lang)", arg=lang)
+    elements("#C10-7").wait_for()
+    assert page.url.endswith("#C10-7")
+    elements("#lang").click()
+    page.wait_for_function("lang=>document.documentElement.lang.startsWith(lang)", arg=lang)
     navigate(page, "C07-5")
     elements("#lang").click()
     page.wait_for_function("lang=>!document.documentElement.lang.startsWith(lang)", arg=lang)
     elements("#C07-5").wait_for()
     assert page.url.endswith("#C07-5")
-    print(f"OK {lang} · 9 films, tracks on HTTP, {plotted} projections, search, trials, downloads, mobile, language switch", flush=True)
+    print(f"OK {lang} · {len(FILMS)} films, tracks on HTTP, {plotted} projections, search, trials, downloads, mobile, language switch", flush=True)
 
 
 def main():

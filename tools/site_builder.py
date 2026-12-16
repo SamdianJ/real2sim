@@ -20,6 +20,7 @@ NAV = {
     "C07": ("O 形圈入外槽", "O-ring installation"),
     "C08": ("软管套双倒刺", "Hose on barbs"),
     "C09": ("柔性排线插装", "Flat cable insertion"),
+    "C10": ("Stone 双腕撑托装盒", "Stone tray packing"),
 }
 SHORT = {
     "1": ("任务", "Task"), "2": ("实体", "Entities"), "3": ("物理", "Physics"),

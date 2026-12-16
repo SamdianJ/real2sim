@@ -43,7 +43,8 @@ def documents(pairs, archive):
                 anchor = unquote(ref.fragment.split("?")[0])
                 require(anchor in ids[target], f"{name} broken anchor {url}")
     for path in [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"),
-                 ROOT/"runners/newton/README.md",*ROOT.glob("cases/*/REPORT.*.md")]:
+                 ROOT/"runners/newton/README.md",*ROOT.glob("runners/stone/README*.md"),
+                 *ROOT.glob("cases/*/REPORT.*.md")]:
         text = path.read_text("utf8")
         if path.name == "REPORT.en.md":
             require(not re.search("[\u3400-\u9fff]",text.replace("[中文](REPORT.zh.md)","")), f"Untranslated text in {path}")
