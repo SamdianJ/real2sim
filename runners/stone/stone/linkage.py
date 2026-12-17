@@ -52,7 +52,7 @@ def targets(pose):
     if pose.shape[1] == 7:
         roll = pose[:, 6, None]
         axis = axis * np.cos(roll) + np.stack(
-            [np.sin(yaw), -np.cos(yaw), np.zeros(2)], axis=1
+            [np.sin(yaw), -np.cos(yaw), np.zeros_like(yaw)], axis=1
         ) * np.sin(roll)
     result[:, :3] += length[:, None] * axis
     result[:, 5] = q

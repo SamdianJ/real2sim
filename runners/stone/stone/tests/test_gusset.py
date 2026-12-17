@@ -15,6 +15,7 @@ from stone.gusset import ideal
 from stone.invariants import check_model, fingerprint
 from stone.opening_rl import OpeningEnv
 from stone.paper_check import OUT
+from stone.paper_gym import episode
 from stone.paper_mechanics import Edges
 from stone.paper_stages import StageEnv
 from stone.train_opening import CHANNELS, choose, read_rows, report
@@ -175,14 +176,30 @@ class TrainingTests(unittest.TestCase):
                     bool(t["demonstration_cut"][j - 1]), name in ("tip", "bridge")
                 )
                 self.assertTrue((t["episode_id"][i:j] == v["episode_id"]).all())
-            with StageEnv(stages="insert") as env:
-                x, meta = env.reset(seed=0)
-                i = meta["prefix_steps"]
-                np.testing.assert_array_equal(x["proprio"], t["obs"][i])
-                x, r, te, tr, _ = env.step(t["action"][i])
-                self.assertFalse(te or tr)
-                np.testing.assert_array_equal(x["proprio"], t["next_obs"][i])
-                self.assertAlmostEqual(r, t["reward"][i], places=6)
+        # The archived masks above describe 3.17. Compare the simulator
+        # against transitions re-integrated on the active engine version.
+        _, _, u, live = episode("success")
+        with StageEnv(stages="insert") as env:
+            x, meta = env.reset(seed=0)
+            i = meta["prefix_steps"]
+            np.testing.assert_array_equal(x["proprio"], live["obs"][i])
+            x, r, te, tr, _ = env.step(u[i])
+            self.assertFalse(te or tr)
+            np.testing.assert_array_equal(x["proprio"], live["next_obs"][i])
+            self.assertEqual(np.float32(r), live["reward"][i])
+        for mode in ("success", "tip", "bridge", "drop", "paced"):
+            _, _, u, live = episode(mode)
+            self.assertTrue(live["valid"].all())
+            self.assertEqual(int(live["episode_end"].sum()), 1)
+            self.assertFalse(live["truncated"].any())
+            self.assertEqual(
+                bool(live["terminated"][-1]), mode not in ("tip", "bridge")
+            )
+            self.assertEqual(
+                bool(live["demonstration_cut"][-1]), mode in ("tip", "bridge")
+            )
+            np.testing.assert_array_equal(live["obs"][1:], live["next_obs"][:-1])
+            np.testing.assert_array_equal(u, live["action"])
 
     def test_paired_metrics(self):
         folder = OUT / "opening"

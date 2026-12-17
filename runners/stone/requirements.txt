@@ -1,5 +1,5 @@
-# Reference environment: CPython 3.14.8 on x86-64 Linux
-mujoco==3.17.0
+# Reference environment: CPython 3.12.3 on x86-64 Linux
+mujoco==4.1.0
 gymnasium==1.4.0
 numpy==2.5.5
 scipy==1.18.1

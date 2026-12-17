@@ -21,15 +21,15 @@
 | C07 | [O 形圈装入外槽](cases/C07/REPORT.zh.md) | Newton Monolithic、Newton 1.9.0 VBD 四面体 |
 | C08 | [冷却软管套双倒刺](cases/C08/REPORT.zh.md) | Newton Monolithic、Newton 1.9.0 VBD 四面体 |
 | C09 | [柔性排线插装与合盖](cases/C09/REPORT.zh.md) | Newton Monolithic、Newton 1.9.0 VBD 壳与刚体铰链 |
-| C10 | [Stone 双腕撑开折叠纸托并装入六盒](cases/C10/REPORT.zh.md) | MuJoCo 3.17.0、Gymnasium 1.4.0、折角与长边柔顺模型、开盘策略 |
+| C10 | [Stone 双腕撑开折叠纸托并装入六盒](cases/C10/REPORT.zh.md) | MuJoCo 4.1.0 · Newton / MJWarp、Gymnasium 1.4.0、折角与长边柔顺模型、开盘策略 |
 
 正式 Newton 1.9.0 验证的是**局部台架和阶段**。Monolithic 原任务与六项独立 MuJoCo 归档的约束及判据有区别。C02 的 Newton MuJoCo CPU 后端使用 `mujoco-core 4.1.0`，只测啮合期。PBF 是外部组件。详见各案的引擎范围、本地改动和限制。
 
 ## C10 · Stone 训练环境
 
-[运行与训练](runners/stone/README.zh.md) · [中文报告](cases/C10/REPORT.zh.md) · [专属 Schema](cases/C10/case.zh.schema.json) · [六盒主片](evidence/video/C10.mp4) · [新旧折角对照](evidence/stone/corner.mp4)
+[运行与训练](runners/stone/README.zh.md) · [中文报告](cases/C10/REPORT.zh.md) · [专属 Schema](cases/C10/case.zh.schema.json) · [六盒主片](evidence/video/C10.mp4) · [新旧折角对照](evidence/stone/corner.mp4) · [GPU 性能与物理复核](runners/stone/GPU.zh.md)
 
-独立的 Stone 批次提供五个 Gymnasium 接口、23 个阶段起点、两条同源成功参考和三种失败。双腕撑开策略在 64 个配对留出起点上成功 60 次，固定动作成功 40 次，随机动作成功 6 次。完整六盒任务由参考控制器完成。原始实拍未公开，尚无实物测力确认。C10 的[试验协议](evidence/stone/protocol.json)与首批 Newton 试验分别计数。
+Stone 提供 CPU、CUDA 和批量训练入口，含 23 个阶段起点、两条同源成功参考和三种失败。冻结开盘策略在 64 个配对留出起点上成功 59 次，固定动作 40 次，随机动作 6 次。完整六盒任务由参考控制器完成。原始实拍未公开，实物测力仍待补充。[4.1 复核协议](evidence/stone/protocol-4.1.json)和[3.17 原始协议](evidence/stone/protocol.json)保留各自的动作时钟，与首批 Newton 试验分别计数。
 
 ## 首批九案的证据与限制
 

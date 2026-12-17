@@ -1,12 +1,11 @@
 """Check the C10 archive without importing the simulator or requiring a GPU."""
 
-from collections import Counter
 import csv
-from hashlib import sha256
 import json
-from pathlib import Path
 import unittest
-
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence/stone"
@@ -44,13 +43,23 @@ class StoneArchive(unittest.TestCase):
             self.assertEqual(digest(assets / path), meta["sha256"])
         inputs = self.protocol["inputs"]
         self.assertEqual(files[inputs["scene"]], inputs["xml_sha256"])
+        modern = read(EVIDENCE / "protocol-4.1.json")
+        self.assertEqual(self.protocol["version"], "1.0.0")
+        self.assertEqual(modern["source_sha256"], files["evidence/stone/protocol.json"])
+        self.assertEqual(modern["inputs"]["xml_sha256"], inputs["xml_sha256"])
+        self.assertEqual(len(modern["references"]), 10)
         for lang in ("zh", "en"):
             case = read(ROOT / f"cases/C10/case.{lang}.json")
-            self.assertEqual(case["version"], self.protocol["version"])
+            self.assertEqual(case["version"], modern["version"])
             self.assertEqual(
                 case["protocols"][0]["sha256"], files["evidence/stone/protocol.json"]
             )
-            self.assertEqual(case["status"]["simulation_trials"], len(self.refs))
+            self.assertEqual(
+                case["protocols"][1]["sha256"], files["evidence/stone/protocol-4.1.json"]
+            )
+            self.assertEqual(
+                case["status"]["simulation_trials"], len(self.refs) + len(modern["references"])
+            )
             self.assertEqual(case["status"]["physical_validation"], "inconclusive")
             self.assertEqual(case["status"]["real_samples"], 0)
             self.assertEqual(case["status"]["rl"], "tested")

@@ -35,3 +35,11 @@ if "StonePaperOpening-v0" not in registry:
     register(id="StonePaperOpening-v0", entry_point="stone.opening_rl:OpeningEnv")
 if "StonePackingGussetStage-v0" not in registry:
     register(id="StonePackingGussetStage-v0", entry_point="stone.paper_stages:StageEnv")
+
+if "StonePackingGussetGPU-v0" not in registry:
+    register(
+        id="StonePackingGussetGPU-v0",
+        entry_point="stone.gpu.env:GPUEnv",
+        vector_entry_point="stone.gpu.env:GPUVectorEnv",
+        nondeterministic=True,
+    )

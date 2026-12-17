@@ -1,7 +1,7 @@
 {
   "id": "C10",
   "source_id": "STONE-01",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "en",
   "batch": "stone",
   "scenario": "stone-tray-packing",
@@ -303,10 +303,10 @@
   "acceptance": {
     "task": "Integrate continuously from the same reset. Require a loaded draw exceeding 50 mm, at least 40 ms of opposing load and at least 160 ms of hands-free opening. Each carton needs grip, lift and carry, with both pads still contacting during at least 8 ms of deck support at 30% of weight or more. Six cartons must fit the deformed lower footprint, with gap below 1.5 mm, support above 45% of weight, tilt below 4° and walls within 8° of upright. Require alignment, compactness, low speeds, upright stock, a flat tray and clear hands for 20 consecutive steps.",
     "physics": {
-      "verification": "Replay five references from normalized actions and check 15,301 transitions. Reintegrate independently from XML. Four primary traces retain their mechanisms in all 16 runs at 0.25, 0.3125, 0.4 and 0.5 ms. The falling carton center still differs by up to 47.01 mm from nominal. All four violate limits at 1 ms. Of 38 local tests, 5 violate limits. At 0.5 ms, refinement from 6 to 12 cells gives peak bow near 12.38–12.46 mm.",
+      "verification": "In the 3.17 archive, replay five references from normalized actions and check 15,301 transitions. Reintegrate independently from XML. Four primary traces retain their mechanisms in all 16 runs at 0.25, 0.3125, 0.4 and 0.5 ms. The falling carton center still differs by up to 47.01 mm from nominal. All four violate limits at 1 ms. Of 38 local tests, 5 violate limits. At 0.5 ms, refinement from 6 to 12 cells gives peak bow near 12.38–12.46 mm. On 4.1, independent CPU integration reproduces all 15,302 transitions. GPU checks compare scorers per transition and check degenerate contacts against double-precision geometry.",
       "validation": "Video supports part of the response. When the long blue strip reaches 20% of baseline in the template left wrist, remaining short-strip fractions are 75% in the recording, 0% in the older model and 78.3% with gussets. Lags are 0.90, 0 and 1.76 s. Of 97 additional recordings, all 38 with both wrists measurable show the long side first. The final top-to-rim span ratio of 1.025 falls below 1.119–1.276 in 12 held-out examples. Physical validation is inconclusive without bench loads, independent review and public source recordings.",
-      "uncertainty_quantification": "The project uses Uncertainty Qualification to bound applicability. Across 16 seeds with paired initial conditions and parameters, assumed ±1% and ±8% spreads give 96 runs, with 73 matches, 2 other valid outcomes and 21 rejections. At ±1% both fixed actions and feedback are tested. At ±8% only feedback is tested. Counts include all rejections and cannot establish production probabilities.",
-      "dynamics": "Subtract gravity and contact impulses from each free subtree’s momentum change. On the four primary traces, per-interval axis force residuals stay below 0.001 N and critical-window axis moment residuals at or below 0.00311 N·m. Final table load of 50.695 N agrees with the weight of tray and six cartons. The bridge exceeds the 11 mm lower soft stop by 0.287 mm, within the 0.5 mm allowance. This compression needs a bench test."
+      "uncertainty_quantification": "In the 3.17 archive, the project uses Uncertainty Qualification to bound applicability. Across 16 seeds with paired initial conditions and parameters, assumed ±1% and ±8% spreads give 96 runs, with 73 matches, 2 other valid outcomes and 21 rejections. At ±1% both fixed actions and feedback are tested. At ±8% only feedback is tested. Counts include all rejections and cannot establish production probabilities. On 4.1 CUDA the optimized native-contact path delivered the first carton in 19/20 windows, the corrected path in 20/20. Floating-point reductions may differ with the same seed.",
+      "dynamics": "In the 3.17 archive, subtract gravity and contact impulses from each free subtree’s momentum change. On the four primary traces, per-interval axis force residuals stay below 0.001 N and critical-window axis moment residuals at or below 0.00311 N·m. Final table load of 50.695 N agrees with the weight of tray and six cartons. The bridge exceeds the 11 mm lower soft stop by 0.287 mm, within the 0.5 mm allowance. This compression needs a bench test. For 4.1 CUDA, linear momentum of 21 free trees was checked over 40 ms intervals. Peak axis-equivalent force residual was 0.01729 N across five drives."
     },
     "anti_cheat": [
       {
@@ -328,19 +328,23 @@
       {
         "path": "Leak privileged state or discard invalid attempts",
         "check": "Supply only sensor observations. Exclude info, seeds, true fold angles and demonstration labels. Compare all three policies on paired held-out starts and count invalid attempts."
+      },
+      {
+        "path": "Skip contact updates, allow missing grip samples or select only fast windows",
+        "check": "Match the initial state, action hash and 80 substeps in full timings. Keep rejected trials and check overlapping grip and support per substep. Separate window throughput."
       }
     ],
     "calibration": "Reviewers should inspect die lines, glue, loading and cyclic fold curves before testing whether one parameter set explains sliding, rebound and insertion loads. There is no formal sign-off. Candidate gripper geometry and aggregate optical measurements guide the model. Strip clearance uses a sustained threshold against the median of five baseline samples. Occlusion, projection and wrist pose affect it. Only verifiable physical bench measurements count as real samples.",
     "mechanisms": {
-      "success": "Success and the timing fit paced each complete six handoffs in 3,977 steps over 159.08 s. They share the first 990 steps. Maximum center drift over 30 additional seconds is 0.520 and 0.681 mm respectively. Removing straightening leaves only 4 accepted cartons. Omitting just the final squeeze still succeeds.",
-      "failure": "In tip the right grip is lost at 50.12 s and tilt exceeds 62° at 50.36 s, followed by support from a left non-pad link. In bridge right contact loss is sampled at 98.64 s without a lift. The table and rim share load without hands for 2.2 s, ending at 4.224 and 4.016 N. In drop the grip is lost at 139.80 s. After 9 free intervals totaling 0.36 s, off-table termination occurs at 140.16 s. Landing is unobserved.",
-      "counterfactual": "Edit wrist commands only, keeping physical settings fixed. Removing horizontal push limits peak tilt to 40.56°. A vertical lift after the same shallow pinch gives 1.70°. Canceling pitch during the surge at a commanded gap of 71 mm preserves contact through the observation window. These tests ask whether the events disappear. They do not require full recovery."
+      "success": "In the 3.17 archive, success and the timing fit paced each complete six handoffs in 3,977 steps over 159.08 s. They share the first 990 steps. Maximum center drift over 30 additional seconds is 0.520 and 0.681 mm respectively. Removing straightening leaves only 4 accepted cartons. Omitting just the final squeeze still succeeds.",
+      "failure": "In the 3.17 archive, in tip the right grip is lost at 50.12 s and tilt exceeds 62° at 50.36 s, followed by support from a left non-pad link. In bridge right contact loss is sampled at 98.64 s without a lift. The table and rim share load without hands for 2.2 s, ending at 4.224 and 4.016 N. In drop the grip is lost at 139.80 s. After 9 free intervals totaling 0.36 s, off-table termination occurs at 140.16 s. Landing is unobserved. The 4.1 CPU and corrected GPU report tip, bridge and grip loss at 50.32, 98.92 and 139.84 s. Off-table termination is at 140.20 s.",
+      "counterfactual": "In the 3.17 archive, edit wrist commands only, keeping physical settings fixed. Removing horizontal push limits peak tilt to 40.56°. A vertical lift after the same shallow pinch gives 1.70°. Canceling pitch during the surge at a commanded gap of 71 mm preserves contact through the observation window. These tests ask whether the events disappear. They do not require full recovery. In four 4.1 GPU interventions all three target failures disappeared and omitting straightening reduced accepted cartons from six to four."
     },
     "rl": {
-      "observation": "The full task uses 54 proprioceptive values for position, velocity, control targets and two six-axis wrist wrenches, with optional head and wrist RGB. The 835-value state is diagnostic. Opening uses 34 values for stage, prior depth, wrist image features and wrenches.",
+      "observation": "The full task uses 54 proprioceptive values for position, velocity, control targets and two six-axis wrist wrenches, with optional head and wrist RGB. The 835-value state is diagnostic. Opening uses 34 values for stage, prior depth, wrist image features and wrenches. The 4.1 GPU policy receives 54 proprioceptive values. GPU Gym supports separate read-only RGB rendering. The CPU interface provides calibrated three-view observations.",
       "action": "Full actions are 14 normalized increments. For each wrist, left then right, use dx, dy, dz, yaw, pitch, gap and roll. After a scripted approach, opening makes two four-way decisions for finger depth and arc length.",
-      "reward_constraints": "Full-task reward uses potential differences for draw, opening, grasp, placement and dwell minus action cost. Add 12 for success, subtract 5 on terminal failure and cancel positive progress on integrity rejection. A sparse success reward is optional. Opening scores terminal success, invalid contact or ordinary failure with a peak pad load penalty.",
-      "evaluation": "Training seeds 1200–1263 cover 16 action pairs each for 1,024 records. On the same 64 held-out starts at 7200–7263, fitted Q iteration, the best fixed pair and random actions succeed 60, 40 and 6 times, with 4, 20 and 25 invalid attempts. Full policy testing still needs unseen layouts, materials and complete physical tasks.",
+      "reward_constraints": "Full-task reward uses potential differences for draw, opening, grasp, placement and dwell minus action cost. Add 12 for success, subtract 5 on terminal failure and cancel positive progress on integrity rejection. A sparse success reward is optional. Opening scores terminal success, invalid contact or ordinary failure with a peak pad load penalty. CUDA uses potential differences. The device path auto-resets on the terminal step and preserves the last observation for timeout bootstrapping.",
+      "evaluation": "In the 3.17 archive, training seeds 1200–1263 cover 16 action pairs each for 1,024 records. On the same 64 held-out starts at 7200–7263, fitted Q iteration, the best fixed pair and random actions succeed 60, 40 and 6 times, with 4, 20 and 25 invalid attempts. Full policy testing still needs unseen layouts, materials and complete physical tasks. On the same held-out set the frozen policy and baselines on 4.1 CPU succeeded 59, 40 and 6 times, with 5, 20 and 25 invalid attempts.",
       "status": "Only two-handed opening has a policy evaluation. The full Gymnasium task provides demonstrations and 23 stage starts. A reference controller achieves six-carton completion. No end-to-end packing policy was trained."
     }
   },
@@ -448,6 +452,12 @@
       "solver": "MuJoCo 3.17.0",
       "href": "evidence/stone/protocol.json",
       "sha256": "09be29b9a9192f77ee1177c06621c81392ef967e5941ca0cd8e026af42cca94c"
+    },
+    {
+      "id": "stone-41",
+      "solver": "MuJoCo 4.1.0 / Newton 1.9.0 / MJWarp 4.1.0",
+      "href": "evidence/stone/protocol-4.1.json",
+      "sha256": "a74e6cb7dda65e6a2d7af9ed4842883cab1a58d5638d3ffc13219f2c42dc391a"
     }
   ],
   "solver_plan": [
@@ -468,6 +478,18 @@
       "target": "History-dependent creasing and anisotropy",
       "change": "Use cyclic loading to separate geometry and elastic error. If residual angles persist, try a history-dependent passive law. Consider kernel changes only if existing interfaces cannot integrate it stably.",
       "regression": "Check loop area, residual angle, unloading work and mesh refinement on the same coupon, then rerun the three failures and their controls."
+    },
+    {
+      "layer": "Adapter · checked",
+      "target": "Polynomial stiffness and wrist sensors",
+      "change": "Import the layout from an in-memory copy into Newton. Verify the mapping and integrate the original compiled MJCF with all physical geometry.",
+      "regression": "Check 28 parameter arrays, joint order, four sensors and 78 explicit contact pairs."
+    },
+    {
+      "layer": "CUDA kernels · checked",
+      "target": "Newton directions and degenerate convex contacts",
+      "change": "Rebuild the Jacobian support graph on every forward and refresh numerical values on every iteration. Assess native and corrected contacts separately.",
+      "regression": "Compare against dense solves, 15 frozen poses and 150 offsets. Audit substep handoff, external force and impulse."
     }
   ],
   "engines": [
@@ -510,6 +532,96 @@
       "scope": "External speed-triggered global substeps. The 15 diagnostic combinations include changes to impedance ratio and a gentler bridge command.",
       "result": "Fixed steps exceed facet-join limits at impratio 18 and 22 for bridging. Refinement retains the event within limits in both cases. Nominal bridging refines 15/2532 intervals.",
       "local_changes": "A Python scheduler changes step size, interpolation and audit duration together. The contact kernel is unchanged. Stability under arbitrary policies remains untested."
+    },
+    {
+      "id": "mujoco-41",
+      "engine": "MuJoCo",
+      "version": "4.1.0",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "CPU",
+        "implicitfast",
+        "elliptic",
+        "Gymnasium 1.4.0"
+      ],
+      "evidence_ids": [
+        "runner41",
+        "model",
+        "cpu41",
+        "rl41"
+      ],
+      "scope": "Double-precision 4.1 reference for two positive and three negative demonstrations plus the frozen opening policy.",
+      "result": "Observations and rewards agree for 15,302 transitions. Independent XML integration gave zero maximum position and velocity error. Drop requires a 40 ms hold.",
+      "local_changes": "Release kernels. Version-specific sensors and 23 new restart states."
+    },
+    {
+      "id": "newton-baseline",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": null,
+      "status": "diagnostic",
+      "components": [
+        "MuJoCo Warp 4.1.0",
+        "Warp 1.20.1",
+        "baseline"
+      ],
+      "evidence_ids": [
+        "bridge41",
+        "cuda41",
+        "samples41"
+      ],
+      "scope": "Single-world timing control with native contacts and 0.5 ms steps on the video-paced commands.",
+      "result": "Both search8 controls delivered six cartons at a median full-episode RTF of 0.454. The unsuccessful shared-GPU trial is retained separately.",
+      "local_changes": "Newton provides the layout and control maps. Dynamics use the original compiled model. SolverMuJoCo runs each substep."
+    },
+    {
+      "id": "newton-symbolic",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": null,
+      "status": "diagnostic",
+      "components": [
+        "MuJoCo Warp 4.1.0",
+        "Warp 1.20.1",
+        "symbolic",
+        "Schur"
+      ],
+      "evidence_ids": [
+        "cuda41",
+        "samples41",
+        "kernel41",
+        "audit41"
+      ],
+      "scope": "Native contacts, fixed reset and video-paced actions, including host reward and logging.",
+      "result": "Both search8 trials passed. Median RTF 0.815 and paired speedup 1.79×. First handoff succeeded in 19 of 20 repeat windows.",
+      "local_changes": "Reschedule collision and constraint work, then eliminate blocks from the live Jacobian, retaining numerical fill."
+    },
+    {
+      "id": "newton-resolved",
+      "engine": "Newton",
+      "version": "1.9.0",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "MuJoCo Warp 4.1.0",
+        "Warp 1.20.1",
+        "resolved",
+        "CUDA Graphs"
+      ],
+      "evidence_ids": [
+        "cuda41",
+        "samples41",
+        "bridge41",
+        "kernel41",
+        "collision41",
+        "manifold41",
+        "tensor41",
+        "audit41"
+      ],
+      "scope": "Host and CUDA scoring checked on the five complete demonstrations. Two successes and three intended failures.",
+      "result": "Across 1,224,160 substeps with dual host scoring and impulse checks there were no overflows or zero normals. Two CUDA-scored timings reached median RTF 1.229. In separate order-reversed pairs with identical scoring and logging, median wall time fell from 335.94 s to 128.61 s (2.61×). Policy inference excluded.",
+      "local_changes": "Extend symbolic with coincident-witness handling, guarded EPA retry and zero-normal completion. Host and device retain the same handoff gates."
     }
   ],
   "video": {
@@ -528,13 +640,13 @@
     "physical_validation": "inconclusive",
     "rl": "tested",
     "real_samples": 0,
-    "simulation_trials": 5
+    "simulation_trials": 15
   },
   "decision": {
     "priority": "targeted_validation",
-    "native": "MuJoCo 3.17.0 reproduces tray opening and six handoffs using passive gussets and contacts. RL evaluation covers opening.",
-    "blocker": "Die line and measured loads are missing. The final row spreads too little and bridge compression approaches the limit.",
-    "witness": "Two related successes and three failures replay. The opening policy succeeds on 60/64 held-out starts.",
+    "native": "MuJoCo 4.1.0 and Newton with MJWarp both open the tray and deliver six cartons with passive gussets and simulated contact forces. The CUDA training path includes local contact corrections.",
+    "blocker": "Die line and measured loads are missing. The final row spreads too little and bridge compression approaches the limit. Single-precision contact near grazing remains uncertain.",
+    "witness": "Two related successes and three failures were each checked on 4.1 CPU and GPU. The frozen opening policy went from 60/64 on 3.17 to 59/64 on the same 4.1 held-out starts.",
     "first_test": "Inspect a flattened tray for diagonals and glue lines, then synchronize fold angles, opening loads and residual deflection."
   },
   "evidence": [
@@ -705,6 +817,83 @@
       "href": "evidence/stone/transfer.json",
       "label": "Opening policy sensitivity",
       "note": "Frozen policy under timestep refinement and wider material variations."
+    },
+    {
+      "id": "cpu41",
+      "kind": "simulation_result",
+      "href": "runners/stone/stone/reports/gusset41/verified.json",
+      "label": "4.1 independent check",
+      "note": "Checks of 23 curriculum states and command replay. See the 4.1 protocol for per-run data."
+    },
+    {
+      "id": "rl41",
+      "kind": "rl_result",
+      "href": "runners/stone/stone/reports/gusset41/opening/metrics.json",
+      "label": "4.1 held-out opening results",
+      "note": "Same policy and 64 held-out seeds. Evaluation covers opening only."
+    },
+    {
+      "id": "cuda41",
+      "kind": "simulation_result",
+      "href": "runners/stone/stone/reports/gusset41/gpu/summary.json",
+      "label": "CUDA measurements and rejected trials",
+      "note": "Separate native searches, mechanism checks, handoff trials and parallel throughput."
+    },
+    {
+      "id": "samples41",
+      "kind": "simulation_result",
+      "href": "runners/stone/stone/reports/gusset41/gpu/samples.npz",
+      "label": "CUDA per-cycle samples",
+      "note": "Periods, exclusivity samples, position errors, decisions and rewards."
+    },
+    {
+      "id": "collision41",
+      "kind": "simulation_source",
+      "href": "runners/stone/stone/reports/gusset41/ccd/cases.json",
+      "label": "Degenerate contacts",
+      "note": "Thirteen poses with two additional grazing fixtures."
+    },
+    {
+      "id": "runner41",
+      "kind": "code",
+      "href": "runners/stone/stone/v41.py",
+      "label": "4.1 replay and verification",
+      "note": "Integrate commands and check XML replays, reward and terminal state."
+    },
+    {
+      "id": "bridge41",
+      "kind": "code",
+      "href": "runners/stone/stone/gpu/bridge.py",
+      "label": "Newton and MJWarp integration",
+      "note": "Keep the original MJCF and check mappings and coefficients."
+    },
+    {
+      "id": "kernel41",
+      "kind": "code",
+      "href": "runners/stone/stone/gpu/symbolic.py",
+      "label": "Sparse Newton direction",
+      "note": "Elimination planning from current constraint rows."
+    },
+    {
+      "id": "tensor41",
+      "kind": "code",
+      "href": "runners/stone/stone/gpu/tensor.py",
+      "label": "CUDA training interface",
+      "note": "On-device reward, termination and same-step masked resets."
+    },
+    {
+      "id": "audit41",
+      "kind": "code",
+      "href": "runners/stone/stone/gpu/evidence.py",
+      "label": "Offline cross-check",
+      "note": "Verify command pairs, timing, contact and scoring evidence."
+    },
+    {
+      "id": "manifold41",
+      "kind": "code",
+      "href": "runners/stone/stone/gpu/manifold.py",
+      "label": "Degenerate manifold handling",
+      "note": "Reorder coincident first witnesses and retry only under geometric conditions."
     }
   ]
 }

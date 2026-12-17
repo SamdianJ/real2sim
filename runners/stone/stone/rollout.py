@@ -368,6 +368,7 @@ def run(
     closure_mm=None,
     controls: Controls | None = None,
     opening_checkpoint=None,
+    on_transition=None,
 ):
     """Generate the full trajectory using wrist actions or the privileged teacher."""
     if (
@@ -409,6 +410,8 @@ def run(
     for action in policy.actions():
         obs, reward, term, trunc, info = env.step(action)
         total += reward
+        if on_transition is not None:
+            on_transition(env, term, trunc)
         if record:
             X.append(_state(env, action, policy.phase, policy.index, reward, obs))
         if term or trunc:

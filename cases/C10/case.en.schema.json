@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:real2sim:case:C10:1.0.0:en",
+  "$id": "urn:real2sim:case:C10:1.1.0:en",
   "title": "C10 · Stone · Opening a folded tray and packing six cartons with two grippers · Schema",
   "description": "English edition of a structured real2sim case record.",
   "type": "object",
@@ -19,7 +19,7 @@
     "version": {
       "type": "string",
       "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$",
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "language": {
       "const": "en"
@@ -563,8 +563,8 @@
     },
     "protocols": {
       "type": "array",
-      "minItems": 1,
-      "maxItems": 1,
+      "minItems": 2,
+      "maxItems": 2,
       "items": false,
       "prefixItems": [
         {
@@ -583,6 +583,23 @@
               "const": "09be29b9a9192f77ee1177c06621c81392ef967e5941ca0cd8e026af42cca94c"
             }
           }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "stone-41"
+            },
+            "solver": {
+              "const": "MuJoCo 4.1.0 / Newton 1.9.0 / MJWarp 4.1.0"
+            },
+            "href": {
+              "const": "evidence/stone/protocol-4.1.json"
+            },
+            "sha256": {
+              "const": "a74e6cb7dda65e6a2d7af9ed4842883cab1a58d5638d3ffc13219f2c42dc391a"
+            }
+          }
         }
       ]
     },
@@ -595,8 +612,8 @@
     },
     "engines": {
       "type": "array",
-      "minItems": 2,
-      "maxItems": 2,
+      "minItems": 6,
+      "maxItems": 6,
       "items": false,
       "prefixItems": [
         {
@@ -666,13 +683,159 @@
               ]
             }
           }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "mujoco-41"
+            },
+            "engine": {
+              "const": "MuJoCo"
+            },
+            "version": {
+              "const": "4.1.0"
+            },
+            "revision": {
+              "const": null
+            },
+            "status": {
+              "const": "tested_task"
+            },
+            "components": {
+              "const": [
+                "CPU",
+                "implicitfast",
+                "elliptic",
+                "Gymnasium 1.4.0"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "runner41",
+                "model",
+                "cpu41",
+                "rl41"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "newton-baseline"
+            },
+            "engine": {
+              "const": "Newton"
+            },
+            "version": {
+              "const": "1.9.0"
+            },
+            "revision": {
+              "const": null
+            },
+            "status": {
+              "const": "diagnostic"
+            },
+            "components": {
+              "const": [
+                "MuJoCo Warp 4.1.0",
+                "Warp 1.20.1",
+                "baseline"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "bridge41",
+                "cuda41",
+                "samples41"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "newton-symbolic"
+            },
+            "engine": {
+              "const": "Newton"
+            },
+            "version": {
+              "const": "1.9.0"
+            },
+            "revision": {
+              "const": null
+            },
+            "status": {
+              "const": "diagnostic"
+            },
+            "components": {
+              "const": [
+                "MuJoCo Warp 4.1.0",
+                "Warp 1.20.1",
+                "symbolic",
+                "Schur"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "cuda41",
+                "samples41",
+                "kernel41",
+                "audit41"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "newton-resolved"
+            },
+            "engine": {
+              "const": "Newton"
+            },
+            "version": {
+              "const": "1.9.0"
+            },
+            "revision": {
+              "const": null
+            },
+            "status": {
+              "const": "tested_task"
+            },
+            "components": {
+              "const": [
+                "MuJoCo Warp 4.1.0",
+                "Warp 1.20.1",
+                "resolved",
+                "CUDA Graphs"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "cuda41",
+                "samples41",
+                "bridge41",
+                "kernel41",
+                "collision41",
+                "manifold41",
+                "tensor41",
+                "audit41"
+              ]
+            }
+          }
         }
       ]
     },
     "evidence": {
       "type": "array",
-      "minItems": 24,
-      "maxItems": 24,
+      "minItems": 35,
+      "maxItems": 35,
       "items": false,
       "prefixItems": [
         {
@@ -1010,6 +1173,160 @@
               "const": "evidence/stone/transfer.json"
             }
           }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "cpu41"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/verified.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "rl41"
+            },
+            "kind": {
+              "const": "rl_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/opening/metrics.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "cuda41"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/summary.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "samples41"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/samples.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "collision41"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/ccd/cases.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "runner41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/v41.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "bridge41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/bridge.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "kernel41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/symbolic.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "tensor41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/tensor.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "audit41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/evidence.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "manifold41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/manifold.py"
+            }
+          }
         }
       ]
     },
@@ -1048,7 +1365,7 @@
         "physical_validation": "inconclusive",
         "rl": "tested",
         "real_samples": 0,
-        "simulation_trials": 5
+        "simulation_trials": 15
       }
     },
     "decision": {

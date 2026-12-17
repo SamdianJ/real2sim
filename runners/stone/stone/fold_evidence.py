@@ -33,12 +33,12 @@ def events(signal, first, fps, threshold=0.2):
             return None
         idx.append(int(ids[0]))
     a, b = idx
-    return dict(
-        long_first=first + a,
-        short_first=first + b,
-        lag_s=(b - a) / fps,
-        initial_long_px=baselines[0],
-        initial_short_px=baselines[1],
-        short_at_long_px=float(signal[1][a]),
-        remaining_short_fraction=float(signal[1][a] / baselines[1]),
-    )
+    return {
+        "long_first": first + a,
+        "short_first": first + b,
+        "lag_s": (b - a) / fps,
+        "initial_long_px": baselines[0],
+        "initial_short_px": baselines[1],
+        "short_at_long_px": float(signal[1][a]),
+        "remaining_short_fraction": float(signal[1][a] / baselines[1]),
+    }

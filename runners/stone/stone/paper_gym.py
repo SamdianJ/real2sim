@@ -27,6 +27,14 @@ AVAILABLE = ("paced", *MODES)
 
 
 def episode(mode):
+    if mujoco.mj_versionString() == "4.1.0":
+        from .v41 import read_episode
+
+        return read_episode(mode)
+    return archive_episode(mode)
+
+
+def archive_episode(mode):
     """The timing fit has its own manifest and uses the success array key."""
     if mode not in AVAILABLE:
         raise ValueError(f"choose from {AVAILABLE}")
@@ -52,8 +60,8 @@ def episode(mode):
     return manifest, ep, commands, ref
 
 
-def run(mode, *, out=None):
-    manifest, ep, commands, ref = episode(mode)
+def run(mode, *, out=None, source=episode):
+    manifest, ep, commands, ref = source(mode)
     start = time.perf_counter()
     with gym.make(manifest["env"]) as env:
         obs, _ = env.reset(seed=ep["seed"])

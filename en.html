@@ -76,7 +76,7 @@
 <input type="search" id="query" aria-label="Search cases" placeholder="Search tasks, objects or components, e.g. zipper, tet, SolverVBD">
 <select id="engine" aria-label="Filter by engine">
 <option value="">All engines and components</option>
-<option value="Newton Monolithic">Newton Monolithic (9)</option><option value="Newton">Newton (9)</option><option value="MuJoCo">MuJoCo (7)</option><option value="Warp PBF">Warp PBF (1)</option></select>
+<option value="Newton Monolithic">Newton Monolithic (9)</option><option value="Newton">Newton (10)</option><option value="MuJoCo">MuJoCo (7)</option><option value="Warp PBF">Warp PBF (1)</option></select>
 <span class="cnt" id="visible-cases" aria-live="polite"></span>
 <button id="reset">Reset</button>
 </div>
@@ -208,16 +208,16 @@
 <a class="cta" href="#C09">Open case →</a>
 <a class="trial-link" href="#ledger?case=C09">31 trials</a></div>
 </article>
-<article class="case-row" data-rank="targeted_validation" data-engines="MuJoCo" data-tags="Stone 双腕撑开折叠纸托并装入六盒 Stone · Opening a folded tray and packing six cartons with two grippers stone-tray-packing STONE-01 双腕与两套夹爪 articulated 刚体铰链／关节 Articulated rigid 四片指垫 tet_3d 3D 可变形体（四面体） 3D tet 目标纸托和主折痕 shell_2d 2D 可变形体（壳） 2D shell 四角斜折翼 shell_2d 2D 可变形体（壳） 2D shell 两条长侧壁 shell_2d 2D 可变形体（壳） 2D shell 下方 10 个备用折托 shell_2d 2D 可变形体（壳） 2D shell 10 个带载商品盒 shell_2d 2D 可变形体（壳） 2D shell 工作台和近沿 rigid 纯刚体 Rigid Two wrists and gripper linkages articulated 刚体铰链／关节 Articulated rigid Four finger pads tet_3d 3D 可变形体（四面体） 3D tet Target tray and primary creases shell_2d 2D 可变形体（壳） 2D shell Four diagonal gussets shell_2d 2D 可变形体（壳） 2D shell Two long walls shell_2d 2D 可变形体（壳） 2D shell 10 reserve trays shell_2d 2D 可变形体（壳） 2D shell 10 loaded cartons shell_2d 2D 可变形体（壳） 2D shell Bench and near edge rigid 纯刚体 Rigid MuJoCo 3.17.0 Newton elliptic implicitfast Gymnasium 1.4.0 MuJoCo 3.17.0 hold2 global substepping">
+<article class="case-row" data-rank="targeted_validation" data-engines="MuJoCo|Newton" data-tags="Stone 双腕撑开折叠纸托并装入六盒 Stone · Opening a folded tray and packing six cartons with two grippers stone-tray-packing STONE-01 双腕与两套夹爪 articulated 刚体铰链／关节 Articulated rigid 四片指垫 tet_3d 3D 可变形体（四面体） 3D tet 目标纸托和主折痕 shell_2d 2D 可变形体（壳） 2D shell 四角斜折翼 shell_2d 2D 可变形体（壳） 2D shell 两条长侧壁 shell_2d 2D 可变形体（壳） 2D shell 下方 10 个备用折托 shell_2d 2D 可变形体（壳） 2D shell 10 个带载商品盒 shell_2d 2D 可变形体（壳） 2D shell 工作台和近沿 rigid 纯刚体 Rigid Two wrists and gripper linkages articulated 刚体铰链／关节 Articulated rigid Four finger pads tet_3d 3D 可变形体（四面体） 3D tet Target tray and primary creases shell_2d 2D 可变形体（壳） 2D shell Four diagonal gussets shell_2d 2D 可变形体（壳） 2D shell Two long walls shell_2d 2D 可变形体（壳） 2D shell 10 reserve trays shell_2d 2D 可变形体（壳） 2D shell 10 loaded cartons shell_2d 2D 可变形体（壳） 2D shell Bench and near edge rigid 纯刚体 Rigid MuJoCo 3.17.0 Newton elliptic implicitfast Gymnasium 1.4.0 MuJoCo 3.17.0 hold2 global substepping MuJoCo 4.1.0 CPU implicitfast elliptic Gymnasium 1.4.0 Newton 1.9.0 MuJoCo Warp 4.1.0 Warp 1.20.1 baseline Newton 1.9.0 MuJoCo Warp 4.1.0 Warp 1.20.1 symbolic Schur Newton 1.9.0 MuJoCo Warp 4.1.0 Warp 1.20.1 resolved CUDA Graphs">
 <div>
 <span class="mono">C10</span> <span class="mark B">Targeted checks</span>
 <a class="case-title" href="#C10">Stone · Opening a folded tray and packing six cartons with two grippers</a>
 <a class="tile tile-C10 playable" href="#C10-video" aria-label="Watch video · Stone · Opening a folded tray and packing six cartons with two grippers"><img src="evidence/video/C10.jpg" alt="" loading="lazy"></a>
 </div>
-<div>MuJoCo 3.17.0 reproduces tray opening and six handoffs using passive gussets and contacts. RL evaluation covers opening.
-<a class="grouptext" href="#C10-engines">MuJoCo 3.17.0</a>
+<div>MuJoCo 4.1.0 and Newton with MJWarp both open the tray and deliver six cartons with passive gussets and simulated contact forces. The CUDA training path includes local contact corrections.
+<a class="grouptext" href="#C10-engines">MuJoCo 3.17.0 · MuJoCo 4.1.0 · Newton 1.9.0</a>
 </div>
-<div>Two related successes and three failures replay. The opening policy succeeds on 60/64 held-out starts.<span class="lim">Die line and measured loads are missing. The final row spreads too little and bridge compression approaches the limit.</span></div>
+<div>Two related successes and three failures were each checked on 4.1 CPU and GPU. The frozen opening policy went from 60/64 on 3.17 to 59/64 on the same 4.1 held-out starts.<span class="lim">Die line and measured loads are missing. The final row spreads too little and bridge compression approaches the limit. Single-precision contact near grazing remains uncertain.</span></div>
 <div class="follow"><b>Measure first</b>Inspect a flattened tray for diagonals and glue lines, then synchronize fold angles, opening loads and residual deflection.
 <a class="cta" href="#C10">Open case →</a>
 </div>
@@ -8023,9 +8023,10 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <nav class="jumpbar" aria-label="Stone · Opening a folded tray and packing six cartons with two grippers">
 <a href="#C10-video">Video</a><a href="#C10-1">Task</a><a href="#C10-2">Entities</a><a href="#C10-3">Physics</a><a href="#C10-4">Forces</a><a href="#C10-5">Calibration</a><a href="#C10-6">Acceptance</a><a href="#C10-engines">Engines</a><a href="#C10-results">Results</a><a href="#C10-7">Rerun</a><a href="#C10-8">Sources</a></nav>
 <div class="doc">
-<div class="summary" id="C10-summary"><p><strong>Targeted checks</strong>　MuJoCo 3.17.0 reproduces tray opening and six handoffs using passive gussets and contacts. RL evaluation covers opening.</p>
-<p><strong>Key evidence</strong>　Two related successes and three failures replay. The opening policy succeeds on 60/64 held-out starts.</p>
-<p><strong>Current limitation</strong>　Die line and measured loads are missing. The final row spreads too little and bridge compression approaches the limit.</p>
+<div class="summary" id="C10-summary"><p>The current runner uses MuJoCo 4.1.0. The archived films and sweeps retain the 3.17.0 clock. See the <a href="runners/stone/GPU.md">4.1 migration and Newton / MJWarp GPU report</a>.</p>
+<p><strong>Targeted checks</strong>　MuJoCo 4.1.0 and Newton with MJWarp both open the tray and deliver six cartons with passive gussets and simulated contact forces. The CUDA training path includes local contact corrections.</p>
+<p><strong>Key evidence</strong>　Two related successes and three failures were each checked on 4.1 CPU and GPU. The frozen opening policy went from 60/64 on 3.17 to 59/64 on the same 4.1 held-out starts.</p>
+<p><strong>Current limitation</strong>　Die line and measured loads are missing. The final row spreads too little and bridge compression approaches the limit. Single-precision contact near grazing remains uncertain.</p>
 <p><strong>First measurement</strong>　Inspect a flattened tray for diagonals and glue lines, then synchronize fold angles, opening loads and residual deflection.</p>
 <blockquote>
 <p>Physical validation inconclusive, real samples 0, RL tested.</p>
@@ -8155,6 +8156,18 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <td>History-dependent creasing and anisotropy</td>
 <td>Use cyclic loading to separate geometry and elastic error. If residual angles persist, try a history-dependent passive law. Consider kernel changes only if existing interfaces cannot integrate it stably.</td>
 <td>Check loop area, residual angle, unloading work and mesh refinement on the same coupon, then rerun the three failures and their controls.</td>
+</tr>
+<tr>
+<td>Adapter · checked</td>
+<td>Polynomial stiffness and wrist sensors</td>
+<td>Import the layout from an in-memory copy into Newton. Verify the mapping and integrate the original compiled MJCF with all physical geometry.</td>
+<td>Check 28 parameter arrays, joint order, four sensors and 78 explicit contact pairs.</td>
+</tr>
+<tr>
+<td>CUDA kernels · checked</td>
+<td>Newton directions and degenerate convex contacts</td>
+<td>Rebuild the Jacobian support graph on every forward and refresh numerical values on every iteration. Assess native and corrected contacts separately.</td>
+<td>Compare against dense solves, 15 frozen poses and 150 offsets. Audit substep handoff, external force and impulse.</td>
 </tr>
 </tbody>
 </table></div>
@@ -8415,7 +8428,7 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <tbody>
 <tr>
 <td>Verification</td>
-<td>Replay five references from normalized actions and check 15,301 transitions. Reintegrate independently from XML. Four primary traces retain their mechanisms in all 16 runs at 0.25, 0.3125, 0.4 and 0.5 ms. The falling carton center still differs by up to 47.01 mm from nominal. All four violate limits at 1 ms. Of 38 local tests, 5 violate limits. At 0.5 ms, refinement from 6 to 12 cells gives peak bow near 12.38–12.46 mm.</td>
+<td>In the 3.17 archive, replay five references from normalized actions and check 15,301 transitions. Reintegrate independently from XML. Four primary traces retain their mechanisms in all 16 runs at 0.25, 0.3125, 0.4 and 0.5 ms. The falling carton center still differs by up to 47.01 mm from nominal. All four violate limits at 1 ms. Of 38 local tests, 5 violate limits. At 0.5 ms, refinement from 6 to 12 cells gives peak bow near 12.38–12.46 mm. On 4.1, independent CPU integration reproduces all 15,302 transitions. GPU checks compare scorers per transition and check degenerate contacts against double-precision geometry.</td>
 </tr>
 <tr>
 <td>Validation</td>
@@ -8423,11 +8436,11 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 </tr>
 <tr>
 <td>Uncertainty Quantification</td>
-<td>The project uses Uncertainty Qualification to bound applicability. Across 16 seeds with paired initial conditions and parameters, assumed ±1% and ±8% spreads give 96 runs, with 73 matches, 2 other valid outcomes and 21 rejections. At ±1% both fixed actions and feedback are tested. At ±8% only feedback is tested. Counts include all rejections and cannot establish production probabilities.</td>
+<td>In the 3.17 archive, the project uses Uncertainty Qualification to bound applicability. Across 16 seeds with paired initial conditions and parameters, assumed ±1% and ±8% spreads give 96 runs, with 73 matches, 2 other valid outcomes and 21 rejections. At ±1% both fixed actions and feedback are tested. At ±8% only feedback is tested. Counts include all rejections and cannot establish production probabilities. On 4.1 CUDA the optimized native-contact path delivered the first carton in 19/20 windows, the corrected path in 20/20. Floating-point reductions may differ with the same seed.</td>
 </tr>
 <tr>
 <td>Dynamics</td>
-<td>Subtract gravity and contact impulses from each free subtree’s momentum change. On the four primary traces, per-interval axis force residuals stay below 0.001 N and critical-window axis moment residuals at or below 0.00311 N·m. Final table load of 50.695 N agrees with the weight of tray and six cartons. The bridge exceeds the 11 mm lower soft stop by 0.287 mm, within the 0.5 mm allowance. This compression needs a bench test.</td>
+<td>In the 3.17 archive, subtract gravity and contact impulses from each free subtree’s momentum change. On the four primary traces, per-interval axis force residuals stay below 0.001 N and critical-window axis moment residuals at or below 0.00311 N·m. Final table load of 50.695 N agrees with the weight of tray and six cartons. The bridge exceeds the 11 mm lower soft stop by 0.287 mm, within the 0.5 mm allowance. This compression needs a bench test. For 4.1 CUDA, linear momentum of 21 free trees was checked over 40 ms intervals. Peak axis-equivalent force residual was 0.01729 N across five drives.</td>
 </tr>
 </tbody>
 </table></div>
@@ -8460,20 +8473,24 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <td>Leak privileged state or discard invalid attempts</td>
 <td>Supply only sensor observations. Exclude info, seeds, true fold angles and demonstration labels. Compare all three policies on paired held-out starts and count invalid attempts.</td>
 </tr>
+<tr>
+<td>Skip contact updates, allow missing grip samples or select only fast windows</td>
+<td>Match the initial state, action hash and 80 substeps in full timings. Keep rejected trials and check overlapping grip and support per substep. Separate window throughput.</td>
+</tr>
 </tbody>
 </table></div>
 <h3>6.4 Calibration basis and expert review</h3>
 <p>Reviewers should inspect die lines, glue, loading and cyclic fold curves before testing whether one parameter set explains sliding, rebound and insertion loads. There is no formal sign-off. Candidate gripper geometry and aggregate optical measurements guide the model. Strip clearance uses a sustained threshold against the median of five baseline samples. Occlusion, projection and wrist pose affect it. Only verifiable physical bench measurements count as real samples.</p>
 <h3>6.5 Success and failure mechanisms</h3>
-<p><strong>Success</strong>　Success and the timing fit paced each complete six handoffs in 3,977 steps over 159.08 s. They share the first 990 steps. Maximum center drift over 30 additional seconds is 0.520 and 0.681 mm respectively. Removing straightening leaves only 4 accepted cartons. Omitting just the final squeeze still succeeds.</p>
-<p><strong>Failure</strong>　In tip the right grip is lost at 50.12 s and tilt exceeds 62° at 50.36 s, followed by support from a left non-pad link. In bridge right contact loss is sampled at 98.64 s without a lift. The table and rim share load without hands for 2.2 s, ending at 4.224 and 4.016 N. In drop the grip is lost at 139.80 s. After 9 free intervals totaling 0.36 s, off-table termination occurs at 140.16 s. Landing is unobserved.</p>
-<p><strong>Counterfactual</strong>　Edit wrist commands only, keeping physical settings fixed. Removing horizontal push limits peak tilt to 40.56°. A vertical lift after the same shallow pinch gives 1.70°. Canceling pitch during the surge at a commanded gap of 71 mm preserves contact through the observation window. These tests ask whether the events disappear. They do not require full recovery.</p>
+<p><strong>Success</strong>　In the 3.17 archive, success and the timing fit paced each complete six handoffs in 3,977 steps over 159.08 s. They share the first 990 steps. Maximum center drift over 30 additional seconds is 0.520 and 0.681 mm respectively. Removing straightening leaves only 4 accepted cartons. Omitting just the final squeeze still succeeds.</p>
+<p><strong>Failure</strong>　In the 3.17 archive, in tip the right grip is lost at 50.12 s and tilt exceeds 62° at 50.36 s, followed by support from a left non-pad link. In bridge right contact loss is sampled at 98.64 s without a lift. The table and rim share load without hands for 2.2 s, ending at 4.224 and 4.016 N. In drop the grip is lost at 139.80 s. After 9 free intervals totaling 0.36 s, off-table termination occurs at 140.16 s. Landing is unobserved. The 4.1 CPU and corrected GPU report tip, bridge and grip loss at 50.32, 98.92 and 139.84 s. Off-table termination is at 140.20 s.</p>
+<p><strong>Counterfactual</strong>　In the 3.17 archive, edit wrist commands only, keeping physical settings fixed. Removing horizontal push limits peak tilt to 40.56°. A vertical lift after the same shallow pinch gives 1.70°. Canceling pitch during the surge at a commanded gap of 71 mm preserves contact through the observation window. These tests ask whether the events disappear. They do not require full recovery. In four 4.1 GPU interventions all three target failures disappeared and omitting straightening reduced accepted cartons from six to four.</p>
 <h3>6.6 RL effectiveness</h3>
 <p><strong>Status</strong>　Only two-handed opening has a policy evaluation. The full Gymnasium task provides demonstrations and 23 stage starts. A reference controller achieves six-carton completion. No end-to-end packing policy was trained.</p>
-<p><strong>Observations</strong>　The full task uses 54 proprioceptive values for position, velocity, control targets and two six-axis wrist wrenches, with optional head and wrist RGB. The 835-value state is diagnostic. Opening uses 34 values for stage, prior depth, wrist image features and wrenches.</p>
+<p><strong>Observations</strong>　The full task uses 54 proprioceptive values for position, velocity, control targets and two six-axis wrist wrenches, with optional head and wrist RGB. The 835-value state is diagnostic. Opening uses 34 values for stage, prior depth, wrist image features and wrenches. The 4.1 GPU policy receives 54 proprioceptive values. GPU Gym supports separate read-only RGB rendering. The CPU interface provides calibrated three-view observations.</p>
 <p><strong>Actions</strong>　Full actions are 14 normalized increments. For each wrist, left then right, use dx, dy, dz, yaw, pitch, gap and roll. After a scripted approach, opening makes two four-way decisions for finger depth and arc length.</p>
-<p><strong>Reward and constraints</strong>　Full-task reward uses potential differences for draw, opening, grasp, placement and dwell minus action cost. Add 12 for success, subtract 5 on terminal failure and cancel positive progress on integrity rejection. A sparse success reward is optional. Opening scores terminal success, invalid contact or ordinary failure with a peak pad load penalty.</p>
-<p><strong>Evaluation</strong>　Training seeds 1200–1263 cover 16 action pairs each for 1,024 records. On the same 64 held-out starts at 7200–7263, fitted Q iteration, the best fixed pair and random actions succeed 60, 40 and 6 times, with 4, 20 and 25 invalid attempts. Full policy testing still needs unseen layouts, materials and complete physical tasks.</p>
+<p><strong>Reward and constraints</strong>　Full-task reward uses potential differences for draw, opening, grasp, placement and dwell minus action cost. Add 12 for success, subtract 5 on terminal failure and cancel positive progress on integrity rejection. A sparse success reward is optional. Opening scores terminal success, invalid contact or ordinary failure with a peak pad load penalty. CUDA uses potential differences. The device path auto-resets on the terminal step and preserves the last observation for timeout bootstrapping.</p>
+<p><strong>Evaluation</strong>　In the 3.17 archive, training seeds 1200–1263 cover 16 action pairs each for 1,024 records. On the same 64 held-out starts at 7200–7263, fitted Q iteration, the best fixed pair and random actions succeed 60, 40 and 6 times, with 4, 20 and 25 invalid attempts. Full policy testing still needs unseen layouts, materials and complete physical tasks. On the same held-out set the frozen policy and baselines on 4.1 CPU succeeded 59, 40 and 6 times, with 5, 20 and 25 invalid attempts.</p>
 <h2 id="C10-engines">Engine coverage and implemented changes</h2>
 <div aria-label="Data table" class="tbl" role="region" tabindex="0"><table>
 <thead>
@@ -8500,10 +8517,103 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <td>A Python scheduler changes step size, interpolation and audit duration together. The contact kernel is unchanged. Stability under arbitrary policies remains untested.</td>
 <td><a href="evidence/stone/adaptive.csv">Speed-triggered global substeps</a></td>
 </tr>
+<tr>
+<td><strong>MuJoCo</strong> 4.1.0<br/>CPU · implicitfast · elliptic · Gymnasium 1.4.0</td>
+<td>Task archive<br/>Double-precision 4.1 reference for two positive and three negative demonstrations plus the frozen opening policy.</td>
+<td>Observations and rewards agree for 15,302 transitions. Independent XML integration gave zero maximum position and velocity error. Drop requires a 40 ms hold.</td>
+<td>Release kernels. Version-specific sensors and 23 new restart states.</td>
+<td><a href="runners/stone/stone/v41.py">4.1 replay and verification</a> · <a href="runners/stone/stone/scenes/gusset/full.xml">Full MJCF</a> · <a href="runners/stone/stone/reports/gusset41/verified.json">4.1 independent check</a> · <a href="runners/stone/stone/reports/gusset41/opening/metrics.json">4.1 held-out opening results</a></td>
+</tr>
+<tr>
+<td><strong>Newton</strong> 1.9.0<br/>MuJoCo Warp 4.1.0 · Warp 1.20.1 · baseline</td>
+<td>Diagnostic<br/>Single-world timing control with native contacts and 0.5 ms steps on the video-paced commands.</td>
+<td>Both search8 controls delivered six cartons at a median full-episode RTF of 0.454. The unsuccessful shared-GPU trial is retained separately.</td>
+<td>Newton provides the layout and control maps. Dynamics use the original compiled model. SolverMuJoCo runs each substep.</td>
+<td><a href="runners/stone/stone/gpu/bridge.py">Newton and MJWarp integration</a> · <a href="runners/stone/stone/reports/gusset41/gpu/summary.json">CUDA measurements and rejected trials</a> · <a href="runners/stone/stone/reports/gusset41/gpu/samples.npz">CUDA per-cycle samples</a></td>
+</tr>
+<tr>
+<td><strong>Newton</strong> 1.9.0<br/>MuJoCo Warp 4.1.0 · Warp 1.20.1 · symbolic · Schur</td>
+<td>Diagnostic<br/>Native contacts, fixed reset and video-paced actions, including host reward and logging.</td>
+<td>Both search8 trials passed. Median RTF 0.815 and paired speedup 1.79×. First handoff succeeded in 19 of 20 repeat windows.</td>
+<td>Reschedule collision and constraint work, then eliminate blocks from the live Jacobian, retaining numerical fill.</td>
+<td><a href="runners/stone/stone/reports/gusset41/gpu/summary.json">CUDA measurements and rejected trials</a> · <a href="runners/stone/stone/reports/gusset41/gpu/samples.npz">CUDA per-cycle samples</a> · <a href="runners/stone/stone/gpu/symbolic.py">Sparse Newton direction</a> · <a href="runners/stone/stone/gpu/evidence.py">Offline cross-check</a></td>
+</tr>
+<tr>
+<td><strong>Newton</strong> 1.9.0<br/>MuJoCo Warp 4.1.0 · Warp 1.20.1 · resolved · CUDA Graphs</td>
+<td>Task archive<br/>Host and CUDA scoring checked on the five complete demonstrations. Two successes and three intended failures.</td>
+<td>Across 1,224,160 substeps with dual host scoring and impulse checks there were no overflows or zero normals. Two CUDA-scored timings reached median RTF 1.229. In separate order-reversed pairs with identical scoring and logging, median wall time fell from 335.94 s to 128.61 s (2.61×). Policy inference excluded.</td>
+<td>Extend symbolic with coincident-witness handling, guarded EPA retry and zero-normal completion. Host and device retain the same handoff gates.</td>
+<td><a href="runners/stone/stone/reports/gusset41/gpu/summary.json">CUDA measurements and rejected trials</a> · <a href="runners/stone/stone/reports/gusset41/gpu/samples.npz">CUDA per-cycle samples</a> · <a href="runners/stone/stone/gpu/bridge.py">Newton and MJWarp integration</a> · <a href="runners/stone/stone/gpu/symbolic.py">Sparse Newton direction</a> · <a href="runners/stone/stone/reports/gusset41/ccd/cases.json">Degenerate contacts</a> · <a href="runners/stone/stone/gpu/manifold.py">Degenerate manifold handling</a> · <a href="runners/stone/stone/gpu/tensor.py">CUDA training interface</a> · <a href="runners/stone/stone/gpu/evidence.py">Offline cross-check</a></td>
+</tr>
 </tbody>
 </table></div>
 <p>Actuation, degrees of freedom, controls and gates differ across engines. Compare within a protocol.</p>
 <h2 id="C10-results">Rollouts, controls and policy evaluation</h2>
+<h3>4.1 double precision and CUDA</h3>
+<p>Each of five command streams ran on CPU and CUDA. Both use 25 Hz actions with 80 collision updates per cycle. All three failures on the corrected GPU path matched CPU event frames. Position differences cover the tray and ten carton origins. The final column gives the maximum axis-equivalent force residual from free-tree linear momentum on CUDA.</p>
+<div aria-label="Data table" class="tbl wide" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Trace</th>
+<th scope="col">Steps</th>
+<th scope="col">Event</th>
+<th scope="col">Accepted CPU / GPU</th>
+<th scope="col">RMS / mm</th>
+<th scope="col">Max / mm</th>
+<th scope="col">Residual / mN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>paced</code></td>
+<td>3977</td>
+<td><a href="runners/stone/stone/reports/gusset41/paced/manifest.json">Six stable</a></td>
+<td>6 / 6</td>
+<td>0.321</td>
+<td>4.216</td>
+<td>17.292</td>
+</tr>
+<tr>
+<td><code>success</code></td>
+<td>3977</td>
+<td><a href="runners/stone/stone/reports/gusset41/success/manifest.json">Six stable</a></td>
+<td>6 / 6</td>
+<td>0.104</td>
+<td>0.884</td>
+<td>13.891</td>
+</tr>
+<tr>
+<td><code>tip</code></td>
+<td>1311</td>
+<td><a href="runners/stone/stone/reports/gusset41/tip/manifest.json">tip_over_rim · 50.32 s</a></td>
+<td>0 / 0</td>
+<td>0.075</td>
+<td>2.605</td>
+<td>15.453</td>
+</tr>
+<tr>
+<td><code>bridge</code></td>
+<td>2532</td>
+<td><a href="runners/stone/stone/reports/gusset41/bridge/manifest.json">bridge_from_stock · 98.92 s</a></td>
+<td>3 / 3</td>
+<td>0.140</td>
+<td>3.451</td>
+<td>13.425</td>
+</tr>
+<tr>
+<td><code>drop</code></td>
+<td>3505</td>
+<td><a href="runners/stone/stone/reports/gusset41/drop/manifest.json">lost_over_edge · 139.84 s</a></td>
+<td>3 / 3</td>
+<td>0.259</td>
+<td>23.174</td>
+<td>13.410</td>
+</tr>
+</tbody>
+</table></div>
+<p>The drop replay holds the servo targets for one extra cycle and ends off table at 140.20 s. A negative check passes by reproducing the intended event. Tip and bridge keep recovery possible. The frozen opening policy scored 59/64 on 4.1 CPU, versus 40/64 fixed and 6/64 random.</p>
+<p><a href="runners/stone/GPU.md">CUDA scoring, performance and degenerate contacts</a></p>
+<h3>3.17 reference drives and films</h3>
 <p>The five references share a model and initial state. The last column shows peak per-axis equivalent force residuals from independent XML integration. Events and residuals link to the records.</p>
 <div aria-label="Data table" class="tbl wide" role="region" tabindex="0"><table>
 <thead>
@@ -8597,7 +8707,7 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 </tr>
 </tbody>
 </table></div>
-<h3>Two-handed opening subtask</h3>
+<h3>3.17 two-handed opening subtask</h3>
 <div aria-label="Data table" class="tbl wide" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -8635,16 +8745,22 @@ python runners/newton/cases/C09/score.py work/C09 --out work/C09/rescore.json
 <p>After a scripted approach the policy learns depth and arc length. The empty tray must remain open for at least 0.5 s after release. The six-carton film uses a reference controller.</p>
 <h2 id="C10-7">Reproduce from reset</h2>
 <p><a href="runners/stone/README.md">Setup, training and replay</a> · <a href="evidence/stone/reproduction.json">Five reruns and four interventions</a></p>
-<p>Use a dedicated Python 3.14 environment at the repository root. Choose a new output folder for each integration. Replay wrist commands only, without loading object states.</p>
+<p>Use Python 3.12 for 4.1. From the repository root, verify the archive and run the full video-paced sequence on CUDA.</p>
 <pre><code class="language-shell">cd runners/stone
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-gpu.txt
+python -m stone.gpu.evidence check
+python -m stone.gpu.bench run --preset resolved --modes paced --out ./gpu41
+</code></pre>
+<p>To reproduce 3.17 use a separate Python 3.14 environment at the repository root. Choose a fresh directory for each replay. Supply only wrist commands during integration.</p>
+<pre><code class="language-shell">cd runners/stone
+python -m pip install -r requirements-3.17.txt
 python -m stone.paper_quickstart
 python -m stone.paper_gym success paced tip bridge drop --workers 5
 python -m stone.reproduce success --out ../../work/C10/success --balance
 </code></pre>
 <p>All public footage is simulated. The corner comparison matches short-end angle across different wrist paths. Physical footage is summarized only. Image geometry alone cannot identify forces.</p>
 <h2 id="C10-8">Protocols and evidence</h2>
-<p><a href="evidence/stone/protocol.json">stone-v1</a></p>
+<p><a href="evidence/stone/protocol.json">stone-v1</a> · <a href="evidence/stone/protocol-4.1.json">stone-41</a></p>
 <div aria-label="Data table" class="tbl" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -8749,6 +8865,50 @@ python -m stone.reproduce success --out ../../work/C10/success --balance
 <td><a href="evidence/stone/transfer.json">Opening policy sensitivity</a></td>
 <td>Frozen policy under timestep refinement and wider material variations.</td>
 </tr>
+<tr>
+<td><a href="runners/stone/stone/reports/gusset41/verified.json">4.1 independent check</a></td>
+<td>Checks of 23 curriculum states and command replay. See the 4.1 protocol for per-run data.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/reports/gusset41/opening/metrics.json">4.1 held-out opening results</a></td>
+<td>Same policy and 64 held-out seeds. Evaluation covers opening only.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/reports/gusset41/gpu/summary.json">CUDA measurements and rejected trials</a></td>
+<td>Separate native searches, mechanism checks, handoff trials and parallel throughput.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/reports/gusset41/gpu/samples.npz">CUDA per-cycle samples</a></td>
+<td>Periods, exclusivity samples, position errors, decisions and rewards.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/reports/gusset41/ccd/cases.json">Degenerate contacts</a></td>
+<td>Thirteen poses with two additional grazing fixtures.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/v41.py">4.1 replay and verification</a></td>
+<td>Integrate commands and check XML replays, reward and terminal state.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/gpu/bridge.py">Newton and MJWarp integration</a></td>
+<td>Keep the original MJCF and check mappings and coefficients.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/gpu/symbolic.py">Sparse Newton direction</a></td>
+<td>Elimination planning from current constraint rows.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/gpu/tensor.py">CUDA training interface</a></td>
+<td>On-device reward, termination and same-step masked resets.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/gpu/evidence.py">Offline cross-check</a></td>
+<td>Verify command pairs, timing, contact and scoring evidence.</td>
+</tr>
+<tr>
+<td><a href="runners/stone/stone/gpu/manifold.py">Degenerate manifold handling</a></td>
+<td>Reorder coincident first witnesses and retry only under geometric conditions.</td>
+</tr>
 </tbody>
 </table></div>
 <p>Physical measurements and expert approval require separate records. Method references inform test design.</p>
@@ -8841,12 +9001,12 @@ python -m stone.reproduce success --out ../../work/C10/success --balance
 <tr>
 <td><a href="#C10-engines">C10</a></td>
 <td>—</td>
-<td>—</td>
-<td>3.17.0 · Newton, elliptic, implicitfast, Gymnasium 1.4.0 · 3.17.0 · hold2, global substepping</td>
+<td>MuJoCo Warp 4.1.0 + Warp 1.20.1 + baseline<br/>MuJoCo Warp 4.1.0 + Warp 1.20.1 + symbolic + Schur<br/>MuJoCo Warp 4.1.0 + Warp 1.20.1 + resolved + CUDA Graphs</td>
+<td>3.17.0 · Newton, elliptic, implicitfast, Gymnasium 1.4.0 · 3.17.0 · hold2, global substepping · 4.1.0 · CPU, implicitfast, elliptic, Gymnasium 1.4.0</td>
 </tr>
 </tbody>
 </table></div>
-<p>C10 uses MuJoCo 3.17.0 with a separate diagnostic for external substepping. C02 uses external Warp PBF in the source and standalone MuJoCo versions. The 89 Newton 1.9.0 cap runs use mujoco-core 4.1.0 for coaxial engagement only. There are 47 separate fluid runs and 54 moving-wall coupling runs.</p>
+<p>C10 retains the 3.17.0 replays and external substepping diagnosis. Additional checks use MuJoCo 4.1.0 and Newton with MJWarp 4.1.0 on the same task. C02 uses external Warp PBF in the source and standalone MuJoCo versions. The 89 Newton 1.9.0 cap runs use mujoco-core 4.1.0 for coaxial engagement only. There are 47 separate fluid runs and 54 moving-wall coupling runs.</p>
 <h2 id="solver-2">Shared interfaces</h2>
 <p>Separate fixture motion, contact, material response and sensor models. Record SI units, stress-free and assembled states, and frame transforms. Export paired reactions, impulse, work, capacity and overflow. Reconstruct geometry and momentum independently of the solver.</p>
 <h2 id="solver-3">From coupons to tasks</h2>
@@ -9065,6 +9225,18 @@ python -m stone.reproduce success --out ../../work/C10/success --balance
 <td>Use cyclic loading to separate geometry and elastic error. If residual angles persist, try a history-dependent passive law. Consider kernel changes only if existing interfaces cannot integrate it stably.</td>
 <td>Check loop area, residual angle, unloading work and mesh refinement on the same coupon, then rerun the three failures and their controls.</td>
 </tr>
+<tr>
+<td><a href="#C10-3">C10</a></td>
+<td>Adapter · checked<br/>Polynomial stiffness and wrist sensors</td>
+<td>Import the layout from an in-memory copy into Newton. Verify the mapping and integrate the original compiled MJCF with all physical geometry.</td>
+<td>Check 28 parameter arrays, joint order, four sensors and 78 explicit contact pairs.</td>
+</tr>
+<tr>
+<td><a href="#C10-3">C10</a></td>
+<td>CUDA kernels · checked<br/>Newton directions and degenerate convex contacts</td>
+<td>Rebuild the Jacobian support graph on every forward and refresh numerical values on every iteration. Assess native and corrected contacts separately.</td>
+<td>Compare against dense solves, 15 frozen poses and 150 offsets. Audit substep handoff, external force and impulse.</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="solver-6">Integration order</h2>
@@ -9151,7 +9323,7 @@ python -m stone.reproduce success --out ../../work/C10/success --balance
 <tr>
 <td><a href="#C10-5">C10</a></td>
 <td>Inspect a flattened tray for diagonals and glue lines, then synchronize fold angles, opening loads and residual deflection.</td>
-<td>Die line and measured loads are missing. The final row spreads too little and bridge compression approaches the limit.</td>
+<td>Die line and measured loads are missing. The final row spreads too little and bridge compression approaches the limit. Single-precision contact near grazing remains uncertain.</td>
 <td>12</td>
 </tr>
 </tbody>

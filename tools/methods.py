@@ -1,12 +1,11 @@
 """Editorial notes for the four original methods panels and contribution guide."""
 from common import ENGINES, REPO, translator
-from reports import link, join, code, table, plain
+from reports import code, join, link, plain, table
 
 
 def method_sections(lang, archive, entries):
     t = translator(lang)
     by_id = {x["id"]: x["c"] for x in entries}
-    batch = archive.batch
     methods = ("CONTRIBUTING.zh.md" if lang=="zh" else "CONTRIBUTING.md")
     start = ("README.zh.md" if lang=="zh" else "README.md")
     case_links = lambda n, suffix: [link(x["id"], "#"+x["id"]+"-"+suffix) for x in entries if x["id"] in n]
@@ -21,8 +20,8 @@ def method_sections(lang, archive, entries):
          for k,c in by_id.items()))
     notes = [
         (t("引擎证据矩阵","Engine evidence"),join(scope,engine_matrix,
-            t("C10 采用 MuJoCo 3.17.0，另列外部子步调度。C02 的原任务和独立 MuJoCo 版本都调用外部 Warp PBF。Newton 1.9.0 的 89 次旋盖试验使用 mujoco-core 4.1.0，只覆盖同轴啮合段。47 次独立液体试验与 54 次动壁耦合试验另计。",
-              "C10 uses MuJoCo 3.17.0 with a separate diagnostic for external substepping. C02 uses external Warp PBF in the source and standalone MuJoCo versions. The 89 Newton 1.9.0 cap runs use mujoco-core 4.1.0 for coaxial engagement only. There are 47 separate fluid runs and 54 moving-wall coupling runs."))),
+            t("C10 保留 3.17.0 原始回放和外部子步诊断，另用 MuJoCo 4.1.0 与 Newton / MJWarp 4.1.0 复核相同任务。C02 的原任务和独立 MuJoCo 版本都调用外部 Warp PBF。Newton 1.9.0 的 89 次旋盖试验使用 mujoco-core 4.1.0，只覆盖同轴啮合段。47 次独立液体试验与 54 次动壁耦合试验另计。",
+              "C10 retains the 3.17.0 replays and external substepping diagnosis. Additional checks use MuJoCo 4.1.0 and Newton with MJWarp 4.1.0 on the same task. C02 uses external Warp PBF in the source and standalone MuJoCo versions. The 89 Newton 1.9.0 cap runs use mujoco-core 4.1.0 for coaxial engagement only. There are 47 separate fluid runs and 54 moving-wall coupling runs."))),
         (t("公共接口","Shared interfaces"),t(
             "把夹具行程、接触模型、材料本构和传感器算子分开。输入记录 SI 单位、无应力状态、装配初态与坐标变换。输出记录成对反力、冲量、能量、容量上限和溢出。使用独立几何和动量核算阻止同源误差自证。",
             "Separate fixture motion, contact, material response and sensor models. Record SI units, stress-free and assembled states, and frame transforms. Export paired reactions, impulse, work, capacity and overflow. Reconstruct geometry and momentum independently of the solver.")),

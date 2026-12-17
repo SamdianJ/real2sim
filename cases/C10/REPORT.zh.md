@@ -1,14 +1,16 @@
 # C10 · Stone 双腕撑开折叠纸托并装入六盒
 
-技术报告 v1.0.0 · [English](REPORT.en.md) · [JSON Schema](case.zh.schema.json) · [结构化记录](case.zh.json) · [案例目录](../../README.zh.md)
+技术报告 v1.1.0 · [English](REPORT.en.md) · [JSON Schema](case.zh.schema.json) · [结构化记录](case.zh.json) · [案例目录](../../README.zh.md)
 
 ## 结论与适用范围
 
-**专项验证**　MuJoCo 3.17.0 可用被动折翼和接触重现撑盘与六盒交接。RL 已测试开盘子任务。
+当前训练环境使用 MuJoCo 4.1.0。原始影片和参数扫描保留 3.17.0 时钟。性能与误差见[4.1 迁移与 Newton / MJWarp GPU 报告](../../runners/stone/GPU.zh.md)。
 
-**关键证据**　两条同源成功参考与三类失败可回放。开盘策略在留出起点成功 60/64。
+**专项验证**　MuJoCo 4.1.0 与 Newton / MJWarp 均能以被动斜折翼和接触反力撑开纸托并完成六盒交接。GPU 训练版含局部接触修正。
 
-**当前限制**　缺实物刀模和测力，末态盒顶展开不足，搭桥压量接近上限。
+**关键证据**　两条相关成功参考与三条失败示范在 4.1 的 CPU 和 GPU 上各复核一次。冻结开盘策略在相同留出起点上由 3.17 的 60/64 变为 4.1 的 59/64。
+
+**当前限制**　缺实物刀模和测力，末态盒顶展开不足，搭桥压量接近上限。GPU 单精度在相切接触处仍有不确定性。
 
 **首个补测**　拆一只托复核斜折与胶线，同步测双侧折角、撑开力和卸载残余。
 
@@ -58,6 +60,8 @@
 | 配置 · 已实现 | 折角、壁面弯曲与双垫摩擦 | 保留原生 Newton 求解、椭圆摩擦锥和 implicitfast 积分。用板内接缝和被动折轴替代相邻角同步，控制频率 25 Hz，标称步长 0.5 ms。 | 复验 38 项板面工况、四条主轨七档步长、双侧功和六盒交接。禁止为某一轨单独改摩擦。 |
 | 外部适配 · 已诊断 | 高速碰撞和接缝峰值 | hold2 每个控制窗采样速度。当单步估计位移大于板厚 1/8，全系统切至 0.25 ms。连续三个低速窗后恢复，保持腕目标和门限。 | 核对相同动作的接缝、冲量、事件及额外子步数。公布的转移仍采用固定步长。 |
 | 内核 · 条件建议 | 有记忆的折损和各向异性 | 先用循环加载排除几何和单值弹性误差。若存在不可逆残余角，先试带历史变量的被动本构。只有现有接口无法稳定积分时才评估内核扩展。 | 同试片核对回线面积、残余角、卸载功和网格收敛，再回归三种失败及干预对照。 |
+| 外部适配 · 已验证 | 多项式刚度与腕传感器 | 布局由内存副本导入 Newton。校验映射后使用原始 MJCF 编译物积分，保留全部物理几何。 | 逐项核对 28 组参数、关节顺序、4 个传感器和 78 个显式接触对。 |
+| CUDA 内核 · 已验证 | 牛顿方向与凸体退化接触 | 每次前向重建雅可比支撑图，每次迭代重算数值。原生碰撞和局部修正版分别计时与判定。 | 对照稠密解、15 个冻结姿态与 150 组微移。检查每个子步的交接、外力和冲量。 |
 
 ## 4 交互阶段与力
 
@@ -116,10 +120,10 @@
 
 | 维度 | 检验方法 |
 | --- | --- |
-| 验证 · Verification | 从归一化动作重跑五条参考，校对 15,301 个转移，再用独立加载的 XML 从头积分。四条主轨在 0.25、0.3125、0.4、0.5 ms 下共 16 次保持机理。相对标称轨迹，掉落盒心最大偏差 47.01 mm。1 ms 时四条均越界。38 项局部试验含 5 项越界，0.5 ms 下长边由 6 细化到 12 格，压弯峰值约 12.38–12.46 mm。 |
+| 验证 · Verification | 3.17 归档中，从归一化动作重跑五条参考，校对 15,301 个转移，再用独立加载的 XML 从头积分。四条主轨在 0.25、0.3125、0.4、0.5 ms 下共 16 次保持机理。相对标称轨迹，掉落盒心最大偏差 47.01 mm。1 ms 时四条均越界。38 项局部试验含 5 项越界，0.5 ms 下长边由 6 细化到 12 格，压弯峰值约 12.38–12.46 mm。4.1 CPU 的 15,302 步独立重算完全一致。GPU 双计分逐步核对，另以双精度几何检查退化接触。 |
 | 确认 · Validation | 实拍只支持部分响应。模板左腕长边蓝带降至初值 20% 时，短边剩余比例为实拍 75%、旧版 0%、新版 78.3%。短边滞后时间分别为 0.90、0、1.76 s。另 97 段中双腕均可测的 38 段全部长边在先。12 段留出末态的盒顶跨度与盘沿跨度比为 1.119–1.276，仿真 1.025 低于该区间。缺实物测力、独立签核及可公开原片，实物确认未定。 |
-| 不确定性量化 · Uncertainty Quantification | 项目以 Uncertainty Qualification 界定适用范围。16 个种子共享配对初态和参数，在假设的 ±1% 与 ±8% 扰动下做 96 次试验，73 次机理相符，2 次有效但结果不同，21 次越界。±1% 同测固定动作与反馈，±8% 只测反馈。保留全部分母，未估计真实生产概率。 |
-| 动力学 | 从每个自由子树的动量变化扣除重力和接触冲量。四条主轨每控制窗单轴等效力残差小于 0.001 N，关键窗单轴力矩残差不超过 0.00311 N·m。主片末段桌面反力 50.695 N，与托盘和六盒总重相符。搭桥时下侧压量超 11 mm 软限位 0.287 mm，仍在 0.5 mm 允许余量内，须对该处单独实测。 |
+| 不确定性量化 · Uncertainty Quantification | 3.17 归档中，项目以 Uncertainty Qualification 界定适用范围。16 个种子共享配对初态和参数，在假设的 ±1% 与 ±8% 扰动下做 96 次试验，73 次机理相符，2 次有效但结果不同，21 次越界。±1% 同测固定动作与反馈，±8% 只测反馈。保留全部分母，未估计真实生产概率。4.1 GPU 重复首盒交接，原生碰撞优化版 19/20，修正版 20/20。固定种子仍存在浮点规约差异。 |
+| 动力学 | 3.17 归档中，从每个自由子树的动量变化扣除重力和接触冲量。四条主轨每控制窗单轴等效力残差小于 0.001 N，关键窗单轴力矩残差不超过 0.00311 N·m。主片末段桌面反力 50.695 N，与托盘和六盒总重相符。搭桥时下侧压量超 11 mm 软限位 0.287 mm，仍在 0.5 mm 允许余量内，须对该处单独实测。4.1 GPU 的 21 棵自由树按 40 ms 核对线动量，五轨最大轴向等效力残差 0.01729 N。 |
 
 ### 6.3 防作弊
 
@@ -130,6 +134,7 @@
 | 靠穿透、撕开接缝或过量侧压挤入 | 接触深度上限 1.6 mm，角缝 3 mm，板内连接 2.5 mm，上下侧压不超过 17/11.5 mm。保留首次越界，拒绝 23 组动作对照中的 9 组。 |
 | 根据脚本名标失败，或用阶段快照充当整段成功 | 按提离、接触、倾角和越沿事件重判。tip 和 bridge 的末步是示范截断，Gym 仍可恢复。完整评估须从 reset 开始。 |
 | 向策略泄露状态或把越界样本丢出分母 | 只输入传感器观测，禁用 info、种子、折角真值和示范标签。用相同留出起点比较三种策略并计入越界。 |
+| 跳过碰撞、容忍失夹缺帧或只报告快的片段 | 完整测速绑定同初态、同一动作哈希与 80 个子步。保留所有拒绝项，每步检查握持与支撑重叠。局部吞吐单列。 |
 
 ### 6.4 标定依据与专家复核
 
@@ -137,23 +142,23 @@
 
 ### 6.5 成功和失败机理
 
-**成功**　success 和时序拟合 paced 各用 3,977 步完成六次载荷交接，159.08 s 达标。两条共用前 990 步。额外保持 30 s 的最大盒心漂移分别为 0.520 和 0.681 mm。取消整理只剩 4 盒达标，单独取消最后挤压仍成功。
+**成功**　3.17 归档中，success 和时序拟合 paced 各用 3,977 步完成六次载荷交接，159.08 s 达标。两条共用前 990 步。额外保持 30 s 的最大盒心漂移分别为 0.520 和 0.681 mm。取消整理只剩 4 盒达标，单独取消最后挤压仍成功。
 
-**失败**　tip 在 50.12 s 右手失触，50.36 s 越过 62°，随后由左爪非垫部位支撑。bridge 在 98.64 s 记录右手失触，盒未提离，脱手后桌面和盘沿共同承重 2.2 s，末段分别为 4.224 和 4.016 N。drop 在 139.80 s 失触，连续 9 个无接触窗共 0.36 s，140.16 s 越桌终止，未观测着地。
+**失败**　3.17 归档中，tip 在 50.12 s 右手失触，50.36 s 越过 62°，随后由左爪非垫部位支撑。bridge 在 98.64 s 记录右手失触，盒未提离，脱手后桌面和盘沿共同承重 2.2 s，末段分别为 4.224 和 4.016 N。drop 在 139.80 s 失触，连续 9 个无接触窗共 0.36 s，140.16 s 越桌终止，未观测着地。4.1 CPU 与修正 GPU 的倾倒、搭桥及滑脱事件分别在 50.32、98.92、139.84 s，越桌在 140.20 s。
 
-**反事实**　只改腕动作并保持同一物理配置。取消斜推的水平分量，倾角峰值降至 40.56°。浅夹后改直提，峰值仅 1.70°。取消前冲俯转且保持 71 mm 夹距指令，观察窗末仍有接触。对照只检验相关事件能否消失，未要求整段恢复成功。
+**反事实**　3.17 归档中，只改腕动作并保持同一物理配置。取消斜推的水平分量，倾角峰值降至 40.56°。浅夹后改直提，峰值仅 1.70°。取消前冲俯转且保持 71 mm 夹距指令，观察窗末仍有接触。对照只检验相关事件能否消失，未要求整段恢复成功。4.1 GPU 重做四项动作干预，三种指定失效均消失，取消整理使合格数由 6 降至 4。
 
 ### 6.6 强化学习有效性
 
 **状态**　已评估双腕撑开子任务。全任务提供可训练 Gymnasium 接口、示范与 23 个阶段起点。六盒成功来自参考控制器，未训练端到端装箱策略。
 
-**观测**　全任务用 54 维本体观测，含腕爪位置、速度、控制目标和两腕六维力矩传感器，可加头部和双腕 RGB。835 维真值仅供诊断。开盘子任务用 34 维阶段、上次深度、双腕图像特征和力矩。
+**观测**　全任务用 54 维本体观测，含腕爪位置、速度、控制目标和两腕六维力矩传感器，可加头部和双腕 RGB。835 维真值仅供诊断。开盘子任务用 34 维阶段、上次深度、双腕图像特征和力矩。4.1 GPU 的策略输入是 54 维本体量。GPU Gym 支持独立只读 RGB 渲染，标定的三路图像观测从 CPU 入口获取。
 
 **动作**　全任务 14 维归一化增量，左右腕依次为 dx、dy、dz、偏航、俯仰、夹距、滚转。开盘在脚本接近后做两次四选一，依次选择插指深度与跟随弧长。
 
-**奖励与硬约束**　全任务按抽盘、开盘、抓取、装入和保持的势函数差计分，扣动作成本，成功加 12，失败终止扣 5，越界撤销已有正进度。也可用稀疏成功奖励。开盘按成功、越界或普通失败计终值，再扣峰值垫力成本。
+**奖励与硬约束**　全任务按抽盘、开盘、抓取、装入和保持的势函数差计分，扣动作成本，成功加 12，失败终止扣 5，越界撤销已有正进度。也可用稀疏成功奖励。开盘按成功、越界或普通失败计终值，再扣峰值垫力成本。GPU 采用势函数差。设备接口在终止的同一步重置，超时估值读取重置前的观测。
 
-**评估**　训练种子 1200–1263，各覆盖 16 对动作，共 1,024 条。留出 7200–7263，在相同 64 个起点上，拟合 Q 迭代、固定最佳动作和随机动作分别成功 60、40、6 次，越界 4、20、25 次。测试全任务时需另外留出未见布局、材质和整段真机任务。
+**评估**　3.17 归档中，训练种子 1200–1263，各覆盖 16 对动作，共 1,024 条。留出 7200–7263，在相同 64 个起点上，拟合 Q 迭代、固定最佳动作和随机动作分别成功 60、40、6 次，越界 4、20、25 次。测试全任务时需另外留出未见布局、材质和整段真机任务。4.1 CPU 沿用冻结策略与原留出集，三组分别成功 59、40、6 次，越界 5、20、25 次。
 
 ## 引擎适配与已做改动
 
@@ -161,10 +166,32 @@
 | --- | --- | --- | --- | --- |
 | **MuJoCo** 3.17.0<br>Newton · elliptic · implicitfast · Gymnasium 1.4.0 | 整项归档<br>自由折托、闭链夹爪与商品盒，固定步长的完整双腕任务和开盘训练。 | 两条相关成功参考，三种接触失效。策略测试仅覆盖撑开。步长和材料变化均可改变结果。 | 使用发行版，未改内核。新增斜折翼与壁面离散、限速控制、接触审计和 Gym 接口。 | [载荷与失效事件](../../evidence/stone/mechanisms.json) · [同源时序拟合](../../evidence/stone/paced-summary.json) · [七档步长](../../evidence/stone/steps.csv) · [折面离散和对照](../../evidence/stone/tests.json) · [开盘策略评估](../../runners/stone/stone/reports/gusset/opening/metrics.json) |
 | **MuJoCo** 3.17.0<br>hold2 · global substepping | 诊断<br>外部速度触发的整场子步调度。15 个诊断组合包括不同阻抗比和较缓的搭桥动作。 | 搭桥在 impratio 18 和 22 的固定步长试验超出板内接缝上限，启用调度后两项保留事件且通过。标称搭桥细化 15/2532 个控制窗。 | Python 调度器同步改变全局步长、驱动插值和审计时长，未改接触内核。不能据此保证任意策略稳定。 | [速度触发的全局子步](../../evidence/stone/adaptive.csv) |
+| **MuJoCo** 4.1.0<br>CPU · implicitfast · elliptic · Gymnasium 1.4.0 | 整项归档<br>4.1 双精度参考。两条正例、三条负例及冻结开盘策略。 | 15,302 步观测与奖励逐步通过。原 XML 独立积分的位置与速度最大偏差均为零。跌落轨多保持 40 ms。 | 发行版内核。按版本读取 23 个新断点和传感器。 | [4.1 参考生成与校验](../../runners/stone/stone/v41.py) · [完整 MJCF](../../runners/stone/stone/scenes/gusset/full.xml) · [4.1 独立核验](../../runners/stone/stone/reports/gusset41/verified.json) · [4.1 冻结策略留出集](../../runners/stone/stone/reports/gusset41/opening/metrics.json) |
+| **Newton** 1.9.0<br>MuJoCo Warp 4.1.0 · Warp 1.20.1 · baseline | 诊断<br>固定 0.5 ms 原生接触。对视频时序动作做单世界计时对照。 | search8 两次均完成六盒。整段 RTF 中位数 0.454。首次共卡且任务未通过的记录单独保留。 | Newton 为布局与控制提供映射，物理参数使用原始编译模型。逐子步调用 SolverMuJoCo。 | [Newton 与 MJWarp 接入](../../runners/stone/stone/gpu/bridge.py) · [GPU 实测与拒绝记录](../../runners/stone/stone/reports/gusset41/gpu/summary.json) · [GPU 分步读数](../../runners/stone/stone/reports/gusset41/gpu/samples.npz) |
+| **Newton** 1.9.0<br>MuJoCo Warp 4.1.0 · Warp 1.20.1 · symbolic · Schur | 诊断<br>保留原生碰撞，固定初态和视频时序动作，含主机计分和记录。 | search8 两次通过，整段 RTF 中位数 0.815，配对提速 1.79×。首盒 20 次短窗中合格 19 次。 | 重排碰撞流与约束调度，依据当前雅可比做稀疏分块消元，保留数值填充。 | [GPU 实测与拒绝记录](../../runners/stone/stone/reports/gusset41/gpu/summary.json) · [GPU 分步读数](../../runners/stone/stone/reports/gusset41/gpu/samples.npz) · [稀疏牛顿方向](../../runners/stone/stone/gpu/symbolic.py) · [离线交叉核验](../../runners/stone/stone/gpu/evidence.py) |
+| **Newton** 1.9.0<br>MuJoCo Warp 4.1.0 · Warp 1.20.1 · resolved · CUDA Graphs | 整项归档<br>主机与设备分别复核五条完整示范。两条成功，三条复现指定失效。 | 主机双计分与动量组 1,224,160 子步未见溢出或零法向。设备计分整程两次中位 RTF 1.229。另将同一计分接口反序配对，两轮耗时中位数由 335.94 s 降至 128.61 s，提速 2.61×。未计策略网络。 | 在 symbolic 上修复重合首见证点、受限 EPA 重试与零法向。主机和设备保留同一交接门限。 | [GPU 实测与拒绝记录](../../runners/stone/stone/reports/gusset41/gpu/summary.json) · [GPU 分步读数](../../runners/stone/stone/reports/gusset41/gpu/samples.npz) · [Newton 与 MJWarp 接入](../../runners/stone/stone/gpu/bridge.py) · [稀疏牛顿方向](../../runners/stone/stone/gpu/symbolic.py) · [退化接触样本](../../runners/stone/stone/reports/gusset41/ccd/cases.json) · [退化接触修正](../../runners/stone/stone/gpu/manifold.py) · [纯设备训练接口](../../runners/stone/stone/gpu/tensor.py) · [离线交叉核验](../../runners/stone/stone/gpu/evidence.py) |
 
 各引擎的驱动、自由度、控制组和判据有差异。请在同一协议内比较。
 
 ## 轨迹、对照与策略评估
+
+### 4.1 双精度与 CUDA 对照
+
+五条指令在 CPU 与 GPU 各积分一次。两端使用相同的 25 Hz 动作，每个周期刷新 80 次碰撞。修正 GPU 的三种失效均与 CPU 同帧出现。位置差按托盘和十个商品盒刚体原点统计。最后一列为 GPU 自由树线动量残差最大分量换算的力。
+
+| 轨迹 | 步数 | 事件 | 合格 CPU / GPU | RMS / mm | 最大 / mm | 残差 / mN |
+| --- | --- | --- | --- | --- | --- | --- |
+| `paced` | 3977 | [六盒稳定](../../runners/stone/stone/reports/gusset41/paced/manifest.json) | 6 / 6 | 0.321 | 4.216 | 17.292 |
+| `success` | 3977 | [六盒稳定](../../runners/stone/stone/reports/gusset41/success/manifest.json) | 6 / 6 | 0.104 | 0.884 | 13.891 |
+| `tip` | 1311 | [tip_over_rim · 50.32 s](../../runners/stone/stone/reports/gusset41/tip/manifest.json) | 0 / 0 | 0.075 | 2.605 | 15.453 |
+| `bridge` | 2532 | [bridge_from_stock · 98.92 s](../../runners/stone/stone/reports/gusset41/bridge/manifest.json) | 3 / 3 | 0.140 | 3.451 | 13.425 |
+| `drop` | 3505 | [lost_over_edge · 139.84 s](../../runners/stone/stone/reports/gusset41/drop/manifest.json) | 3 / 3 | 0.259 | 23.174 | 13.410 |
+
+跌落轨迹多保持一次伺服目标，在 140.20 s 越桌终止。负例的核验通过指复现指定失效。倾倒和搭桥保留恢复机会。冻结开盘策略在 4.1 CPU 成功 59/64，固定与随机动作分别为 40/64、6/64。
+
+[设备计分、吞吐与退化接触复核](../../runners/stone/GPU.zh.md)
+
+### 3.17 原始轨迹与影片
 
 五条参考共享模型和初态。最后一列为独立 XML 重算的单轴等效力残差峰值。点击事件和残差查看原记录。
 
@@ -194,7 +221,7 @@
 | [bridge](../../evidence/stone/bridge-controls.json) | `vertical_pick` | [MP4](../../evidence/stone/bridge.mp4) · [关键帧](../../evidence/stone/bridge.jpg) · [CSV](../../evidence/stone/bridge-clock.csv) |
 | [drop](../../evidence/stone/drop-controls.json) | `pitch_0pct` | [MP4](../../evidence/stone/drop.mp4) · [关键帧](../../evidence/stone/drop.jpg) · [CSV](../../evidence/stone/drop-clock.csv) |
 
-### 双腕撑开子任务
+### 3.17 双腕撑开子任务
 
 | 策略 | 成功 | 越界 | 其他失败 | 平均回报 |
 | --- | --- | --- | --- | --- |
@@ -208,11 +235,20 @@
 
 [安装、训练与复现指南](../../runners/stone/README.zh.md) · [五次复跑与四组动作干预](../../evidence/stone/reproduction.json)
 
-使用独立的 Python 3.14 环境，从仓库根目录运行。每次复算指定新输出目录。只回放腕动作，不读入物体状态。
+4.1 使用 Python 3.12。下列命令从仓库根目录开始，先核验存档，再在 CUDA 上执行完整视频时序动作。
 
 ```shell
 cd runners/stone
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-gpu.txt
+python -m stone.gpu.evidence check
+python -m stone.gpu.bench run --preset resolved --modes paced --out ./gpu41
+```
+
+复算原 3.17 记录时使用独立的 Python 3.14 环境，从仓库根目录运行。每次复算指定新输出目录。只回放腕动作，不读入物体状态。
+
+```shell
+cd runners/stone
+python -m pip install -r requirements-3.17.txt
 python -m stone.paper_quickstart
 python -m stone.paper_gym success paced tip bridge drop --workers 5
 python -m stone.reproduce success --out ../../work/C10/success --balance
@@ -222,7 +258,7 @@ python -m stone.reproduce success --out ../../work/C10/success --balance
 
 ## 协议与证据索引
 
-[stone-v1](../../evidence/stone/protocol.json)
+[stone-v1](../../evidence/stone/protocol.json) · [stone-41](../../evidence/stone/protocol-4.1.json)
 
 | 证据 | 说明 |
 | --- | --- |
@@ -250,5 +286,16 @@ python -m stone.reproduce success --out ../../work/C10/success --balance
 | [开盘训练](../../runners/stone/stone/train_opening.py) | 离线有限时域拟合 Q 迭代及配对评估。 |
 | [开盘策略评估](../../runners/stone/stone/reports/gusset/opening/metrics.json) | 64 个配对留出起点，含固定和随机基线。 |
 | [开盘策略敏感性](../../evidence/stone/transfer.json) | 冻结策略后细化步长并扩大材料扰动。 |
+| [4.1 独立核验](../../runners/stone/stone/reports/gusset41/verified.json) | 23 个课程断点与回放核验。逐轨数据见 4.1 协议。 |
+| [4.1 冻结策略留出集](../../runners/stone/stone/reports/gusset41/opening/metrics.json) | 沿用原策略与 64 个留出种子，仅评估开盘。 |
+| [GPU 实测与拒绝记录](../../runners/stone/stone/reports/gusset41/gpu/summary.json) | 整程筛选、机理、交接与并行吞吐分别记录。 |
+| [GPU 分步读数](../../runners/stone/stone/reports/gusset41/gpu/samples.npz) | 包含时长、独占采样、位姿差、判定标记和奖励。 |
+| [退化接触样本](../../runners/stone/stone/reports/gusset41/ccd/cases.json) | 13 个姿态。另有 2 个单点切触样本。 |
+| [4.1 参考生成与校验](../../runners/stone/stone/v41.py) | 从动作积分并复核 XML、奖励与末态。 |
+| [Newton 与 MJWarp 接入](../../runners/stone/stone/gpu/bridge.py) | 保留原始 MJCF、校验映射及系数。 |
+| [稀疏牛顿方向](../../runners/stone/stone/gpu/symbolic.py) | 按当前约束行构造消元顺序。 |
+| [纯设备训练接口](../../runners/stone/stone/gpu/tensor.py) | 设备奖励、终止与同一步局部重置。 |
+| [离线交叉核验](../../runners/stone/stone/gpu/evidence.py) | 复算同动作配对、计时、接触和计分证据。 |
+| [退化接触修正](../../runners/stone/stone/gpu/manifold.py) | 重排重合首点，仅在几何条件满足时重试。 |
 
 实测或专家核准须另存证据。方法资料只用于设计试验。

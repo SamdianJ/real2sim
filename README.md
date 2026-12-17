@@ -21,15 +21,15 @@ Each row links a full technical report. [Catalog and SHA-256 hashes](schema/cata
 | C07 | [O-ring installation in an external groove](cases/C07/REPORT.en.md) | Newton Monolithic, Newton 1.9.0 VBD tets |
 | C08 | [Hose installation over two barbs](cases/C08/REPORT.en.md) | Newton Monolithic, Newton 1.9.0 VBD tets |
 | C09 | [Flat cable insertion and latch closure](cases/C09/REPORT.en.md) | Newton Monolithic, Newton 1.9.0 VBD shell and articulated latch |
-| C10 | [Stone · Opening a folded tray and packing six cartons](cases/C10/REPORT.en.md) | MuJoCo 3.17.0, Gymnasium 1.4.0, passive gussets, compliant walls and an opening policy |
+| C10 | [Stone · Opening a folded tray and packing six cartons](cases/C10/REPORT.en.md) | MuJoCo 4.1.0 · Newton / MJWarp, Gymnasium 1.4.0, passive gussets, compliant walls and an opening policy |
 
 Newton 1.9.0 tests are **local rigs and phases**. The source Monolithic tasks and six standalone MuJoCo archives have different constraints and scoring. The C02 Newton MuJoCo CPU backend uses `mujoco-core 4.1.0` and covers the engaged cap only. C02's PBF is external. See each engine entry for scope, local changes and limitations.
 
 ## C10 · Stone training environment
 
-[Run and train](runners/stone/README.md) · [Technical report](cases/C10/REPORT.en.md) · [Case schema](cases/C10/case.en.schema.json) · [Full rollout](evidence/video/C10.mp4) · [Corner comparison](evidence/stone/corner.mp4)
+[Run and train](runners/stone/README.md) · [Technical report](cases/C10/REPORT.en.md) · [Case schema](cases/C10/case.en.schema.json) · [Full rollout](evidence/video/C10.mp4) · [Corner comparison](evidence/stone/corner.mp4) · [GPU performance and physics checks](runners/stone/GPU.md)
 
-The separate Stone batch includes five Gymnasium interfaces, 23 stage starts, two related successful references and three failures. The learned opening policy succeeds on 60 of 64 paired held-out starts, the best fixed pair on 40 and random actions on 6. A reference controller completes the six-carton task. Real footage is private and measured forces remain unavailable. The [C10 protocol](evidence/stone/protocol.json) has its own counts outside the Newton ledger.
+Stone includes CPU and batched CUDA environments, 23 stage starts, two related positive references and three failures. The frozen opening policy succeeds on 59 of 64 paired held-out starts, fixed actions on 40 and random actions on 6. A reference controller completes the six-carton task. Real footage is private and measured forces remain unavailable. The [4.1 checks](evidence/stone/protocol-4.1.json) and [3.17 archive](evidence/stone/protocol.json) retain separate clocks and are counted outside the original Newton ledger.
 
 ## Evidence and limitations of the first nine cases
 

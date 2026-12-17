@@ -716,12 +716,12 @@
       "source_id": "STONE-01",
       "batch": "stone",
       "scenario": "stone-tray-packing",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": {
         "physical_validation": "inconclusive",
         "rl": "tested",
         "real_samples": 0,
-        "simulation_trials": 5
+        "simulation_trials": 15
       },
       "engines": [
         {
@@ -747,6 +747,57 @@
             "global substepping"
           ],
           "status": "diagnostic"
+        },
+        {
+          "id": "mujoco-41",
+          "engine": "MuJoCo",
+          "version": "4.1.0",
+          "revision": null,
+          "components": [
+            "CPU",
+            "implicitfast",
+            "elliptic",
+            "Gymnasium 1.4.0"
+          ],
+          "status": "tested_task"
+        },
+        {
+          "id": "newton-baseline",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": null,
+          "components": [
+            "MuJoCo Warp 4.1.0",
+            "Warp 1.20.1",
+            "baseline"
+          ],
+          "status": "diagnostic"
+        },
+        {
+          "id": "newton-symbolic",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": null,
+          "components": [
+            "MuJoCo Warp 4.1.0",
+            "Warp 1.20.1",
+            "symbolic",
+            "Schur"
+          ],
+          "status": "diagnostic"
+        },
+        {
+          "id": "newton-resolved",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": null,
+          "components": [
+            "MuJoCo Warp 4.1.0",
+            "Warp 1.20.1",
+            "resolved",
+            "CUDA Graphs"
+          ],
+          "status": "tested_task"
         }
       ],
       "editions": {
@@ -758,9 +809,9 @@
           "signals": "cases/C10/signals.zh.csv",
           "viewer": "index.html#C10",
           "sha256": {
-            "cases/C10/case.zh.json": "befd123f263684fc4ebc1820f15de9068462be21470adfa39b917cfe800223d2",
-            "cases/C10/case.zh.schema.json": "f41b6b7c685a0e6e9bbe6aac46a2db8762fc7217987df21f7cb211b02dc2be51",
-            "cases/C10/REPORT.zh.md": "3b2d46ae6d6d595d3a17c97855c0ec79d55d8a2eb44444dc289638e0a2cb03d2",
+            "cases/C10/case.zh.json": "ac7116924bde51681473941b78a0ffa050af9c2f968fefbacf0c6af55cdefc8b",
+            "cases/C10/case.zh.schema.json": "1942dc42e9183e9709487a1f5797aef9649c34ecfe35914b4112a1fe0d2caddc",
+            "cases/C10/REPORT.zh.md": "40067f7e99b6ccaebf3656e65e1a502f807503e4bed8fbdca83f5e8377c310ab",
             "cases/C10/signals.zh.csv": "900c7a8811f2913aa9c1fcd6f2aa710aeb264c4026a8c2f8f95df36c488cf9ec"
           }
         },
@@ -772,9 +823,9 @@
           "signals": "cases/C10/signals.en.csv",
           "viewer": "en.html#C10",
           "sha256": {
-            "cases/C10/case.en.json": "270f97876274cce0d0eada2d503eb4d1fb045739be4abfc33ad7bd3531ae6d41",
-            "cases/C10/case.en.schema.json": "550908a11f82d054f2e8d38a9ff9bacb3700b74e2db9be5df3bfa204d2334f17",
-            "cases/C10/REPORT.en.md": "eba1edbc29576f18ecb779ba82c0cf58d01a206947ae66d02fda8840bd9b9026",
+            "cases/C10/case.en.json": "41d3b8c73b9f06c9e10e5f65f2af90ca2c0461c92ac37c2cb557cf03f7a4049b",
+            "cases/C10/case.en.schema.json": "a819f615cfdd8538f9e822a4635741841aa9e720da42390798a310d49ca56e63",
+            "cases/C10/REPORT.en.md": "46028afb479870517410c72cf3c1895205c654706df3ed0e87737002487af34a",
             "cases/C10/signals.en.csv": "5498e7246debdda97543ef5b25401e3415ffcc4e4cc8e04b7d9f0f224234ed65"
           }
         }

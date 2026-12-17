@@ -12,6 +12,7 @@ import json
 from hashlib import sha256
 
 import gymnasium as gym
+import mujoco
 
 from .cameras import SensorEnv
 from .config import Task
@@ -54,13 +55,19 @@ def load_start(name):
     if name not in NAMES:
         raise ValueError(f"choose a stage in {list(NAMES)}")
     mode = NAMES[name]
-    folder = BANK / mode
-    data = json.loads((folder / "manifest.json").read_text())
-    src = json.loads((OUT / mode / "result.json").read_text())
-    if src["trajectory_sha256"] != data["trajectory_sha256"] or data[
-        "model"
-    ] != fingerprint(Task.gusset()):
-        raise ValueError("stale training reset")
+    if mujoco.mj_versionString() == "4.1.0":
+        from .v41 import RECORDS, metadata
+
+        folder = RECORDS / mode / "starts"
+        data = metadata(mode)
+    else:
+        folder = BANK / mode
+        data = json.loads((folder / "manifest.json").read_text())
+        src = json.loads((OUT / mode / "result.json").read_text())
+        if src["trajectory_sha256"] != data["trajectory_sha256"] or data[
+            "model"
+        ] != fingerprint(Task.gusset()):
+            raise ValueError("stale training reset")
     rec = data["starts"][name]
     p = folder / (name + ".npz")
     if rec["steps"] != STARTS[mode][name] or digest(p) != rec["sha256"]:
